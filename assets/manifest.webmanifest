@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Rota Flashcards · Arena",
+  "short_name": "Rota Flashcards",
+  "lang": "pt-BR",
+  "description": "Estude seus baralhos e acompanhe o progresso no próprio aparelho.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090d1d",
+  "theme_color": "#090d1d",
+  "icons": [
+    {"src": "icons/rota-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/rota-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/rota-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

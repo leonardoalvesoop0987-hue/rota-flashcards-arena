@@ -1,0 +1,88 @@
+const $=id=>document.getElementById(id);
+const main=$('main'),dialog=$('dialog');
+const e=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const fmt=new Intl.NumberFormat('pt-BR');
+const date=new Intl.DateTimeFormat('pt-BR',{dateStyle:'short'});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const systemTheme=matchMedia('(prefers-color-scheme: light)');
+const channel=typeof BroadcastChannel==='function'?new BroadcastChannel('rota-flashcards-data'):null;
+const views=new Set(['inicio','baralhos','baralho','estudo','resultado','estatisticas','colecao','ajustes']);
+let database,data,busy=false,noticeTimer,modalAction,modalDownload, audio, master;
+let studyWriting=false, refreshPending=false;
+let query='',archived=false,filters={period:'30',deck:'',module:''};
+const page=()=>{
+  const [name='',value='']=location.hash.slice(1).split('/');
+  return [views.has(name)?name:'inicio',value];
+};
+const go=(route)=>{if(location.hash==='#'+route)render(true);else location.hash=route;};
+const entry=id=>data.decks.find(row=>row.deck.deckId===id);
+const title=row=>row.alias||row.deck.title;
+const kept=()=>data.decks.filter(row=>!row.archived);
+const allRows=id=>data.attempts.filter(record=>record.deckId===id);
+const cardsStudied=row=>{const seen=new Set(allRows(row.deck.deckId).map(record=>record.cardId));return row.deck.cards.filter(c=>seen.has(c.id)).length;};
+const countText=(count,word='cartão',plural='cartões')=>fmt.format(count)+' '+(count===1?word:plural);
+const percent=value=>value===null?'—':value+'%';
+const options=(values,selected)=>values.map(([id,label])=>'<option value="'+e(id)+'"'+(id===selected?' selected':'')+'>'+e(label)+'</option>').join('');
+const btn=(id,label,{value='',primary=false,ghost=false,disabled=false,type='button'}={})=>'<button class="button'+(primary?' primary':'')+(ghost?' ghost':'')+'" type="'+type+'" data-act="'+e(id)+'" data-value="'+e(value)+'"'+(disabled?' disabled':'')+'>'+e(label)+'</button>';
+const link=(route,label,primary=false)=>'<a class="button'+(primary?' primary':'')+'" href="#'+e(route)+'">'+e(label)+'</a>';
+const header=(name,note='',actions='')=>'<div class="page-head"><div><h1>'+e(name)+'</h1>'+(note?'<p>'+e(note)+'</p>':'')+'</div>'+(actions?'<div class="actions">'+actions+'</div>':'')+'</div>';
+const meter=(value,max,label)=>'<progress class="progress" value="'+value+'" max="'+Math.max(1,max)+'" aria-label="'+e(label)+'"></progress>';
+const stat=(value,label)=>'<div class="number"><b>'+e(value)+'</b><span>'+e(label)+'</span></div>';
+const missionRows=list=>list.map(m=>'<div class="row"><div class="label"><strong>'+e(m.title)+'</strong><span class="fine">'+(m.count===m.goal?'Concluída':m.count+' de '+m.goal)+'</span></div><mark>'+m.count+'/'+m.goal+'</mark></div>').join('');
+const art=(index,mood='',caption='')=>'<div class="hero-art" data-stage="'+index+'">'+energyArt+'<div data-fox="'+index+'" data-mood="'+e(mood)+'"></div>'+
+  '<div class="impact-ring" aria-hidden="true"></div><div class="burst-layer" aria-hidden="true"></div>'+
+  (caption?'<span class="art-caption">'+e(caption)+'</span>':'')+'</div>';
+const queueCount=id=>reviewQueue(data,id).length;
+
+function notify(message) {
+  clearTimeout(noticeTimer);
+  const node=$('notification');
+  node.hidden=false;
+  node.textContent=message;
+  noticeTimer=setTimeout(()=>{node.hidden=true;},4700);
+}
+async function mutate(update) {
+  if (busy) throw new Error('Aguarde a gravação atual.');
+  busy=true;
+  try {
+    const response=await localChange(database,update);
+    data=response.data;
+    channel?.postMessage({revision:data.revision});
+    return response.result;
+  } finally {
+    busy=false;
+    if(!studyWriting&&refreshPending)queueMicrotask(refreshProfile);
+  }
+}
+async function refreshProfile() {
+  if(!database)return;
+  if(busy||studyWriting){
+    refreshPending=true;
+    return;
+  }
+  refreshPending=false;
+  const fresh=await localSnapshot(database).catch(()=>null);
+  if(fresh&&fresh.revision>data.revision){
+    if(busy||studyWriting){refreshPending=true;return;}
+    const old=data.active, next=fresh.active;
+    const moved=old?.id!==next?.id||old?.pos!==next?.pos||
+      JSON.stringify(old?.pending)!==JSON.stringify(next?.pending)||old?.mode!==next?.mode;
+    data=fresh;
+    if(powerDialog.open&&moved)powerDialog.close();
+    const focused=document.activeElement;
+    if(page()[0]==='estudo'&&moved){
+      render();
+      focusNode($('feedback-title')||$('question')||main);
+    }else if(!dialog.open&&!powerDialog.open&&!focused?.matches?.('input, select, textarea, button, a')){
+      render();
+    }
+  }
+}
+function announce(message){$('study-status').textContent=message;}
+
+function applyPrefs() {
+  const p=data.prefs;
+  document.documentElement.dataset.theme=p.theme==='system'?(systemTheme.matches?'light':'dark'):p.theme;
+  document.documentElement.style.setProperty('--study-font',p.font+'px');
+  document.documentElement.dataset.motion=motionOK()?'on':'off';
+}

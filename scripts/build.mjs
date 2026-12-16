@@ -1,0 +1,30 @@
+import {createHash} from 'node:crypto';
+import {cp, mkdir, readFile, readdir, writeFile} from 'node:fs/promises';
+
+const source = new URL('../src/', import.meta.url);
+const output = new URL('../dist/', import.meta.url);
+const assets = new URL('../assets/', import.meta.url);
+const read = name => readFile(new URL(name, source), 'utf8');
+const parts = ['model.js','storage.js','app-state.js','effects.js','views.js','actions.js'];
+const modules = await Promise.all(parts.map(read));
+const [shell, theme, training, worker] = await Promise.all(
+  ['shell.html','theme.css','training.css','sw.template.js'].map(read)
+);
+const inline = "'use strict';\n(async()=>{\n"+modules.join('\n\n')+'\n})();\n';
+
+if (/<\/script/i.test(inline)) throw new Error('O script contém um fechamento de tag inesperado.');
+if (!shell.includes('<!-- STYLES -->') || !shell.includes('<!-- APP -->')) throw new Error('Marcadores do HTML ausentes.');
+await mkdir(output, {recursive:true});
+await cp(assets, output, {recursive:true});
+await writeFile(new URL('index.html', output), shell
+  .replace('<!-- STYLES -->', '<style>\n'+theme+'\n'+training+'</style>')
+  .replace('<!-- APP -->','<script>\n'+inline+'</script>'));
+
+const paths = ['index.html','install.js','manifest.webmanifest',
+  ...(await readdir(new URL('icons/',output))).sort().map(name=>'icons/'+name)];
+const hash = createHash('sha256').update(worker);
+for (const path of paths) hash.update(path).update(await readFile(new URL(path,output)));
+const buildId = hash.digest('hex').slice(0,16);
+await writeFile(new URL('sw.js', output), worker.replace('__BUILD_ID__',buildId)
+  .replace('__SHELL_FILES__',JSON.stringify(paths)));
+console.log('PWA pronta em dist ('+buildId+').');

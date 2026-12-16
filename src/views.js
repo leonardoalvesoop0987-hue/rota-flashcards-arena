@@ -1,0 +1,262 @@
+function focusNode(node) {
+  if (!node) return;
+  node.focus({preventScroll:true});
+  const bounds=node.getBoundingClientRect();
+  const dock=main.querySelector('.reveal-dock');
+  const limit=dock ? Math.min(innerHeight,dock.getBoundingClientRect().top) : innerHeight;
+  if(bounds.top<0||bounds.top>=limit||node!==main&&bounds.bottom>limit)node.scrollIntoView({block:'nearest'});
+}
+function formPath(progress) {
+  return '<ol class="form-path" aria-label="Formas conquistáveis">'+forms.map((form,i)=>{
+    const status=i<=progress.form?'Conquistada':i===progress.form+1?'Próxima':'Bloqueada';
+    return '<li data-earned="'+(i<=progress.form)+'"><strong>'+e(form.name)+'</strong><small>'+e(status)+'</small></li>';
+  }).join('')+'</ol>';
+}
+function formProgress(progress) {
+  const next=forms[progress.form+1];
+  if(!next)return '<p class="fine">Todas as formas foram conquistadas.</p>';
+  const missing=next.at-progress.count;
+  return '<p class="form-target">Falt'+(missing===1?'a':'am')+' <strong>'+missing+' '+(missing===1?'acerto':'acertos')+'</strong> para '+e(next.name)+'.</p>'+
+    meter(progress.count,next.at,'Progresso para '+next.name)+
+    '<p class="fine">'+progress.count+' de '+next.at+' cartões objetivos distintos acertados.</p>';
+}
+function home() {
+  const active=data.active, pool=kept(), progress=rank(data), current=equipped(data);
+  const queue=reviewQueue(data), missionList=missions(data);
+  const queueCounts=new Map();
+  for(const attempt of queue)queueCounts.set(attempt.deckId,(queueCounts.get(attempt.deckId)??0)+1);
+  const [reviewId,reviewCount]=[...queueCounts].sort((a,b)=>b[1]-a[1])[0]??[];
+  const activeDeck=active?entry(active.deckId):null;
+  const heading=active?'Retome seu treino':pool.length?'Escolha seu próximo treino':'Seu treino começa aqui';
+  const primary=active?link('estudo','Continuar treino',true):
+    pool.length?link('baralhos','Escolher baralho',true):btn('import','Importar baralho',{primary:true});
+  const secondary=active?link('baralho/'+active.deckId,'Ver baralho'):
+    pool.length?'':btn('example','Experimentar baralho');
+  const context=active?
+    '<div class="resume-meta"><p class="resume-deck">'+e(title(activeDeck))+'</p><div class="resume-count"><span>'+e(active.order[active.pos].module)+'</span><strong>'+
+    active.pos+' de '+active.order.length+' avaliados</strong></div>'+meter(active.pos,active.order.length,'Cartões avaliados na sessão')+'</div>':
+    '<p class="hero-lead">'+(pool.length?'Escolha um baralho da biblioteca ou recupere cartões na fila de revisão.':'Importe um baralho ou experimente os 30 cartões de Contabilidade Pública.')+'</p>';
+  const missionMain=missionList[0];
+  const taskCopy=reviewId?e(title(entry(reviewId)))+' · '+countText(reviewCount)+' na fila.':
+    'Os cartões errados, revelados ou avaliados como difíceis entram na fila de revisão.';
+  return '<div class="stack home-stack"><section class="hero resume-hero"><div class="hero-copy"><p class="eyebrow">'+
+    (active?'Sessão em andamento':'Arena de treino')+'</p><h1>'+e(heading)+'</h1>'+context+
+    '<div class="actions">'+primary+secondary+'</div><div class="hero-footer">'+
+    btn('sound',data.prefs.sound?'Som ligado':'Ativar som',{ghost:true})+'</div></div>'+art(current,'','Rota · '+forms[current].name)+'</section>'+
+    '<div class="home-split"><section class="panel mission-panel"><div class="panel-heading"><h2 class="section-label">Missões</h2></div>'+
+    '<article class="mission-active"><div class="mission-heading"><div><h3>'+e(missionMain.title)+'</h3>'+
+    '<p class="fine">'+taskCopy+'</p></div><span class="mission-badge">'+missionMain.count+'/'+missionMain.goal+'</span></div>'+
+    meter(missionMain.count,missionMain.goal,'Cartões recuperados na missão')+
+    (reviewId?'<div class="actions">'+btn('mission','Revisar '+countText(reviewCount),{value:reviewId,primary:true})+
+      (queueCounts.size>1?link('baralhos','Outros baralhos'):'')+'</div>':'')+'</article>'+
+    '<details class="other-missions"><summary>Outras missões</summary>'+missionRows(missionList.slice(1))+'</details></section>'+
+    '<section class="panel evolution-panel"><div class="panel-heading"><h2 class="section-label">Evolução da Rota</h2><a class="muted-link fine" href="#colecao">Ver transformações</a></div>'+
+    formProgress(progress)+formPath(progress)+'</section></div></div>';
+}
+
+function deckCards() {
+  const list=data.decks.filter(row=>row.archived===archived);
+  const term=query.trim().toLocaleLowerCase('pt-BR');
+  return list.map(row=>{
+    const deck=row.deck, total=deck.cards.length, seen=cardsStudied(row), match=(title(row)+' '+deck.subject+' '+deck.cards.map(c=>c.module).join(' ')).toLocaleLowerCase('pt-BR');
+    return '<article class="panel deck-card" data-search="'+e(match)+'"'+(term&&!match.includes(term)?' hidden':'')+'><h2><a href="#baralho/'+e(deck.deckId)+'">'+e(title(row))+'</a></h2>'+
+      '<p class="fine">'+e(countText(total))+' · '+new Set(deck.cards.map(c=>c.module)).size+' módulos</p>'+meter(seen,total,'Cartões estudados')+
+      '<p class="fine">'+seen+' de '+total+' estudados</p><div class="actions">'+
+      (row.archived?btn('archive','Reativar',{value:deck.deckId}):btn('start','Estudar',{value:deck.deckId,primary:true}))+link('baralho/'+deck.deckId,'Detalhes')+'</div></article>';
+  }).join('');
+}
+function library() {
+  return header('Baralhos','Organize seus materiais e escolha o que estudar.',btn('import','Importar',{primary:true}))+ 
+    '<div class="stack"><div id="drop" class="drop"><strong>Importe um arquivo de baralho</strong><p class="fine">Selecione ou arraste um arquivo .flashcards.json.</p>'+
+    '<div class="actions">'+btn('import','Escolher arquivo')+btn('example','Experimentar baralho de exemplo')+'</div></div>'+
+    '<div class="searchbar"><input class="field" type="search" id="search" aria-label="Buscar na biblioteca" placeholder="Buscar baralho ou módulo" value="'+e(query)+'">'+
+    btn('show-active','Ativos',{primary:!archived})+btn('show-archived','Arquivados',{primary:archived})+'</div>'+
+    '<div id="deck-grid" class="deck-grid">'+deckCards()+'</div><p id="no-decks" class="muted empty" hidden>Nenhum baralho encontrado.</p></div>';
+}
+function detail(id) {
+  const row=entry(id);
+  if(!row) return header('Baralho indisponível','',link('baralhos','Voltar aos baralhos'));
+  const deck=row.deck;
+  const groups=Map.groupBy?Map.groupBy(deck.cards,c=>c.module):deck.cards.reduce((m,c)=>(m.set(c.module,[...(m.get(c.module)??[]),c]),m),new Map());
+  const studied=new Set(allRows(id).map(r=>r.cardId));
+  return header(title(row),deck.subject,link('baralhos','Voltar'))+'<div class="stack"><section class="panel"><div class="panel-heading"><h2>Estudo</h2><span class="fine">'+e(countText(deck.cards.length))+'</span></div>'+
+    '<p class="muted">'+cardsStudied(row)+' avaliados · '+queueCount(id)+' para revisar</p><div class="actions" style="margin-top:10px">'+(row.archived?btn('archive','Reativar',{value:id}):
+      btn('start','Estudar',{value:id,primary:true})+btn('review','Revisar dificuldades',{value:id,disabled:!queueCount(id)}))+'</div></section>'+
+    '<section class="panel"><h2>Módulos</h2>'+[...groups].map(([name,cards])=>'<div class="row"><div class="label"><strong>'+e(name)+'</strong><span class="fine">'+cards.filter(c=>studied.has(c.id)).length+' de '+cards.length+' avaliados</span></div>'+
+      (row.archived?'':btn('module','Estudar',{value:JSON.stringify([id,name])}))+'</div>').join('')+'</section>'+
+    '<section class="panel"><div class="panel-heading"><h2>Gerenciar baralho</h2><span class="fine">Revisão '+deck.revision+'</span></div><p class="fine">'+e(deck.source)+'</p><div class="actions" style="margin-top:10px">'+
+    btn('export','Exportar baralho',{value:id})+btn('rename','Renomear',{value:id})+btn('archive',row.archived?'Reativar':'Arquivar',{value:id})+'</div></section></div>';
+}
+function answer(card) {
+  if(typeof card.answer==='string') return '<p>'+e(card.answer)+'</p>';
+  const a=card.answer;
+  return (a.intro?'<p>'+e(a.intro)+'</p>':'')+'<div class="answer-table" tabindex="0" role="region" aria-label="Tabela da resposta"><table><thead><tr>'+
+    a.headers.map(col=>'<th scope="col">'+e(col)+'</th>').join('')+'</tr></thead><tbody>'+
+    a.rows.map(row=>'<tr>'+row.map(cell=>'<td>'+e(cell)+'</td>').join('')+'</tr>').join('')+
+    '</tbody></table></div>'+(a.extra?'<p>'+e(a.extra)+'</p>':'');
+}
+function study() {
+  const s=data.active;
+  if(!s)return header('Sem sessão em andamento','',link('baralhos','Escolher baralho',true));
+  const card=s.order[s.pos], p=s.pending;
+  const game=s.mode==='game', form=equipped(data);
+  const exit='baralho/'+s.deckId;
+  const message=p?{hit:'Resposta correta',miss:'Resposta incorreta',skip:'Resposta revelada',recall:'Confira sua resposta'}[p.outcome]:'';
+  const ki=s.streak%3||(s.streak>0?3:0);
+  const choices=s.options[s.pos].map((i,n)=>{
+    const state=p?(i===card.correct?' correct':i===p.choice?' wrong':''):'';
+    return '<button class="button choice'+state+'" type="button" data-act="choose" data-value="'+i+'" aria-keyshortcuts="'+(n+1)+'"'+(p?' disabled':'')+
+      '><b aria-hidden="true">'+(n+1)+'</b><span>'+e(card.options[i])+'</span>'+(state?'<small>'+(state===' correct'?'Correta':'Incorreta')+'</small>':'')+'</button>';
+  }).join('');
+  const revealAction=!p?btn('choose',card.options.length?'Não sei / revelar resposta':'Revelar resposta',{value:'null',primary:!card.options.length}):'';
+  const assessment=p?'<section class="feedback" data-outcome="'+e(p.outcome)+'"><h2 id="feedback-title" tabindex="-1">'+e(message)+'</h2>'+
+    '<div class="answer">'+answer(card)+'</div><p class="fine">'+e(card.source)+'</p>'+
+    (p.outcome==='recall'?'<p class="eval-label">Você lembrou antes de revelar?</p><div class="actions" id="recall-actions">'+
+      ['Lembrei','Precisei ver'].map((label,i)=>'<button type="button" class="button'+(p.recalled===(i===0)?' picked':'')+'" data-act="recall" data-value="'+(i===0)+'" aria-pressed="'+(p.recalled===(i===0))+'">'+label+'</button>').join('')+'</div>':'')+
+    '<div class="rating-block" role="group" aria-labelledby="rating-title"><p class="eval-label" id="rating-title">Qual foi a dificuldade?</p>'+
+    '<div class="difficulty">'+labels.map((label,i)=>btn('grade',label,{value:i,disabled:p.outcome==='recall'&&p.recalled===null})).join('')+'</div></div></section>':'';
+  return '<div class="study-layout'+(game?'':' study-plain')+'"><header class="study-head panel"><div class="study-top">'+
+    link(exit,'Voltar')+'<div class="study-mode-controls"><span class="mode-chip" data-game="'+game+'">'+(game?'Gamificado':'Normal')+
+    '</span>'+btn('toggle-mode','Trocar modo',{ghost:true})+'</div></div>'+
+    '<div class="study-identity"><strong>'+e(title(entry(s.deckId)))+'</strong><span class="fine">'+e(card.module)+'</span></div>'+
+    '<div class="study-counter"><strong>Cartão '+(s.pos+1)+' de '+s.order.length+'</strong><span class="fine">'+s.pos+' avaliados</span></div>'+
+    meter(s.pos,s.order.length,'Cartões avaliados na sessão')+'</header>'+
+    (game?'<aside class="study-aside" aria-label="Mascote e placar"><div class="coach">'+art(form,p?.outcome)+
+      '<div class="coach-info"><strong>Rota · '+e(forms[form].name)+'</strong><div class="coach-score"><span class="fine">Ki '+ki+'/3</span><span class="fine coach-xp">'+s.xp+' XP</span></div>'+
+      '<div class="ki-segments" role="meter" aria-label="Ki da sequência" aria-valuemin="0" aria-valuemax="3" aria-valuenow="'+ki+'">'+
+      [1,2,3].map(n=>'<i aria-hidden="true"'+(n<=ki?' class="lit"':'')+'></i>').join('')+'</div></div></div></aside>':'')+
+    '<div class="study-main"><article class="panel study-card"><div class="card-content"><p class="eyebrow">'+e(card.kind)+'</p>'+
+    '<h1 class="question" id="question" tabindex="-1">'+e(card.prompt)+'</h1>'+
+    (!p?'<p class="fine">'+(card.options.length?'Escolha a alternativa correta.':'Tente responder de memória antes de revelar.')+'</p>':'')+
+    (choices?'<div class="choice-list">'+choices+'</div>':'')+(!p&&choices?revealAction:'')+'</div>'+assessment+'</article>'+
+    (!p&&!choices?'<div class="reveal-dock">'+revealAction+'</div>':'')+'</div></div>';
+}
+
+function metrics(s) {
+  return '<div class="strip">'+stat(percent(s.accuracy),'Acerto em objetivas')+stat(s.free?s.recalled+'/'+s.free:'—','Recordação autodeclarada')+
+    stat(percent(s.mastery),'Domínio autodeclarado')+stat(s.xp,'XP')+'</div><p class="fine" style="margin-top:8px">'+
+    (s.objective?s.hits+' corretos · '+s.missed+' incorretos · '+s.skipped+' revelados sem resposta. A taxa objetiva inclui os revelados no total.':
+    'Nesta seleção, houve apenas recordação livre.')+'</p>';
+}
+function difficultyChart(s) {
+  return '<section class="panel"><div class="panel-heading"><h2>Dificuldade percebida</h2></div><div class="chartlist">'+labels.map((label,i)=>'<div class="chartrow"><span class="label">'+e(label)+'</span>'+
+    meter(s.difficulty[i],s.count,label)+'<b>'+s.difficulty[i]+'</b></div>').join('')+'</div></section>';
+}
+function results(id) {
+  const session=data.sessions.find(s=>s.id===id);
+  if(!session)return header('Sessão não encontrada','',link('inicio','Voltar ao início'));
+  const rows=data.attempts.filter(r=>r.sessionId===id);
+  const score=summarize(rows), row=entry(session.deckId);
+  const here=new Set(rows.map(r=>r.cardId));
+  const pending=reviewQueue(data,session.deckId).filter(r=>here.has(r.cardId));
+  const {unlocked,recovered,combos}=sessionAchievements(data,id);
+  const actions=(row.archived?'': (pending.length?btn('result-review','Revisar '+countText(pending.length),{value:id,primary:true}):'')+
+    btn('repeat','Repetir treino',{value:id,primary:!pending.length}))+link('baralho/'+session.deckId,'Voltar ao baralho');
+  const rewards=unlocked.length||combos||recovered.length?'<section class="panel result-achievements"><div class="panel-heading"><h2>Conquistas da sessão</h2></div>'+
+    '<ul class="reward-list">'+unlocked.map(i=>'<li class="unlock-row">'+art(i)+'<div><strong>'+e(forms[i].name)+'</strong><p class="fine">Forma conquistada nesta sessão</p></div></li>').join('')+
+    (combos?'<li><strong>'+combos+' '+(combos===1?'combo':'combos')+' de acertos</strong><p class="fine">'+combos*5+' XP de bônus incluídos no total da sessão.</p></li>':'')+
+    (recovered.length?'<li><details><summary>'+e(countText(recovered.length))+' '+(recovered.length===1?'recuperado':'recuperados')+'</summary><ul>'+
+      recovered.map(r=>{
+        const card=row.deck.cards.find(c=>c.id===r.cardId);
+        return '<li><span>'+e(card?.prompt||r.topic)+'</span><small class="fine">'+e(r.module)+'</small></li>';
+      }).join('')+'</ul></details></li>':'')+'</ul></section>':'';
+  return header('Sessão concluída',title(row)+' · '+countText(score.count,'cartão avaliado','cartões avaliados'))+'<div class="stack">'+
+    '<section class="panel result-overview">'+metrics(score)+'<div class="actions">'+actions+'</div></section>'+
+    rewards+difficultyChart(score)+'</div>';
+}
+
+function selectedRows() {
+  const after=filters.period==='all'?0:Date.now()-Number(filters.period)*86400000;
+  return data.attempts.filter(r=>r.at>=after && (!filters.deck||r.deckId===filters.deck) && (!filters.module||r.module===filters.module));
+}
+function statistics() {
+  const rows=selectedRows(), s=summarize(rows);
+  const scope=data.decks.filter(row=>!filters.deck||row.deck.deckId===filters.deck);
+  const modules=[...new Set([...scope.flatMap(row=>row.deck.cards.map(c=>c.module)),
+    ...data.attempts.filter(r=>!filters.deck||r.deckId===filters.deck).map(r=>r.module)])].sort();
+  const byTopic=new Map();
+  rows.forEach(r=>{
+    const key=JSON.stringify([r.deckId,r.topic]);
+    if(!byTopic.has(key))byTopic.set(key,[]);
+    byTopic.get(key).push(r);
+  });
+  const order=[...byTopic].map(([key,attempts])=>{
+    const latest=new Map(attempts.map(r=>[r.cardId,r]));
+    const score=summarize([...latest.values()]);
+    return {key,score,trouble:score.missed+score.skipped+[...latest.values()].filter(r=>!['miss','skip'].includes(r.outcome)&&(r.difficulty>=3||r.recalled===false)).length};
+  }).sort((a,b)=>b.trouble-a.trouble||b.score.count-a.score.count);
+  const sessionDates=new Set(rows.map(r=>r.sessionId));
+  const history=data.sessions.filter(s=>sessionDates.has(s.id)).slice().reverse();
+  return header('Estatísticas','Acompanhe resultados por período, baralho e módulo.')+
+    '<div class="stack"><section class="panel"><div class="filterbar"><label class="filter">Período<select class="field" id="stats-period">'+
+    options([['7','Últimos 7 dias'],['30','Últimos 30 dias'],['all','Todo o histórico']],filters.period)+'</select></label>'+
+    '<label class="filter">Baralho<select class="field" id="stats-deck">'+options([['','Todos'],...data.decks.map(row=>[row.deck.deckId,title(row)])],filters.deck)+'</select></label>'+
+    '<label class="filter">Módulo<select class="field" id="stats-module">'+options([['','Todos'],...modules.map(m=>[m,m])],filters.module)+'</select></label></div></section>'+
+    (!rows.length?'<section class="panel empty"><h2>Sem sessões para esses filtros</h2><p class="fine">Avalie cartões ou escolha outro período.</p></section>':
+      '<section class="panel"><div class="panel-heading"><h2>Indicadores</h2><span class="fine">'+s.count+' avaliações · '+history.length+' sessões concluídas</span></div>'+metrics(s)+'</section>'+
+      difficultyChart(s)+'<section class="panel"><div class="panel-heading"><h2>Diagnóstico por tópico</h2></div>'+
+      order.map(item=>{
+        const [id,name]=JSON.parse(item.key), row=entry(id), canStudy=!row.archived&&row.deck.cards.some(card=>card.topic===name);
+        return '<div class="row"><div class="label"><strong>'+e(name)+'</strong><span class="fine">'+e(title(row))+' · '+item.score.count+' cartões · '+item.trouble+' com dificuldade</span></div>'+
+          (canStudy?btn('topic','Estudar',{value:item.key}):'')+'</div>';
+      }).join('')+'</section><section class="panel"><div class="panel-heading"><h2>Histórico de sessões</h2></div>'+
+        (history.length?history.map(s=>'<div class="row"><a class="label" href="#resultado/'+e(s.id)+'">'+e(title(entry(s.deckId)))+
+          '<span class="fine">'+e(s.module||'Sessão completa')+' · '+date.format(s.ended)+'</span></a><mark>'+s.xp+' XP</mark></div>').join(''):
+          '<p class="fine">Há avaliações no período. As sessões ainda estão em andamento.</p>')+'</section>')+'</div>';
+}
+function collection() {
+  const progress=rank(data), current=equipped(data), next=forms[progress.form+1];
+  return header('Coleção da Rota','As formas ficam disponíveis em todos os seus baralhos.')+
+    '<div class="stack"><section class="panel"><div class="panel-heading"><h2>Progresso</h2><span class="fine">'+progress.count+' questões distintas acertadas</span></div>'+
+    (next?meter(progress.count,next.at,'Acertos distintos para '+next.name)+'<p class="fine">Faltam '+(next.at-progress.count)+' para '+e(next.name)+'.</p>':'<p class="fine">Todas as formas foram conquistadas.</p>')+'</section>'+
+    '<div class="forms-grid">'+forms.map((form,i)=>{
+      const locked=i>progress.form;
+      return '<article class="panel form-card" data-form="'+i+'" data-locked="'+locked+'">'+art(i)+'<div class="form-info"><span class="state-label">'+(locked?form.at+' acertos distintos':i===current?'Equipada':'Desbloqueada')+
+        '</span><h2>'+e(form.name)+'</h2><p class="fine">'+e(form.detail)+'</p>'+'<div class="actions">'+btn('preview-power',locked?'Ver prévia':'Ver animação',{value:i,ghost:true})+
+      (locked||i===current?'':btn('equip','Equipar',{value:i,primary:true}))+'</div></div></article>';
+    }).join('')+'</div><section class="panel"><div class="panel-heading"><h2>Missões e conquistas</h2></div>'+missionRows(missions(data))+'</section></div>';
+}
+function settings() {
+  const p=data.prefs;
+  return header('Ajustes e dados','Personalize o estudo e gerencie o armazenamento local.')+
+    '<div class="stack"><section class="panel"><div class="panel-heading"><h2>Experiência de estudo</h2></div>'+
+    '<div class="row"><label for="pref-mode">Modo padrão</label><select class="field" id="pref-mode">'+options([['game','Gamificado'],['normal','Normal']],p.mode)+'</select></div>'+
+    '<div class="row"><label for="pref-theme">Tema</label><select class="field" id="pref-theme">'+options([['system','Sistema'],['light','Claro'],['dark','Escuro']],p.theme)+'</select></div>'+
+    '<div class="row"><span>Tamanho do texto</span><div class="actions">'+btn('font','Diminuir',{value:-2,disabled:p.font===17})+
+      '<span class="fine">'+p.font+' px</span>'+btn('font','Aumentar',{value:2,disabled:p.font===34})+'</div></div>'+
+    '<div class="row"><span>Som</span>'+btn('sound',p.sound?'Desligar':'Ligar')+'</div>'+
+    '<div class="row"><label for="volume">Volume dos efeitos</label><div class="power-volume"><input id="volume" type="range" min="0" max="100" value="'+(p.volume??55)+'">'+
+    '<output id="volume-label" for="volume">'+(p.volume??55)+'%</output></div></div>'+
+    '<div class="row"><span>Animações</span>'+btn('motion',reduce.matches?'Reduzidas pelo sistema':p.motion?'Desligar':'Ligar',{disabled:reduce.matches})+'</div></section>'+
+    '<section class="panel"><div class="panel-heading"><h2>Backup e restauração</h2></div><p class="muted">Baralhos e progresso ficam no perfil deste navegador. O backup é a forma de levar seus dados para outro dispositivo.</p>'+
+    '<p class="fine" style="margin-top:7px">'+countText(data.decks.length,'baralho','baralhos')+' · '+data.attempts.length+' avaliações'+(data.active?' · 1 sessão em andamento':'')+'</p>'+
+    '<div class="actions" style="margin-top:10px">'+btn('backup','Exportar backup',{primary:true})+btn('restore','Restaurar backup')+'</div></section></div>';
+}
+function applySearch() {
+  const term=query.trim().toLocaleLowerCase('pt-BR');
+  let visible=0;
+  for(const node of main.querySelectorAll('[data-search]')) {
+    node.hidden=term&&!node.dataset.search.includes(term);
+    if(!node.hidden)visible++;
+  }
+  if($('no-decks')) $('no-decks').hidden=visible>0;
+}
+function render(focus=false) {
+  if(!data)return;
+  applyPrefs();
+  const [view,id]=page();
+  document.body.classList.toggle('study-mode',view==='estudo'&&!!data.active);
+  document.querySelectorAll('[data-nav]').forEach(a=>{
+    const selected=a.dataset.nav===view||(view==='baralho'&&a.dataset.nav==='baralhos');
+    if(selected)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+  });
+  main.innerHTML=({inicio:home,baralhos:library,baralho:detail,estudo:study,resultado:results,
+    estatisticas:statistics,colecao:collection,ajustes:settings})[view](id);
+  hydrateFoxes();
+  if(focus)main.firstElementChild?.classList.add('view-enter');
+  if(view==='baralhos')applySearch();
+  if(focus) {
+    window.scrollTo({top:0,behavior:'instant'});
+    focusNode(view==='estudo'?$('question')||main:main);
+  }
+}
