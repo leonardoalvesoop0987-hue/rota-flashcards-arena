@@ -103,33 +103,35 @@ function study() {
   const exit='baralho/'+s.deckId;
   const message=p?{hit:'Resposta correta',miss:'Resposta incorreta',skip:'Resposta revelada',recall:'Confira sua resposta'}[p.outcome]:'';
   const ki=s.streak%3||(s.streak>0?3:0);
+  const hasChoices=card.options.length>0;
   const choices=s.options[s.pos].map((i,n)=>{
     const state=p?(i===card.correct?' correct':i===p.choice?' wrong':''):'';
     return '<button class="button choice'+state+'" type="button" data-act="choose" data-value="'+i+'" aria-keyshortcuts="'+(n+1)+'"'+(p?' disabled':'')+
       '><b aria-hidden="true">'+(n+1)+'</b><span>'+e(card.options[i])+'</span>'+(state?'<small>'+(state===' correct'?'Correta':'Incorreta')+'</small>':'')+'</button>';
   }).join('');
-  const revealAction=!p?btn('choose',card.options.length?'Não sei / revelar resposta':'Revelar resposta',{value:'null',primary:!card.options.length}):'';
-  const assessment=p?'<section class="feedback" data-outcome="'+e(p.outcome)+'"><h2 id="feedback-title" tabindex="-1">'+e(message)+'</h2>'+
-    '<div class="answer">'+answer(card)+'</div><p class="fine">'+e(card.source)+'</p>'+
-    (p.outcome==='recall'?'<p class="eval-label">Você lembrou antes de revelar?</p><div class="actions" id="recall-actions">'+
+  const revealAction=!p?btn('choose',hasChoices?'Revelar sem responder':'Revelar resposta',{value:'null',primary:!hasChoices,ghost:hasChoices}):'';
+  const assessment=p?'<section class="feedback" data-outcome="'+e(p.outcome)+'" aria-labelledby="feedback-title"><h2 id="feedback-title" tabindex="-1">'+e(message)+'</h2>'+
+    '<div class="answer">'+answer(card)+'</div><p class="answer-source fine">'+e(card.source)+'</p>'+
+    (p.outcome==='recall'?'<p class="eval-label" id="recall-title">Você lembrou antes de revelar?</p><div class="actions" id="recall-actions" role="group" aria-labelledby="recall-title">'+
       ['Lembrei','Precisei ver'].map((label,i)=>'<button type="button" class="button'+(p.recalled===(i===0)?' picked':'')+'" data-act="recall" data-value="'+(i===0)+'" aria-pressed="'+(p.recalled===(i===0))+'">'+label+'</button>').join('')+'</div>':'')+
-    '<div class="rating-block" role="group" aria-labelledby="rating-title"><p class="eval-label" id="rating-title">Qual foi a dificuldade?</p>'+
+    '<div class="rating-block" role="group" aria-labelledby="rating-title"><p class="eval-label" id="rating-title">Avalie a dificuldade para avançar</p>'+
     '<div class="difficulty">'+labels.map((label,i)=>btn('grade',label,{value:i,disabled:p.outcome==='recall'&&p.recalled===null})).join('')+'</div></div></section>':'';
   return '<div class="study-layout'+(game?'':' study-plain')+'"><header class="study-head panel"><div class="study-top">'+
-    link(exit,'Voltar')+'<div class="study-mode-controls"><span class="mode-chip" data-game="'+game+'">'+(game?'Gamificado':'Normal')+
-    '</span>'+btn('toggle-mode','Trocar modo',{ghost:true})+'</div></div>'+
-    '<div class="study-identity"><strong>'+e(title(entry(s.deckId)))+'</strong><span class="fine">'+e(card.module)+'</span></div>'+
-    '<div class="study-counter"><strong>Cartão '+(s.pos+1)+' de '+s.order.length+'</strong><span class="fine">'+s.pos+' avaliados</span></div>'+
-    meter(s.pos,s.order.length,'Cartões avaliados na sessão')+'</header>'+
-    (game?'<aside class="study-aside" aria-label="Mascote e placar"><div class="coach">'+art(form,p?.outcome)+
-      '<div class="coach-info"><strong>Rota · '+e(forms[form].name)+'</strong><div class="coach-score"><span class="fine">Ki '+ki+'/3</span><span class="fine coach-xp">'+s.xp+' XP</span></div>'+
+    link(exit,'Voltar')+'<div class="study-identity"><strong>'+e(title(entry(s.deckId)))+'</strong><span>'+e(card.module)+'</span></div>'+
+    btn('toggle-mode',game?'Modo normal':'Modo gamificado',{ghost:true})+'</div>'+
+    '<div class="study-counter"><span>Cartão <strong>'+(s.pos+1)+'</strong> de '+s.order.length+'</span>'+
+    meter(s.pos,s.order.length,'Cartões avaliados na sessão')+'</div></header>'+
+    (game?'<aside class="study-aside" aria-label="Mascote e placar"><div class="coach" data-form="'+form+'" data-ki="'+ki+'" data-outcome="'+e(p?.outcome)+'">'+art(form,p?.outcome)+
+      '<div class="coach-info"><p class="coach-name">Rota</p><strong>'+e(forms[form].name)+'</strong>'+
+      '<div class="coach-score"><span>Ki '+ki+'/3</span><span class="coach-xp">'+fmt.format(s.xp)+' XP</span></div>'+
       '<div class="ki-segments" role="meter" aria-label="Ki da sequência" aria-valuemin="0" aria-valuemax="3" aria-valuenow="'+ki+'">'+
-      [1,2,3].map(n=>'<i aria-hidden="true"'+(n<=ki?' class="lit"':'')+'></i>').join('')+'</div></div></div></aside>':'')+
-    '<div class="study-main"><article class="panel study-card"><div class="card-content"><p class="eyebrow">'+e(card.kind)+'</p>'+
+      [1,2,3].map(n=>'<i aria-hidden="true"'+(n<=ki?' class="lit"':'')+'></i>').join('')+'</div>'+
+      '<p class="coach-streak">'+(ki===3?'Combo de '+s.streak+' acertos':countText(s.streak,'acerto seguido','acertos seguidos'))+'</p></div></div></aside>':'')+
+    '<div class="study-main"><article class="panel study-card" aria-labelledby="question"><div class="card-content"><p class="question-kind">'+e(card.kind)+'</p>'+
     '<h1 class="question" id="question" tabindex="-1">'+e(card.prompt)+'</h1>'+
-    (!p?'<p class="fine">'+(card.options.length?'Escolha a alternativa correta.':'Tente responder de memória antes de revelar.')+'</p>':'')+
-    (choices?'<div class="choice-list">'+choices+'</div>':'')+(!p&&choices?revealAction:'')+'</div>'+assessment+'</article>'+
-    (!p&&!choices?'<div class="reveal-dock">'+revealAction+'</div>':'')+'</div></div>';
+    (!p?'<p class="fine study-instruction">'+(hasChoices?'Escolha a alternativa correta.':'Responda de memória antes de revelar.')+'</p>':'')+
+    (hasChoices?'<div class="choice-list" role="group" aria-label="Alternativas">'+choices+'</div>':'')+(!p&&hasChoices?revealAction:'')+'</div>'+assessment+'</article>'+
+    (!p&&!hasChoices?'<div class="reveal-dock">'+revealAction+'</div>':'')+'</div></div>';
 }
 
 function metrics(s) {

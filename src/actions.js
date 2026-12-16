@@ -126,7 +126,7 @@ async function studyAction(key,value) {
         else {
           render();
           focusNode($('question'));
-          if(s.mode==='game'&&reward.xp)animateScore(reward.xp===15);
+          if(s.mode==='game')animateAdvance(reward.xp);
         }
         if(s.mode==='game'&&reward.xp)announce((reward.xp===15?'Combo. ':'')+'Mais '+reward.xp+' XP.');
         if(reward.form!==null&&!motionOK())announce(forms[reward.form].name+' conquistada. '+reward.xp+' XP.');

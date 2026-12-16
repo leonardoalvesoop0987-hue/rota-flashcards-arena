@@ -70,20 +70,47 @@ function runMotion(node,frames,options){
   if(!motionOK()||typeof node?.animate!=='function')return null;
   return node.animate(frames,options);
 }
-function animateScore(combo) {
+function animateAdvance(xp) {
+  if(!motionOK())return;
+  runMotion(main.querySelector('.study-card'),[
+    {transform:'translateY(6px)',opacity:.74},{transform:'none',opacity:1},
+  ],{duration:210,easing:'ease-out'});
+  if(!xp)return;
+  const combo=xp===15;
   const score=main.querySelector('.coach-xp');
+  if(!score)return;
   runMotion(score,[
-    {transform:'scale(1)',opacity:.68},{transform:'scale('+(combo?1.13:1.06)+')',opacity:1,offset:.48},{transform:'scale(1)',opacity:1},
+    {transform:'scale(1)'},{transform:'scale('+(combo?1.10:1.05)+')',offset:.48},{transform:'scale(1)'},
   ],{duration:combo?380:200,easing:'ease-out'});
+  const gain=document.createElement('span');
+  gain.className='coach-xp-gain';
+  gain.setAttribute('aria-hidden','true');
+  gain.textContent='+'+xp+' XP';
+  score.append(gain);
+  const animation=runMotion(gain,[
+    {transform:'translateY(4px)',opacity:0},{opacity:1,offset:.16},
+    {opacity:1,offset:.74},{transform:'translateY(-9px)',opacity:0},
+  ],{duration:880,easing:'ease-out'});
+  if(animation)animation.onfinish=animation.oncancel=()=>gain.remove();
+  else gain.remove();
 }
 function animateAnswer(outcome) {
-  const pose=main.querySelector('.coach .fox[data-form] .pose-'+equipped(data)+' .motion-body');
+  if(!motionOK())return;
+  const form=equipped(data);
+  const stage=main.querySelector('.coach .hero-art');
+  const pose=stage?.querySelector('.pose-'+form+' .motion-body');
   const feedback=main.querySelector('.feedback');
   const hit=outcome==='hit';
   runMotion(feedback,[{opacity:.45,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],{duration:225,easing:'ease-out'});
   if(outcome==='hit'||outcome==='miss')runMotion(pose,[
-    {transform:'none'},{transform:hit?'translateY(-5px) rotate(-4deg)':'translateY(2px) rotate(-4deg)',offset:.47},{transform:'none'},
-  ],{duration:hit?300:250,easing:'ease-out'});
+    {transform:'none'},{transform:hit?'translateY(-8px) rotate(-4deg) scale(1.05)':'translateY(3px) rotate(-5deg)',offset:.47},{transform:'none'},
+  ],{duration:hit?360:290,easing:'ease-out'});
+  if(hit&&stage){
+    runMotion(stage.querySelector('.impact-ring'),[
+      {opacity:.75,transform:'scale(.28)'},{opacity:0,transform:'scale(1.1)'},
+    ],{duration:540,easing:'ease-out'});
+    energyBurst(stage,form);
+  }
 }
 const powerDialog=$('power-dialog');
 let powerTimer, powerReady, powerFlow;
