@@ -1,0 +1,61 @@
+function atlasChecksum(value) {
+  const bytes=new TextEncoder().encode(JSON.stringify(value));
+  return crypto.subtle.digest('SHA-256',bytes).then(hash=>
+    [...new Uint8Array(hash)].map(x=>x.toString(16).padStart(2,'0')).join(''));
+}
+async function makeAtlasBackup(profile) {
+  const {atlas,...original}=profile;
+  const payload={...makeBackup(original),schemaVersion:2,algorithmVersion:1,atlas};
+  return {...payload,checksum:await atlasChecksum(payload)};
+}
+async function readAtlasBackup(raw) {
+  if(raw?.schemaVersion===1){
+    const replacement=validateBackup(raw);
+    return {...replacement,atlas:Atlas.legacyState(replacement)};
+  }
+  Atlas.check(raw?.schemaVersion===2&&raw.algorithmVersion===1,'Formato de backup incompatível.');
+  const {checksum,...payload}=raw;
+  Atlas.check(checksum===await atlasChecksum(payload),'O conteúdo do backup foi alterado ou está incompleto.');
+  const replacement=validateBackup({...payload,schemaVersion:1});
+  const a=raw.atlas;
+  const fallback=Atlas.blankAtlas();
+  const object=v=>!!v && typeof v==='object' && !Array.isArray(v);
+  Atlas.check(object(a)&&Object.keys(fallback).every(k=>Object.hasOwn(a,k))&&a.version===2&&a.migrated===true,
+    'A seção Atlas do backup está incompleta.');
+  for(const k of ['ledger','memory','used','daily','claimed','distinct','revised','recovered','runs','sessionChains','sessionXp']){
+    Atlas.check(object(a[k]),'A seção Atlas contém registros inválidos.');
+  }
+  for(const k of ['dayMax','pendingClock','form','hits','xp','validDays','legacyUnknown']){
+    Atlas.check(Number.isSafeInteger(a[k])&&a[k]>=0,'O progresso do Atlas é inválido.');
+  }
+  Atlas.check(a.form<4&&(a.formSelected===null||Number.isInteger(a.formSelected)&&a.formSelected>=0&&a.formSelected<=a.form),
+    'A forma equipada é inválida.');
+  for(const [id,reward] of Object.entries(a.claimed)){
+    Atlas.check(/^(char:rota|form:rota:[1-3]|chest:vale|boss:vale|[ERCDBS][0-9]{2})$/.test(id)&&
+      object(reward)&&Number.isSafeInteger(reward.at)&&reward.at>0&&Number.isInteger(reward.seals)&&reward.seals>=0&&reward.seals<=3,
+      'O backup tem uma recompensa inválida.');
+  }
+  for(const [id,run] of Object.entries(a.runs)){
+    Atlas.check(object(run)&&run.id===id&&['in-progress','won','lost','abandoned'].includes(run.status)&&
+      Array.isArray(run.questions)&&run.questions.length===8&&Array.isArray(run.responses)&&run.responses.length<=8&&
+      Number.isInteger(run.cursor)&&run.cursor>=0&&run.cursor<8&&Number.isInteger(run.hp)&&run.hp>=0&&run.hp<=6&&
+      Number.isInteger(run.hearts)&&run.hearts>=0&&run.hearts<=3,'O backup tem um desafio inválido.');
+    for(const item of run.questions){
+      const row=replacement.decks.find(r=>r.deck.deckId===item?.deckId);
+      Atlas.check(row&&item.card&&Number.isInteger(item.card.correct),'O desafio contém um cartão inválido.');
+      validateDeck({...row.deck,cards:[item.card]});
+      Atlas.check(Array.isArray(item.options)&&item.options.length===item.card.options.length&&new Set(item.options).size===item.options.length&&
+        item.options.every(i=>Number.isInteger(i)&&i>=0&&i<item.options.length),'O desafio contém opções inválidas.');
+    }
+  }
+  Atlas.check(a.activeRun===null||typeof a.activeRun==='string'&&a.runs[a.activeRun]?.status==='in-progress',
+    'O desafio em andamento não está completo.');
+  return {...replacement,atlas:a};
+}
+function mergeAtlasRewards(previous,next) {
+  for(const [id,reward] of Object.entries(previous.claimed)){
+    if(!Object.hasOwn(next.claimed,id))next.claimed[id]=reward;
+  }
+  next.form=Math.max(next.form,previous.form);
+  return next;
+}

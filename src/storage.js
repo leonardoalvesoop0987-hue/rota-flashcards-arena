@@ -4,8 +4,11 @@ const {openDatabase,snapshot,change} = (() => {
 function openDatabase(factory=globalThis.indexedDB) {
   return new Promise((resolve,reject)=>{
     if (!factory) {reject(new Error('O armazenamento local deste navegador está indisponível.'));return;}
-    const request=factory.open('rota-flashcards',1);
-    request.onupgradeneeded=()=>request.result.createObjectStore('profile');
+    const request=factory.open('rota-flashcards',2);
+    request.onupgradeneeded=()=>{
+      if(!request.result.objectStoreNames.contains('profile')) request.result.createObjectStore('profile');
+      request.result.createObjectStore('atlasMeta');
+    };
     request.onsuccess=()=>{
       const db=request.result;
       db.onversionchange=()=>db.close();
@@ -17,23 +20,30 @@ function openDatabase(factory=globalThis.indexedDB) {
 }
 function snapshot(db) {
   return new Promise((resolve,reject)=>{
-    const request=db.transaction('profile').objectStore('profile').get('data');
-    request.onsuccess=()=>resolve(request.result??blank());
-    request.onerror=()=>reject(request.error);
+    const transaction=db.transaction(['profile','atlasMeta']);
+    const profile=transaction.objectStore('profile').get('data');
+    const atlas=transaction.objectStore('atlasMeta').get('state');
+    transaction.oncomplete=()=>resolve({...profile.result??blank(),atlas:atlas.result});
+    transaction.onabort=()=>reject(transaction.error);
   });
 }
 function change(db,fn) {
   return new Promise((resolve,reject)=>{
     let data,result,failure;
-    const transaction=db.transaction('profile','readwrite');
+    const transaction=db.transaction(['profile','atlasMeta'],'readwrite');
     const store=transaction.objectStore('profile');
-    const request=store.get('data');
-    request.onsuccess=()=>{
-      data=request.result??blank();
+    const atlasStore=transaction.objectStore('atlasMeta');
+    const profileRequest=store.get('data');
+    const atlasRequest=atlasStore.get('state');
+    atlasRequest.onsuccess=()=>{
+      data=profileRequest.result??blank();
       try {
+        data.atlas=atlasRequest.result??Atlas.legacyState(data);
         result=fn(data);
         data.revision++;
-        store.put(data,'data');
+        const {atlas,...original}=data;
+        store.put(original,'data');
+        atlasStore.put(atlas,'state');
       } catch (error) {
         failure=error;
         transaction.abort();
@@ -94,6 +104,7 @@ async function localChange(profile, update) {
   const commit = () => {
     const value = profile.storage.getItem(localKey);
     const data = value === null ? blank() : JSON.parse(value);
+    data.atlas??=Atlas.legacyState(data);
     const result = update(data);
     data.revision++;
     profile.storage.setItem(localKey, JSON.stringify(data));

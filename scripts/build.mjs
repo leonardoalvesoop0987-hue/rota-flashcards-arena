@@ -5,10 +5,10 @@ const source = new URL('../src/', import.meta.url);
 const output = new URL('../dist/', import.meta.url);
 const assets = new URL('../assets/', import.meta.url);
 const read = name => readFile(new URL(name, source), 'utf8');
-const parts = ['model.js','storage.js','app-state.js','effects.js','views.js','actions.js'];
+const parts = ['model.js','storage.js','atlas/rules.js','atlas/boss.js','atlas/backup.js','app-state.js','effects.js','atlas/views.js','atlas/actions.js','views.js','actions.js'];
 const modules = await Promise.all(parts.map(read));
-const [shell, theme, training, arena, worker] = await Promise.all(
-  ['shell.html','theme.css','training.css','arena.css','sw.template.js'].map(read)
+const [shell, theme, training, arena, atlas, worker] = await Promise.all(
+  ['shell.html','theme.css','training.css','arena.css','atlas/atlas.css','sw.template.js'].map(read)
 );
 const inline = "'use strict';\n(async()=>{\n"+modules.join('\n\n')+'\n})();\n';
 
@@ -17,10 +17,11 @@ if (!shell.includes('<!-- STYLES -->') || !shell.includes('<!-- APP -->')) throw
 await mkdir(output, {recursive:true});
 await cp(assets, output, {recursive:true});
 await writeFile(new URL('index.html', output), shell
-  .replace('<!-- STYLES -->', '<style>\n'+theme+'\n'+training+'\n'+arena+'</style>')
+  .replace('<!-- STYLES -->', '<style>\n'+theme+'\n'+training+'\n'+arena+'\n'+atlas+'</style>')
   .replace('<!-- APP -->','<script>\n'+inline+'</script>'));
 
-const paths = ['index.html','install.js','manifest.webmanifest',
+const atlasFiles = (await readdir(new URL('atlas/',output))).sort().map(name=>'atlas/'+name);
+const paths = [...atlasFiles,'index.html','install.js','manifest.webmanifest',
   ...(await readdir(new URL('icons/',output))).sort().map(name=>'icons/'+name)];
 const hash = createHash('sha256').update(worker);
 for (const path of paths) hash.update(path).update(await readFile(new URL(path,output)));

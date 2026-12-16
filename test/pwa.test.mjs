@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {access, readFile} from 'node:fs/promises';
+import {access, readFile, readdir} from 'node:fs/promises';
 import test from 'node:test';
 import {runInNewContext} from 'node:vm';
 
@@ -59,7 +59,10 @@ test('cache inclui o app, abre offline e ignora solicitações fora do escopo', 
   await lifecycle('activate');
   assert(claimed);
   assert.deepEqual(deleted,['rota-flashcards-shell-old']);
-  assert.equal(responses.size,7);
+  const atlasFiles=await readdir(new URL('atlas/',dist));
+  assert(atlasFiles.includes('vale.webp') && atlasFiles.includes('balanco.webp'));
+  assert.equal(responses.size,7+atlasFiles.length);
+  for(const name of atlasFiles)assert(responses.has(origin+'/atlas/'+name));
   const navigate=(url,method='GET')=>{
     let answer;
     handlers.get('fetch')({request:{url,mode:'navigate',method},respondWith:r=>{answer=r;}});

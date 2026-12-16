@@ -1,0 +1,111 @@
+function showAtlasPower(form,{previous=0,earned=false,onClose=null}={}) {
+  const motion=motionOK();
+  const current=motion?previous:form;
+  const content=$('power-content');
+  powerFlow={onClose};
+  content.innerHTML='<div class="ax-power" data-phase="'+(motion?'charge':'arrive')+'"><div class="ax-power-halo"></div>'+
+    '<div class="ax-power-ring"></div>'+rotaImg(current,'ax-power-image','Rota')+
+    '<div class="ax-power-copy"><p class="ax-caption">'+(earned?'FORMA CONQUISTADA':'PRÉVIA DA TRANSFORMAÇÃO')+
+    '</p><h2 id="power-title">'+e(Atlas.formNames[form])+'</h2>'+btn('power-close',motion?'Pular cena':'Continuar',{primary:true})+'</div></div>';
+  if(!powerDialog.open)powerDialog.showModal();
+  play('power-'+form);
+  if(!motion)return;
+  powerTimer=setTimeout(()=>{
+    if(!powerDialog.open)return;
+    const stage=content.firstElementChild;
+    stage.querySelector('img').src=atlasAsset('rota-'+(form+1));
+    stage.dataset.phase='arrive';
+  },1050);
+  powerEnd=setTimeout(()=>powerDialog.close(),2400);
+}
+function atlasFanfare(message,tone='finish'){
+  notify(message);
+  play(tone);
+  const target=main.querySelector('.ax-vault, .ax-boss-copy, .ax-next')??main;
+  runMotion(target,[{transform:'scale(.97)',opacity:.8},{transform:'scale(1.015)',opacity:1},{transform:'scale(1)'}],
+    {duration:420,easing:'ease-out'});
+}
+async function atlasAction(key,value) {
+  const run=ValeBoss.live(data.atlas);
+  switch(key){
+    case 'example':
+      await importDeck(JSON.parse($('example-data').textContent), 'territorio/vale-decks');
+      return;
+    case 'import':
+      atlasImportOrigin='territorio/vale-decks';
+      $('deck-file').click();
+      return;
+    case 'study':
+      return startStudy(value);
+    case 'review': {
+      const ids=Atlas.territory(data.atlas,data).due.filter(x=>x.deckId===value).map(x=>x.card.id);
+      Atlas.check(ids.length,'A fila está em dia.');
+      return startStudy(value,{type:'review',cardIds:ids});
+    }
+    case 'clock':
+      await mutate(d=>{
+        if(d.atlas.pendingClock>d.atlas.dayMax)d.atlas.dayMax=d.atlas.pendingClock;
+        d.atlas.pendingClock=0;
+      });
+      render();notify('Data do Atlas atualizada.');
+      return;
+    case 'boss-start': {
+      const id=await mutate(d=>ValeBoss.beginRun(d.atlas,d));
+      go('desafio/'+id);
+      return;
+    }
+    case 'boss-answer': {
+      if(!run || run.responses[run.cursor])return;
+      const oldForm=Atlas.settingsForm(data.atlas);
+      const receipt=await mutate(d=>ValeBoss.respond(d.atlas,d,run.id,run.cursor,value==='null'?null:Number(value)));
+      render();
+      const response=ValeBoss.live(data.atlas).responses[run.cursor];
+      play(response.outcome==='hit'?'hit':'miss');
+      if(receipt.form!==null)showAtlasPower(receipt.form,{previous:oldForm,earned:true});
+      focusNode(main.querySelector('.ax-feedback strong')?.closest('.ax-feedback')??main);
+      return;
+    }
+    case 'boss-next': {
+      if(!run)return;
+      const state=await mutate(d=>ValeBoss.step(d.atlas,d,run.id,run.cursor));
+      if(state==='in-progress'){render();focusNode($('ax-prompt'));}
+      else {go('desafio/'+run.id);if(state==='won')setTimeout(()=>atlasFanfare('Desafio concluído'),0);}
+      return;
+    }
+    case 'boss-abandon':
+      if(!run)return;
+      openDialog('Abandonar desafio?','<p>O guardião guarda o placar. Se preferir, volte ao mapa para pausar.</p>','Abandonar',async()=>{
+        await mutate(d=>ValeBoss.step(d.atlas,d,run.id,run.cursor,true));
+        go('territorio/vale');
+      });
+      return;
+    case 'boss-review': {
+      const past=data.atlas.runs[value];
+      if(!past)return;
+      const pool=past.responses.filter(r=>r.outcome!=='hit'&&entry(r.deckId)?.deck.cards.some(c=>c.id===r.cardId));
+      const deckId=pool.find(r=>!entry(r.deckId)?.archived)?.deckId;
+      if(!deckId){notify('Nenhum cartão ativo disponível para revisão.');return;}
+      return startStudy(deckId,{type:'review',cardIds:pool.filter(r=>r.deckId===deckId).map(r=>r.cardId)});
+    }
+    case 'equip': {
+      const form=Number(value);
+      await mutate(d=>{
+        Atlas.check(Atlas.actor(d.atlas)&&Number.isInteger(form)&&form>=0&&form<=d.atlas.form,'Forma ainda bloqueada.');
+        d.atlas.formSelected=form;
+      });
+      render();notify('Forma equipada.');
+      return;
+    }
+    case 'form-preview':
+      showAtlasPower(Number(value),{previous:Atlas.settingsForm(data.atlas)});
+      return;
+    case 'chest':
+      await mutate(d=>{
+        const reward=d.atlas.claimed['chest:vale'];
+        Atlas.check(reward,'Baú ainda bloqueado.');
+        reward.opened??=Date.now();
+      });
+      render();atlasFanfare('Moldura de Bronze conquistada.','power-1');
+      return;
+  }
+}

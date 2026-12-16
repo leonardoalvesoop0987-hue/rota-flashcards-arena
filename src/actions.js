@@ -13,10 +13,10 @@ function download(file,json) {
   document.body.append(a); a.click(); a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-function downloadBackup() {
-  download('rota-flashcards.backup.json',makeBackup(data));
+async function downloadBackup() {
+  download('rota-flashcards.backup.json',await makeAtlasBackup(data));
 }
-async function importDeck(raw) {
+async function importDeck(raw,origin='') {
   const deck=validateDeck(raw);
   const old=entry(deck.deckId);
   const delta=compareDeck(old?.deck,deck);
@@ -26,17 +26,20 @@ async function importDeck(raw) {
   const summary=delta.kind==='update'?'<p class="muted">'+delta.added+' adicionados · '+delta.changed+' alterados · '+delta.removed+' removidos. O histórico fica associado aos IDs existentes.</p>':'';
   openDialog(delta.kind==='update'?'Atualizar baralho':'Importar baralho',message+summary,delta.kind==='update'?'Aplicar atualização':'Importar',async()=>{
     await mutate(d=>applyDeck(d,deck));
-    go('baralho/'+deck.deckId);
+    go(origin||'baralho/'+deck.deckId);
     notify('Baralho salvo.');
   });
 }
 async function restoreBackup(raw) {
-  const replacement=validateBackup(raw);
+  const replacement=await readAtlasBackup(raw);
   const expected=data.revision;
   openDialog('Restaurar backup','<p>'+replacement.decks.length+' baralhos · '+replacement.attempts.length+' avaliações · '+replacement.sessions.length+
-    ' sessões concluídas.</p><p class="muted">A restauração substitui os dados atuais neste navegador.</p>','Substituir e restaurar',async()=>{
+    ' sessões concluídas.</p><p>'+replacement.atlas.validDays+' dias válidos no Atlas · '+replacement.atlas.xp+' XP Atlas'+
+    (replacement.atlas.legacyUnknown?' · '+replacement.atlas.legacyUnknown+' avaliações antigas sem edição verificável':'')+
+    '.</p><p class="muted">A restauração substitui os dados atuais neste endereço.</p>','Substituir e restaurar',async()=>{
     await mutate(d=>{
       if(d.revision!==expected)throw new Error('Os dados mudaram desde a prévia. Abra o backup novamente.');
+      replacement.atlas=mergeAtlasRewards(d.atlas,replacement.atlas);
       Object.assign(d,replacement);
     });
     filters={period:'30',deck:'',module:''};
@@ -47,10 +50,13 @@ async function restoreBackup(raw) {
 async function readFile(file,kind) {
   if(!file)return;
   let value;
+  if(file.size>40*1024*1024)throw new Error('Escolha um JSON com até 40 MiB.');
   try{value=JSON.parse(await file.text());}catch{throw new Error('Arquivo ilegível. Selecione um JSON válido.');}
   if(kind==='backup') return restoreBackup(value);
   if(value?.format===BACKUP)throw new Error('Este arquivo é um backup. Abra Ajustes e dados → Restaurar backup.');
-  return importDeck(value);
+  const origin=atlasImportOrigin;
+  atlasImportOrigin='';
+  return importDeck(value,origin);
 }
 async function startStudy(deckId,details={}) {
   const row=entry(deckId);
@@ -59,7 +65,9 @@ async function startStudy(deckId,details={}) {
   const start=async()=>{
     await mutate(d=>{
       if(sessionSnapshot(d.active)!==prior)throw new Error('A sessão mudou em outra aba. Abra este treino novamente.');
-      return begin(d,deckId,{...details,mode:'game',mix:d.prefs.shuffle===true});
+      const id=begin(d,deckId,{...details,mode:'game',mix:d.prefs.shuffle===true});
+      d.active.atlasOrigin=Atlas.matches(row);
+      return id;
     });
     go('estudo');
   };
@@ -88,6 +96,7 @@ async function studyAction(key,value) {
   }
   const expected=sessionSnapshot(s);
   const previous=equipped(data);
+  const atlasPrevious=Atlas.settingsForm(data.atlas);
   const work=(job)=>mutate(d=>{
     if(sessionSnapshot(d.active)!==expected)throw new Error('O treino mudou em outra aba. Esta tela foi atualizada.');
     return job(d);
@@ -117,7 +126,14 @@ async function studyAction(key,value) {
       render();
       focusNode(main.querySelector('.arena-menu summary'));
     }else {
-      const reward=await work(d=>grade(d,s.id,s.pos,Number(value)));
+      const reward=await work(d=>{
+        const base=grade(d,s.id,s.pos,Number(value));
+        const beforeLevel=Atlas.level(d.atlas.xp);
+        const owned=Atlas.actor(d.atlas);
+        const receipt=Atlas.apply(d.atlas,d,d.attempts.at(-1),s.order[s.pos]);
+        return {...base,atlas:receipt,atlasLevel:Atlas.level(d.atlas.xp)>beforeLevel,
+          atlasUnlocked:!owned&&Atlas.actor(d.atlas)};
+      });
       if(page()[0]!=='estudo')return;
       const after=sessionSnapshot(data.active);
       const advance=()=>{
@@ -131,10 +147,15 @@ async function studyAction(key,value) {
         if(s.mode==='game'&&reward.xp)announce((reward.xp===15?'Combo. ':'')+'Mais '+reward.xp+' XP.');
         if(reward.form!==null&&!motionOK())announce(forms[reward.form].name+' conquistada. '+reward.xp+' XP.');
       };
-      if(reward.form!==null&&s.mode==='game'&&motionOK()){
+      if(reward.atlas.form!==null&&s.mode==='game'&&motionOK()){
+        showAtlasPower(reward.atlas.form,{earned:true,previous:atlasPrevious,onClose:advance});
+      }else if(reward.form!==null&&s.mode==='game'&&motionOK()&&!s.atlasOrigin){
         showPower(reward.form,{earned:true,previous,onClose:advance});
       }else {
         advance();
+        if(reward.atlasUnlocked)notify('Rota conquistada. Veja suas formas no Atlas.');
+        else if(reward.atlas.form!==null)notify(Atlas.formNames[reward.atlas.form]+' conquistada.');
+        else if(reward.atlasLevel)notify('Atlas · Nível '+Atlas.level(data.atlas.xp));
         if(s.mode==='game'&&reward.form!==null)play('power-'+reward.form);
         else if(s.mode==='game'&&reward.done)play('finish');
         else if(s.mode==='game'&&reward.xp===15)play('combo');
@@ -148,13 +169,14 @@ async function studyAction(key,value) {
 }
 
 async function handle(key,value) {
+  if(key.startsWith('atlas-'))return atlasAction(key.slice(6),value);
   switch(key) {
     case 'power-close': powerDialog.close();break;
     case 'preview-power': showPower(Number(value));break;
-    case 'import': $('deck-file').click();break;
+    case 'import': atlasImportOrigin=''; $('deck-file').click();break;
     case 'restore': $('backup-file').click();break;
-    case 'backup': downloadBackup();break;
-    case 'modal-download': modalDownload?.();break;
+    case 'backup': await downloadBackup();break;
+    case 'modal-download': await modalDownload?.();break;
     case 'modal-cancel': dialog.close();break;
     case 'modal-confirm': {
       const button=dialog.querySelector('[data-act="modal-confirm"]');
@@ -253,7 +275,7 @@ document.addEventListener('click',event=>{
   if(button&&!button.disabled){
     const action=button.dataset.act;
     if(action==='sound')primeSound(true);
-    else if(['preview-power','choose','grade','modal-confirm'].includes(action))primeSound();
+    else if(['preview-power','choose','grade','modal-confirm','atlas-boss-answer','atlas-form-preview','atlas-chest'].includes(action))primeSound();
     actionEvent(()=>handle(action,button.dataset.value));
   }
 });
@@ -326,6 +348,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshPro
 try {
   database=await openLocalProfile();
   data=await localSnapshot(database);
+  if(!data.atlas)await mutate(()=>{});
   render();
 } catch(error) {
   main.innerHTML=header('Armazenamento indisponível','Abra este arquivo em um navegador com armazenamento local habilitado para acessar a biblioteca.')+
