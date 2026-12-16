@@ -16,7 +16,7 @@ function hydrateFoxes(parent=main) {
   }
 }
 
-function volume() {return (data.prefs.volume??55)/100;}
+function volume() {return (data.prefs.volume??DEFAULT_VOLUME)/100;}
 function primeSound(force=false) {
   if(!data || (!force&&!data.prefs.sound))return false;
   try {

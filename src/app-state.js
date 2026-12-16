@@ -82,7 +82,9 @@ function announce(message){$('study-status').textContent=message;}
 
 function applyPrefs() {
   const p=data.prefs;
-  document.documentElement.dataset.theme=p.theme==='system'?(systemTheme.matches?'light':'dark'):p.theme;
+  const theme=p.theme==='system'?(systemTheme.matches?'light':'dark'):p.theme;
+  document.documentElement.dataset.theme=theme;
+  document.querySelector('meta[name="theme-color"]').content=theme==='light'?'#f3f4f9':'#090d1d';
   document.documentElement.style.setProperty('--study-font',p.font+'px');
   document.documentElement.dataset.motion=motionOK()?'on':'off';
 }

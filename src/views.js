@@ -218,6 +218,7 @@ function collection() {
 }
 function settings() {
   const p=data.prefs;
+  const effectVolume=p.volume??DEFAULT_VOLUME;
   return header('Ajustes e dados','Personalize o estudo e gerencie o armazenamento local.')+
     '<div class="stack"><section class="panel"><div class="panel-heading"><h2>Experiência de estudo</h2></div>'+
     '<div class="row"><label for="pref-mode">Modo padrão</label><select class="field" id="pref-mode">'+options([['game','Gamificado'],['normal','Normal']],p.mode)+'</select></div>'+
@@ -225,8 +226,8 @@ function settings() {
     '<div class="row"><span>Tamanho do texto</span><div class="actions">'+btn('font','Diminuir',{value:-2,disabled:p.font===17})+
       '<span class="fine">'+p.font+' px</span>'+btn('font','Aumentar',{value:2,disabled:p.font===34})+'</div></div>'+
     '<div class="row"><span>Som</span>'+btn('sound',p.sound?'Desligar':'Ligar')+'</div>'+
-    '<div class="row"><label for="volume">Volume dos efeitos</label><div class="power-volume"><input id="volume" type="range" min="0" max="100" value="'+(p.volume??55)+'">'+
-    '<output id="volume-label" for="volume">'+(p.volume??55)+'%</output></div></div>'+
+    '<div class="row"><label for="volume">Volume dos efeitos</label><div class="power-volume"><input id="volume" type="range" min="0" max="100" value="'+effectVolume+'">'+
+    '<output id="volume-label" for="volume">'+effectVolume+'%</output></div></div>'+
     '<div class="row"><span>Animações</span>'+btn('motion',reduce.matches?'Reduzidas pelo sistema':p.motion?'Desligar':'Ligar',{disabled:reduce.matches})+'</div></section>'+
     '<section class="panel"><div class="panel-heading"><h2>Backup e restauração</h2></div><p class="muted">Baralhos e progresso ficam no perfil deste navegador. O backup é a forma de levar seus dados para outro dispositivo.</p>'+
     '<p class="fine" style="margin-top:7px">'+countText(data.decks.length,'baralho','baralhos')+' · '+data.attempts.length+' avaliações'+(data.active?' · 1 sessão em andamento':'')+'</p>'+

@@ -1,3 +1,5 @@
+const DEFAULT_VOLUME = 80;
+
 const {DECK,validateDeck} = (() => {
 
 const DECK = 'rota-flashcards.deck';
@@ -60,7 +62,7 @@ const pair = (deckId,cardId) => deckId+'/'+cardId;
 const day = time => {const d=new Date(time);return [d.getFullYear(),d.getMonth()+1,d.getDate()].join('-');};
 
 function blank() {
-  return {revision:0,decks:[],sessions:[],attempts:[],active:null,prefs:{mode:'game',theme:'dark',font:22,motion:true,sound:false,form:null,volume:55}};
+  return {revision:0,decks:[],sessions:[],attempts:[],active:null,prefs:{mode:'game',theme:'light',font:22,motion:true,sound:true,form:null,volume:DEFAULT_VOLUME}};
 }
 const outcomes=['hit','miss','skip','recall'];
 const modes=['game','normal'];
