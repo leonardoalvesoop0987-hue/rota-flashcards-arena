@@ -2,9 +2,9 @@ function focusNode(node) {
   if (!node) return;
   node.focus({preventScroll:true});
   const bounds=node.getBoundingClientRect();
-  const dock=main.querySelector('.reveal-dock');
-  const limit=dock ? Math.min(innerHeight,dock.getBoundingClientRect().top) : innerHeight;
-  if(bounds.top<0||bounds.top>=limit||node!==main&&bounds.bottom>limit)node.scrollIntoView({block:'nearest'});
+  const reading=node.closest('.arena-reading')?.getBoundingClientRect();
+  const top=reading?.top??0, bottom=reading?.bottom??innerHeight;
+  if(bounds.top<top || bounds.bottom>bottom)node.scrollIntoView({block:'nearest'});
 }
 function formPath(progress) {
   return '<ol class="form-path" aria-label="Formas conquistáveis">'+forms.map((form,i)=>{
@@ -98,40 +98,53 @@ function answer(card) {
 function study() {
   const s=data.active;
   if(!s)return header('Sem sessão em andamento','',link('baralhos','Escolher baralho',true));
-  const card=s.order[s.pos], p=s.pending;
-  const game=s.mode==='game', form=equipped(data);
-  const exit='baralho/'+s.deckId;
-  const message=p?{hit:'Resposta correta',miss:'Resposta incorreta',skip:'Resposta revelada',recall:'Confira sua resposta'}[p.outcome]:'';
+
+  const card=s.order[s.pos], p=s.pending, row=entry(s.deckId);
+  const game=s.mode==='game', form=equipped(data), hasChoices=card.options.length>0;
   const ki=s.streak%3||(s.streak>0?3:0);
-  const hasChoices=card.options.length>0;
+  const compact=!!p || card.prompt.length>164 || card.options.some(option=>option.length>160);
+  const message=p?{hit:'Resposta correta',miss:'Resposta incorreta',skip:'Resposta revelada',recall:'Confira sua resposta'}[p.outcome]:'';
   const choices=s.options[s.pos].map((i,n)=>{
     const state=p?(i===card.correct?' correct':i===p.choice?' wrong':''):'';
-    return '<button class="button choice'+state+'" type="button" data-act="choose" data-value="'+i+'" aria-keyshortcuts="'+(n+1)+'"'+(p?' disabled':'')+
-      '><b aria-hidden="true">'+(n+1)+'</b><span>'+e(card.options[i])+'</span>'+(state?'<small>'+(state===' correct'?'Correta':'Incorreta')+'</small>':'')+'</button>';
+    return '<button class="arena-choice'+state+'" type="button" data-act="choose" data-value="'+i+'" aria-keyshortcuts="'+(n+1)+'"'+(p?' disabled':'')+
+      '><b aria-hidden="true">'+(n+1)+'</b><span>'+e(card.options[i])+
+      (state?'<small>'+(state===' correct'?'Correta':'Incorreta')+'</small>':'')+'</span></button>';
   }).join('');
-  const revealAction=!p?btn('choose',hasChoices?'Revelar sem responder':'Revelar resposta',{value:'null',primary:!hasChoices,ghost:hasChoices}):'';
-  const assessment=p?'<section class="feedback" data-outcome="'+e(p.outcome)+'" aria-labelledby="feedback-title"><h2 id="feedback-title" tabindex="-1">'+e(message)+'</h2>'+
-    '<div class="answer">'+answer(card)+'</div><p class="answer-source fine">'+e(card.source)+'</p>'+
-    (p.outcome==='recall'?'<p class="eval-label" id="recall-title">Você lembrou antes de revelar?</p><div class="actions" id="recall-actions" role="group" aria-labelledby="recall-title">'+
-      ['Lembrei','Precisei ver'].map((label,i)=>'<button type="button" class="button'+(p.recalled===(i===0)?' picked':'')+'" data-act="recall" data-value="'+(i===0)+'" aria-pressed="'+(p.recalled===(i===0))+'">'+label+'</button>').join('')+'</div>':'')+
-    '<div class="rating-block" role="group" aria-labelledby="rating-title"><p class="eval-label" id="rating-title">Avalie a dificuldade para avançar</p>'+
-    '<div class="difficulty">'+labels.map((label,i)=>btn('grade',label,{value:i,disabled:p.outcome==='recall'&&p.recalled===null})).join('')+'</div></div></section>':'';
-  return '<div class="study-layout'+(game?'':' study-plain')+'"><header class="study-head panel"><div class="study-top">'+
-    link(exit,'Voltar')+'<div class="study-identity"><strong>'+e(title(entry(s.deckId)))+'</strong><span>'+e(card.module)+'</span></div>'+
-    btn('toggle-mode',game?'Modo normal':'Modo gamificado',{ghost:true})+'</div>'+
-    '<div class="study-counter"><span>Cartão <strong>'+(s.pos+1)+'</strong> de '+s.order.length+'</span>'+
-    meter(s.pos,s.order.length,'Cartões avaliados na sessão')+'</div></header>'+
-    (game?'<aside class="study-aside" aria-label="Mascote e placar"><div class="coach" data-form="'+form+'" data-ki="'+ki+'" data-outcome="'+e(p?.outcome)+'">'+art(form,p?.outcome)+
-      '<div class="coach-info"><p class="coach-name">Rota</p><strong>'+e(forms[form].name)+'</strong>'+
-      '<div class="coach-score"><span>Ki '+ki+'/3</span><span class="coach-xp">'+fmt.format(s.xp)+' XP</span></div>'+
-      '<div class="ki-segments" role="meter" aria-label="Ki da sequência" aria-valuemin="0" aria-valuemax="3" aria-valuenow="'+ki+'">'+
-      [1,2,3].map(n=>'<i aria-hidden="true"'+(n<=ki?' class="lit"':'')+'></i>').join('')+'</div>'+
-      '<p class="coach-streak">'+(ki===3?'Combo de '+s.streak+' acertos':countText(s.streak,'acerto seguido','acertos seguidos'))+'</p></div></div></aside>':'')+
-    '<div class="study-main"><article class="panel study-card" aria-labelledby="question"><div class="card-content"><p class="question-kind">'+e(card.kind)+'</p>'+
-    '<h1 class="question" id="question" tabindex="-1">'+e(card.prompt)+'</h1>'+
-    (!p?'<p class="fine study-instruction">'+(hasChoices?'Escolha a alternativa correta.':'Responda de memória antes de revelar.')+'</p>':'')+
-    (hasChoices?'<div class="choice-list" role="group" aria-label="Alternativas">'+choices+'</div>':'')+(!p&&hasChoices?revealAction:'')+'</div>'+assessment+'</article>'+
-    (!p&&!hasChoices?'<div class="reveal-dock">'+revealAction+'</div>':'')+'</div></div>';
+  const feedback=p?'<section class="arena-feedback" data-outcome="'+e(p.outcome)+'" aria-labelledby="feedback-title">'+
+    '<h2 id="feedback-title" tabindex="-1">'+e(message)+'</h2><div class="answer">'+answer(card)+'</div>'+
+    '<p class="arena-source">'+e(card.source)+'</p></section>':'';
+  const recallChoices=p?.outcome==='recall'?'<div class="arena-recall" role="group" aria-label="Você lembrou antes de revelar?">'+
+    ['Lembrei','Precisei ver'].map((label,i)=>'<button type="button" class="button" data-act="recall" data-value="'+(i===0)+'" aria-pressed="'+(p.recalled===(i===0))+'">'+label+'</button>').join('')+'</div>':'';
+  const canGrade=p&&(p.outcome!=='recall'||p.recalled!==null);
+  const gradeControls=canGrade?'<div class="arena-grade"><label for="arena-difficulty"><span>Dificuldade</span>'+
+    '<select id="arena-difficulty" class="field"><option value="" selected disabled>Selecione</option>'+
+    labels.map((label,i)=>'<option value="'+i+'">'+e(label)+'</option>').join('')+
+    '</select></label><button type="button" id="arena-advance" class="button primary" data-act="grade" disabled>'+
+    (s.pos+1===s.order.length?'Concluir':'Avançar')+'</button></div>':'';
+  const reveal=!p?btn('choose',hasChoices?'Revelar sem responder':'Revelar resposta',{value:'null',primary:!hasChoices,ghost:hasChoices}):'';
+  const floorBadge=s.streak>=3?'<span class="arena-combo">Combo ×'+s.streak+'</span>':'';
+
+  return '<div class="arena-session'+(game?'':' arena-plain')+'" data-compact="'+compact+'"><header class="arena-top">'+
+    '<a class="arena-icon arena-back" href="#baralho/'+e(s.deckId)+'" aria-label="Voltar ao baralho"><i aria-hidden="true"></i></a>'+
+    meter(s.pos+1,s.order.length,'Posição na sessão')+
+    '<span class="arena-count" aria-label="Cartão '+(s.pos+1)+' de '+s.order.length+'">'+(s.pos+1)+'/'+s.order.length+'</span>'+
+    '<details class="arena-menu"><summary class="arena-icon" aria-label="Opções da sessão"><span aria-hidden="true">⋯</span></summary>'+
+    '<div class="arena-menu-content"><strong>'+e(title(row))+'</strong>'+
+    (row.deck.subject?'<p>'+e(row.deck.subject)+'</p>':'')+
+    (card.module!==row.deck.subject?'<p>'+e(card.module)+'</p>':'')+
+    btn('toggle-mode',game?'Modo normal':'Modo gamificado',{ghost:true})+'</div></details></header>'+
+    (game?'<aside class="arena-stage" data-form="'+form+'" data-ki="'+ki+'" data-streak="'+s.streak+'" data-outcome="'+e(p?.outcome)+'" aria-label="Mascote e placar">'+
+      arenaCharacter(form,p?.outcome)+floorBadge+
+      '<div class="arena-score"><div class="arena-scoreline"><strong>'+e(forms[form].name)+'</strong>'+
+      '<span class="arena-xp">'+fmt.format(s.xp)+' <small>XP</small></span></div>'+
+      '<div class="arena-kiline"><div class="arena-ki" role="meter" aria-label="Ki da sequência" aria-valuemin="0" aria-valuemax="3" aria-valuenow="'+ki+'">'+
+      [1,2,3].map(n=>'<i aria-hidden="true"'+(n<=ki?' class="lit"':'')+'></i>').join('')+'</div><span>Ki '+ki+'/3</span></div></div></aside>':'')+
+    '<article class="arena-panel" aria-labelledby="question"><div class="arena-reading"><div class="arena-question">'+
+    '<p class="arena-kind">'+e(card.kind)+'</p><h1 class="question" id="question" tabindex="-1">'+e(card.prompt)+'</h1>'+
+    (!hasChoices&&!p?'<p class="arena-instruction">Responda de memória antes de revelar.</p>':'')+'</div>'+
+    (hasChoices?'<div class="arena-choices" role="group" aria-label="Alternativas">'+choices+'</div>':'')+
+    (hasChoices?reveal:'')+feedback+'</div><footer class="arena-bar">'+(!hasChoices?reveal:'')+
+    recallChoices+gradeControls+'</footer></article></div>';
 }
 
 function metrics(s) {
@@ -162,9 +175,14 @@ function results(id) {
         const card=row.deck.cards.find(c=>c.id===r.cardId);
         return '<li><span>'+e(card?.prompt||r.topic)+'</span><small class="fine">'+e(r.module)+'</small></li>';
       }).join('')+'</ul></details></li>':'')+'</ul></section>':'';
-  return header('Sessão concluída',title(row)+' · '+countText(score.count,'cartão avaliado','cartões avaliados'))+'<div class="stack">'+
-    '<section class="panel result-overview">'+metrics(score)+'<div class="actions">'+actions+'</div></section>'+
-    rewards+difficultyChart(score)+'</div>';
+  return '<div class="stack"><section class="arena-result"><div class="arena-result-copy">'+
+    '<p class="arena-kind">'+e(title(row))+'</p><h1>Sessão concluída</h1>'+
+    '<p class="arena-result-count">'+e(countText(score.count,'cartão avaliado','cartões avaliados'))+'</p>'+
+    '<div class="arena-result-stats">'+stat(score.hits,'Acertos')+stat(score.xp,'XP')+
+    stat(session.best>=3?'×'+session.best:'—','Melhor combo')+stat(pending.length,'Para revisar')+'</div>'+
+    '<div class="actions">'+actions+'</div></div>'+
+    '<div class="arena-result-fox" data-form="'+equipped(data)+'">'+arenaCharacter(equipped(data),'hit')+'</div></section>'+
+    '<section class="panel result-overview">'+metrics(score)+'</section>'+rewards+difficultyChart(score)+'</div>';
 }
 
 function selectedRows() {
@@ -249,6 +267,7 @@ function render(focus=false) {
   applyPrefs();
   const [view,id]=page();
   document.body.classList.toggle('study-mode',view==='estudo'&&!!data.active);
+  document.body.classList.toggle('result-mode',view==='resultado'&&data.sessions.some(session=>session.id===id));
   document.querySelectorAll('[data-nav]').forEach(a=>{
     const selected=a.dataset.nav===view||(view==='baralho'&&a.dataset.nav==='baralhos');
     if(selected)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');

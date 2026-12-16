@@ -70,119 +70,147 @@ function runMotion(node,frames,options){
   if(!motionOK()||typeof node?.animate!=='function')return null;
   return node.animate(frames,options);
 }
+function arenaCharacter(form,mood='') {
+  const flames='<i></i>'.repeat(7), sparks='<i></i>'.repeat(12);
+  return '<div class="arena-scene" aria-hidden="true"><div class="arena-ground"></div>'+
+    '<div class="arena-aura"><div class="arena-glow"></div><div class="arena-flames">'+flames+'</div>'+
+    '<div class="arena-sparks">'+sparks+'</div>'+
+    '<svg class="arena-lightning" viewBox="0 0 240 220" fill="none"><path d="M43 45 21 77l19-5-19 36M201 41l22 35-19-3 19 35M41 117l-20 24 17-3-20 29m182-53 18 22-15-3 18 29"/></svg></div>'+
+    '<div class="arena-character"><div data-fox="'+form+'" data-mood="'+e(mood)+'"></div></div>'+
+    '<div class="arena-shock"></div><div class="arena-burst"></div></div>';
+}
+function arenaParticles(scene,count,fromX=0,fromY=0){
+  const layer=scene?.querySelector('.arena-burst');
+  if(!layer||!motionOK())return;
+  for(let i=0;i<count;i++){
+    const particle=document.createElement('i');
+    const angle=i/count*Math.PI*2;
+    const reach=54+i%5*20;
+    layer.append(particle);
+    const animation=runMotion(particle,[
+      {opacity:0,transform:'translate('+fromX+'px,'+fromY+'px) scale(.65)'},
+      {opacity:1,offset:.18},
+      {opacity:0,transform:'translate('+Math.cos(angle)*reach+'px,'+Math.sin(angle)*reach+'px) scale(.3)'},
+    ],{duration:460+i%4*65,easing:'ease-out'});
+    if(animation)animation.onfinish=animation.oncancel=()=>particle.remove();
+    else particle.remove();
+  }
+}
+function animateArenaXp(stage,xp) {
+  const scene=stage.querySelector('.arena-scene');
+  const score=stage.querySelector('.arena-xp');
+  const from=scene.getBoundingClientRect(), to=score.getBoundingClientRect();
+  const x=to.left+to.width/2-from.left-from.width/2;
+  const y=to.top+to.height/2-from.top-from.height*.55;
+  const reward=document.createElement('span');
+  reward.className='arena-xp-flight';
+  reward.setAttribute('aria-hidden','true');
+  reward.textContent='+'+xp+' XP';
+  scene.append(reward);
+  const flight=runMotion(reward,[
+    {transform:'translate(-50%,-50%) scale(.72)',opacity:0},
+    {transform:'translate(-60%,-85%) scale(1)',opacity:1,offset:.22},
+    {transform:'translate(calc(-50% + '+x+'px),calc(-50% + '+y+'px)) scale(.64)',opacity:0},
+  ],{duration:790,easing:'cubic-bezier(.25,.6,.33,1)'});
+  if(flight)flight.onfinish=flight.oncancel=()=>reward.remove();
+  else reward.remove();
+}
 function animateAdvance(xp) {
   if(!motionOK())return;
-  runMotion(main.querySelector('.study-card'),[
-    {transform:'translateY(6px)',opacity:.74},{transform:'none',opacity:1},
-  ],{duration:210,easing:'ease-out'});
+  runMotion(main.querySelector('.arena-reading'),[
+    {opacity:.56,transform:'translateY(6px)'},{opacity:1,transform:'none'},
+  ],{duration:190,easing:'ease-out'});
   if(!xp)return;
-  const combo=xp===15;
-  const score=main.querySelector('.coach-xp');
-  if(!score)return;
-  runMotion(score,[
-    {transform:'scale(1)'},{transform:'scale('+(combo?1.10:1.05)+')',offset:.48},{transform:'scale(1)'},
-  ],{duration:combo?380:200,easing:'ease-out'});
-  const gain=document.createElement('span');
-  gain.className='coach-xp-gain';
-  gain.setAttribute('aria-hidden','true');
-  gain.textContent='+'+xp+' XP';
-  score.append(gain);
-  const animation=runMotion(gain,[
-    {transform:'translateY(4px)',opacity:0},{opacity:1,offset:.16},
-    {opacity:1,offset:.74},{transform:'translateY(-9px)',opacity:0},
-  ],{duration:880,easing:'ease-out'});
-  if(animation)animation.onfinish=animation.oncancel=()=>gain.remove();
-  else gain.remove();
+  const stage=main.querySelector('.arena-stage');
+  const segment=stage ? Array.from(stage.querySelectorAll('.arena-ki .lit')).at(-1) : null;
+  runMotion(segment,[{transform:'scaleY(1)'},{transform:'scaleY(1.55)',offset:.34},{transform:'scaleY(1)'}],
+    {duration:410,easing:'ease-out'});
+  runMotion(stage?.querySelector('.arena-xp'),[{transform:'scale(.94)'},{transform:'scale(1.13)',offset:.4},{transform:'none'}],
+    {duration:380,easing:'ease-out'});
+  if(segment&&stage){
+    const scene=stage.querySelector('.arena-scene'), box=scene.getBoundingClientRect(), lit=segment.getBoundingClientRect();
+    arenaParticles(scene,xp===15?16:8,lit.left+lit.width/2-box.left-box.width/2,lit.top-box.top-box.height*.56);
+  }
+  runMotion(stage?.querySelector('.arena-combo'),[{opacity:0,transform:'scale(.76)'},{opacity:1,transform:'scale(1.08)',offset:.62},{transform:'none'}],
+    {duration:410,easing:'ease-out'});
 }
 function animateAnswer(outcome) {
   if(!motionOK())return;
-  const form=equipped(data);
-  const stage=main.querySelector('.coach .hero-art');
-  const pose=stage?.querySelector('.pose-'+form+' .motion-body');
-  const feedback=main.querySelector('.feedback');
+  const stage=main.querySelector('.arena-stage');
+  const scene=stage?.querySelector('.arena-scene');
+  const fox=scene?.querySelector('.fox');
+  const aura=scene?.querySelector('.arena-aura');
+  const feedback=main.querySelector('.arena-feedback');
   const hit=outcome==='hit';
-  runMotion(feedback,[{opacity:.45,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],{duration:225,easing:'ease-out'});
-  if(outcome==='hit'||outcome==='miss')runMotion(pose,[
-    {transform:'none'},{transform:hit?'translateY(-8px) rotate(-4deg) scale(1.05)':'translateY(3px) rotate(-5deg)',offset:.47},{transform:'none'},
-  ],{duration:hit?360:290,easing:'ease-out'});
-  if(hit&&stage){
-    runMotion(stage.querySelector('.impact-ring'),[
-      {opacity:.75,transform:'scale(.28)'},{opacity:0,transform:'scale(1.1)'},
-    ],{duration:540,easing:'ease-out'});
-    energyBurst(stage,form);
+  runMotion(feedback,outcome==='recall'?[
+    {opacity:0,transform:'perspective(620px) rotateX(-82deg)'},
+    {opacity:1,transform:'perspective(620px) rotateX(8deg)',offset:.72},
+    {transform:'none'},
+  ]:[
+    {opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'},
+  ],{duration:outcome==='recall'?440:270,easing:'ease-out'});
+  if(outcome==='hit'||outcome==='miss'){
+    runMotion(fox,hit?[
+      {transform:'none'},{transform:'translateY(-25px) scale(1.06)',offset:.35},{transform:'none'},
+    ]:[
+      {transform:'none'},{transform:'translateX(-8px) rotate(-4deg)',offset:.22},
+      {transform:'translateX(6px) rotate(4deg)',offset:.46},{transform:'translateX(-3px)',offset:.66},{transform:'none'},
+    ],{duration:hit?540:365,easing:'ease-out'});
+    runMotion(aura,hit?[
+      {opacity:.55,transform:'scale(.88)'},{opacity:1,transform:'scale(1.38)',offset:.31},{opacity:.86,transform:'none'},
+    ]:[
+      {opacity:.82},{opacity:.09,offset:.29},{opacity:.52},
+    ],{duration:hit?615:620,easing:'ease-out'});
+  }
+  if(hit&&scene){
+    const xp=xpFor(outcome,data.active.streak+1);
+    runMotion(scene.querySelector('.arena-shock'),[
+      {opacity:.84,transform:'scale(.25)'},{opacity:0,transform:'scale(1.35)'},
+    ],{duration:610,easing:'ease-out'});
+    arenaParticles(scene,[10,13,16,22][equipped(data)]);
+    animateArenaXp(stage,xp);
   }
 }
+function animateRecall(recalled) {
+  const fox=main.querySelector('.arena-character .fox');
+  if(fox)fox.dataset.mood=recalled?'hit':'miss';
+  runMotion(fox,recalled?[
+    {transform:'none'},{transform:'translateY(-13px) rotate(-2deg)',offset:.45},{transform:'none'},
+  ]:[
+    {transform:'none'},{transform:'translateY(5px) rotate(5deg)',offset:.43},{transform:'none'},
+  ],{duration:360,easing:'ease-out'});
+}
+
 const powerDialog=$('power-dialog');
-let powerTimer, powerReady, powerFlow;
-function energyBurst(stage,i) {
-  const layer=stage.querySelector('.burst-layer');
-  const bounds=stage.getBoundingClientRect();
-  const count=[8,13,18,24][i];
-  for(let n=0;n<count;n++){
-    const dot=document.createElement('i');
-    const angle=2*Math.PI*n/count + Math.random()*.29;
-    const radius=(.22+Math.random()*.24)*Math.min(bounds.width,bounds.height*1.5);
-    const x=Math.cos(angle)*radius, y=Math.sin(angle)*radius*.67-13;
-    layer.append(dot);
-    const animation=runMotion(dot,[{opacity:0,transform:'translate(0,0) scale(.65)'},{opacity:.9,offset:.23},
-      {opacity:0,transform:'translate('+x+'px,'+y+'px) rotate('+Math.round(angle*57)+'deg) scale(.45)'}],
-    {duration:570+i*94,delay:Math.random()*105,easing:'cubic-bezier(.11,.72,.26,1)'});
-    if(animation) animation.onfinish=animation.oncancel=()=>dot.remove();
-    else dot.remove();
-  }
-}
-const powerMotion = [
-  {charge:180,arrival:475,wave:480,reach:1.15},
-  {charge:310,arrival:570,wave:660,reach:1.45},
-  {charge:365,arrival:600,wave:750,reach:1.25},
-  {charge:425,arrival:670,wave:860,reach:1.63},
-];
+let powerTimer, powerEnd, powerFlow;
 function showPower(i,{earned=false,previous=0,onClose=null}={}) {
   const form=forms[i];
   if(!form)return;
   const copy=$('power-content');
   clearTimeout(powerTimer);
-  clearTimeout(powerReady);
-  powerFlow={onClose,returnFocus:document.activeElement};
-  copy.innerHTML=art(i)+'<div class="power-copy"><p class="eyebrow">'+(earned?'Transformação conquistada':'Prévia da transformação')+
-    '</p><h2 id="power-title">'+e(form.name)+'</h2><p>'+e(form.detail)+'</p>'+
-    btn('power-close',earned?'Pular cena':'Fechar prévia',{primary:true})+'</div>';
+  clearTimeout(powerEnd);
+  powerFlow={onClose};
+  const motion=motionOK();
+  const initial=motion?previous:i;
+  copy.innerHTML='<div class="arena-evolution" data-form="'+initial+'" data-phase="'+(motion?'charge':'arrive')+'">'+
+    arenaCharacter(initial)+'<div class="arena-flash" aria-hidden="true"></div>'+
+    '<div class="arena-evolution-copy"><p class="arena-kind">'+(earned?'Forma conquistada':'Prévia da transformação')+
+    '</p><h2 id="power-title">'+e(form.name)+'</h2>'+
+    btn('power-close',earned?'Pular cena':'Fechar prévia',{primary:true})+'</div></div>';
   hydrateFoxes(copy);
   if(!powerDialog.open)powerDialog.showModal();
   play('power-'+i);
-  const stage=copy.querySelector('.hero-art');
-  const fox=stage.querySelector('.fox');
-  if(!motionOK())return;
-  if(i!==previous)fox.dataset.form=String(previous);
-  const {charge,arrival,wave,reach}=powerMotion[i];
-  const energy=stage.querySelector('.energy');
-  runMotion(energy,[{opacity:.32,transform:'translate(-50%,-50%) scale(.54)'},
-    {opacity:.85,transform:'translate(-50%,-50%) scale(.76)'}],
-  {duration:charge,easing:'ease-in'});
+  if(!motion)return;
+  const stage=copy.querySelector('.arena-evolution');
+  const scene=stage.querySelector('.arena-scene');
   powerTimer=setTimeout(()=>{
     if(!powerDialog.open)return;
-    fox.dataset.form=String(i);
-    runMotion(fox.querySelector('.pose-'+i+' .motion-body'),[
-      {opacity:.56,transform:'translateY(8px) scale(.86)'},{opacity:1,transform:'translateY(-7px) scale(1.07)',offset:.52},{opacity:1,transform:'none'},
-    ],{duration:arrival,easing:'cubic-bezier(.18,.73,.22,1)'});
-    runMotion(energy,[{opacity:.9,transform:'translate(-50%,-50%) scale(.72)'},
-      {opacity:1,transform:'translate(-50%,-53%) scale(1.18)',offset:.40},{opacity:.82,transform:'translate(-50%,-50%) scale(1)'}],
-    {duration:wave,easing:'ease-out'});
-    runMotion(stage.querySelector('.impact-ring'),[
-      {opacity:.72,transform:'scale(.18)'},{opacity:.52,offset:.33},{opacity:0,transform:'scale('+reach+')'},
-    ],{duration:wave,easing:'ease-out'});
-    if(i===2)runMotion(stage.querySelector('.energy-lightning'),[
-      {opacity:.25},{opacity:.92,offset:.3},{opacity:.62},
-    ],{duration:520,easing:'ease-out'});
-    if(i===3)runMotion(stage.querySelector('.energy-second'),[
-      {opacity:.1,transform:'scale(.76)'},{opacity:1,transform:'scale(1.08)',offset:.5},{opacity:.7,transform:'scale(1)'},
-    ],{duration:wave,easing:'ease-out'});
-    energyBurst(stage,i);
-  },charge);
-  if(earned)powerReady=setTimeout(()=>{
-    const action=copy.querySelector('[data-act="power-close"]');
-    if(action&&powerDialog.open)action.textContent='Continuar treino';
-  },charge+arrival);
+    stage.dataset.form=String(i);
+    stage.dataset.phase='arrive';
+    scene.querySelector('.fox').dataset.form=String(i);
+    arenaParticles(scene,[10,15,19,25][i]);
+  },890);
+  if(earned)powerEnd=setTimeout(()=>powerDialog.close(),2500);
 }
 function cancelPower() {
   powerFlow=null;
@@ -190,10 +218,9 @@ function cancelPower() {
 }
 powerDialog.addEventListener('close',()=>{
   clearTimeout(powerTimer);
-  clearTimeout(powerReady);
+  clearTimeout(powerEnd);
   $('power-content').replaceChildren();
   const flow=powerFlow;
   powerFlow=null;
-  if(flow?.onClose)flow.onClose();
-  else if(flow?.returnFocus?.isConnected)focusNode(flow.returnFocus);
+  flow?.onClose?.();
 });

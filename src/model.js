@@ -1,4 +1,5 @@
 const DEFAULT_VOLUME = 80;
+const xpFor = (outcome, streak) => outcome==='hit'?10+(streak%3===0?5:0):0;
 
 const {DECK,validateDeck} = (() => {
 
@@ -208,7 +209,7 @@ function grade(data,sessionId,pos,difficulty) {
   const outcome=p.outcome;
   if (outcome==='hit') s.streak++;
   else if (outcome!=='recall') s.streak=0;
-  const xp=outcome==='hit'?10+(s.streak%3===0?5:0):0;
+  const xp=xpFor(outcome,s.streak);
   s.best=Math.max(s.best,s.streak);
   s.xp+=xp;
   data.attempts.push({id:uid(),deckId:s.deckId,cardId:card.id,topic:card.topic,module:card.module,sessionId:s.id,

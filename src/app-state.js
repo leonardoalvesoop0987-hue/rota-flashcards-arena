@@ -84,7 +84,8 @@ function applyPrefs() {
   const p=data.prefs;
   const theme=p.theme==='system'?(systemTheme.matches?'light':'dark'):p.theme;
   document.documentElement.dataset.theme=theme;
-  document.querySelector('meta[name="theme-color"]').content=theme==='light'?'#f3f4f9':'#090d1d';
+  const studying=page()[0]==='estudo'&&data.active;
+  document.querySelector('meta[name="theme-color"]').content=studying?'#100b23':theme==='light'?'#f3f4f9':'#090d1d';
   document.documentElement.style.setProperty('--study-font',p.font+'px');
   document.documentElement.dataset.motion=motionOK()?'on':'off';
 }

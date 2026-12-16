@@ -7,8 +7,8 @@ const assets = new URL('../assets/', import.meta.url);
 const read = name => readFile(new URL(name, source), 'utf8');
 const parts = ['model.js','storage.js','app-state.js','effects.js','views.js','actions.js'];
 const modules = await Promise.all(parts.map(read));
-const [shell, theme, training, worker] = await Promise.all(
-  ['shell.html','theme.css','training.css','sw.template.js'].map(read)
+const [shell, theme, training, arena, worker] = await Promise.all(
+  ['shell.html','theme.css','training.css','arena.css','sw.template.js'].map(read)
 );
 const inline = "'use strict';\n(async()=>{\n"+modules.join('\n\n')+'\n})();\n';
 
@@ -17,7 +17,7 @@ if (!shell.includes('<!-- STYLES -->') || !shell.includes('<!-- APP -->')) throw
 await mkdir(output, {recursive:true});
 await cp(assets, output, {recursive:true});
 await writeFile(new URL('index.html', output), shell
-  .replace('<!-- STYLES -->', '<style>\n'+theme+'\n'+training+'</style>')
+  .replace('<!-- STYLES -->', '<style>\n'+theme+'\n'+training+'\n'+arena+'</style>')
   .replace('<!-- APP -->','<script>\n'+inline+'</script>'));
 
 const paths = ['index.html','install.js','manifest.webmanifest',

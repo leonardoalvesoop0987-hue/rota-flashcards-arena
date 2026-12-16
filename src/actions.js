@@ -100,22 +100,23 @@ async function studyAction(key,value) {
       await work(d=>reveal(d,s.id,s.pos,value==='null'?null:Number(value)));
       if(page()[0]!=='estudo')return;
       render();
-      focusNode($('feedback-title'));
       const outcome=data.active.pending.outcome;
       if(s.mode==='game'){
         animateAnswer(outcome);
         if(outcome==='hit'||outcome==='miss')play(outcome);
       }
+      focusNode($('feedback-title'));
     }else if(key==='recall'){
       await work(d=>recall(d,s.id,s.pos,value==='true'));
       if(page()[0]!=='estudo')return;
       render();
       focusNode(main.querySelector('[aria-pressed="true"][data-act="recall"]'));
+      if(s.mode==='game')animateRecall(data.active.pending.recalled);
     }else if(key==='toggle-mode'){
       await work(d=>{d.active.mode=s.mode==='game'?'normal':'game';});
       if(page()[0]!=='estudo')return;
       render();
-      focusNode(main.querySelector('[data-act="toggle-mode"]'));
+      focusNode(main.querySelector('.arena-menu summary'));
     }else {
       const reward=await work(d=>grade(d,s.id,s.pos,Number(value)));
       if(page()[0]!=='estudo')return;
@@ -267,6 +268,11 @@ document.addEventListener('change',event=>{
     const filter=field.id.slice(6);filters[filter]=field.value;
     if(filter==='deck')filters.module='';
     render();focusNode($(field.id));
+  }
+  if(field.id==='arena-difficulty'){
+    const advance=$('arena-advance');
+    advance.dataset.value=field.value;
+    advance.disabled=field.value==='';
   }
   if(field.id==='volume')actionEvent(async()=>{
     await mutate(d=>{d.prefs.volume=Number(field.value);});
