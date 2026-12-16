@@ -116,11 +116,10 @@ function study() {
   const recallChoices=p?.outcome==='recall'?'<div class="arena-recall" role="group" aria-label="Você lembrou antes de revelar?">'+
     ['Lembrei','Precisei ver'].map((label,i)=>'<button type="button" class="button" data-act="recall" data-value="'+(i===0)+'" aria-pressed="'+(p.recalled===(i===0))+'">'+label+'</button>').join('')+'</div>':'';
   const canGrade=p&&(p.outcome!=='recall'||p.recalled!==null);
-  const gradeControls=canGrade?'<div class="arena-grade"><label for="arena-difficulty"><span>Dificuldade</span>'+
-    '<select id="arena-difficulty" class="field"><option value="" selected disabled>Selecione</option>'+
-    labels.map((label,i)=>'<option value="'+i+'">'+e(label)+'</option>').join('')+
-    '</select></label><button type="button" id="arena-advance" class="button primary" data-act="grade" disabled>'+
-    (s.pos+1===s.order.length?'Concluir':'Avançar')+'</button></div>':'';
+  const gradeControls=canGrade?'<div class="arena-grade" role="group" aria-labelledby="arena-grade-title">'+
+    '<p id="arena-grade-title">Dificuldade <span>· Toque para '+(s.pos+1===s.order.length?'concluir':'avançar')+'</span></p>'+
+    '<div class="arena-grade-options">'+labels.map((label,i)=>'<button type="button" class="button" data-act="grade" data-value="'+i+
+      '" aria-keyshortcuts="'+(i+1)+'">'+e(label)+'</button>').join('')+'</div></div>':'';
   const reveal=!p?btn('choose',hasChoices?'Revelar sem responder':'Revelar resposta',{value:'null',primary:!hasChoices,ghost:hasChoices}):'';
   const floorBadge=s.streak>=3?'<span class="arena-combo">Combo ×'+s.streak+'</span>':'';
 
@@ -241,7 +240,8 @@ function settings() {
   const effectVolume=p.volume??DEFAULT_VOLUME;
   return header('Ajustes e dados','Personalize o estudo e gerencie o armazenamento local.')+
     '<div class="stack"><section class="panel"><div class="panel-heading"><h2>Experiência de estudo</h2></div>'+
-    '<div class="row"><label for="pref-mode">Modo padrão</label><select class="field" id="pref-mode">'+options([['game','Gamificado'],['normal','Normal']],p.mode)+'</select></div>'+
+    '<div class="row"><label for="pref-shuffle">Ordem dos cartões</label><select class="field" id="pref-shuffle">'+
+    options([['deck','Do baralho'],['shuffle','Embaralhada']],p.shuffle===true?'shuffle':'deck')+'</select></div>'+
     '<div class="row"><label for="pref-theme">Tema</label><select class="field" id="pref-theme">'+options([['system','Sistema'],['light','Claro'],['dark','Escuro']],p.theme)+'</select></div>'+
     '<div class="row"><span>Tamanho do texto</span><div class="actions">'+btn('font','Diminuir',{value:-2,disabled:p.font===17})+
       '<span class="fine">'+p.font+' px</span>'+btn('font','Aumentar',{value:2,disabled:p.font===34})+'</div></div>'+

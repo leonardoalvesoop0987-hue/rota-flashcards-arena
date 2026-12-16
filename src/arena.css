@@ -499,11 +499,34 @@ body.study-mode { overflow: hidden; background: #100b23; }
   border-color: #b989f3;
 }
 .arena-bar .button:disabled { opacity: .65; }
-.arena-recall, .arena-grade { display: grid; align-items: end; gap: 7px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.arena-recall { display: grid; gap: 7px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .arena-recall .button { border-color: var(--arena-line); background: #35244e; }
 .arena-recall .button[aria-pressed=true] { border-color: #e0b7ff; background: #67429e; }
-.arena-grade label { display: grid; gap: 3px; color: var(--arena-muted); font-size: .72rem; font-weight: 700; }
-.arena-grade .field { color: var(--arena-ink); background: #302144; border-color: var(--arena-line); }
+.arena-grade > p { margin: 0 0 6px; color: var(--arena-ink); font-size: .78rem; font-weight: 750; }
+.arena-grade > p span { color: var(--arena-muted); font-weight: 550; }
+.arena-grade-options { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+.arena-grade-options .button {
+  --grade-accent: #c4a0fc;
+  min-width: 0;
+  min-height: 48px;
+  padding: 5px 3px;
+  border-color: color-mix(in srgb, var(--grade-accent) 58%, #241737);
+  background: linear-gradient(165deg, color-mix(in srgb, var(--grade-accent) 22%, #271b3d), #261a37);
+  font-size: clamp(.72rem, 3vw, .86rem);
+  overflow-wrap: anywhere;
+}
+.arena-grade-options .button:nth-child(1) { --grade-accent: #a0e6bc; }
+.arena-grade-options .button:nth-child(2) { --grade-accent: #a6daff; }
+.arena-grade-options .button:nth-child(4) { --grade-accent: #ffc27f; }
+.arena-grade-options .button:nth-child(5) { --grade-accent: #ffa0b7; }
+.arena-grade-options .button:hover:not(:disabled) { border-color: var(--grade-accent); }
+.arena-grade-options .button:active { background: color-mix(in srgb, var(--grade-accent) 35%, #261a37); }
+.study-mode main[aria-busy=true] .arena-grade-options .button { cursor: wait; }
+@media (max-width: 350px) {
+  .arena-grade-options { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .arena-grade-options .button { grid-column: span 2; }
+  .arena-grade-options .button:nth-last-child(-n+2) { grid-column: span 3; }
+}
 .arena-plain { grid-template-rows: 48px minmax(0, 1fr); }
 .arena-plain .arena-panel { margin-top: 12px; }
 .arena-plain .arena-choice { background: var(--option-bottom); box-shadow: none; }

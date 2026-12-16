@@ -52,22 +52,21 @@ async function readFile(file,kind) {
   if(value?.format===BACKUP)throw new Error('Este arquivo é um backup. Abra Ajustes e dados → Restaurar backup.');
   return importDeck(value);
 }
-function startDialog(deckId,details={}) {
+async function startStudy(deckId,details={}) {
   const row=entry(deckId);
   if(!row || row.archived)throw new Error('Escolha um baralho ativo.');
   const prior=sessionSnapshot(data.active);
-  const texts={train:'Iniciar estudo',review:'Revisar dificuldades',errors:'Revisar meus erros',mission:'Iniciar missão'};
-  openDialog(texts[details.type||'train'],'<p><strong>'+e(title(row))+'</strong>'+(details.module?' · '+e(details.module):'')+'</p>'+
-    (prior?'<p class="notice">Este treino substituirá a sessão em andamento. Suas avaliações já gravadas ficam no histórico.</p>':'')+
-    '<label class="filter">Estilo de estudo<select class="field" id="start-mode">'+options([['game','Gamificado'],['normal','Normal']],data.prefs.mode)+'</select></label>'+
-    '<label><input type="checkbox" id="start-shuffle"> Embaralhar cartões</label>','Começar',async()=>{
-      const mode=$('start-mode').value, mix=$('start-shuffle').checked;
-      await mutate(d=>{
-        if(sessionSnapshot(d.active)!==prior)throw new Error('A sessão mudou em outra aba. Abra este treino novamente.');
-        return begin(d,deckId,{...details,mode,mix});
-      });
-      go('estudo');
+  const start=async()=>{
+    await mutate(d=>{
+      if(sessionSnapshot(d.active)!==prior)throw new Error('A sessão mudou em outra aba. Abra este treino novamente.');
+      return begin(d,deckId,{...details,mode:'game',mix:d.prefs.shuffle===true});
     });
+    go('estudo');
+  };
+  if(!prior)return start();
+  openDialog('Substituir sessão?', '<p><strong>'+e(title(row))+'</strong>'+(details.module?' · '+e(details.module):'')+'</p>'+
+    '<p class="notice">Este treino substituirá a sessão em andamento. Suas avaliações já gravadas ficam no histórico.</p>',
+    'Iniciar treino',start);
 }
 function flashInGallery(i) {
   if(!data.prefs.motion||reduce.matches)return;
@@ -170,16 +169,16 @@ async function handle(key,value) {
       break;
     }
     case 'show-active': case 'show-archived': archived=key==='show-archived';render();break;
-    case 'start': startDialog(value);break;
-    case 'review': startDialog(value,{type:'review'});break;
-    case 'mission': startDialog(value,{type:'mission'});break;
-    case 'module': {const [id,module]=JSON.parse(value);startDialog(id,{module});break;}
+    case 'start': await startStudy(value);break;
+    case 'review': await startStudy(value,{type:'review'});break;
+    case 'mission': await startStudy(value,{type:'mission'});break;
+    case 'module': {const [id,module]=JSON.parse(value);await startStudy(id,{module});break;}
     case 'topic': {
       const [id,topic]=JSON.parse(value);
       const set=new Set(selectedRows().filter(row=>row.deckId===id&&row.topic===topic).map(row=>row.cardId));
       const current=entry(id).deck.cards.filter(c=>c.topic===topic);
       const matching=current.filter(c=>set.has(c.id));
-      startDialog(id,{cardIds:(matching.length?matching:current).map(c=>c.id)});
+      await startStudy(id,{cardIds:(matching.length?matching:current).map(c=>c.id)});
       break;
     }
     case 'result-review': {
@@ -187,12 +186,12 @@ async function handle(key,value) {
       const here=new Set(data.attempts.filter(r=>r.sessionId===value).map(r=>r.cardId));
       const ids=reviewQueue(data,session.deckId).filter(r=>here.has(r.cardId)).map(r=>r.cardId);
       if(!ids.length){notify('Esses cartões já saíram da fila de revisão.');render();break;}
-      startDialog(session.deckId,{type:'review',cardIds:ids});break;
+      await startStudy(session.deckId,{type:'review',cardIds:ids});break;
     }
     case 'repeat': {
       const session=data.sessions.find(s=>s.id===value);
       const ids=data.attempts.filter(r=>r.sessionId===value).map(r=>r.cardId);
-      startDialog(session.deckId,{type:session.type,module:session.module,cardIds:ids});break;
+      await startStudy(session.deckId,{type:session.type,module:session.module,cardIds:ids});break;
     }
     case 'export': download(value+'.flashcards.json',entry(value).deck);break;
     case 'rename': {
@@ -269,17 +268,15 @@ document.addEventListener('change',event=>{
     if(filter==='deck')filters.module='';
     render();focusNode($(field.id));
   }
-  if(field.id==='arena-difficulty'){
-    const advance=$('arena-advance');
-    advance.dataset.value=field.value;
-    advance.disabled=field.value==='';
-  }
   if(field.id==='volume')actionEvent(async()=>{
     await mutate(d=>{d.prefs.volume=Number(field.value);});
     if(master&&audio)master.gain.setTargetAtTime(audioEnabledVolume(),audio.currentTime,.04);
   });
-  if(field.id==='pref-mode'||field.id==='pref-theme')actionEvent(async()=>{
-    await mutate(d=>{d.prefs[field.id.slice(5)]=field.value;});
+  if(field.id==='pref-shuffle')actionEvent(async()=>{
+    await mutate(d=>{d.prefs.shuffle=field.value==='shuffle';});
+  });
+  if(field.id==='pref-theme')actionEvent(async()=>{
+    await mutate(d=>{d.prefs.theme=field.value;});
     render();focusNode($(field.id));
   });
 });
