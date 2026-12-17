@@ -1,0 +1,4224 @@
+{
+  "version": 1,
+  "pack": "operacao",
+  "assets": [
+    {
+      "path": "sources/pc-f.webp",
+      "sha256": "a9153c5e5e396740dba7b600403c56a1494adcc1331383b31f8d2120aa91c307",
+      "bytes": 245792,
+      "width": 1536,
+      "height": 1024,
+      "anchor": null,
+      "origin": "GPT image generation: pc-f"
+    },
+    {
+      "path": "heroes/pc-f/form-1-guard.webp",
+      "sha256": "51c3043bed30bd31aefcc877849ddc4096d0f97265cfaf5487e4c3607336edea",
+      "bytes": 26164,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pc-f"
+    },
+    {
+      "path": "heroes/pc-f/form-2-guard.webp",
+      "sha256": "53273aec884af2cf7c76900e5a332c1c9cc6a7f25d9e3e8d17e07afb346d8aa0",
+      "bytes": 26546,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pc-f"
+    },
+    {
+      "path": "heroes/pc-f/form-3-guard.webp",
+      "sha256": "5df9a37d416129abb50f6e5bef8bb1587ba9d61774189f331222dfd8f23bb457",
+      "bytes": 26840,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pc-f"
+    },
+    {
+      "path": "heroes/pc-f/form-4-guard.webp",
+      "sha256": "78b8fc3e1d67c6497e916487a6367db2bc17e9aaecbe8e238294da4ff6c48077",
+      "bytes": 27174,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pc-f"
+    },
+    {
+      "path": "heroes/pc-f/form-1-punch.webp",
+      "sha256": "7178d3045eba057b4ea57913ab101e8c4aa0a22551ff5a6a3f8189ec0565458e",
+      "bytes": 33356,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pc-f"
+    },
+    {
+      "path": "heroes/pc-f/form-2-punch.webp",
+      "sha256": "32297131f318e14927fa84ff6f9d83888013cd9f34993e72b85c109beb531df5",
+      "bytes": 33906,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pc-f"
+    },
+    {
+      "path": "heroes/pc-f/form-3-punch.webp",
+      "sha256": "99832a82df51996135ace7360f7cf9e273b62eee9e7fd38278eca22f64702d35",
+      "bytes": 34258,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pc-f"
+    },
+    {
+      "path": "heroes/pc-f/form-4-punch.webp",
+      "sha256": "b74e2ed55e5e33868855ba1c8b9f457a7687a15e2ecdbc18be9324f5335fd0db",
+      "bytes": 34636,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pc-f"
+    },
+    {
+      "path": "heroes/pc-f/form-1-kick.webp",
+      "sha256": "5ee80008ab7f77d2d58c3fb5cc1b13f573363919a8de53fd0095eb5e27e1ffde",
+      "bytes": 42582,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pc-f"
+    },
+    {
+      "path": "heroes/pc-f/form-2-kick.webp",
+      "sha256": "12d4332a8d8e820e6e6bf56c1404e2079d1864368b538cf730ab9d7499e389e9",
+      "bytes": 42976,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pc-f"
+    },
+    {
+      "path": "heroes/pc-f/form-3-kick.webp",
+      "sha256": "ce3a97ec4f12ae3ba0a11919fc88b779614a3fc2cad2abbdfda4408bd92f2638",
+      "bytes": 43298,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pc-f"
+    },
+    {
+      "path": "heroes/pc-f/form-4-kick.webp",
+      "sha256": "9b77949630f44608534f67d487dc1dc3a53262494fe46276b1cceeda98b542b4",
+      "bytes": 43588,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pc-f"
+    },
+    {
+      "path": "heroes/pc-f/form-1-special.webp",
+      "sha256": "01be3747ca3b66340a56c30864479731b0561ddffbe6cbc5b4da35a96a3cf971",
+      "bytes": 31342,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pc-f"
+    },
+    {
+      "path": "heroes/pc-f/form-2-special.webp",
+      "sha256": "7edd5aab44dc9078b4b4412798777236abd78ff8d254c17bc7ee6545642ca7e8",
+      "bytes": 32012,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pc-f"
+    },
+    {
+      "path": "heroes/pc-f/form-3-special.webp",
+      "sha256": "cb1ed64b9d191a8875b7d6c89d1827243a5b7006c9028ba14e994332a00abd4c",
+      "bytes": 32260,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pc-f"
+    },
+    {
+      "path": "heroes/pc-f/form-4-special.webp",
+      "sha256": "afc9db79662f04a1e896b8851b150010e2752f2dd9ac0e6ed033a61554f7dba0",
+      "bytes": 32604,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pc-f"
+    },
+    {
+      "path": "heroes/pc-f/form-1-hit.webp",
+      "sha256": "f5566e13195aff39601267e3beaad8d4643ea276e26a7e39ec980d4d4b6f4ecb",
+      "bytes": 36276,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pc-f"
+    },
+    {
+      "path": "heroes/pc-f/form-2-hit.webp",
+      "sha256": "2cdce95e30664ffa052e5d3042c4ea3aeeb5f74724dc637306e21c057358cbf4",
+      "bytes": 36682,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pc-f"
+    },
+    {
+      "path": "heroes/pc-f/form-3-hit.webp",
+      "sha256": "4efd28120a35d302923496423b61633a79f1a69f8fb12a676b9de83672a62307",
+      "bytes": 36954,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pc-f"
+    },
+    {
+      "path": "heroes/pc-f/form-4-hit.webp",
+      "sha256": "d84943f6b9df972a341fb3e496e7954877b50743e8eb4a217d972f92ec9219e7",
+      "bytes": 37354,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pc-f"
+    },
+    {
+      "path": "heroes/pc-f/form-1-win.webp",
+      "sha256": "34f2c6b1fd049a285f9b7fddf42301006f2c71a8355fa26278e4a2bf1382c784",
+      "bytes": 35530,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pc-f"
+    },
+    {
+      "path": "heroes/pc-f/form-2-win.webp",
+      "sha256": "086457e78c5615645c5f1c136d956ad1b56ce01e1ee06ccf0c4607b051d73ea9",
+      "bytes": 35940,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pc-f"
+    },
+    {
+      "path": "heroes/pc-f/form-3-win.webp",
+      "sha256": "7958f30b19d2d7b26c99a2d1b2d0fdb04da76a73b8a442d881b4da2d55875ef6",
+      "bytes": 36274,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pc-f"
+    },
+    {
+      "path": "heroes/pc-f/form-4-win.webp",
+      "sha256": "118472af68ff0450fa7d397c209e02e78378f5f8109c2967afce9aa420cb48c0",
+      "bytes": 36962,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pc-f"
+    },
+    {
+      "path": "sources/pf-m.webp",
+      "sha256": "76fad1212a04d9dc6fb980fdb741e78a20f9d7789db0ec20cf1ba7753b0c86e5",
+      "bytes": 179310,
+      "width": 1536,
+      "height": 1024,
+      "anchor": null,
+      "origin": "GPT image generation: pf-m"
+    },
+    {
+      "path": "heroes/pf-m/form-1-guard.webp",
+      "sha256": "648c902c6d8152499613ed2ea03d15908a684214a676608f897de61d05afa512",
+      "bytes": 20542,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pf-m"
+    },
+    {
+      "path": "heroes/pf-m/form-2-guard.webp",
+      "sha256": "3104dfa7b533b4d38dd79cfa575cc948a364cf2bdde76857fd54c2e0122624f0",
+      "bytes": 20936,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pf-m"
+    },
+    {
+      "path": "heroes/pf-m/form-3-guard.webp",
+      "sha256": "3ebf93c7fba1d257843bb988c5feca1a6addc41d8e71ed9acd22e740bc679ea6",
+      "bytes": 21196,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pf-m"
+    },
+    {
+      "path": "heroes/pf-m/form-4-guard.webp",
+      "sha256": "f50a0a44abb278d2693894806703da813498bcfaace0685ba2dcd8eac2a4ac12",
+      "bytes": 21356,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pf-m"
+    },
+    {
+      "path": "heroes/pf-m/form-1-punch.webp",
+      "sha256": "e4c4304bbc50a64b1ae99739b1cc3fc51bec90ec3284d8ab4428d5b7006f8eb1",
+      "bytes": 28340,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pf-m"
+    },
+    {
+      "path": "heroes/pf-m/form-2-punch.webp",
+      "sha256": "d936d368d9ef80cea81d949706d63a97ee06fd04cd1b72e4dc796dba30ac3d89",
+      "bytes": 28936,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pf-m"
+    },
+    {
+      "path": "heroes/pf-m/form-3-punch.webp",
+      "sha256": "b2a6d50d1bcb0648a5d20ced88abd46b8590b4acd4d83437cdcc6e7926069d50",
+      "bytes": 29150,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pf-m"
+    },
+    {
+      "path": "heroes/pf-m/form-4-punch.webp",
+      "sha256": "8655b7c7d0587fd849872ff5ae635e67f6a922c7b7dac642a3ae6c1db6919d3c",
+      "bytes": 29400,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pf-m"
+    },
+    {
+      "path": "heroes/pf-m/form-1-kick.webp",
+      "sha256": "47b935845fb709c9b04bac4da41733a877a59926737e5e917f3e2f352710143d",
+      "bytes": 27604,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pf-m"
+    },
+    {
+      "path": "heroes/pf-m/form-2-kick.webp",
+      "sha256": "982697805fabb0c6539626a8438fa717baa32c7715a7acfaccd8af2d222a55df",
+      "bytes": 28076,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pf-m"
+    },
+    {
+      "path": "heroes/pf-m/form-3-kick.webp",
+      "sha256": "e819a93f198beebe068fe8edf43c155229df9da99e205f023696e064bfaf67d8",
+      "bytes": 28456,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pf-m"
+    },
+    {
+      "path": "heroes/pf-m/form-4-kick.webp",
+      "sha256": "c2ef4ad1ee496e53aa2c400c5cea824c80ca59d977ccf104bf85a1bb499ae31e",
+      "bytes": 28814,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pf-m"
+    },
+    {
+      "path": "heroes/pf-m/form-1-special.webp",
+      "sha256": "2a274acae52be91a356ccfdf2c00e923b927574aaa40c6db438ae95d0924b3e9",
+      "bytes": 26916,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pf-m"
+    },
+    {
+      "path": "heroes/pf-m/form-2-special.webp",
+      "sha256": "27710d7d45a95cc13b7bb11ea9a9c8263b1c75a61e1f6dd7dbb13cd6f7e9f697",
+      "bytes": 27324,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pf-m"
+    },
+    {
+      "path": "heroes/pf-m/form-3-special.webp",
+      "sha256": "e7fe69557d619b99ac7658cdc896969158e9085ab52103555a1075b3bb64b21f",
+      "bytes": 27742,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pf-m"
+    },
+    {
+      "path": "heroes/pf-m/form-4-special.webp",
+      "sha256": "14ecf5c2b37c5eef8e240e326d78ab07ef2f5b2a34d2feb174b77899f335d6f7",
+      "bytes": 27994,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pf-m"
+    },
+    {
+      "path": "heroes/pf-m/form-1-hit.webp",
+      "sha256": "c68464cab7e6dbff113d8b0023704205a789c08e010dba257b90582b743cda8f",
+      "bytes": 29338,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pf-m"
+    },
+    {
+      "path": "heroes/pf-m/form-2-hit.webp",
+      "sha256": "d8a776edea335cc872e6e13d82d91bc0ae97ca886ea0e52f2ea1a0ed9ba916b9",
+      "bytes": 29876,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pf-m"
+    },
+    {
+      "path": "heroes/pf-m/form-3-hit.webp",
+      "sha256": "7be41d879685f8cdb3a04ca9c2d78fef7ee2f32b740575fb479883cf476ba819",
+      "bytes": 30000,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pf-m"
+    },
+    {
+      "path": "heroes/pf-m/form-4-hit.webp",
+      "sha256": "be374fe264c7e8e55dac8f521202e5decd2cce59988912c248c648e9cf64f8f5",
+      "bytes": 30314,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pf-m"
+    },
+    {
+      "path": "heroes/pf-m/form-1-win.webp",
+      "sha256": "9054b13b9f6270ea10c61ad5b710b936c7da001b8f7bb262d65fe4bd07b188da",
+      "bytes": 33326,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pf-m"
+    },
+    {
+      "path": "heroes/pf-m/form-2-win.webp",
+      "sha256": "ea2acdf027f57bb1782184e68919d48c66c9bf68058ea39db80a38a8255a2cea",
+      "bytes": 33738,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pf-m"
+    },
+    {
+      "path": "heroes/pf-m/form-3-win.webp",
+      "sha256": "1dd991a8b116bfbb08f794f6fb945c696672a1136deb8343d77575ae78f3aeb2",
+      "bytes": 34188,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pf-m"
+    },
+    {
+      "path": "heroes/pf-m/form-4-win.webp",
+      "sha256": "105dee449031322565f44a15785421069825d90be80d0c84c80508e7b1dcb192",
+      "bytes": 34444,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pf-m"
+    },
+    {
+      "path": "sources/pf-f.webp",
+      "sha256": "c52a40da53200592feabd0e2d56e27286a3256268c04fe92b792c61bf8259be6",
+      "bytes": 178036,
+      "width": 1536,
+      "height": 1024,
+      "anchor": null,
+      "origin": "GPT image generation: pf-f"
+    },
+    {
+      "path": "heroes/pf-f/form-1-guard.webp",
+      "sha256": "89a7efc72b51502950842bbc047bcf542d8ef88cce5cda58763dac097be4ce63",
+      "bytes": 22552,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pf-f"
+    },
+    {
+      "path": "heroes/pf-f/form-2-guard.webp",
+      "sha256": "1fdc7a3aa2101eae9b1c53aa62bdbc88c532d2880fb95e2d54605937a98c70c6",
+      "bytes": 22950,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pf-f"
+    },
+    {
+      "path": "heroes/pf-f/form-3-guard.webp",
+      "sha256": "46223f8c43e88b913f333c4c47587d7feb851eb0e0dad421491f7a482a0e49fd",
+      "bytes": 23220,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pf-f"
+    },
+    {
+      "path": "heroes/pf-f/form-4-guard.webp",
+      "sha256": "418c102915e9e270ae29189f94ee70410cb174fcf3c047b659cd1fe2d9ea4c28",
+      "bytes": 23472,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pf-f"
+    },
+    {
+      "path": "heroes/pf-f/form-1-punch.webp",
+      "sha256": "9f97f36a1ecea95985ac2bad83fc8bfe96cdb77c1434af18ea81712ec0feef56",
+      "bytes": 29608,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pf-f"
+    },
+    {
+      "path": "heroes/pf-f/form-2-punch.webp",
+      "sha256": "2ed710f0fdcaf2b09d5041f59d16a1b0d13e8c07e5a7d392ee3a980ddcebc046",
+      "bytes": 30108,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pf-f"
+    },
+    {
+      "path": "heroes/pf-f/form-3-punch.webp",
+      "sha256": "d6272cdee6cf079c85173cdf84a9dfe6a422d7d1808d47596fb9601ee5f5bf4c",
+      "bytes": 30456,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pf-f"
+    },
+    {
+      "path": "heroes/pf-f/form-4-punch.webp",
+      "sha256": "559b4b9b9ada009e8d2bb0ec7521a128949f1b663db8034e2b706d043ccf6fa4",
+      "bytes": 30790,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pf-f"
+    },
+    {
+      "path": "heroes/pf-f/form-1-kick.webp",
+      "sha256": "02ceeea2c0b37c5ee252a8ad93950b214ead212658ed331182303cbf1bd72124",
+      "bytes": 26666,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pf-f"
+    },
+    {
+      "path": "heroes/pf-f/form-2-kick.webp",
+      "sha256": "0c3c0606dcf4401e10d380ca81dbb916ad5de10bfd76275b21abd8fbac556f5b",
+      "bytes": 27186,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pf-f"
+    },
+    {
+      "path": "heroes/pf-f/form-3-kick.webp",
+      "sha256": "960b6dcf7c81a65944ca72a4f270990ecf7520d2a0f241fd66d3a25ad804bbc2",
+      "bytes": 27450,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pf-f"
+    },
+    {
+      "path": "heroes/pf-f/form-4-kick.webp",
+      "sha256": "0435e1d7485157a02afa31efe422f938890f108b213f40fe984796a0b4765b2d",
+      "bytes": 27792,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pf-f"
+    },
+    {
+      "path": "heroes/pf-f/form-1-special.webp",
+      "sha256": "9a3a679d2b1c8d571ab88f960526761df8dbca1e496823b5e0f98b8b02316ee9",
+      "bytes": 28284,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pf-f"
+    },
+    {
+      "path": "heroes/pf-f/form-2-special.webp",
+      "sha256": "240d16c886b0dbce552188b310b43e1f75d9e42bf03b58de9034af751c5f92c5",
+      "bytes": 28800,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pf-f"
+    },
+    {
+      "path": "heroes/pf-f/form-3-special.webp",
+      "sha256": "e1e6bcba8d96231d5e94c9036aea816f5b4e5a147fceab9e183e3bfa869e6d37",
+      "bytes": 29308,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pf-f"
+    },
+    {
+      "path": "heroes/pf-f/form-4-special.webp",
+      "sha256": "346d29866d54541858db654aa6f6c85f54483d3071fff1633bd9ae379bd7b067",
+      "bytes": 29528,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pf-f"
+    },
+    {
+      "path": "heroes/pf-f/form-1-hit.webp",
+      "sha256": "c62c7a9a0bd512ec3a52d7ef91844b5a136d72acd91ad8741834657d7b089c60",
+      "bytes": 31498,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pf-f"
+    },
+    {
+      "path": "heroes/pf-f/form-2-hit.webp",
+      "sha256": "6c792ee4eac5fa1886a729513ba41e7541a5d1e91f658d8e691dbd0e6fa3fb27",
+      "bytes": 31946,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pf-f"
+    },
+    {
+      "path": "heroes/pf-f/form-3-hit.webp",
+      "sha256": "367496629737ce919ebc0d59ef69cd10892b98db2a2e5056a6984af6bc24c03a",
+      "bytes": 32226,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pf-f"
+    },
+    {
+      "path": "heroes/pf-f/form-4-hit.webp",
+      "sha256": "6bda14e198f686f21e71b66a3892facef030cf284b16117059cadf95709b7de0",
+      "bytes": 32470,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pf-f"
+    },
+    {
+      "path": "heroes/pf-f/form-1-win.webp",
+      "sha256": "f59a86347a65e5d2be412130325abcb0a2c8e16292723759f0d13ebe05e5770d",
+      "bytes": 35768,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pf-f"
+    },
+    {
+      "path": "heroes/pf-f/form-2-win.webp",
+      "sha256": "86bf02dfe6070e6af6ad94d1fa459fe92e98b110ea621704a7af99bb20755fe3",
+      "bytes": 35990,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pf-f"
+    },
+    {
+      "path": "heroes/pf-f/form-3-win.webp",
+      "sha256": "94b77ebdbabeea207ed1b4a6747c8137f9e95436a298c9e0da649b3e8225ac9e",
+      "bytes": 36370,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pf-f"
+    },
+    {
+      "path": "heroes/pf-f/form-4-win.webp",
+      "sha256": "16f8fd90fe4e67e5b28ce6a83f66ff7165ad7c8322d2fc6eb5b83c19b89102f0",
+      "bytes": 36666,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pf-f"
+    },
+    {
+      "path": "sources/prf-m.webp",
+      "sha256": "5b754d7c1a487405fde8e44406e9eb021befe3d5f2da920eeed973f375692efd",
+      "bytes": 183632,
+      "width": 1536,
+      "height": 1024,
+      "anchor": null,
+      "origin": "GPT image generation: prf-m"
+    },
+    {
+      "path": "heroes/prf-m/form-1-guard.webp",
+      "sha256": "a415d91f7aa6260d77d1fe753ed6e2026a013e2cfd9d4ab0c2b37a5eb91c806c",
+      "bytes": 22356,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: prf-m"
+    },
+    {
+      "path": "heroes/prf-m/form-2-guard.webp",
+      "sha256": "41ee5174682055027b036bb773e655d40c9ed9d6b9fa2c0aef07db444bb6cebb",
+      "bytes": 22772,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: prf-m"
+    },
+    {
+      "path": "heroes/prf-m/form-3-guard.webp",
+      "sha256": "8eecc8726114109d53922cc5ffb45c825712a2cdde2c3730c6e712c8601572b5",
+      "bytes": 23070,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: prf-m"
+    },
+    {
+      "path": "heroes/prf-m/form-4-guard.webp",
+      "sha256": "ace803bcb2dcd4266d3695c76550ddf294207534f61ec8ef22bad67aacc7b55c",
+      "bytes": 23294,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: prf-m"
+    },
+    {
+      "path": "heroes/prf-m/form-1-punch.webp",
+      "sha256": "d3ffbc0f5df510bc33978ee88ab725446a5a07893bee2942259ebe3893c8691f",
+      "bytes": 30402,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: prf-m"
+    },
+    {
+      "path": "heroes/prf-m/form-2-punch.webp",
+      "sha256": "0f6b2520fba9441ad8ca19fc95e7e3a1e6e8498e57c793c1294b2ac5a2f2fa67",
+      "bytes": 30872,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: prf-m"
+    },
+    {
+      "path": "heroes/prf-m/form-3-punch.webp",
+      "sha256": "7b150aaf3341a545561fb1ba805148365b3feeb02b10e8ca5ef6d9e56d285dcb",
+      "bytes": 31236,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: prf-m"
+    },
+    {
+      "path": "heroes/prf-m/form-4-punch.webp",
+      "sha256": "fa8817620c6640c2274f1d8bcda7c90f50983d88b16058049302132cdacfbe50",
+      "bytes": 31576,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: prf-m"
+    },
+    {
+      "path": "heroes/prf-m/form-1-kick.webp",
+      "sha256": "64698404fc1d7fb1850202ec4ed29cda4c75712724945e78950a3d5da2c9aa03",
+      "bytes": 29264,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: prf-m"
+    },
+    {
+      "path": "heroes/prf-m/form-2-kick.webp",
+      "sha256": "8e774f7ee19d200637c34d3ded1bd2357660319dce77f7dba5ce3805670c1078",
+      "bytes": 29600,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: prf-m"
+    },
+    {
+      "path": "heroes/prf-m/form-3-kick.webp",
+      "sha256": "4fc76f2638059db011d6e820905a884966c9975f8416b88ae0013363d9ba807a",
+      "bytes": 30060,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: prf-m"
+    },
+    {
+      "path": "heroes/prf-m/form-4-kick.webp",
+      "sha256": "83ee0ec2db402d3344583cf3cc1aad8c9678489cbf8caa30992a91840e6a41ca",
+      "bytes": 30308,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: prf-m"
+    },
+    {
+      "path": "heroes/prf-m/form-1-special.webp",
+      "sha256": "b30247f071cc8c814adf9f346b4095f08bbf430121355e00f0026ef35594b30a",
+      "bytes": 25658,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: prf-m"
+    },
+    {
+      "path": "heroes/prf-m/form-2-special.webp",
+      "sha256": "0cdc460ba7c55dd3581fb4b64d3ae692c7f4c414f695375de6ee9329e3599d7f",
+      "bytes": 25956,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: prf-m"
+    },
+    {
+      "path": "heroes/prf-m/form-3-special.webp",
+      "sha256": "44422ed25b17af6d85b088a98caa5aeaa39cbcb0195c6f9dc94b31923c810900",
+      "bytes": 26202,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: prf-m"
+    },
+    {
+      "path": "heroes/prf-m/form-4-special.webp",
+      "sha256": "e9b9fee0a949933beff0469be71547a53a23534073835570a1eeb7f74e8c726b",
+      "bytes": 26532,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: prf-m"
+    },
+    {
+      "path": "heroes/prf-m/form-1-hit.webp",
+      "sha256": "9bd7f775c94ef433bc172911ffdb239542b40e7159813fc3ccdf32cc9a9c3959",
+      "bytes": 33154,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: prf-m"
+    },
+    {
+      "path": "heroes/prf-m/form-2-hit.webp",
+      "sha256": "eb03989198b9376bc7a8f781159512cf961ec410b252ba43d51c21351122f302",
+      "bytes": 33466,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: prf-m"
+    },
+    {
+      "path": "heroes/prf-m/form-3-hit.webp",
+      "sha256": "aa80d04f76b37b93995c36acf728be572eed9c47f63369b5759f729a896b0362",
+      "bytes": 33992,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: prf-m"
+    },
+    {
+      "path": "heroes/prf-m/form-4-hit.webp",
+      "sha256": "311ca08a930bf1194cf864e5705950e12b0c35879452cadf7305178e31c4e4bb",
+      "bytes": 34270,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: prf-m"
+    },
+    {
+      "path": "heroes/prf-m/form-1-win.webp",
+      "sha256": "e7c23f65ba33aff13f64bd3983bd14059346af85faee3d1136c408548271c413",
+      "bytes": 31950,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: prf-m"
+    },
+    {
+      "path": "heroes/prf-m/form-2-win.webp",
+      "sha256": "ade1ba58e982989b513f2903911dcdd20530280ab9638a2f32b531c666b58df4",
+      "bytes": 32296,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: prf-m"
+    },
+    {
+      "path": "heroes/prf-m/form-3-win.webp",
+      "sha256": "06203fc56aa4bd29b58e6371c0d121447e0ab45f2dd025ba80afcaa53cd96b09",
+      "bytes": 32802,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: prf-m"
+    },
+    {
+      "path": "heroes/prf-m/form-4-win.webp",
+      "sha256": "c6c78a0a44406982aaf65ed5ca7c9ca540b5fd2eaef58e42f13bfcdfafdeef04",
+      "bytes": 33296,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: prf-m"
+    },
+    {
+      "path": "sources/prf-f.webp",
+      "sha256": "dd3e18bba96d6190455fcd6148e3e862f4e6b8cf3a2be1d9da21ca940733c886",
+      "bytes": 192426,
+      "width": 1536,
+      "height": 1024,
+      "anchor": null,
+      "origin": "GPT image generation: prf-f"
+    },
+    {
+      "path": "heroes/prf-f/form-1-guard.webp",
+      "sha256": "0c6827b7665d6670d52deb949061a278226faefbb84faa3792049493055ba9f9",
+      "bytes": 22244,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: prf-f"
+    },
+    {
+      "path": "heroes/prf-f/form-2-guard.webp",
+      "sha256": "05adf5e489ab8249b1846c6b62c6ddc02a9c60fc698913344918536fefd7fca7",
+      "bytes": 22694,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: prf-f"
+    },
+    {
+      "path": "heroes/prf-f/form-3-guard.webp",
+      "sha256": "7983fa28faee9d9b9c837ab3866c313a4cc4446230816424a9cd29ba653d95ca",
+      "bytes": 22870,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: prf-f"
+    },
+    {
+      "path": "heroes/prf-f/form-4-guard.webp",
+      "sha256": "4c7e132d74d0a5dd5d88e16037f70b02279626fd045ace7029a9053fede66d9f",
+      "bytes": 23082,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: prf-f"
+    },
+    {
+      "path": "heroes/prf-f/form-1-punch.webp",
+      "sha256": "e11c50a089d010fe933e16631c4eb223aace8da96969342ab746b8b7c75883a9",
+      "bytes": 33290,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: prf-f"
+    },
+    {
+      "path": "heroes/prf-f/form-2-punch.webp",
+      "sha256": "e14573f31de53b3314b9385a1d7817e49245af0648d533adb9b9b9b33004e4f2",
+      "bytes": 33698,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: prf-f"
+    },
+    {
+      "path": "heroes/prf-f/form-3-punch.webp",
+      "sha256": "7de482f356cc9cb7ffd13716ecc2b33676ce1bdeddde888fb7aab23cc78d46a9",
+      "bytes": 34048,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: prf-f"
+    },
+    {
+      "path": "heroes/prf-f/form-4-punch.webp",
+      "sha256": "6038c40ab2efec67b77c0a273cb26b9cc6a570f701f5fb6a347539735b469f19",
+      "bytes": 34280,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: prf-f"
+    },
+    {
+      "path": "heroes/prf-f/form-1-kick.webp",
+      "sha256": "c6ad6294e550806e1aa65e82338b206447d291767cc6ffb08622a3ab1b5ccd1a",
+      "bytes": 31464,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: prf-f"
+    },
+    {
+      "path": "heroes/prf-f/form-2-kick.webp",
+      "sha256": "e24d9b5954586a97e5ccb8fb90d45c1877972a6dfcf5659352898aa274f584c4",
+      "bytes": 31944,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: prf-f"
+    },
+    {
+      "path": "heroes/prf-f/form-3-kick.webp",
+      "sha256": "4093e723af62e9c79786ab19bcf1e3abaa601fcca99e2481492d82d2c7841975",
+      "bytes": 32250,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: prf-f"
+    },
+    {
+      "path": "heroes/prf-f/form-4-kick.webp",
+      "sha256": "18bb549f97983e6799f23dcc83bc890626f01e63e6bcd39c56bc210eb63c498e",
+      "bytes": 32704,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: prf-f"
+    },
+    {
+      "path": "heroes/prf-f/form-1-special.webp",
+      "sha256": "059b28593d93092f5a874fe320817b7ee02122d8dab06ce438510d05bfcabc47",
+      "bytes": 27396,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: prf-f"
+    },
+    {
+      "path": "heroes/prf-f/form-2-special.webp",
+      "sha256": "2efe5f4c1d72561323d78ee89c843d64cfc9eac0c2fec51c428b9e6332ec97d4",
+      "bytes": 27738,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: prf-f"
+    },
+    {
+      "path": "heroes/prf-f/form-3-special.webp",
+      "sha256": "ecff9b4342035864b3435655e0c079a70d9f443846a3cd559699dfe68b1a9939",
+      "bytes": 27946,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: prf-f"
+    },
+    {
+      "path": "heroes/prf-f/form-4-special.webp",
+      "sha256": "fc4e5b50d217eb13464f3e0ca8c3448c3ddc33fdf5fa71f8cb93c6cf99edd921",
+      "bytes": 28270,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: prf-f"
+    },
+    {
+      "path": "heroes/prf-f/form-1-hit.webp",
+      "sha256": "932500c8900087706ba4808d854cd30b5a75a4667b30d254db5de778e66720b3",
+      "bytes": 32512,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: prf-f"
+    },
+    {
+      "path": "heroes/prf-f/form-2-hit.webp",
+      "sha256": "01a3ffc3b071a92a14fd5e07d6adac1088fc22113f76da8d46ec1ef7c5c116cd",
+      "bytes": 32918,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: prf-f"
+    },
+    {
+      "path": "heroes/prf-f/form-3-hit.webp",
+      "sha256": "901cf4b598f2076765a1cac3c3da703c8b93347022e288719055c16b02b55b2a",
+      "bytes": 33286,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: prf-f"
+    },
+    {
+      "path": "heroes/prf-f/form-4-hit.webp",
+      "sha256": "6cdbec48c0fa28c9124895cdde0ae4b4d90b55cbdeabd55cc8a91a2953d568ee",
+      "bytes": 33610,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: prf-f"
+    },
+    {
+      "path": "heroes/prf-f/form-1-win.webp",
+      "sha256": "c8276fbed12883810dad01b4dd772c9f3636dc794d0194d86c3ad05683598f21",
+      "bytes": 35222,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: prf-f"
+    },
+    {
+      "path": "heroes/prf-f/form-2-win.webp",
+      "sha256": "71db62845f617f418914c19c75200f4627a7c2575b20bfb7b27814d064ca83f8",
+      "bytes": 35606,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: prf-f"
+    },
+    {
+      "path": "heroes/prf-f/form-3-win.webp",
+      "sha256": "24bcd09e542ac6904344cc80c0240cd4cee8fa8e378d51c60c4dedc9abe0c0fe",
+      "bytes": 36074,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: prf-f"
+    },
+    {
+      "path": "heroes/prf-f/form-4-win.webp",
+      "sha256": "26511460d88a2220b6652d73d2d02fbd81f84d0f25fddd0cea879d2bc15ff737",
+      "bytes": 36598,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: prf-f"
+    },
+    {
+      "path": "sources/pp-m.webp",
+      "sha256": "72cc8de030576c56f3389c4268ace012be4fe9f605601c06f8d26983dc8ac7f1",
+      "bytes": 189796,
+      "width": 1536,
+      "height": 1024,
+      "anchor": null,
+      "origin": "GPT image generation: pp-m"
+    },
+    {
+      "path": "heroes/pp-m/form-1-guard.webp",
+      "sha256": "abc69c311f01d1fa9c375314737bdfaa390c8cdbc8c5fd18226248c2d7819d3d",
+      "bytes": 21018,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pp-m"
+    },
+    {
+      "path": "heroes/pp-m/form-2-guard.webp",
+      "sha256": "f4a0591abb0c439df60a7d975f98cf493b2f9c4cc2dff6c2cd7313bcd90e49a8",
+      "bytes": 21424,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pp-m"
+    },
+    {
+      "path": "heroes/pp-m/form-3-guard.webp",
+      "sha256": "a4190d74cac9518ce31916c7261cc069b59920013b05ea1b9281e98a97a68bc1",
+      "bytes": 21680,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pp-m"
+    },
+    {
+      "path": "heroes/pp-m/form-4-guard.webp",
+      "sha256": "cb09a84ebab24c639830acb812aa073c81f19e346ae525eb3be45bd8ecd2a8ca",
+      "bytes": 22016,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pp-m"
+    },
+    {
+      "path": "heroes/pp-m/form-1-punch.webp",
+      "sha256": "b74ae1a756119e8d4ea9f3c561ae316519425167b24594bf16086dc8cf97b209",
+      "bytes": 30608,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pp-m"
+    },
+    {
+      "path": "heroes/pp-m/form-2-punch.webp",
+      "sha256": "b20f779fea3d29f02d9bac7045f42b75980dddf7b995437faed97b2e40296157",
+      "bytes": 31122,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pp-m"
+    },
+    {
+      "path": "heroes/pp-m/form-3-punch.webp",
+      "sha256": "91761ec36e7ab39e9013851304854140ae87a8029a21328f50c5db3906e19451",
+      "bytes": 31496,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pp-m"
+    },
+    {
+      "path": "heroes/pp-m/form-4-punch.webp",
+      "sha256": "9a24dd9779cdb658c189b8fac3d13e9ab6367d21a5ea2e59055455b50b10891b",
+      "bytes": 31894,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pp-m"
+    },
+    {
+      "path": "heroes/pp-m/form-1-kick.webp",
+      "sha256": "8f9a1853315255d20a012d844c0d8e1f021fd063dfcc075d2dc974d015f77e20",
+      "bytes": 29332,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pp-m"
+    },
+    {
+      "path": "heroes/pp-m/form-2-kick.webp",
+      "sha256": "b05648618c876a88fd0b09223b40dce5a2666cf62b0906a90f85600a33503e2c",
+      "bytes": 29642,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pp-m"
+    },
+    {
+      "path": "heroes/pp-m/form-3-kick.webp",
+      "sha256": "0d9e8ac3490387b38e5f10fe7cb1c9e7379f92ad3dae3808066ddabd5dc401f5",
+      "bytes": 30016,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pp-m"
+    },
+    {
+      "path": "heroes/pp-m/form-4-kick.webp",
+      "sha256": "5ea295ce61a9ea8433b1c6e6aa3db90825248edb73cd95a5acfc05e849b325e7",
+      "bytes": 30430,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pp-m"
+    },
+    {
+      "path": "heroes/pp-m/form-1-special.webp",
+      "sha256": "2aebd8b27f533f259427788d42511e8bb55fd6e7e7ab1c963782c0fe1c21f1dc",
+      "bytes": 29332,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pp-m"
+    },
+    {
+      "path": "heroes/pp-m/form-2-special.webp",
+      "sha256": "6e4543282573be347ec3eac373cadba071943bd5a612ca809b58e7eb2852c174",
+      "bytes": 29756,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pp-m"
+    },
+    {
+      "path": "heroes/pp-m/form-3-special.webp",
+      "sha256": "fb88843701a914f3ed33a9013dede68db9260f8b4f4c192a1b24bcbf258ccd89",
+      "bytes": 30086,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pp-m"
+    },
+    {
+      "path": "heroes/pp-m/form-4-special.webp",
+      "sha256": "5ec02b2100f5b4fcd0ec363500aa40a36684a670584547c5e749e480d258b838",
+      "bytes": 30360,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pp-m"
+    },
+    {
+      "path": "heroes/pp-m/form-1-hit.webp",
+      "sha256": "05d8acb086886d6f164d9d80180db40bbc70ab500b65723ef10cffb83a988e4c",
+      "bytes": 32636,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pp-m"
+    },
+    {
+      "path": "heroes/pp-m/form-2-hit.webp",
+      "sha256": "b3bd25e577b9921ff777201f0d307a8ad8f1e17a26b1d9a71bc2e94c7944fe81",
+      "bytes": 33090,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pp-m"
+    },
+    {
+      "path": "heroes/pp-m/form-3-hit.webp",
+      "sha256": "d046c644653fd662025961b183a3178a4c8f677804e53fe73e4d0f156d5b88fb",
+      "bytes": 33392,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pp-m"
+    },
+    {
+      "path": "heroes/pp-m/form-4-hit.webp",
+      "sha256": "03b0d9677cc255cd8220fd5efa0abd9ef91ef5277fc6b479dcb0b41b2cdbec5e",
+      "bytes": 33790,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pp-m"
+    },
+    {
+      "path": "heroes/pp-m/form-1-win.webp",
+      "sha256": "233c53c750a1f0477e18f4cde2820475f51120491a85902ebf2958a55cf93ccc",
+      "bytes": 37438,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pp-m"
+    },
+    {
+      "path": "heroes/pp-m/form-2-win.webp",
+      "sha256": "4a8e627d06617e3a677ef85f576d4282b5745021a0606ac10d531ccf43d86155",
+      "bytes": 37992,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pp-m"
+    },
+    {
+      "path": "heroes/pp-m/form-3-win.webp",
+      "sha256": "45bb8ad0e36ee6d8cc20e008174b25997b0ca8dc5aa0371ccfb7b99558f19f95",
+      "bytes": 38432,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pp-m"
+    },
+    {
+      "path": "heroes/pp-m/form-4-win.webp",
+      "sha256": "3c72ca5ba4f7d8e9d6e27248a8172b4c695f89d1249f86d6e880a15d281e2162",
+      "bytes": 38800,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pp-m"
+    },
+    {
+      "path": "sources/pp-f.webp",
+      "sha256": "6fade24b1a91d01731703fa288adc9e9f4e004faec29342a98a5a92283a9301f",
+      "bytes": 199204,
+      "width": 1536,
+      "height": 1024,
+      "anchor": null,
+      "origin": "GPT image generation: pp-f"
+    },
+    {
+      "path": "heroes/pp-f/form-1-guard.webp",
+      "sha256": "73acd522fe3ce00db6a726c1433ab2bfe798b47d7ae70a79d41074537b0a7ace",
+      "bytes": 21762,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pp-f"
+    },
+    {
+      "path": "heroes/pp-f/form-2-guard.webp",
+      "sha256": "e388d15a257b4df6b54c3792a90769119881ab391516ee09d024303751262943",
+      "bytes": 22050,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pp-f"
+    },
+    {
+      "path": "heroes/pp-f/form-3-guard.webp",
+      "sha256": "f7f0b49fa694397125e67bd53bfb150fcf2638227cbd59cc40cb34534ee0d039",
+      "bytes": 22282,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pp-f"
+    },
+    {
+      "path": "heroes/pp-f/form-4-guard.webp",
+      "sha256": "0bb661209d70fe0d99071458518f36e267dea944dbadc113f91972657af7e3d6",
+      "bytes": 22540,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pp-f"
+    },
+    {
+      "path": "heroes/pp-f/form-1-punch.webp",
+      "sha256": "36c791e263933d2303a4ef31695ec312efba3ebc53da395f68f1223872cce6b3",
+      "bytes": 28876,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pp-f"
+    },
+    {
+      "path": "heroes/pp-f/form-2-punch.webp",
+      "sha256": "2bd9cbd94fabf178a22f42dca6e4af981696dd777ff3447fe08028cd5da99679",
+      "bytes": 29150,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pp-f"
+    },
+    {
+      "path": "heroes/pp-f/form-3-punch.webp",
+      "sha256": "aaeff14f114bca2ec6068b2c2f3ad9706935cb95e2f58a5c4ce9cefcf24649e4",
+      "bytes": 29530,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pp-f"
+    },
+    {
+      "path": "heroes/pp-f/form-4-punch.webp",
+      "sha256": "37246cbe48000069d3c9d102078c3a0df4042a2cc38816980fc2951d3d28d5df",
+      "bytes": 29796,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pp-f"
+    },
+    {
+      "path": "heroes/pp-f/form-1-kick.webp",
+      "sha256": "e46fea90bf619005e7f4c565030bbfefe9bad86f92d49eb124971527c4dffb6b",
+      "bytes": 29664,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pp-f"
+    },
+    {
+      "path": "heroes/pp-f/form-2-kick.webp",
+      "sha256": "be8cf66d7a095fcb845230ffc897a5f20c4b04b085320f24a52fd03863ca2462",
+      "bytes": 30052,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pp-f"
+    },
+    {
+      "path": "heroes/pp-f/form-3-kick.webp",
+      "sha256": "87a457ce3b71def2f12e3cb002594df86edb554d93d8511418237ed0b4d489b6",
+      "bytes": 30370,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pp-f"
+    },
+    {
+      "path": "heroes/pp-f/form-4-kick.webp",
+      "sha256": "92d77415a9a72b3bb5bb50111ec27a53c4507066d25a7ecf9f7bc6f33f7d2684",
+      "bytes": 30720,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pp-f"
+    },
+    {
+      "path": "heroes/pp-f/form-1-special.webp",
+      "sha256": "2b0a0dfce173360473fb27afe6666be7849bf591ff531dc5f1d73ae75442ead5",
+      "bytes": 30120,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pp-f"
+    },
+    {
+      "path": "heroes/pp-f/form-2-special.webp",
+      "sha256": "d9a598a1fed3aba1807782fc5479a9fcdaed9b7642b241db6564e4c1a2f0402f",
+      "bytes": 30544,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pp-f"
+    },
+    {
+      "path": "heroes/pp-f/form-3-special.webp",
+      "sha256": "f179abdbdfea4cb90bba990e6841300ec0776617b8f54faf12eb76fa1fcce319",
+      "bytes": 30954,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pp-f"
+    },
+    {
+      "path": "heroes/pp-f/form-4-special.webp",
+      "sha256": "9234cdd5adae0a9ff154a578f89e0ffadd96b97ad25044c434106e7c6e1b5f3b",
+      "bytes": 31212,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pp-f"
+    },
+    {
+      "path": "heroes/pp-f/form-1-hit.webp",
+      "sha256": "706c8dce778a1b0d749452cd9024a09ad2dc62e1341cc25d674b891a978ada63",
+      "bytes": 31820,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pp-f"
+    },
+    {
+      "path": "heroes/pp-f/form-2-hit.webp",
+      "sha256": "8152ea3ee78988302d69d28871bd2135140d2e16186957ad07ab008e7a6be1bf",
+      "bytes": 32406,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pp-f"
+    },
+    {
+      "path": "heroes/pp-f/form-3-hit.webp",
+      "sha256": "c5b1888fdb3707a7be418ac717fd62f6146811f299f681cffb340bcc67a19bbb",
+      "bytes": 32830,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pp-f"
+    },
+    {
+      "path": "heroes/pp-f/form-4-hit.webp",
+      "sha256": "e9aabe8138cba48a972ee82ba511e6efbf1f90e34e4d1e1092947d7173aa4a29",
+      "bytes": 33132,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pp-f"
+    },
+    {
+      "path": "heroes/pp-f/form-1-win.webp",
+      "sha256": "deb3aef2d5e02a91cb47da379cb5a50a3c7630347eb4a76b873b24c49715db0d",
+      "bytes": 34954,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pp-f"
+    },
+    {
+      "path": "heroes/pp-f/form-2-win.webp",
+      "sha256": "c4fa7624bc76f6913f232424ad7f7bdb370f6b604a2b96c568ae940b038850e0",
+      "bytes": 35424,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pp-f"
+    },
+    {
+      "path": "heroes/pp-f/form-3-win.webp",
+      "sha256": "12429b62d1d8e9eba8d4f675672a2f484f1e2bb50378ed253115f02e401e93c5",
+      "bytes": 35740,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pp-f"
+    },
+    {
+      "path": "heroes/pp-f/form-4-win.webp",
+      "sha256": "99d44dddd8060f75016a125ac72bd843bf7d967bc07e5cc13eb60e123573b0af",
+      "bytes": 36058,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pp-f"
+    },
+    {
+      "path": "sources/pm-m.webp",
+      "sha256": "f12fc5cfa54055047d2e8fe92a439a94d3ee22ff00c5e41514dddeea43e0f93b",
+      "bytes": 226466,
+      "width": 1536,
+      "height": 1024,
+      "anchor": null,
+      "origin": "GPT image generation: pm-m"
+    },
+    {
+      "path": "heroes/pm-m/form-1-guard.webp",
+      "sha256": "011610d2491281cc2e5e9d9d6c66329a9c2c353959909d922c0c4dce9c3d7704",
+      "bytes": 17374,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pm-m"
+    },
+    {
+      "path": "heroes/pm-m/form-2-guard.webp",
+      "sha256": "d5f8dc4885d9e435fe33f51ca41c60abd22eed70f651349855cbff7e39728afc",
+      "bytes": 17830,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pm-m"
+    },
+    {
+      "path": "heroes/pm-m/form-3-guard.webp",
+      "sha256": "c516c04186d942a78a51f6e790b2f3c58c8c96e62dda416703ddf9abd5273c30",
+      "bytes": 18068,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pm-m"
+    },
+    {
+      "path": "heroes/pm-m/form-4-guard.webp",
+      "sha256": "943fde995b0a57e7135366591ef59e09be1d738c8f91b778d0f0d32fac0e4da0",
+      "bytes": 18288,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pm-m"
+    },
+    {
+      "path": "heroes/pm-m/form-1-punch.webp",
+      "sha256": "77403bcd98961a622834b0ca4fb960d7bb1e1a54ab10486025b03a510243d8cb",
+      "bytes": 36990,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pm-m"
+    },
+    {
+      "path": "heroes/pm-m/form-2-punch.webp",
+      "sha256": "921e2ac4bd2cfad6363a90b93be4044f50f58917c7fd1af536acfcd2cd69a4ba",
+      "bytes": 37506,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pm-m"
+    },
+    {
+      "path": "heroes/pm-m/form-3-punch.webp",
+      "sha256": "2168a4ac46c53afa2254b423c34eed7a5d74bcadf5f612d801932602b0cf01c8",
+      "bytes": 37826,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pm-m"
+    },
+    {
+      "path": "heroes/pm-m/form-4-punch.webp",
+      "sha256": "76f6c0d50a9a2a9da769e53ec8054b8eefa6e795398c86fb37fb1a91beb7d6cf",
+      "bytes": 37992,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pm-m"
+    },
+    {
+      "path": "heroes/pm-m/form-1-kick.webp",
+      "sha256": "5842175be846e801544c4ad5dfbc4bfb1beb19d20267f8e3c41b93550bfd81ae",
+      "bytes": 34706,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pm-m"
+    },
+    {
+      "path": "heroes/pm-m/form-2-kick.webp",
+      "sha256": "5891bf420066e705fffa97c2ee2b7648562f664adc567cce57781bf8254ab7c4",
+      "bytes": 35252,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pm-m"
+    },
+    {
+      "path": "heroes/pm-m/form-3-kick.webp",
+      "sha256": "675f260315ebd01d59f8000e097272258427eb3824c320cdd963add2028508ac",
+      "bytes": 35550,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pm-m"
+    },
+    {
+      "path": "heroes/pm-m/form-4-kick.webp",
+      "sha256": "1ace923b3d2071f368d10c00682ad8096e0932c1eb59de566aef36050077f760",
+      "bytes": 35856,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pm-m"
+    },
+    {
+      "path": "heroes/pm-m/form-1-special.webp",
+      "sha256": "959101ea3ffffd26877f4f79fb3637da42187f56f27d9de19a994591265b533f",
+      "bytes": 28750,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pm-m"
+    },
+    {
+      "path": "heroes/pm-m/form-2-special.webp",
+      "sha256": "6f3dc01c6748d0d4df4e70473d0b660871fad2fdbff774031490d1b9c9a66024",
+      "bytes": 29142,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pm-m"
+    },
+    {
+      "path": "heroes/pm-m/form-3-special.webp",
+      "sha256": "98096ade9079e8222c0dfbd920239870964d1356e14171a6fa96943265feeddb",
+      "bytes": 29516,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pm-m"
+    },
+    {
+      "path": "heroes/pm-m/form-4-special.webp",
+      "sha256": "b3c0b584041730eac7ff250111bf662357c9b974007d57fed0d727c355a0c6c7",
+      "bytes": 29624,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pm-m"
+    },
+    {
+      "path": "heroes/pm-m/form-1-hit.webp",
+      "sha256": "7ebfbe1be09aae4cfa267b517b9927d0b7c92384996fed72c793f402e22da630",
+      "bytes": 34670,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pm-m"
+    },
+    {
+      "path": "heroes/pm-m/form-2-hit.webp",
+      "sha256": "78aca9c2a506afb5a5aa6b19ba4ea91035feb8e52e9c5b80f989640853d8e210",
+      "bytes": 34988,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pm-m"
+    },
+    {
+      "path": "heroes/pm-m/form-3-hit.webp",
+      "sha256": "cc25d6d3d03eacb3c95c2964cd2e755b3408bc4d2d33d6c8ad07f34f5f3bd431",
+      "bytes": 35522,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pm-m"
+    },
+    {
+      "path": "heroes/pm-m/form-4-hit.webp",
+      "sha256": "882facfa1b72c1a2d57d2a36bd8a1aaf692d2e53827a509647c7fa9a62b2db30",
+      "bytes": 35944,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pm-m"
+    },
+    {
+      "path": "heroes/pm-m/form-1-win.webp",
+      "sha256": "43cf39a8487f0b163329ad731eb42174238c4b833adef5e855b41c0065d78135",
+      "bytes": 34862,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pm-m"
+    },
+    {
+      "path": "heroes/pm-m/form-2-win.webp",
+      "sha256": "542a56ed5db3bae7f958d0854ef1a99ab658a275b3eaccccf0548ca5a9b998d3",
+      "bytes": 35288,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pm-m"
+    },
+    {
+      "path": "heroes/pm-m/form-3-win.webp",
+      "sha256": "df525afd8f3f22dc4753afd6becd9c784c7b9f6ba250b1da048c670675c25baf",
+      "bytes": 35622,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pm-m"
+    },
+    {
+      "path": "heroes/pm-m/form-4-win.webp",
+      "sha256": "f0792d153cd9990283ea6444b4ef128b8f428d62fc6b198bd80c62c92dc6bebc",
+      "bytes": 35932,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pm-m"
+    },
+    {
+      "path": "sources/pm-f.webp",
+      "sha256": "1f016491948b202b75c0c13565624c2708a7d84db7731927c49af8c5bdd598df",
+      "bytes": 160194,
+      "width": 1536,
+      "height": 1024,
+      "anchor": null,
+      "origin": "GPT image generation: pm-f"
+    },
+    {
+      "path": "heroes/pm-f/form-1-guard.webp",
+      "sha256": "3ad3a98966d1052b0bf64a2ce886ffd4e4f9ebc83ea153676f2d9ad44a8a6304",
+      "bytes": 19054,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pm-f"
+    },
+    {
+      "path": "heroes/pm-f/form-2-guard.webp",
+      "sha256": "d656b399428d970d4b9b315856600b379711860df8daf4bd12b65a52a639e814",
+      "bytes": 19370,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pm-f"
+    },
+    {
+      "path": "heroes/pm-f/form-3-guard.webp",
+      "sha256": "4d58c250cea962b9048483edd339edfd4d5e72e8e58edd5299d89ef25e1bb70b",
+      "bytes": 19676,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pm-f"
+    },
+    {
+      "path": "heroes/pm-f/form-4-guard.webp",
+      "sha256": "45681f4b8d2a4e07f52e62db2f6319f86907a9897d45f85212988e93be21f204",
+      "bytes": 19858,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pm-f"
+    },
+    {
+      "path": "heroes/pm-f/form-1-punch.webp",
+      "sha256": "243cf2899ae3a6e88ede67d45c1a62da18af62eb03284a6c225b6bb6ff5eaca1",
+      "bytes": 29958,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pm-f"
+    },
+    {
+      "path": "heroes/pm-f/form-2-punch.webp",
+      "sha256": "0edb3c5a8444d762cda1d65c170993d91b583dc51ce8c34af148d78bb6a97592",
+      "bytes": 30438,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pm-f"
+    },
+    {
+      "path": "heroes/pm-f/form-3-punch.webp",
+      "sha256": "63c8aeaabae2902ef364cba23cca68ee53cc7e9537eef3dec41f68c7b18aedd7",
+      "bytes": 30680,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pm-f"
+    },
+    {
+      "path": "heroes/pm-f/form-4-punch.webp",
+      "sha256": "09d29a17b0cb3e3dffb0459c9d4821a0ba8f6552f02e7a834cd4e4b48af82b8e",
+      "bytes": 31074,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pm-f"
+    },
+    {
+      "path": "heroes/pm-f/form-1-kick.webp",
+      "sha256": "568e68e39ab8e9280b42dac69309ea2bed2224e757dc1a7f3168412c3c8a2bcb",
+      "bytes": 27328,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pm-f"
+    },
+    {
+      "path": "heroes/pm-f/form-2-kick.webp",
+      "sha256": "cd928ff364d009f8a2ca7f4f920a22819692815f402ce0c3ec8a7985fc54ca92",
+      "bytes": 27580,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pm-f"
+    },
+    {
+      "path": "heroes/pm-f/form-3-kick.webp",
+      "sha256": "62a11bf306d46ea57edd01100cfa12be06d4a5607d02bc9ebb658abfff82d9e2",
+      "bytes": 27908,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pm-f"
+    },
+    {
+      "path": "heroes/pm-f/form-4-kick.webp",
+      "sha256": "8fcaf58f5346ae0ffcf10a62a7063eb0282a18b22c9e1454562457894db36430",
+      "bytes": 28218,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pm-f"
+    },
+    {
+      "path": "heroes/pm-f/form-1-special.webp",
+      "sha256": "9a8dc3ac1bffb04c7b35c4cf3194a38f47eb815d1c3c77126aa88a1ca2aa9720",
+      "bytes": 25644,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pm-f"
+    },
+    {
+      "path": "heroes/pm-f/form-2-special.webp",
+      "sha256": "c0ff967c043ae65821f9fafb75cb3a260cf8146070309656ed349cb508b8df58",
+      "bytes": 25976,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pm-f"
+    },
+    {
+      "path": "heroes/pm-f/form-3-special.webp",
+      "sha256": "8c68e126fc0a6cbcf7d9b57d68e37f3ab80a5e0c8a386610531348ad9c0c700f",
+      "bytes": 26358,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pm-f"
+    },
+    {
+      "path": "heroes/pm-f/form-4-special.webp",
+      "sha256": "a4ca517f3a4124752bc0cab9ffbd07366821e85fc76b41a70c64ceca59ae8435",
+      "bytes": 26656,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pm-f"
+    },
+    {
+      "path": "heroes/pm-f/form-1-hit.webp",
+      "sha256": "5297dd3379a819cb5fc7ebd9e85f31b3bce8bf80420e1dd89dc3177b611b0d3f",
+      "bytes": 27040,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pm-f"
+    },
+    {
+      "path": "heroes/pm-f/form-2-hit.webp",
+      "sha256": "081249d8267c68b0cb916cc123af4d25ab115592e65c5f95a1a07c3932b09559",
+      "bytes": 27352,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pm-f"
+    },
+    {
+      "path": "heroes/pm-f/form-3-hit.webp",
+      "sha256": "15aa56ba36d7f8004e75a26967704c0a7d8ac6fde425a858384459d452ea1430",
+      "bytes": 27746,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pm-f"
+    },
+    {
+      "path": "heroes/pm-f/form-4-hit.webp",
+      "sha256": "3e356caa3ea0142b2b5eb2b318988a66cdffa6974040a0bad46b888d051acd71",
+      "bytes": 28004,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pm-f"
+    },
+    {
+      "path": "heroes/pm-f/form-1-win.webp",
+      "sha256": "f8b1bb0aafbc7422b2039468d6b181244200916eef36ec0b9aa07c36c390067c",
+      "bytes": 24400,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pm-f"
+    },
+    {
+      "path": "heroes/pm-f/form-2-win.webp",
+      "sha256": "eff3197e2185d99acbc14d59b0d1530ec8d08efc6390d539bc779f13c87e6709",
+      "bytes": 24636,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pm-f"
+    },
+    {
+      "path": "heroes/pm-f/form-3-win.webp",
+      "sha256": "09400e3c7c21eadf7176ec391f09dfbe268d3f8569942d8b67017acaced93455",
+      "bytes": 24944,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pm-f"
+    },
+    {
+      "path": "heroes/pm-f/form-4-win.webp",
+      "sha256": "06e52fe5067f22ed5de9a71463ba095e42ce49784a72895f839df78783e97f26",
+      "bytes": 25194,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pm-f"
+    },
+    {
+      "path": "sources/pc-m.webp",
+      "sha256": "6688e4e92d9f1c0eca954cc1a0b3efc37e9d7a6a745d81f862d61680614b9854",
+      "bytes": 171622,
+      "width": 1536,
+      "height": 1024,
+      "anchor": null,
+      "origin": "GPT image generation: pc-m"
+    },
+    {
+      "path": "heroes/pc-m/form-1-guard.webp",
+      "sha256": "9b7d490a04837614108723ec09b3eb2329f6fe37250e4c2508e2290207492640",
+      "bytes": 21140,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pc-m"
+    },
+    {
+      "path": "heroes/pc-m/form-2-guard.webp",
+      "sha256": "42e74dba0caac337fac17c138e06b39dd674b1d261e973094427c7d45f3e3a7c",
+      "bytes": 21536,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pc-m"
+    },
+    {
+      "path": "heroes/pc-m/form-3-guard.webp",
+      "sha256": "0599284d709a950ff87a12a261f6819af45ec7aac183fd04bf98415cb912c180",
+      "bytes": 21740,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pc-m"
+    },
+    {
+      "path": "heroes/pc-m/form-4-guard.webp",
+      "sha256": "5e6c1b46ffab2c9e8d83267d7d3ecde7768c83dc8d8f2fd633920438885c43d1",
+      "bytes": 21968,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pc-m"
+    },
+    {
+      "path": "heroes/pc-m/form-1-punch.webp",
+      "sha256": "a82a08e2c0d335a2abca191c4fb5f86bc2eb485a5098d570f55984475563200c",
+      "bytes": 29614,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pc-m"
+    },
+    {
+      "path": "heroes/pc-m/form-2-punch.webp",
+      "sha256": "144ec9e6a81c7618fb2546f45d49138cdad23778091809c378d7b154a18d97b3",
+      "bytes": 30034,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pc-m"
+    },
+    {
+      "path": "heroes/pc-m/form-3-punch.webp",
+      "sha256": "974667d62a7f06bf324e12aa4193da4375a586f3598a8d80243d371a99a92796",
+      "bytes": 30336,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pc-m"
+    },
+    {
+      "path": "heroes/pc-m/form-4-punch.webp",
+      "sha256": "f70bade321af426fd68125d05ef2dd97d02a8e2dd123e3d7411d275fe0c5d392",
+      "bytes": 30800,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pc-m"
+    },
+    {
+      "path": "heroes/pc-m/form-1-kick.webp",
+      "sha256": "dfb1b51ad652dad6a18c7c4906b6f05467df3950b879b14bcb6243a6b6906fcb",
+      "bytes": 28126,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pc-m"
+    },
+    {
+      "path": "heroes/pc-m/form-2-kick.webp",
+      "sha256": "37a78ed3d7da9893071cf8094a9516a77fe7030a16cf2ea5a6ad02e252b6eb51",
+      "bytes": 28378,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pc-m"
+    },
+    {
+      "path": "heroes/pc-m/form-3-kick.webp",
+      "sha256": "8b80f4a5e744a299c419cbf7419607d1a7e0e30612eb96d86e50a61b939d2caa",
+      "bytes": 28780,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pc-m"
+    },
+    {
+      "path": "heroes/pc-m/form-4-kick.webp",
+      "sha256": "c83578a8ca1dab4dff901f590524880f137fd0d4b05c826b6b4daa46a5c2cbcd",
+      "bytes": 28972,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pc-m"
+    },
+    {
+      "path": "heroes/pc-m/form-1-special.webp",
+      "sha256": "0f2ad3f5352e6ab474131a6ff25adb091e7243b6264030402667f1d31448d131",
+      "bytes": 28418,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pc-m"
+    },
+    {
+      "path": "heroes/pc-m/form-2-special.webp",
+      "sha256": "e587e496dd37921692ea6172b442b564c299747b3936d4eb528bd4ff951589d9",
+      "bytes": 28730,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pc-m"
+    },
+    {
+      "path": "heroes/pc-m/form-3-special.webp",
+      "sha256": "3ecefd058c7b7d411127dce2a22b58d402acb324e93c22191b1c7dad201d1494",
+      "bytes": 29520,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pc-m"
+    },
+    {
+      "path": "heroes/pc-m/form-4-special.webp",
+      "sha256": "23032a3a4a25766a63a0230ad1ed85928f50adb973bcad38150c0d1194622ad2",
+      "bytes": 29786,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pc-m"
+    },
+    {
+      "path": "heroes/pc-m/form-1-hit.webp",
+      "sha256": "429249bb5cb2d9d94803c0ca09bfaeabd667ccb41793521678c05dd569bc9293",
+      "bytes": 27278,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pc-m"
+    },
+    {
+      "path": "heroes/pc-m/form-2-hit.webp",
+      "sha256": "a83dd001c9c98bacc5b5f27e6fb40e51e8a78fdcd67c41c566d542b18e3b339e",
+      "bytes": 27540,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pc-m"
+    },
+    {
+      "path": "heroes/pc-m/form-3-hit.webp",
+      "sha256": "592a4365220e377a2690608b88a1899102c448aa2c0a9fa0419dc9fe5c2b249b",
+      "bytes": 27918,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pc-m"
+    },
+    {
+      "path": "heroes/pc-m/form-4-hit.webp",
+      "sha256": "eba4f2fcaacee5e9105550268d2d797fdfec36b14096857f34e9d99e0d9be795",
+      "bytes": 28056,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pc-m"
+    },
+    {
+      "path": "heroes/pc-m/form-1-win.webp",
+      "sha256": "89d6c453a49ac5bd927ce5c02b4aa1c2de1ae906d4565ec94d11ca8b09f6fb9a",
+      "bytes": 25946,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pc-m"
+    },
+    {
+      "path": "heroes/pc-m/form-2-win.webp",
+      "sha256": "f1579120d1bc97964a2baa1125fcf5fa5d6e2465e019f5cc95c87851bc5a85f7",
+      "bytes": 26414,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pc-m"
+    },
+    {
+      "path": "heroes/pc-m/form-3-win.webp",
+      "sha256": "4dfa7faaaf9553e6281cea22ff951544579674dd27cb00c8b1d8d662dfa7b965",
+      "bytes": 26736,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pc-m"
+    },
+    {
+      "path": "heroes/pc-m/form-4-win.webp",
+      "sha256": "8813f0c1ec131128cdff598b283d30f0d3496f75ff329116aac79a640854084e",
+      "bytes": 27064,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: pc-m"
+    },
+    {
+      "path": "sources/operacao-guide.webp",
+      "sha256": "125e3823b1cf3086c5f059ed3ff5b0d99bd61c76a5c50c5ae994c9861ef2915e",
+      "bytes": 298696,
+      "width": 1536,
+      "height": 1024,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-guide"
+    },
+    {
+      "path": "ui/guide.webp",
+      "sha256": "cd588a0c9611b69d915afecab5abd506c4db5c8aacb7afa6c8fa505151d6ba8d",
+      "bytes": 284048,
+      "width": 1536,
+      "height": 1024,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-guide"
+    },
+    {
+      "path": "sources/operacao-world.webp",
+      "sha256": "46f5305cdb961eefdb7914239abf8ac30c91fe079b69d0a34315c93a1914ba93",
+      "bytes": 656954,
+      "width": 1672,
+      "height": 941,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-world"
+    },
+    {
+      "path": "maps/world.webp",
+      "sha256": "640e2b2455cc385d714285532749793c4c118ae94d41cd9fb4022c0508454565",
+      "bytes": 720372,
+      "width": 1672,
+      "height": 941,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-world"
+    },
+    {
+      "path": "sources/operacao-scene-0.webp",
+      "sha256": "ac401a29521e8672849dc85cd26069f00a9e05cced8bb2dba4fe40aa18b180fb",
+      "bytes": 496860,
+      "width": 1774,
+      "height": 887,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-scene-0"
+    },
+    {
+      "path": "maps/scene-0-map.webp",
+      "sha256": "c62b96c819c70167342ccf4f50d3cb53525470f95fa5754886e73cd73e95892d",
+      "bytes": 320140,
+      "width": 1774,
+      "height": 444,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-scene-0"
+    },
+    {
+      "path": "maps/scene-0-arena.webp",
+      "sha256": "2ad784ff08a22e3a8209263c49bc61f7a58396681a8c3c93f20027392d3f48f8",
+      "bytes": 209736,
+      "width": 1774,
+      "height": 443,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-scene-0"
+    },
+    {
+      "path": "sources/operacao-scene-1.webp",
+      "sha256": "b335e2e97ec198ff7ba391abd49e4236ab33b472bfd2dd3665331c5edc824c10",
+      "bytes": 451372,
+      "width": 2172,
+      "height": 724,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-scene-1"
+    },
+    {
+      "path": "maps/scene-1-map.webp",
+      "sha256": "45c6a944bc9a2373f87bf776eafa27e07b290562beed935079d86583329a8d53",
+      "bytes": 312044,
+      "width": 1086,
+      "height": 724,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-scene-1"
+    },
+    {
+      "path": "maps/scene-1-arena.webp",
+      "sha256": "3712e01de0632341277ca4eced4a847445b2e1bd43f7ea1a9f8fec0946af4dbe",
+      "bytes": 180312,
+      "width": 1086,
+      "height": 724,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-scene-1"
+    },
+    {
+      "path": "sources/operacao-scene-2.webp",
+      "sha256": "e8101adcc73bdd4300d2fe483d2e5f63ee4a4f55162aacaf35c75b659bae8b74",
+      "bytes": 460658,
+      "width": 2172,
+      "height": 724,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-scene-2"
+    },
+    {
+      "path": "maps/scene-2-map.webp",
+      "sha256": "a20a840e5a24317814ac910497f042079211681801802bea9aaf2618e9585e9d",
+      "bytes": 312234,
+      "width": 1086,
+      "height": 724,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-scene-2"
+    },
+    {
+      "path": "maps/scene-2-arena.webp",
+      "sha256": "6160ed83c69d11880ec7d036a832a47b0cd6d2560b1e72ffbf308e33d21cee74",
+      "bytes": 188020,
+      "width": 1086,
+      "height": 724,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-scene-2"
+    },
+    {
+      "path": "sources/operacao-scene-3.webp",
+      "sha256": "431d11d8622367f0bfbf8b9c1f1c804026e413bc6b992ac915f7aca468d9958d",
+      "bytes": 523258,
+      "width": 2172,
+      "height": 724,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-scene-3"
+    },
+    {
+      "path": "maps/scene-3-map.webp",
+      "sha256": "3c94327b8556186e5f77be698267cd2095dd57644de6f0a8fb92a63bc2e4b056",
+      "bytes": 340646,
+      "width": 1086,
+      "height": 724,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-scene-3"
+    },
+    {
+      "path": "maps/scene-3-arena.webp",
+      "sha256": "e8c58e886fedec5f97b86929df06afc41ccbf493d4ba7632751c4e647966e963",
+      "bytes": 220964,
+      "width": 1086,
+      "height": 724,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-scene-3"
+    },
+    {
+      "path": "sources/operacao-scene-4.webp",
+      "sha256": "4368fc1da308bec85d9316aa42e9993e28ac8e783a6acb828c649dc3c2ebcae3",
+      "bytes": 469634,
+      "width": 1774,
+      "height": 887,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-scene-4"
+    },
+    {
+      "path": "maps/scene-4-map.webp",
+      "sha256": "5a2a56a57e4fd5aa8f7ea7903a83fe8e1f837fbe62ecd48cb9921911ff4b685e",
+      "bytes": 308788,
+      "width": 887,
+      "height": 887,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-scene-4"
+    },
+    {
+      "path": "maps/scene-4-arena.webp",
+      "sha256": "ae08188109ad4b862d55ff8c8631328433b7d64ff0934935d71b1446ab01b749",
+      "bytes": 205778,
+      "width": 887,
+      "height": 887,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-scene-4"
+    },
+    {
+      "path": "sources/operacao-scene-5.webp",
+      "sha256": "7ca43fa2886cd1a327f98c37ffd3e0ab7248d0dacc4a339dcff0749b080a4eba",
+      "bytes": 466662,
+      "width": 1774,
+      "height": 887,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-scene-5"
+    },
+    {
+      "path": "maps/scene-5-map.webp",
+      "sha256": "ca4c9c68340d2f9fab47ecb1fcda83b09e95f3808ddce8e6df7fae715b701369",
+      "bytes": 333516,
+      "width": 887,
+      "height": 887,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-scene-5"
+    },
+    {
+      "path": "maps/scene-5-arena.webp",
+      "sha256": "9d577b198efd329187d671073666d9dcebd4feb3def41087b1877eec27124b09",
+      "bytes": 171290,
+      "width": 887,
+      "height": 887,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-scene-5"
+    },
+    {
+      "path": "sources/operacao-enemy-0.webp",
+      "sha256": "06872bc2667e0053ed88a2f10222255d22f2bf7283c724b805a166b7ad1547a5",
+      "bytes": 195898,
+      "width": 2172,
+      "height": 724,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-enemy-0"
+    },
+    {
+      "path": "enemies/enemy-0-guard.webp",
+      "sha256": "ca47fadf3c9376e72d0144d71d22791f8c6779f96351969936f3c2be6681183f",
+      "bytes": 23068,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: operacao-enemy-0"
+    },
+    {
+      "path": "enemies/enemy-0-attack.webp",
+      "sha256": "fab3b076d2eb86b00f0cd2db43a87cd72e8072eb5e7551524b4ca83e2fb7caff",
+      "bytes": 39174,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: operacao-enemy-0"
+    },
+    {
+      "path": "enemies/enemy-0-hit.webp",
+      "sha256": "73984e08b0e41057a93506e12d42c4c529cd3e32cd6a64bc028d328bdd6a67e8",
+      "bytes": 33888,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: operacao-enemy-0"
+    },
+    {
+      "path": "enemies/enemy-0-laugh.webp",
+      "sha256": "13012e1e7f2bebbcc485822eabef8bf01dc706a8a4568a2ccf95cb9915421ba1",
+      "bytes": 38632,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: operacao-enemy-0"
+    },
+    {
+      "path": "enemies/enemy-0-fall.webp",
+      "sha256": "8b5b9be30277d9220a9d5390f6373c98c4677866a10d84b7e098348137435836",
+      "bytes": 21950,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: operacao-enemy-0"
+    },
+    {
+      "path": "sources/operacao-enemy-1.webp",
+      "sha256": "a22800ba0aa711108a57f6839ed8cd40510404a50a04c23ebe9ae4250f4c0feb",
+      "bytes": 178826,
+      "width": 2172,
+      "height": 724,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-enemy-1"
+    },
+    {
+      "path": "enemies/enemy-1-guard.webp",
+      "sha256": "fabe0964bdd1210b286275e63e244b299bcd032e34a38eac14a46472421b238f",
+      "bytes": 26982,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: operacao-enemy-1"
+    },
+    {
+      "path": "enemies/enemy-1-attack.webp",
+      "sha256": "73499e2510734e4f6d7584637536c50e2b311f9294785552c667300a7ecc3c1a",
+      "bytes": 37198,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: operacao-enemy-1"
+    },
+    {
+      "path": "enemies/enemy-1-hit.webp",
+      "sha256": "1bf55b6a6723d8df883aee18e271fa2e0ba112a756381f55675cbf89d312d576",
+      "bytes": 33078,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: operacao-enemy-1"
+    },
+    {
+      "path": "enemies/enemy-1-laugh.webp",
+      "sha256": "a7dbc0d88d90d9fb1dcb74ed3f359ffb7a75476f56dc2cffe6f1ed243c1b6f7c",
+      "bytes": 31844,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: operacao-enemy-1"
+    },
+    {
+      "path": "enemies/enemy-1-fall.webp",
+      "sha256": "984bfa424379e2062e6ae1555ed5bda4d3efb29ff22f4b57c5a0739a658c4c13",
+      "bytes": 23588,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: operacao-enemy-1"
+    },
+    {
+      "path": "sources/operacao-enemy-2.webp",
+      "sha256": "e04214b424d1400019359671ec6ed3d65ac07d3267d903e3275e3033a55807d0",
+      "bytes": 380798,
+      "width": 2172,
+      "height": 724,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-enemy-2"
+    },
+    {
+      "path": "enemies/enemy-2-guard.webp",
+      "sha256": "5d2f6a19347fff66ca7e4520ee009279c41be060995dce9e69ac6082b48d309b",
+      "bytes": 50524,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: operacao-enemy-2"
+    },
+    {
+      "path": "enemies/enemy-2-attack.webp",
+      "sha256": "05a549c4d9a923db1b59c3477737f002c03d1aa52b1eca24509d3a9154aea66d",
+      "bytes": 80736,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: operacao-enemy-2"
+    },
+    {
+      "path": "enemies/enemy-2-hit.webp",
+      "sha256": "89df56c8d2a6da0a89ddf1321878bcb2327e63e1e8a000ce860f0e7b55f99e9f",
+      "bytes": 75360,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: operacao-enemy-2"
+    },
+    {
+      "path": "enemies/enemy-2-laugh.webp",
+      "sha256": "25075f682e309e34434b6ab5430de09f3ff6fc296dd909092fae649d3a7a6e0d",
+      "bytes": 66670,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: operacao-enemy-2"
+    },
+    {
+      "path": "enemies/enemy-2-fall.webp",
+      "sha256": "cf2da6c2d5ddfef0d71cc04df1fadf16412d4cf2eb828065013a139cac0901db",
+      "bytes": 25896,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: operacao-enemy-2"
+    },
+    {
+      "path": "sources/operacao-enemy-3.webp",
+      "sha256": "865b201db6dc190275fdfc2d2614fb3ebae524ef21ed4974bd4dce791a3341c1",
+      "bytes": 242828,
+      "width": 2164,
+      "height": 727,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-enemy-3"
+    },
+    {
+      "path": "enemies/enemy-3-guard.webp",
+      "sha256": "dc0811720631c18d4ae1af38f8eb09828b36a3822952ca5b32efbdd06d5eb8e1",
+      "bytes": 25810,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: operacao-enemy-3"
+    },
+    {
+      "path": "enemies/enemy-3-attack.webp",
+      "sha256": "0ffb54e8582399cab07b9429d2378f374528a358cea0478c362207adea21ddfa",
+      "bytes": 45560,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: operacao-enemy-3"
+    },
+    {
+      "path": "enemies/enemy-3-hit.webp",
+      "sha256": "8bdfa90b3c7909dba9a6ba9cd22860f6e3cdf863640a1b78b9fb621940b22578",
+      "bytes": 39372,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: operacao-enemy-3"
+    },
+    {
+      "path": "enemies/enemy-3-laugh.webp",
+      "sha256": "6238e8bc2accbb94264c1acf499bce20bdb16e973b3e1ce3dfbf0b70d83b831a",
+      "bytes": 39356,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: operacao-enemy-3"
+    },
+    {
+      "path": "enemies/enemy-3-fall.webp",
+      "sha256": "9e9e4194f037c904b96a0b9e822931b022cab17ca7f2eaacb6db36af08e842e5",
+      "bytes": 35142,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: operacao-enemy-3"
+    },
+    {
+      "path": "sources/operacao-enemy-4.webp",
+      "sha256": "cc12a19d3036bd853249d67dfa9c08376412ed24d6333c0096ef16b9270dc46e",
+      "bytes": 187390,
+      "width": 2172,
+      "height": 724,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-enemy-4"
+    },
+    {
+      "path": "enemies/enemy-4-guard.webp",
+      "sha256": "01aab1f7b1dbf5f1c11d84d1133f484cb3be58f3230bce28b64fe5a6fd1da499",
+      "bytes": 24252,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: operacao-enemy-4"
+    },
+    {
+      "path": "enemies/enemy-4-attack.webp",
+      "sha256": "2d464b4be631916c6aa404a0bf36b76401c7fee733ee5d1977a5673c958e9091",
+      "bytes": 43456,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: operacao-enemy-4"
+    },
+    {
+      "path": "enemies/enemy-4-hit.webp",
+      "sha256": "c45babe78a12c80f28f8e1455fc4ce3a0b8a697a53be24d50ca1d0bd2bb74d66",
+      "bytes": 32470,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: operacao-enemy-4"
+    },
+    {
+      "path": "enemies/enemy-4-laugh.webp",
+      "sha256": "3f1bd74e621f0782a5db2b7b59c5e6ee82497027bd7cd0669017962cc4e81ccb",
+      "bytes": 40870,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: operacao-enemy-4"
+    },
+    {
+      "path": "enemies/enemy-4-fall.webp",
+      "sha256": "f5b8ab3006a7eacb902efc39701eeca598cd519b3cef2a2a158f59386e09429b",
+      "bytes": 20890,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: operacao-enemy-4"
+    },
+    {
+      "path": "sources/operacao-enemy-5.webp",
+      "sha256": "3c497a184129e82b0477396e96d38c07a287de8c0e7cd87ecfc772a6315ce43d",
+      "bytes": 249524,
+      "width": 2172,
+      "height": 724,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-enemy-5"
+    },
+    {
+      "path": "enemies/enemy-5-guard.webp",
+      "sha256": "9957a5506b55f9938fe5a984332d76f4f797eb17bce52e8d90d0d01f12e327ef",
+      "bytes": 28400,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: operacao-enemy-5"
+    },
+    {
+      "path": "enemies/enemy-5-attack.webp",
+      "sha256": "2f0386ee090eb00533d69d3e55483d083c7e345dc74e48aef218978e7f0e5e3e",
+      "bytes": 53084,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: operacao-enemy-5"
+    },
+    {
+      "path": "enemies/enemy-5-hit.webp",
+      "sha256": "8bfc20cd2d28d0efa9e957d01cfc06d24118cf93503bdec46b9ffd3d90242cf9",
+      "bytes": 46928,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: operacao-enemy-5"
+    },
+    {
+      "path": "enemies/enemy-5-laugh.webp",
+      "sha256": "38b2b8a433db1178974b1838f14b04eaebf3a3af67c066314ef56ce21d80c8b2",
+      "bytes": 42630,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: operacao-enemy-5"
+    },
+    {
+      "path": "enemies/enemy-5-fall.webp",
+      "sha256": "aea6e3933f1f3fe99ba1b90f8e7fb4f81c9cd34c5518353655359c307b62ed2f",
+      "bytes": 26164,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: operacao-enemy-5"
+    },
+    {
+      "path": "sources/operacao-enemy-6.webp",
+      "sha256": "4a6fe5c0c6377170e956f82ef5a07aeafc7140e01f16f9f2cf99aa499df37764",
+      "bytes": 204270,
+      "width": 2172,
+      "height": 724,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-enemy-6"
+    },
+    {
+      "path": "enemies/enemy-6-guard.webp",
+      "sha256": "dbbcdbc1a1d83716046de661a85e19918ff66f9ab65e985cc0d5bac91e8d7a00",
+      "bytes": 26422,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: operacao-enemy-6"
+    },
+    {
+      "path": "enemies/enemy-6-attack.webp",
+      "sha256": "534f87f14fc5c2a00aa686ad08aceda7f0471bd71512d852b26ff370e12b5c0d",
+      "bytes": 35968,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: operacao-enemy-6"
+    },
+    {
+      "path": "enemies/enemy-6-hit.webp",
+      "sha256": "3615782ff503c069174b99c99380f1129b9b8e5fabe50cce4dd2002b14f54750",
+      "bytes": 31996,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: operacao-enemy-6"
+    },
+    {
+      "path": "enemies/enemy-6-laugh.webp",
+      "sha256": "3acc6466e8c4e72559763cd2ae6c564170c4bded64b47a4a2857d8fb18e2d905",
+      "bytes": 36948,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: operacao-enemy-6"
+    },
+    {
+      "path": "enemies/enemy-6-fall.webp",
+      "sha256": "8f06159281de583141dfb550bf768bbcdc5a48403a118ea85ad0aefe98f57bce",
+      "bytes": 34710,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: operacao-enemy-6"
+    },
+    {
+      "path": "sources/operacao-boss.webp",
+      "sha256": "5b3b9ea4189dfd6af71b303bc356343c3b0d3d205d93d6850285c87ba6975faa",
+      "bytes": 216342,
+      "width": 1536,
+      "height": 1024,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-boss"
+    },
+    {
+      "path": "enemies/boss-guard.webp",
+      "sha256": "ecbe1659437524e79a43649344627bdceddc15abad7ebf8f7e98e5fe7c77e259",
+      "bytes": 26998,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: operacao-boss"
+    },
+    {
+      "path": "enemies/boss-punch.webp",
+      "sha256": "187225a8e105590703d0f2a8a5c4974830ddc4942b6a53bb9ec2fe989edf4a78",
+      "bytes": 29274,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: operacao-boss"
+    },
+    {
+      "path": "enemies/boss-kick.webp",
+      "sha256": "8c29cd37ddc42f0ea290e29096d2eefe9f78f73c70a7b87063e71105cce0b434",
+      "bytes": 32982,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: operacao-boss"
+    },
+    {
+      "path": "enemies/boss-special.webp",
+      "sha256": "0f6d618387976f26a7811a62d1ea12a6bfcbb2b9d695cef673c1183b75378b9f",
+      "bytes": 34852,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: operacao-boss"
+    },
+    {
+      "path": "enemies/boss-hit.webp",
+      "sha256": "5f43f9c440baddfa869fe6678f40bad15a9360b3b8ba2bb1cc2d492f1aadb7ac",
+      "bytes": 38904,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: operacao-boss"
+    },
+    {
+      "path": "enemies/boss-win.webp",
+      "sha256": "51d66d78a352dcc5863e78416def2a0f9762cda853a78084285887cc0fafd512",
+      "bytes": 42948,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: operacao-boss"
+    },
+    {
+      "path": "sources/operacao-layers-0.webp",
+      "sha256": "b9a1928434e989a310d8620710a6f992c1dd858d059e0163a05dc2b2c3020bba",
+      "bytes": 304412,
+      "width": 1536,
+      "height": 1024,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-layers-0"
+    },
+    {
+      "path": "layers/0-0.webp",
+      "sha256": "8c2211db332f2e14915d67abad97a8444613a4ad533c1d737b42974f8f5fcd33",
+      "bytes": 45824,
+      "width": 512,
+      "height": 512,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-layers-0"
+    },
+    {
+      "path": "layers/0-1.webp",
+      "sha256": "79b9327592fb75d7ab6fd6357012bb55016f3efc9cb4b0129b3a51bc3098a33e",
+      "bytes": 62668,
+      "width": 512,
+      "height": 512,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-layers-0"
+    },
+    {
+      "path": "layers/0-2.webp",
+      "sha256": "b13e7473f6872d9c59a6e024788a82c93f74bc1e2d2f906e1a584ae5b37affaf",
+      "bytes": 44020,
+      "width": 512,
+      "height": 512,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-layers-0"
+    },
+    {
+      "path": "layers/0-3.webp",
+      "sha256": "9b29165e91b1026d64eddf93afd74609ffc88dab6cc7b13169012585eb0af287",
+      "bytes": 40450,
+      "width": 512,
+      "height": 512,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-layers-0"
+    },
+    {
+      "path": "layers/0-4.webp",
+      "sha256": "26b0ef6eafd0840939931230ba0b598cb27d38794f94f003921997ab68139d77",
+      "bytes": 55242,
+      "width": 512,
+      "height": 512,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-layers-0"
+    },
+    {
+      "path": "layers/0-5.webp",
+      "sha256": "1d4845f1e22bd2ef42149d7f6466519e591543216addab28e902ec42582e4491",
+      "bytes": 49122,
+      "width": 512,
+      "height": 512,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-layers-0"
+    },
+    {
+      "path": "sources/operacao-layers-1.webp",
+      "sha256": "1c67d2ca753ff8d421b4c39cbd7c5d919cf688cad5a745b9803cc913bfed02c5",
+      "bytes": 332638,
+      "width": 1536,
+      "height": 1024,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-layers-1"
+    },
+    {
+      "path": "layers/1-0.webp",
+      "sha256": "4b3078fe8dd474f58ec7729041e621b6ca4551c9af0bd138ca09a942390273ed",
+      "bytes": 46188,
+      "width": 512,
+      "height": 512,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-layers-1"
+    },
+    {
+      "path": "layers/1-1.webp",
+      "sha256": "745db88326e9411ce6593a31580576b4ec06365ea6bfca262f9084fe0d1d9f53",
+      "bytes": 57770,
+      "width": 512,
+      "height": 512,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-layers-1"
+    },
+    {
+      "path": "layers/1-2.webp",
+      "sha256": "4e586c2284fb1a296938242dd933e8121a40052adfb3d227907c037744a66e40",
+      "bytes": 65372,
+      "width": 512,
+      "height": 512,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-layers-1"
+    },
+    {
+      "path": "layers/1-3.webp",
+      "sha256": "2dbc52a8a4d76debf00cc6bfc6969bf7afec0e94fbc799f8c7a2a8925b816278",
+      "bytes": 49070,
+      "width": 512,
+      "height": 512,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-layers-1"
+    },
+    {
+      "path": "layers/1-4.webp",
+      "sha256": "6d9b9434f4c2574dcf72090fc07b641df1d97c52ceceb3634b3f650ec7f2886e",
+      "bytes": 56456,
+      "width": 512,
+      "height": 512,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-layers-1"
+    },
+    {
+      "path": "layers/1-5.webp",
+      "sha256": "c3e47f34aa0850ef89797af51b5453d39c58441aad8d78d03e3d5aeb5ec5f09d",
+      "bytes": 51446,
+      "width": 512,
+      "height": 512,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-layers-1"
+    },
+    {
+      "path": "sources/operacao-items-0.webp",
+      "sha256": "afdbd18ecd0c15154de932caf5a701f207c3d0397756444751c8e6a430edec7e",
+      "bytes": 364298,
+      "width": 1448,
+      "height": 1086,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-items-0"
+    },
+    {
+      "path": "items/0-0.webp",
+      "sha256": "2b1bb133e2d85d8a25c9484a008dc4a36092fd066753e3cd08e77bed3f96a085",
+      "bytes": 24836,
+      "width": 362,
+      "height": 362,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-items-0"
+    },
+    {
+      "path": "items/0-1.webp",
+      "sha256": "312e0c9c58935175575d73c588434348def570153d92383eaba5c6953659f1b0",
+      "bytes": 19282,
+      "width": 362,
+      "height": 362,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-items-0"
+    },
+    {
+      "path": "items/0-2.webp",
+      "sha256": "d0992d6f9af8597e3d34a4bcb54e90dbf4ae2e621d945cc6cad01a411cf7bfb3",
+      "bytes": 26834,
+      "width": 362,
+      "height": 362,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-items-0"
+    },
+    {
+      "path": "items/0-3.webp",
+      "sha256": "02ae6f58d1c6ea0a1b1f94069f4e724226f2ba8d69571f3df9eafacb94769fe8",
+      "bytes": 18116,
+      "width": 362,
+      "height": 362,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-items-0"
+    },
+    {
+      "path": "items/0-4.webp",
+      "sha256": "81d7b85d4213561f310c3dead31dce2c53fffde4ee27cbc2a5c80e407264c12f",
+      "bytes": 40824,
+      "width": 362,
+      "height": 362,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-items-0"
+    },
+    {
+      "path": "items/0-5.webp",
+      "sha256": "749aef65faa987a7c87ec162b3fc7e8dd6c3594261369695f55f7cf1438921e9",
+      "bytes": 32226,
+      "width": 362,
+      "height": 362,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-items-0"
+    },
+    {
+      "path": "items/0-6.webp",
+      "sha256": "5c6e86b1154b56762554c7b814ec0cbc7d6737ad71d012347b929a1564b6d9af",
+      "bytes": 31308,
+      "width": 362,
+      "height": 362,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-items-0"
+    },
+    {
+      "path": "items/0-7.webp",
+      "sha256": "235511a912aac5dba449100ee7e6fb330c309fefb136b2bfd13f8a2dacf7dfd2",
+      "bytes": 32564,
+      "width": 362,
+      "height": 362,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-items-0"
+    },
+    {
+      "path": "items/0-8.webp",
+      "sha256": "91eee2c12830816f8a0958fce04fa7f701e215d82e37af44f9aa05eb6eadf1f5",
+      "bytes": 40146,
+      "width": 362,
+      "height": 362,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-items-0"
+    },
+    {
+      "path": "items/0-9.webp",
+      "sha256": "9b53c040be91382531c9862e79c5d9b6111c31d4dc1787b17701f9291d08c720",
+      "bytes": 31254,
+      "width": 362,
+      "height": 362,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-items-0"
+    },
+    {
+      "path": "items/0-10.webp",
+      "sha256": "e4fdaf6217fc8a6b6fe30708e2acd7f10a3243dd1ac104f03feae2da98a12e98",
+      "bytes": 36976,
+      "width": 362,
+      "height": 362,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-items-0"
+    },
+    {
+      "path": "items/0-11.webp",
+      "sha256": "a706866c08130214960eaf112bc4e197bf95c23bda3b9b5d18d938a70b2782fd",
+      "bytes": 36078,
+      "width": 362,
+      "height": 362,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-items-0"
+    },
+    {
+      "path": "sources/operacao-items-1.webp",
+      "sha256": "f38c1615f9b2c005dc051e13e7f607e072d3970aadc2e7d98d9a6f73932a272d",
+      "bytes": 394460,
+      "width": 1536,
+      "height": 1024,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-items-1"
+    },
+    {
+      "path": "items/1-0.webp",
+      "sha256": "e3a7f5a98569f3a71075a795d8124b88657b15b6f6ec8ccd0575d5a0f12b2260",
+      "bytes": 30000,
+      "width": 384,
+      "height": 341,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-items-1"
+    },
+    {
+      "path": "items/1-1.webp",
+      "sha256": "c7fe80c55d0dc84697af39fe78bdcc99dcdd75525fd6eb1508828e295d9d9418",
+      "bytes": 22222,
+      "width": 384,
+      "height": 341,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-items-1"
+    },
+    {
+      "path": "items/1-2.webp",
+      "sha256": "08901f0235729f6dd4f4c1d9604ddb47e2a65f36f43ea8437db5a29cd7264826",
+      "bytes": 19982,
+      "width": 384,
+      "height": 341,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-items-1"
+    },
+    {
+      "path": "items/1-3.webp",
+      "sha256": "ff485fa5e2e415ef370286e3a615eb180711d2b3b94c1dc2f3bc609a44fa6fa2",
+      "bytes": 38400,
+      "width": 384,
+      "height": 341,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-items-1"
+    },
+    {
+      "path": "items/1-4.webp",
+      "sha256": "1d22b074c0ab70fe50779a75c729a76469742cc8267aee379c1cf02abc8db9e2",
+      "bytes": 31280,
+      "width": 384,
+      "height": 342,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-items-1"
+    },
+    {
+      "path": "items/1-5.webp",
+      "sha256": "b7b648fab2b716381c5b49213fbe76d94f339fe9023ca7de2789eee38963e597",
+      "bytes": 31030,
+      "width": 384,
+      "height": 342,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-items-1"
+    },
+    {
+      "path": "items/1-6.webp",
+      "sha256": "fdd8b04ffbecf6d58071780a33a235c9bccf892af9d6b1aa2f1712b795502dd9",
+      "bytes": 38154,
+      "width": 384,
+      "height": 342,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-items-1"
+    },
+    {
+      "path": "items/1-7.webp",
+      "sha256": "494794e1e9dc012e21aa6e2d93236bbf6dbfa80cf8cb782e78ece57a3ce66c0a",
+      "bytes": 30042,
+      "width": 384,
+      "height": 342,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-items-1"
+    },
+    {
+      "path": "items/1-8.webp",
+      "sha256": "cdbb776193705d9d53966776d5c316c42db20cb016b8959f00cf50dc5c5441ba",
+      "bytes": 39128,
+      "width": 384,
+      "height": 341,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-items-1"
+    },
+    {
+      "path": "items/1-9.webp",
+      "sha256": "9610e5d00a409178d0709007e714564929139bfa51a76b80d608ff4626560bc4",
+      "bytes": 37938,
+      "width": 384,
+      "height": 341,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-items-1"
+    },
+    {
+      "path": "items/1-10.webp",
+      "sha256": "12fac2b320ee024449d749d9a0e2ce08a302f358155716d25ddd119f1ff7c872",
+      "bytes": 30354,
+      "width": 384,
+      "height": 341,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-items-1"
+    },
+    {
+      "path": "items/1-11.webp",
+      "sha256": "1d61b374547e8e6a9c6caa1ffd088d2114f8f655dd03790ded1d5cd62018dd00",
+      "bytes": 36648,
+      "width": 384,
+      "height": 341,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-items-1"
+    },
+    {
+      "path": "sources/operacao-base-0.webp",
+      "sha256": "4204645d9f62a55afb895d6b45c374cc9f2859f60efab9b8e8cfadf5b9b35d3d",
+      "bytes": 350700,
+      "width": 1536,
+      "height": 1024,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-base-0"
+    },
+    {
+      "path": "base/0-0.webp",
+      "sha256": "02cc1a60077eea7c063576bf7101ffc0e06047bdefab23b1477632f6537def40",
+      "bytes": 41912,
+      "width": 512,
+      "height": 512,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-base-0"
+    },
+    {
+      "path": "base/0-1.webp",
+      "sha256": "61d07940ff64a46e2586f19f63ffe666e1af291b0c9448a2affb92fb1f97002e",
+      "bytes": 42998,
+      "width": 512,
+      "height": 512,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-base-0"
+    },
+    {
+      "path": "base/0-2.webp",
+      "sha256": "d2976226bfd024cb2eb9f7f79b6e0011cb1a7d8c18b98196b741db937726433e",
+      "bytes": 39608,
+      "width": 512,
+      "height": 512,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-base-0"
+    },
+    {
+      "path": "base/0-3.webp",
+      "sha256": "df5a363288c94eb00dc29f8b1eced19b22a262cff267a93c9a6159176dfcad8a",
+      "bytes": 75148,
+      "width": 512,
+      "height": 512,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-base-0"
+    },
+    {
+      "path": "base/0-4.webp",
+      "sha256": "ed227c57cf98f64d633406337e0886742198bcba22c2c843656afbeeb36af5a7",
+      "bytes": 61252,
+      "width": 512,
+      "height": 512,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-base-0"
+    },
+    {
+      "path": "base/0-5.webp",
+      "sha256": "10377f2a7d6b13e6920022cd42a20cd0b5fe400ca8900ab0f3f620bcf996c038",
+      "bytes": 82228,
+      "width": 512,
+      "height": 512,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-base-0"
+    },
+    {
+      "path": "sources/operacao-base-1.webp",
+      "sha256": "d54324ca3e3a8b15eed1230da33217754d1fe667e63f62f16abe3232815eb1d8",
+      "bytes": 320970,
+      "width": 1536,
+      "height": 1024,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-base-1"
+    },
+    {
+      "path": "base/1-0.webp",
+      "sha256": "226dd9f6025e6ca4f1f2b33b4519058a82575399ea1820fb95125c3e858643aa",
+      "bytes": 38684,
+      "width": 512,
+      "height": 512,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-base-1"
+    },
+    {
+      "path": "base/1-1.webp",
+      "sha256": "fd94302e3683ac5ec67b8d652695b18b989b1e289669b7048e402680970a26a4",
+      "bytes": 45996,
+      "width": 512,
+      "height": 512,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-base-1"
+    },
+    {
+      "path": "base/1-2.webp",
+      "sha256": "bb127e593a43b56872a71d78e3df376cd6b5e6c18d70f023acb246482d0e02aa",
+      "bytes": 59848,
+      "width": 512,
+      "height": 512,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-base-1"
+    },
+    {
+      "path": "base/1-3.webp",
+      "sha256": "29fb343abc2b566482f9cb387b24633683257217800d36a022ff8e7b4af522f1",
+      "bytes": 49526,
+      "width": 512,
+      "height": 512,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-base-1"
+    },
+    {
+      "path": "base/1-4.webp",
+      "sha256": "df7ffdc1a714b7d0d67b875b641cb426b23fc83137a1b2cfa4d422c5f0674120",
+      "bytes": 57180,
+      "width": 512,
+      "height": 512,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-base-1"
+    },
+    {
+      "path": "base/1-5.webp",
+      "sha256": "4d35a97b624f9ce7e5c9b7168900db61947f5bfdf2789a40d6f2eb70cd4b3126",
+      "bytes": 58896,
+      "width": 512,
+      "height": 512,
+      "anchor": null,
+      "origin": "GPT image generation: operacao-base-1"
+    }
+  ]
+}

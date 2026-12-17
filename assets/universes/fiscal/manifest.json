@@ -1,0 +1,2145 @@
+{
+  "version": 1,
+  "pack": "fiscal",
+  "assets": [
+    {
+      "path": "sources/fiscal-1.webp",
+      "sha256": "0951ebd5010b5a491d0d58e4670fd38c715a4224bf707fc327cde25025fffb30",
+      "bytes": 406714,
+      "width": 1536,
+      "height": 1024,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-1"
+    },
+    {
+      "path": "heroes/fiscal-1/form-1-guard.webp",
+      "sha256": "fedea50ab699313772b6465f65c17a4b4837077aa7007b0bf1cc0c5ca13902fc",
+      "bytes": 32264,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-1"
+    },
+    {
+      "path": "heroes/fiscal-1/form-2-guard.webp",
+      "sha256": "4a487bae34d8a4f065bbbde0a2150016a57b3a3753b76592c59da8ddde7d69b9",
+      "bytes": 43066,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-1"
+    },
+    {
+      "path": "heroes/fiscal-1/form-3-guard.webp",
+      "sha256": "d86c47bb909c78ea344fdb372a2cce68acf5532fd4aa427397af1b428870c285",
+      "bytes": 44962,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-1"
+    },
+    {
+      "path": "heroes/fiscal-1/form-4-guard.webp",
+      "sha256": "be53d95e43f9b407138e34bd06c8b3c5fa5ea0d69fcaad685fe91b80aba55757",
+      "bytes": 46338,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-1"
+    },
+    {
+      "path": "heroes/fiscal-1/form-1-punch.webp",
+      "sha256": "8f36e2c60165f4d232fd6c4ec980bcf95f0cb32578dd05dc46c7cee2650d3236",
+      "bytes": 65260,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-1"
+    },
+    {
+      "path": "heroes/fiscal-1/form-2-punch.webp",
+      "sha256": "0419c1d6777579beae3e5d0c693ca9b8524ebde33d3a6e76cc86f8094aacc95e",
+      "bytes": 72114,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-1"
+    },
+    {
+      "path": "heroes/fiscal-1/form-3-punch.webp",
+      "sha256": "0e808ae091cf580ccd8c22dcfce4cb602be9153d96d6c3fee4e5d424ddad1a12",
+      "bytes": 74526,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-1"
+    },
+    {
+      "path": "heroes/fiscal-1/form-4-punch.webp",
+      "sha256": "7843b7d484b66f808d09bbeb1d7fb1a3070424d448f0ed74a480404c9e0400a0",
+      "bytes": 75158,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-1"
+    },
+    {
+      "path": "heroes/fiscal-1/form-1-kick.webp",
+      "sha256": "8cbdc313b3355bad9968116974cf9dbedefadc45f45919d175c1008e46d2164c",
+      "bytes": 96158,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-1"
+    },
+    {
+      "path": "heroes/fiscal-1/form-2-kick.webp",
+      "sha256": "994678e3727f4f2c3704f07b034deab2f7b3a2d241093e0b88bca3ff3c50529b",
+      "bytes": 100964,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-1"
+    },
+    {
+      "path": "heroes/fiscal-1/form-3-kick.webp",
+      "sha256": "6b0bf3c6e641ae4b4cdc5f881bda60b47028e90f00b2a09fc15ce5d17e39b430",
+      "bytes": 101732,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-1"
+    },
+    {
+      "path": "heroes/fiscal-1/form-4-kick.webp",
+      "sha256": "885877274877729c2fb3d9200f51f18feaa190b8ad9c4215ca3a873eee7e412d",
+      "bytes": 101920,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-1"
+    },
+    {
+      "path": "heroes/fiscal-1/form-1-special.webp",
+      "sha256": "d3e6eab0e3a29701b65144164f6d14b022b53ab3d76bd07fc8b3e8b321846b81",
+      "bytes": 78494,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-1"
+    },
+    {
+      "path": "heroes/fiscal-1/form-2-special.webp",
+      "sha256": "dfe9caeecb372c0e57cfd4ff177f62e88b4c6d101ad9c339564136ded53b712d",
+      "bytes": 81738,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-1"
+    },
+    {
+      "path": "heroes/fiscal-1/form-3-special.webp",
+      "sha256": "79dc021c46ef46f0a9025539669a569f3c15a8bdec39ff34e399fdd08bfa3b85",
+      "bytes": 82536,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-1"
+    },
+    {
+      "path": "heroes/fiscal-1/form-4-special.webp",
+      "sha256": "d502566c359d4273ff62d15fcef4b2d83ca2c7178171de44a530b8cecdb08bdd",
+      "bytes": 83002,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-1"
+    },
+    {
+      "path": "heroes/fiscal-1/form-1-hit.webp",
+      "sha256": "82e85a7b6dabc1e5dd117b87fbf44352c17e49368268ad992e09bb4b71511ae5",
+      "bytes": 56246,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-1"
+    },
+    {
+      "path": "heroes/fiscal-1/form-2-hit.webp",
+      "sha256": "67bb7916f2ead61967db6f6aedc671393ddc7807c919b06619cfd19c77113af6",
+      "bytes": 64616,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-1"
+    },
+    {
+      "path": "heroes/fiscal-1/form-3-hit.webp",
+      "sha256": "53549e1d125c7b106d9c6dc64f3eade9875be5f60de7c558fec6e04a835cf7fb",
+      "bytes": 66806,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-1"
+    },
+    {
+      "path": "heroes/fiscal-1/form-4-hit.webp",
+      "sha256": "ab3f2389903848cc97896ba41ee5a60415881525dc3a07005ef8a2b04270a97e",
+      "bytes": 68292,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-1"
+    },
+    {
+      "path": "heroes/fiscal-1/form-1-win.webp",
+      "sha256": "ad9efda24d46a1164b4f7f5a02b053795eca04c2410647195bba2d8d5af19b6e",
+      "bytes": 64108,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-1"
+    },
+    {
+      "path": "heroes/fiscal-1/form-2-win.webp",
+      "sha256": "51cf4a37f6a84b52c9190bbe2592362c9e69d567c4da1cb169c60085a2c49064",
+      "bytes": 70320,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-1"
+    },
+    {
+      "path": "heroes/fiscal-1/form-3-win.webp",
+      "sha256": "b5f70634d2cad90906e1e9d4a96d9551725a57da6694844a7b93a56245d8cc52",
+      "bytes": 72226,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-1"
+    },
+    {
+      "path": "heroes/fiscal-1/form-4-win.webp",
+      "sha256": "5adb2dd46397c702c1ac0110de0206fe2374f7cee921a61bc115ee7097d3d570",
+      "bytes": 72974,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-1"
+    },
+    {
+      "path": "sources/fiscal-2.webp",
+      "sha256": "7b52307762a3562cda00775e5560f706f6599c29f56df277919bac84ccf8ffdb",
+      "bytes": 459670,
+      "width": 1536,
+      "height": 1024,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-2"
+    },
+    {
+      "path": "heroes/fiscal-2/form-1-guard.webp",
+      "sha256": "55c2c22be630fabf7772b32734b41b96377346a2ed13fffcb913cb86452b695f",
+      "bytes": 51096,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-2"
+    },
+    {
+      "path": "heroes/fiscal-2/form-2-guard.webp",
+      "sha256": "9f65f02423302970664291ce627a1a1229c235b02b36ce84a7974d65e429fd85",
+      "bytes": 59728,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-2"
+    },
+    {
+      "path": "heroes/fiscal-2/form-3-guard.webp",
+      "sha256": "5c3421b96ed36b170cdfb18779fc8d389214908cf8c841a0c14edb27050be75e",
+      "bytes": 61312,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-2"
+    },
+    {
+      "path": "heroes/fiscal-2/form-4-guard.webp",
+      "sha256": "56c158a11021d91142a67a4c9eebfea473b9e15b25600395a0d5adff361a6ff8",
+      "bytes": 62618,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-2"
+    },
+    {
+      "path": "heroes/fiscal-2/form-1-punch.webp",
+      "sha256": "a303a48948ff5663cc3932e8bff9ee5662ffe1b59ec066dd0455f3b98bdb46f2",
+      "bytes": 66956,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-2"
+    },
+    {
+      "path": "heroes/fiscal-2/form-2-punch.webp",
+      "sha256": "f47ca6d5dfed8d4b7b45c74e3f24b53fb4f8d25b23d0356dee4b73bae7c792fa",
+      "bytes": 76098,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-2"
+    },
+    {
+      "path": "heroes/fiscal-2/form-3-punch.webp",
+      "sha256": "b6b2dadafe589310357af6f1be2760bcab8d5b6c85eda955043c19a2d895b827",
+      "bytes": 77154,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-2"
+    },
+    {
+      "path": "heroes/fiscal-2/form-4-punch.webp",
+      "sha256": "82214b89e31bdc1a2b80037bfea641936bc4eda9bf3c71f01ae0036371c8d597",
+      "bytes": 78252,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-2"
+    },
+    {
+      "path": "heroes/fiscal-2/form-1-kick.webp",
+      "sha256": "6d25cb9bb083999e645f32075e862086b9e801da039c5838d16b8d6210d025c7",
+      "bytes": 74044,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-2"
+    },
+    {
+      "path": "heroes/fiscal-2/form-2-kick.webp",
+      "sha256": "2332ec9de4521127296783c82be0a1151eb4005c655828235d0a604a8c8000fc",
+      "bytes": 80110,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-2"
+    },
+    {
+      "path": "heroes/fiscal-2/form-3-kick.webp",
+      "sha256": "c297e97a7cc5bfca87498b8a347261a53904ab9b8b2280f9d494a0037c6104a9",
+      "bytes": 81242,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-2"
+    },
+    {
+      "path": "heroes/fiscal-2/form-4-kick.webp",
+      "sha256": "445d7df35b38e699b4823095bc6d57a324e2fa1624b030f2ea8ea678a63d47b0",
+      "bytes": 81880,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-2"
+    },
+    {
+      "path": "heroes/fiscal-2/form-1-special.webp",
+      "sha256": "312da943d91ce43f3bdde1899005e7522701f9c12a5f41a006cfcc09a0e6a74b",
+      "bytes": 59960,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-2"
+    },
+    {
+      "path": "heroes/fiscal-2/form-2-special.webp",
+      "sha256": "cceb9e3799c5afa507c3811edce52e562187da618444e626663ee3d93f4e1cce",
+      "bytes": 68434,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-2"
+    },
+    {
+      "path": "heroes/fiscal-2/form-3-special.webp",
+      "sha256": "124e78f42cafef6c4f9a1bed863334d38d8eb362a6d2a4437c5471f100e412ed",
+      "bytes": 70466,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-2"
+    },
+    {
+      "path": "heroes/fiscal-2/form-4-special.webp",
+      "sha256": "0ecb14e32362f5d91723d0d4df73d7069be79b06233e32db8af71fd56b51ce74",
+      "bytes": 71514,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-2"
+    },
+    {
+      "path": "heroes/fiscal-2/form-1-hit.webp",
+      "sha256": "888815bfb81a4222300f1ba6dd0ee0dc2486eea32c7f0441778919c0b1f562c2",
+      "bytes": 60906,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-2"
+    },
+    {
+      "path": "heroes/fiscal-2/form-2-hit.webp",
+      "sha256": "cd49c492ea32d6542206b7b44a4721f443286c0e1ca37dc6940bb95adefa479c",
+      "bytes": 69864,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-2"
+    },
+    {
+      "path": "heroes/fiscal-2/form-3-hit.webp",
+      "sha256": "3dd394f4e470f7932c907cde8278e9ef019ad4c779a91019b0f477f13d002369",
+      "bytes": 70952,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-2"
+    },
+    {
+      "path": "heroes/fiscal-2/form-4-hit.webp",
+      "sha256": "9f4335e237273bfdaea6241a613e78e93717a8f4823e57e9b4c568381e29571e",
+      "bytes": 72512,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-2"
+    },
+    {
+      "path": "heroes/fiscal-2/form-1-win.webp",
+      "sha256": "a86268a0a2711253cdf7d1b7ff6acc33d6c6761ac8d1014552dfb60eca80aa7a",
+      "bytes": 49382,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-2"
+    },
+    {
+      "path": "heroes/fiscal-2/form-2-win.webp",
+      "sha256": "a5dad911d7886678bf1d89c1158d6bfc5bb0e0cbbaba9a052bcfff8467bd26fb",
+      "bytes": 57548,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-2"
+    },
+    {
+      "path": "heroes/fiscal-2/form-3-win.webp",
+      "sha256": "52f765cd06caeb4e6f419dc84379750b374d333f61a09fdd5c49fef59a5470e9",
+      "bytes": 59282,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-2"
+    },
+    {
+      "path": "heroes/fiscal-2/form-4-win.webp",
+      "sha256": "4a2bf2e73afe3defdef6478c791a4d90a7082a35807ca67750068f37c6f0d24c",
+      "bytes": 60114,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-2"
+    },
+    {
+      "path": "sources/fiscal-3.webp",
+      "sha256": "dec6aaf28d3080bbe45640b4608ab82d6e1de3ce692103a22ed5ab68fa3bedd8",
+      "bytes": 457364,
+      "width": 1536,
+      "height": 1024,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-3"
+    },
+    {
+      "path": "heroes/fiscal-3/form-1-guard.webp",
+      "sha256": "ab50c1cd15d4a41630d466d721c3a97d66df2a5a51312a0390f47127dbe78ee6",
+      "bytes": 39526,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-3"
+    },
+    {
+      "path": "heroes/fiscal-3/form-2-guard.webp",
+      "sha256": "9802f6816446ba9b21ac9253fb024a4a91a948fd640a3fe761925bd5427cb4ad",
+      "bytes": 49474,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-3"
+    },
+    {
+      "path": "heroes/fiscal-3/form-3-guard.webp",
+      "sha256": "32f059f4ee5b06ecfa2c74bc42fc45505c2160ca999a2e6699bf8acf149c1538",
+      "bytes": 51852,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-3"
+    },
+    {
+      "path": "heroes/fiscal-3/form-4-guard.webp",
+      "sha256": "d982d74b79493defd10b0580b3e3d76daaa529efa1e97d3e2df72108735ab433",
+      "bytes": 53606,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-3"
+    },
+    {
+      "path": "heroes/fiscal-3/form-1-punch.webp",
+      "sha256": "0a6b5505c17318986dbf34105ebd126d04fe8fb88d6c1dbabc66db56ddd7b800",
+      "bytes": 64700,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-3"
+    },
+    {
+      "path": "heroes/fiscal-3/form-2-punch.webp",
+      "sha256": "858bb3a1b6456e7d7538181d09ba6745c0496197fde6ace18e56293ad6750c50",
+      "bytes": 73704,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-3"
+    },
+    {
+      "path": "heroes/fiscal-3/form-3-punch.webp",
+      "sha256": "7374ac7685d68007c9acdab51801c45b86e98317782d58725e1e3ba14187d32e",
+      "bytes": 74964,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-3"
+    },
+    {
+      "path": "heroes/fiscal-3/form-4-punch.webp",
+      "sha256": "04ca72d8895574c516772201c20a565d376e175cef7647a7f5aa7d7a46ea1770",
+      "bytes": 75860,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-3"
+    },
+    {
+      "path": "heroes/fiscal-3/form-1-kick.webp",
+      "sha256": "b2d98c8267c4ddbbd5b4fcc19c66c436558e77315678d4db9b91b0799d571741",
+      "bytes": 71520,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-3"
+    },
+    {
+      "path": "heroes/fiscal-3/form-2-kick.webp",
+      "sha256": "52fb2b2579a23a4bc26452628a56b55412188c80b321b9d7e76cf0b3ca283e7d",
+      "bytes": 76874,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-3"
+    },
+    {
+      "path": "heroes/fiscal-3/form-3-kick.webp",
+      "sha256": "60af26e3f8873372c45cdb8561344d8038ddda4e142d865ad44a785c0e25aa15",
+      "bytes": 77782,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-3"
+    },
+    {
+      "path": "heroes/fiscal-3/form-4-kick.webp",
+      "sha256": "0b8747c8c37863c867aa4b95e882e8533a380eb19a0ce82cc8b267092e970210",
+      "bytes": 78138,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-3"
+    },
+    {
+      "path": "heroes/fiscal-3/form-1-special.webp",
+      "sha256": "00ce3604dd2003bb7f7834c1e57f35633cdbf899e900754855f3b41c3c29a9ae",
+      "bytes": 68638,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-3"
+    },
+    {
+      "path": "heroes/fiscal-3/form-2-special.webp",
+      "sha256": "9bae0fa18178ac83a31e0bce10f18b83b7f407a89ce57de21b9fe775db72b800",
+      "bytes": 74984,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-3"
+    },
+    {
+      "path": "heroes/fiscal-3/form-3-special.webp",
+      "sha256": "93e221a58cadf8b1bfa8e3e6a4b40369ea92586c62d85f40ede65dc5819c79e4",
+      "bytes": 76562,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-3"
+    },
+    {
+      "path": "heroes/fiscal-3/form-4-special.webp",
+      "sha256": "1af270aed8591d2c5f41d57df409be2ee1d52166b4b94a41e3c6f08d7dd600b1",
+      "bytes": 77682,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-3"
+    },
+    {
+      "path": "heroes/fiscal-3/form-1-hit.webp",
+      "sha256": "8b1a0196652f6364b7bf75cd283004712d135ecaec926119daf0d3235c1f2751",
+      "bytes": 64886,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-3"
+    },
+    {
+      "path": "heroes/fiscal-3/form-2-hit.webp",
+      "sha256": "bee5b6cefbed145ab38fff1cf292ef2aad1eb252ed23024086fa2a1b2bf3a84b",
+      "bytes": 73114,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-3"
+    },
+    {
+      "path": "heroes/fiscal-3/form-3-hit.webp",
+      "sha256": "4ba197392e2a319aee4a57eabbe35108fb5e747ab737683d3aec00c8ac196816",
+      "bytes": 74392,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-3"
+    },
+    {
+      "path": "heroes/fiscal-3/form-4-hit.webp",
+      "sha256": "56d5edf47d5de5d791119f0c429ad04c1a302e6a5bfa6f967cd418f16e1aa8c4",
+      "bytes": 75426,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-3"
+    },
+    {
+      "path": "heroes/fiscal-3/form-1-win.webp",
+      "sha256": "db30f831462e5105236ea403582b8201db46788ef52172d986565a34559ed908",
+      "bytes": 53704,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-3"
+    },
+    {
+      "path": "heroes/fiscal-3/form-2-win.webp",
+      "sha256": "00dd666e2e48bf704a63890610d65d13c740c1eacd055e5794dff6a91b44052a",
+      "bytes": 60134,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-3"
+    },
+    {
+      "path": "heroes/fiscal-3/form-3-win.webp",
+      "sha256": "8ec4fcca7aa50dbbcc912a0b83bd333e54d43ee75bef74be36b27b5e917e0ed9",
+      "bytes": 61996,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-3"
+    },
+    {
+      "path": "heroes/fiscal-3/form-4-win.webp",
+      "sha256": "49cddfd4f9e97ba41afc9fc9f252498fe016360007bcab61f7d15299882a72d3",
+      "bytes": 62810,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-3"
+    },
+    {
+      "path": "sources/fiscal-guide.webp",
+      "sha256": "6cf7786e1fc4434b17536f6897fdd96e55635a178d18ce93ed8071223427698e",
+      "bytes": 317330,
+      "width": 1536,
+      "height": 1024,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-guide"
+    },
+    {
+      "path": "ui/guide.webp",
+      "sha256": "527b3ac116b8f14cb6250f0e7edeaea459e693c98225ef6f0a1066fa1f22f898",
+      "bytes": 304918,
+      "width": 1536,
+      "height": 1024,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-guide"
+    },
+    {
+      "path": "sources/fiscal-world.webp",
+      "sha256": "638887d5dbcbd21a67e5e51c8458575bb99dcb55e46388f7d0c6e936b6cc5fa0",
+      "bytes": 635862,
+      "width": 1672,
+      "height": 941,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-world"
+    },
+    {
+      "path": "maps/world.webp",
+      "sha256": "759f11e64cda12d482bed78a320316c52e5492b9263d2db300469c7eca7323ab",
+      "bytes": 713070,
+      "width": 1672,
+      "height": 941,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-world"
+    },
+    {
+      "path": "sources/fiscal-scene-0.webp",
+      "sha256": "00fb6981d56c7d987978b5de64cefc6037e4bff48a025beef47baee901887b35",
+      "bytes": 519452,
+      "width": 2172,
+      "height": 724,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-scene-0"
+    },
+    {
+      "path": "maps/scene-0-map.webp",
+      "sha256": "709c6b3022d79f955835b7414c7b4af2097369ced36f871e311f407ccb7b3ff5",
+      "bytes": 326548,
+      "width": 1086,
+      "height": 724,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-scene-0"
+    },
+    {
+      "path": "maps/scene-0-arena.webp",
+      "sha256": "48a282a02f5f40fddeecc059f304412327e6f5233080be9e7f7ea8dd6f2800b8",
+      "bytes": 228812,
+      "width": 1086,
+      "height": 724,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-scene-0"
+    },
+    {
+      "path": "sources/fiscal-scene-1.webp",
+      "sha256": "c06173cc78c2f68ce980eabaf3f0c89455d62cab772b82b7887b38f3f41a0c92",
+      "bytes": 499888,
+      "width": 2172,
+      "height": 724,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-scene-1"
+    },
+    {
+      "path": "maps/scene-1-map.webp",
+      "sha256": "76c477284030014f6fe199527f442394ba33b4b4e02b2a182c6f0fd67104a1e3",
+      "bytes": 299458,
+      "width": 1086,
+      "height": 724,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-scene-1"
+    },
+    {
+      "path": "maps/scene-1-arena.webp",
+      "sha256": "e2645066e4f01795870af82e4d7033713342bbaf6d0932f8723c05d57f0f829b",
+      "bytes": 246072,
+      "width": 1086,
+      "height": 724,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-scene-1"
+    },
+    {
+      "path": "sources/fiscal-scene-2.webp",
+      "sha256": "7e72953a222367fb89f79abb63d3c758acad137bb908d2e5e061468a45a5e81c",
+      "bytes": 444252,
+      "width": 1774,
+      "height": 887,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-scene-2"
+    },
+    {
+      "path": "maps/scene-2-map.webp",
+      "sha256": "6b5d648a2fed0e9c291bd14988e9feb3673f8cdf1dda707b0525607cd8007426",
+      "bytes": 323992,
+      "width": 887,
+      "height": 887,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-scene-2"
+    },
+    {
+      "path": "maps/scene-2-arena.webp",
+      "sha256": "b7c5f4be3d6b51facb03fe86e166fa744d8e2c51b5037297a8ef20f7bd408318",
+      "bytes": 158354,
+      "width": 887,
+      "height": 887,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-scene-2"
+    },
+    {
+      "path": "sources/fiscal-scene-3.webp",
+      "sha256": "b019393325e55c3d156e13dbeb5d4481fe1669d73de4c86f993de6469839efb0",
+      "bytes": 513924,
+      "width": 1774,
+      "height": 887,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-scene-3"
+    },
+    {
+      "path": "maps/scene-3-map.webp",
+      "sha256": "2af05e91a6a501daa662d8e92271da5d7719465e7fa77c935a872973ecd9e415",
+      "bytes": 342030,
+      "width": 887,
+      "height": 887,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-scene-3"
+    },
+    {
+      "path": "maps/scene-3-arena.webp",
+      "sha256": "bd4847a4a3a335385bb266c6a854776c41299351b16c1360cf67a5a3e618ae52",
+      "bytes": 210718,
+      "width": 887,
+      "height": 887,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-scene-3"
+    },
+    {
+      "path": "sources/fiscal-scene-4.webp",
+      "sha256": "125cda3589ab07d2bbd120bcf47ca4afd255ad5c6cf9fa34e2c4f7ae5573b1a5",
+      "bytes": 553710,
+      "width": 1774,
+      "height": 887,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-scene-4"
+    },
+    {
+      "path": "maps/scene-4-map.webp",
+      "sha256": "b6d047800a9710103bee2414c4c1ed97b6ba2f5c6e2988e03d8ff723f2f0357a",
+      "bytes": 358606,
+      "width": 887,
+      "height": 887,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-scene-4"
+    },
+    {
+      "path": "maps/scene-4-arena.webp",
+      "sha256": "fc5270dbaf672ec1b40c382ed5186f1b2f1c62c3332e8da349a3bc29f2fa9101",
+      "bytes": 228046,
+      "width": 887,
+      "height": 887,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-scene-4"
+    },
+    {
+      "path": "sources/fiscal-scene-5.webp",
+      "sha256": "e3a2a0447e28f253fa2e72588bfc7980d794f0fa60a3a678585ae7ba8069396f",
+      "bytes": 453078,
+      "width": 2172,
+      "height": 724,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-scene-5"
+    },
+    {
+      "path": "maps/scene-5-map.webp",
+      "sha256": "216c51042b998033f3c7eed3d2d44fe4fa01467a605a286231203f8b407ab5d0",
+      "bytes": 292350,
+      "width": 1086,
+      "height": 724,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-scene-5"
+    },
+    {
+      "path": "maps/scene-5-arena.webp",
+      "sha256": "f6e63e4353751cfa3d3f3bccaf12e0b59346fefee29aeb3bbfb8e325b97c5d25",
+      "bytes": 194088,
+      "width": 1086,
+      "height": 724,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-scene-5"
+    },
+    {
+      "path": "sources/fiscal-enemy-0.webp",
+      "sha256": "43d962c7a1e45308b06e91f1942f13e0ac1fd309b90f72185fdcdf2707124436",
+      "bytes": 535894,
+      "width": 2172,
+      "height": 724,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-enemy-0"
+    },
+    {
+      "path": "enemies/enemy-0-guard.webp",
+      "sha256": "99e130788e8f60f91a5eb45bf6ccff688ed346403f51244e9b3bffa880302173",
+      "bytes": 71284,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-enemy-0"
+    },
+    {
+      "path": "enemies/enemy-0-attack.webp",
+      "sha256": "a2b5a9fb231a456b509a00b0f1a8fea82c326156356129a6ad371ccdc1e46d6c",
+      "bytes": 103196,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-enemy-0"
+    },
+    {
+      "path": "enemies/enemy-0-hit.webp",
+      "sha256": "a704026fde66a9aecdd361252b7b18de0d30a1fb11a7941c44250838012e5169",
+      "bytes": 76266,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-enemy-0"
+    },
+    {
+      "path": "enemies/enemy-0-laugh.webp",
+      "sha256": "71d58d563b4d5794fef2beab9ff5ee4040850c4c7b14d7c086c32a135063025a",
+      "bytes": 64382,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-enemy-0"
+    },
+    {
+      "path": "enemies/enemy-0-fall.webp",
+      "sha256": "a7d613cfe1eed3358290390ddc5df0e5f300fa4d6e93c2afab471213c46ce85a",
+      "bytes": 54316,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-enemy-0"
+    },
+    {
+      "path": "sources/fiscal-enemy-1.webp",
+      "sha256": "5e4ab90e49ed9fcb2f72af7a886b990e876d709d358178227bd706140eca2f66",
+      "bytes": 465130,
+      "width": 2172,
+      "height": 724,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-enemy-1"
+    },
+    {
+      "path": "enemies/enemy-1-guard.webp",
+      "sha256": "2c73c8c4fdadc8329ca81e8608286038fe5e4fdcef253e53a75f429311bc6e22",
+      "bytes": 86980,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-enemy-1"
+    },
+    {
+      "path": "enemies/enemy-1-attack.webp",
+      "sha256": "9416dcf7c7ec7f1c59e20c77e5ada5e158107aa8693937f583d790b09cae0adb",
+      "bytes": 98320,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-enemy-1"
+    },
+    {
+      "path": "enemies/enemy-1-hit.webp",
+      "sha256": "427207881a95ebc5febb48ed69ea99004c38bb49a49e15d14a1224184ceaa54f",
+      "bytes": 94886,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-enemy-1"
+    },
+    {
+      "path": "enemies/enemy-1-laugh.webp",
+      "sha256": "ec66086de1820d2fcfb4d7ee8811af2125a149440a079a553659295add72ff5f",
+      "bytes": 68508,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-enemy-1"
+    },
+    {
+      "path": "enemies/enemy-1-fall.webp",
+      "sha256": "77c2b520554dcb2753fc17f3a38ce2222b0ebe3cf4df015a86996efb544372c6",
+      "bytes": 49496,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-enemy-1"
+    },
+    {
+      "path": "sources/fiscal-enemy-2.webp",
+      "sha256": "d33699ce1aae5e8e2de6882f9ecf7b27b64d6f973ebafaeba42df1ea2f5ccf9a",
+      "bytes": 416392,
+      "width": 2172,
+      "height": 724,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-enemy-2"
+    },
+    {
+      "path": "enemies/enemy-2-guard.webp",
+      "sha256": "fc86be918ac75c6f2603bd6bf66515c99846e66bd084bc539da159c6435b3d63",
+      "bytes": 64270,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-enemy-2"
+    },
+    {
+      "path": "enemies/enemy-2-attack.webp",
+      "sha256": "febb51e5336686f66937fd85c18ab2bffb394d32f719858adda564a3f8ae2560",
+      "bytes": 64134,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-enemy-2"
+    },
+    {
+      "path": "enemies/enemy-2-hit.webp",
+      "sha256": "6ba9dc664662743bb85d70e524e78f60b3f4b6ce12fe327d6156ae54587914c8",
+      "bytes": 79874,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-enemy-2"
+    },
+    {
+      "path": "enemies/enemy-2-laugh.webp",
+      "sha256": "2b285f353d7acdd8c9427f66ca2a4002901c28f7ad25130c985fdd763f086978",
+      "bytes": 67078,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-enemy-2"
+    },
+    {
+      "path": "enemies/enemy-2-fall.webp",
+      "sha256": "edcc70114f3b0a390a1cf4af7aa06a0cecad99e6f9614b7ce70704c04b0b8608",
+      "bytes": 48800,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-enemy-2"
+    },
+    {
+      "path": "sources/fiscal-enemy-3.webp",
+      "sha256": "e229109e1a3c062c36b16ae7e19613da2bbd9f3a2c37a5859b25e821c0d2643a",
+      "bytes": 677268,
+      "width": 2172,
+      "height": 724,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-enemy-3"
+    },
+    {
+      "path": "enemies/enemy-3-guard.webp",
+      "sha256": "ecdaa7a5601790248681a6aadf4c24d5e98d9a7cf92a992e41fe3b67083dc471",
+      "bytes": 75960,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-enemy-3"
+    },
+    {
+      "path": "enemies/enemy-3-attack.webp",
+      "sha256": "4e13943dde31fefb6d724171c0f7734e2ed87f25cf634ffbdc5d2baefba8bfe4",
+      "bytes": 114852,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-enemy-3"
+    },
+    {
+      "path": "enemies/enemy-3-hit.webp",
+      "sha256": "69a0ba4721256f16c46133aefdb89e0b33991e90e78c48eb242a95558d83d465",
+      "bytes": 89958,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-enemy-3"
+    },
+    {
+      "path": "enemies/enemy-3-laugh.webp",
+      "sha256": "fa54d01fbb4ef6be96c9f6751b5ad6bf96e662b346dfd8ca67c2c6f76448617c",
+      "bytes": 92202,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-enemy-3"
+    },
+    {
+      "path": "enemies/enemy-3-fall.webp",
+      "sha256": "569243e9457c4ee35ce863a98e7a8b9f1e12efb8e4e239168e1365f9c1839da1",
+      "bytes": 76358,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-enemy-3"
+    },
+    {
+      "path": "sources/fiscal-enemy-4.webp",
+      "sha256": "570eca7a323c71d88f6de25dfe4d6946e0bd42f5c0d609dc7a5e48909ce5b222",
+      "bytes": 655494,
+      "width": 2172,
+      "height": 724,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-enemy-4"
+    },
+    {
+      "path": "enemies/enemy-4-guard.webp",
+      "sha256": "23e8a00e8df82126388544887d10223a73475aef35ef318496785d99b3bf7552",
+      "bytes": 103684,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-enemy-4"
+    },
+    {
+      "path": "enemies/enemy-4-attack.webp",
+      "sha256": "9f850063ef910067f7482b82647c1aa5bb3d488b57b1c13c743687f0861b88a4",
+      "bytes": 110494,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-enemy-4"
+    },
+    {
+      "path": "enemies/enemy-4-hit.webp",
+      "sha256": "6a0f35cc235677a1569aa264af72c55a05b8b149c063caa382952186e5419bd4",
+      "bytes": 114324,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-enemy-4"
+    },
+    {
+      "path": "enemies/enemy-4-laugh.webp",
+      "sha256": "fa5c548af5e6fd6f9228a8c97b9b82a5cd334b5736ed04332d675f86f06b4650",
+      "bytes": 111544,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-enemy-4"
+    },
+    {
+      "path": "enemies/enemy-4-fall.webp",
+      "sha256": "99238533137599bf7beca4118757206fd9aba2fdcdc0aaa8d6fb757f5cf5853d",
+      "bytes": 69280,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-enemy-4"
+    },
+    {
+      "path": "sources/fiscal-enemy-5.webp",
+      "sha256": "237fd30cdf9803292b15dce67d6f996a2dfb83d90908224c0d4a56af5ae7dea7",
+      "bytes": 524370,
+      "width": 2146,
+      "height": 732,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-enemy-5"
+    },
+    {
+      "path": "enemies/enemy-5-guard.webp",
+      "sha256": "e465d63ad548702ec945ea8e2f4733493fe556113ccc0dce05f63c80faf71aa2",
+      "bytes": 75754,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-enemy-5"
+    },
+    {
+      "path": "enemies/enemy-5-attack.webp",
+      "sha256": "555ae543be688093e6b240e14429bfc4595165cc24d201dd8ed997c9574c87cb",
+      "bytes": 94434,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-enemy-5"
+    },
+    {
+      "path": "enemies/enemy-5-hit.webp",
+      "sha256": "f1d68e40e611edc6d5f329ec24151b2c7b5e85413b2b70ea4ca379abff319eb0",
+      "bytes": 86424,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-enemy-5"
+    },
+    {
+      "path": "enemies/enemy-5-laugh.webp",
+      "sha256": "7cbbf3f8e6c829b2247e01ae2f24c0d869fe27b52e6d7333c4f8a197fd81eb0f",
+      "bytes": 76560,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-enemy-5"
+    },
+    {
+      "path": "enemies/enemy-5-fall.webp",
+      "sha256": "ad1ce49a4b628302fed3322ebcc399c451681549ee8a4034ee57772bacd4ea46",
+      "bytes": 55936,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-enemy-5"
+    },
+    {
+      "path": "sources/fiscal-enemy-6.webp",
+      "sha256": "64a7f8e5ac5f58a4d0db3886dcb15ffc2d68e979b6fd59a9971f52321fff08e8",
+      "bytes": 458556,
+      "width": 2172,
+      "height": 724,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-enemy-6"
+    },
+    {
+      "path": "enemies/enemy-6-guard.webp",
+      "sha256": "4b1d0a7eb13db4645c9342166e477e7445aeee1e326af6605d542faab617b326",
+      "bytes": 93796,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-enemy-6"
+    },
+    {
+      "path": "enemies/enemy-6-attack.webp",
+      "sha256": "2388ba06d85d74a5774bfc0c7fd7bd57fbf38a333744d9b749f7fbfcc045c7db",
+      "bytes": 104006,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-enemy-6"
+    },
+    {
+      "path": "enemies/enemy-6-hit.webp",
+      "sha256": "3e6adab418541e23ea18a0eb4662ba95192a4c00a0cef5fa7e53d2de62ef0118",
+      "bytes": 94360,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-enemy-6"
+    },
+    {
+      "path": "enemies/enemy-6-laugh.webp",
+      "sha256": "f71b2f2162ccfb55069f44de95fd80dd75053abcfcdd4be4f6425b2e41852bd0",
+      "bytes": 70602,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-enemy-6"
+    },
+    {
+      "path": "enemies/enemy-6-fall.webp",
+      "sha256": "42cd3756a889e611dcb7f240a49cd754df8bd5cd6fe5a806a6bed3ab2cd87466",
+      "bytes": 33528,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-enemy-6"
+    },
+    {
+      "path": "sources/fiscal-boss.webp",
+      "sha256": "e379a9878772bc1e29c2f959ae78d8d4190ba31431f8a48a7aa5bea27ee9a379",
+      "bytes": 469742,
+      "width": 1536,
+      "height": 1024,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-boss"
+    },
+    {
+      "path": "enemies/boss-guard.webp",
+      "sha256": "d108cd861ed2bfa3212e5830ea9ad5695b9fcf2fdba6100302964e7882a7a799",
+      "bytes": 62782,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-boss"
+    },
+    {
+      "path": "enemies/boss-punch.webp",
+      "sha256": "31f5c92125732336cf7d2fb7c923ce72712c9a28751d8b4a0547912b6fefb4f6",
+      "bytes": 77956,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-boss"
+    },
+    {
+      "path": "enemies/boss-kick.webp",
+      "sha256": "18a7200620334dd4b84dad3c34ef77bc0267d35b9ab9b9acb86d59e72ddf1f3c",
+      "bytes": 93032,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-boss"
+    },
+    {
+      "path": "enemies/boss-special.webp",
+      "sha256": "c1dc35de5661b2d610738bcb2e990caa2ed6a641fe510b99345cb1f4167c8773",
+      "bytes": 63128,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-boss"
+    },
+    {
+      "path": "enemies/boss-hit.webp",
+      "sha256": "15232890575fd7239cb6cc8ef027ea85909f8875ad4ec8e8b8463844138b51b0",
+      "bytes": 74056,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-boss"
+    },
+    {
+      "path": "enemies/boss-win.webp",
+      "sha256": "cc904dbdc6487c1a6209235f99b5e69999e13e143e42c43c5effec045b30795d",
+      "bytes": 110300,
+      "width": 512,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.98
+      ],
+      "origin": "GPT image generation: fiscal-boss"
+    },
+    {
+      "path": "sources/fiscal-layers-0.webp",
+      "sha256": "6a821af8f2a26482fb4741c21c67c24adc59e4e0286cb7da1b1cfbac47addc8c",
+      "bytes": 420608,
+      "width": 1536,
+      "height": 1024,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-layers-0"
+    },
+    {
+      "path": "layers/0-0.webp",
+      "sha256": "14a9e1d1532df3a1240d588168d4eb036f07e9befd59523d35437a8dc50935fe",
+      "bytes": 79330,
+      "width": 512,
+      "height": 512,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-layers-0"
+    },
+    {
+      "path": "layers/0-1.webp",
+      "sha256": "76e59946d87f32941360595418ceabb5fce2a698f21ef3841052b441914c079c",
+      "bytes": 68320,
+      "width": 512,
+      "height": 512,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-layers-0"
+    },
+    {
+      "path": "layers/0-2.webp",
+      "sha256": "418099c06ebe7e887e8c0057a12ae077c572e6dce5ce784e473fc3cf55dd3447",
+      "bytes": 52748,
+      "width": 512,
+      "height": 512,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-layers-0"
+    },
+    {
+      "path": "layers/0-3.webp",
+      "sha256": "b7e72551a431bc3a0a9ac2ea62eb1314b3f1ebfb8f99e93d911250f91483ff4c",
+      "bytes": 67096,
+      "width": 512,
+      "height": 512,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-layers-0"
+    },
+    {
+      "path": "layers/0-4.webp",
+      "sha256": "949f511a3d91cdea94b25315916b488c9898220934892b908d1abbf39ce5edc2",
+      "bytes": 92706,
+      "width": 512,
+      "height": 512,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-layers-0"
+    },
+    {
+      "path": "layers/0-5.webp",
+      "sha256": "7bced65efef3831943f70348930330865a01953937b843888fb691a2b3b013b6",
+      "bytes": 59752,
+      "width": 512,
+      "height": 512,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-layers-0"
+    },
+    {
+      "path": "sources/fiscal-layers-1.webp",
+      "sha256": "533645f74222de1207a5310aefa4cfca1c82d9fabbf208cc17c691dbdbb94ff1",
+      "bytes": 408842,
+      "width": 1536,
+      "height": 1024,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-layers-1"
+    },
+    {
+      "path": "layers/1-0.webp",
+      "sha256": "82b90a217501e08f7e1b03fc5e3a0f3ba4b84dac388d8942c8566c9fb5b8e7c5",
+      "bytes": 79662,
+      "width": 512,
+      "height": 512,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-layers-1"
+    },
+    {
+      "path": "layers/1-1.webp",
+      "sha256": "d58962d29b5f5cf282b4c947a9e64b76fb4f5233c62414840f296f1b617b7bd4",
+      "bytes": 59350,
+      "width": 512,
+      "height": 512,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-layers-1"
+    },
+    {
+      "path": "layers/1-2.webp",
+      "sha256": "d59d7ec0d0273dd6b6563319562181567aca35cb0f91430aad8067f3932869c9",
+      "bytes": 52772,
+      "width": 512,
+      "height": 512,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-layers-1"
+    },
+    {
+      "path": "layers/1-3.webp",
+      "sha256": "4f590d0c584738eee13b91aa0f1df4e0b0e56a27e175bc002392bf15a4a3a9a7",
+      "bytes": 51378,
+      "width": 512,
+      "height": 512,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-layers-1"
+    },
+    {
+      "path": "layers/1-4.webp",
+      "sha256": "050fca5e1a30ac88e1225862550bee0366df1e04ead195a51c31a18013374406",
+      "bytes": 88424,
+      "width": 512,
+      "height": 512,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-layers-1"
+    },
+    {
+      "path": "layers/1-5.webp",
+      "sha256": "070c373760b98317d15f35b9fd915fda25ef1de676face0291c92cfc577c1ba6",
+      "bytes": 65214,
+      "width": 512,
+      "height": 512,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-layers-1"
+    },
+    {
+      "path": "sources/fiscal-items-0.webp",
+      "sha256": "d91394878915b9df84a5f7aa7c17c5b249185ca02a7ec08c5e6f642f5a6ecad8",
+      "bytes": 554748,
+      "width": 1536,
+      "height": 1024,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-items-0"
+    },
+    {
+      "path": "items/0-0.webp",
+      "sha256": "c528c3f3fb9612d5797f6670c36ee4f3e556267e14b472ac5b954acf2579dcef",
+      "bytes": 46744,
+      "width": 384,
+      "height": 341,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-items-0"
+    },
+    {
+      "path": "items/0-1.webp",
+      "sha256": "54afa45aca993efd5e3424e22802ac7641da1b046a867b9d9d07e4ec7d74b5b6",
+      "bytes": 47822,
+      "width": 384,
+      "height": 341,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-items-0"
+    },
+    {
+      "path": "items/0-2.webp",
+      "sha256": "724fb1b2ca990b1f420372423f6bf34b76ae30ce7d04dfe1b864f152fb45dd37",
+      "bytes": 35536,
+      "width": 384,
+      "height": 341,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-items-0"
+    },
+    {
+      "path": "items/0-3.webp",
+      "sha256": "cd6b08a5842eae7878d8bd357e65d595ea040dc6abbfecfecb4268110868a8bc",
+      "bytes": 44818,
+      "width": 384,
+      "height": 341,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-items-0"
+    },
+    {
+      "path": "items/0-4.webp",
+      "sha256": "d8634d34d0330ada0526d45300d94776d9f3f2a76a80f061e5d4f5eb4a81769f",
+      "bytes": 45220,
+      "width": 384,
+      "height": 342,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-items-0"
+    },
+    {
+      "path": "items/0-5.webp",
+      "sha256": "8d14c1c621d8901b9b8f9c7499e352217449bd2359dd3cb536dc5afe7c53cf07",
+      "bytes": 51162,
+      "width": 384,
+      "height": 342,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-items-0"
+    },
+    {
+      "path": "items/0-6.webp",
+      "sha256": "810b0e48a863f8e0daec8c59bc86108eedeb3ba12ecc0beb26f44734e8eb1351",
+      "bytes": 47376,
+      "width": 384,
+      "height": 342,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-items-0"
+    },
+    {
+      "path": "items/0-7.webp",
+      "sha256": "a4b9a23c9fd898a7a46f7553d49d1ab26d6b77f0ecaa4b3c158903a784892253",
+      "bytes": 46108,
+      "width": 384,
+      "height": 342,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-items-0"
+    },
+    {
+      "path": "items/0-8.webp",
+      "sha256": "e99c0d73bce3388018f5f84bae11a9444bd4511e4d8468b659abacd16a410a99",
+      "bytes": 47508,
+      "width": 384,
+      "height": 341,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-items-0"
+    },
+    {
+      "path": "items/0-9.webp",
+      "sha256": "ced931ce133389c0424667eb6d758d367d3de9f4e938fba47bb42acfa60ac1b8",
+      "bytes": 48162,
+      "width": 384,
+      "height": 341,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-items-0"
+    },
+    {
+      "path": "items/0-10.webp",
+      "sha256": "5cfd54faa1e03fbf46778bbf20b88766381ced79317480694583f82f59a6fe80",
+      "bytes": 44928,
+      "width": 384,
+      "height": 341,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-items-0"
+    },
+    {
+      "path": "items/0-11.webp",
+      "sha256": "b15b6521d37b17caf9f9bb5eb6a1ff0f2cdf45be9b054d392773341d7e55d9af",
+      "bytes": 45496,
+      "width": 384,
+      "height": 341,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-items-0"
+    },
+    {
+      "path": "sources/fiscal-items-1.webp",
+      "sha256": "f3ecb6c54da69258a3c24f521a77e8fab3e2c91b9bc1ec47a78e6511018a45ea",
+      "bytes": 661158,
+      "width": 1448,
+      "height": 1086,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-items-1"
+    },
+    {
+      "path": "items/1-0.webp",
+      "sha256": "3f4024ee93e9170267437738da3a0acb8ac21e9bd32e0ecf1c1d07fc0d25f564",
+      "bytes": 55134,
+      "width": 362,
+      "height": 362,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-items-1"
+    },
+    {
+      "path": "items/1-1.webp",
+      "sha256": "09376e7263f165cbc9c91c75b6c0ff0a8335198258a9a59315827ad33b1178b1",
+      "bytes": 52442,
+      "width": 362,
+      "height": 362,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-items-1"
+    },
+    {
+      "path": "items/1-2.webp",
+      "sha256": "ac3a1b2d2d039940d7a02934cfe98ab8df43486a904ae095f4a7549163787b9a",
+      "bytes": 53102,
+      "width": 362,
+      "height": 362,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-items-1"
+    },
+    {
+      "path": "items/1-3.webp",
+      "sha256": "8b9c6779434783ea6640cf0e0a7c09da9313bb2acac4a005e30d6561e49e28ca",
+      "bytes": 53702,
+      "width": 362,
+      "height": 362,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-items-1"
+    },
+    {
+      "path": "items/1-4.webp",
+      "sha256": "b9a8c838d345ae93553704b5338561d28d1011b9f6d375a25c5af8c8601d0e2f",
+      "bytes": 45452,
+      "width": 362,
+      "height": 362,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-items-1"
+    },
+    {
+      "path": "items/1-5.webp",
+      "sha256": "cdb5d4c46534d1a54e52602b3331bdc1446e602f498c351bec14c7e0639cfb1f",
+      "bytes": 53710,
+      "width": 362,
+      "height": 362,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-items-1"
+    },
+    {
+      "path": "items/1-6.webp",
+      "sha256": "415fb751bfb40ef11a2260e21f2ed4072f0063bb83cb3310cc125f7cfeb51f0f",
+      "bytes": 51686,
+      "width": 362,
+      "height": 362,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-items-1"
+    },
+    {
+      "path": "items/1-7.webp",
+      "sha256": "6d73c75397c95004a64f20031ee3cf67a4629ef9cf4f78828317d588bf2175e7",
+      "bytes": 62022,
+      "width": 362,
+      "height": 362,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-items-1"
+    },
+    {
+      "path": "items/1-8.webp",
+      "sha256": "cc9e4cbab434d817a95765f06aad2a7c9dee01f3f32d1d2e9c756c491ef50040",
+      "bytes": 53872,
+      "width": 362,
+      "height": 362,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-items-1"
+    },
+    {
+      "path": "items/1-9.webp",
+      "sha256": "4ba609d5947819ce6209380d224723e6b083bb7f685ace7294734acfa386b3b8",
+      "bytes": 72538,
+      "width": 362,
+      "height": 362,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-items-1"
+    },
+    {
+      "path": "items/1-10.webp",
+      "sha256": "87cd44f8926a45fa3c27251c181e8952e18b91744fff333806cab5db64dec8df",
+      "bytes": 50778,
+      "width": 362,
+      "height": 362,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-items-1"
+    },
+    {
+      "path": "items/1-11.webp",
+      "sha256": "c4580bc86a5e26500073be14135cef0a1529780a274d02c1b1762fedb1e74550",
+      "bytes": 52112,
+      "width": 362,
+      "height": 362,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-items-1"
+    },
+    {
+      "path": "sources/fiscal-base-0.webp",
+      "sha256": "045c37769ad9755e45f738f06e23a48ae69719f3009bc0acb6d0799117599006",
+      "bytes": 446366,
+      "width": 1536,
+      "height": 1024,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-base-0"
+    },
+    {
+      "path": "base/0-0.webp",
+      "sha256": "1240a1648beb7f72bcc4231c2d17bacf009d8e6450a63d45b631ece6d0f17b4b",
+      "bytes": 64820,
+      "width": 512,
+      "height": 512,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-base-0"
+    },
+    {
+      "path": "base/0-1.webp",
+      "sha256": "546c7468cdc16da0e27a2fcb4884f4a12bc024bf1f8f67f0dca534e98f07fbad",
+      "bytes": 70902,
+      "width": 512,
+      "height": 512,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-base-0"
+    },
+    {
+      "path": "base/0-2.webp",
+      "sha256": "b6419104fb985c590164e2e5b33e92534ac7f4c5c75db6e3a4ccae6ad87142e2",
+      "bytes": 68736,
+      "width": 512,
+      "height": 512,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-base-0"
+    },
+    {
+      "path": "base/0-3.webp",
+      "sha256": "b847d16da9b8ab974c66b17bcae97017af5b47841cf6b43d6a6e48f5335626ae",
+      "bytes": 65458,
+      "width": 512,
+      "height": 512,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-base-0"
+    },
+    {
+      "path": "base/0-4.webp",
+      "sha256": "8d3e4977cd85919ba34eb59db575591155061e4eb1b5b54949d1c33e77c1756a",
+      "bytes": 82546,
+      "width": 512,
+      "height": 512,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-base-0"
+    },
+    {
+      "path": "base/0-5.webp",
+      "sha256": "2e18b00fdfe08aa6ee2ea2372d5da332d4e4485dfe86f8fd404b82d89380877e",
+      "bytes": 86644,
+      "width": 512,
+      "height": 512,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-base-0"
+    },
+    {
+      "path": "sources/fiscal-base-1.webp",
+      "sha256": "5281595561edb023201be80c1a797e32c6777c2f63427645a142e95fba38f022",
+      "bytes": 454712,
+      "width": 1536,
+      "height": 1024,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-base-1"
+    },
+    {
+      "path": "base/1-0.webp",
+      "sha256": "1eb229f9c875ba24eacf3bd17280aea88bc010c39748e41270bd4e6da5efdcb8",
+      "bytes": 54144,
+      "width": 512,
+      "height": 512,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-base-1"
+    },
+    {
+      "path": "base/1-1.webp",
+      "sha256": "2c5913c17ced26117063c39338ff249fdfc5aaa79780b7a81a9c0cf2d9fda244",
+      "bytes": 72220,
+      "width": 512,
+      "height": 512,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-base-1"
+    },
+    {
+      "path": "base/1-2.webp",
+      "sha256": "a1403f165a3d6802ba7dc7d2cec844fc9a2a8dbe96aaacf299a889b045369fe9",
+      "bytes": 87802,
+      "width": 512,
+      "height": 512,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-base-1"
+    },
+    {
+      "path": "base/1-3.webp",
+      "sha256": "287a2ac740d494a2ffac16aee06f36bc9b787b4ce35d5756930722dd4a770c72",
+      "bytes": 66338,
+      "width": 512,
+      "height": 512,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-base-1"
+    },
+    {
+      "path": "base/1-4.webp",
+      "sha256": "33db210ad87503ee8f7a2f21a968580bfc1a321f427a7f60961e1f77682b4dcd",
+      "bytes": 84872,
+      "width": 512,
+      "height": 512,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-base-1"
+    },
+    {
+      "path": "base/1-5.webp",
+      "sha256": "9dee7b44584a2fb92daba84b8433d963840f0d914179cc0eeb0b94f4b3a47caf",
+      "bytes": 80878,
+      "width": 512,
+      "height": 512,
+      "anchor": null,
+      "origin": "GPT image generation: fiscal-base-1"
+    }
+  ]
+}
