@@ -49,6 +49,17 @@ async function rpgAction(key,value){
         const r=Worlds.ensure(d.atlas);r.team??={affinity:0};r.team.ally=ally||null;
       });render();return;
     }
+    case 'syllabus-suggest': {
+      const ids=[...dialog.querySelectorAll('[name="rpg-exam-deck"]:checked')].map(x=>x.value);
+      $('rpg-syllabus').value=JSON.stringify(Exams.suggest(data,ids),null,2);return;
+    }
+    case 'exam-select': case 'exam-archive': {
+      await mutate(d=>{
+        const state=Exams.state(d.atlas),exam=state.byId[value];if(!exam)throw Error('Concurso indisponível.');
+        if(key==='exam-select'){if(exam.archived)throw Error('Concurso arquivado.');state.activeId=value;}
+        else {exam.archived=!exam.archived;if(exam.archived&&state.activeId===value)state.activeId=Object.values(state.byId).find(x=>!x.archived)?.id??null;}
+      });render();return;
+    }
     case 'exam-edit': {
       const exam=data.atlas.rpg?.exams?.byId[value],rows=kept().map(row=>{
         const id=row.deck.deckId;return '<div class="row"><label><input type="checkbox" name="rpg-exam-deck" value="'+e(id)+'"'+(exam?.deckIds.includes(id)?' checked':'')+'> '+e(title(row))+'</label>'+
@@ -56,20 +67,39 @@ async function rpgAction(key,value){
       }).join('');
       openDialog(exam?'Editar concurso':'Cadastrar concurso','<div class="stack"><label>Nome<input class="field" id="rpg-exam-name" maxlength="120" value="'+e(exam?.name??'')+'"></label>'+
         '<label>Data<input class="field" type="date" id="rpg-exam-date" value="'+e(exam?.date??'')+'"></label>'+
-        '<label>Banca<input class="field" id="rpg-exam-board" value="'+e(exam?.board??'')+'"></label><fieldset><legend>Baralhos e pesos</legend>'+rows+'</fieldset></div>','Salvar',async()=>{
+        '<label>Banca<input class="field" id="rpg-exam-board" value="'+e(exam?.board??'')+'"></label>'+
+        '<label>Cargo<input class="field" id="rpg-exam-position" value="'+e(exam?.position??'')+'"></label>'+
+        '<label>Desconto por erro (em pontos do peso)<input class="field" type="number" min="0" max="5" step="0.1" id="rpg-exam-penalty" value="'+(exam?.penalty??0)+'"></label><fieldset><legend>Baralhos e pesos</legend>'+rows+'</fieldset>'+
+        '<fieldset><legend>Edital por tópico</legend><p>Informe JSON ou CSV com disciplina, módulo, tópico, peso e baralho (ID). Tópicos sem material podem ficar sem baralho.</p>'+
+        '<input type="file" id="rpg-syllabus-file" accept=".json,.csv">'+btn('rpg-syllabus-suggest','Sugerir pelos baralhos',{ghost:true})+
+        '<textarea class="field" id="rpg-syllabus" rows="6" aria-label="Edital em JSON ou CSV">'+e(Array.isArray(exam?.syllabus)?JSON.stringify(exam.syllabus,null,2):'')+'</textarea></fieldset></div>','Salvar',async()=>{
         const ids=[...dialog.querySelectorAll('[name="rpg-exam-deck"]:checked')].map(x=>x.value);
         const weights=Object.fromEntries([...dialog.querySelectorAll('[data-weight]')].map(x=>[x.dataset.weight,Number(x.value)]));
         await mutate(d=>Exams.save(d.atlas,d,{id:exam?.id,name:$('rpg-exam-name').value,date:$('rpg-exam-date').value,
-          board:$('rpg-exam-board').value,deckIds:ids,weights}));
+          board:$('rpg-exam-board').value,position:$('rpg-exam-position').value,penalty:Number($('rpg-exam-penalty').value),deckIds:ids,weights,
+          ...($('rpg-syllabus').value.trim()?{syllabus:Exams.parseSyllabus($('rpg-syllabus').value)}:{})}));
         render();
       });return;
     }
+    case 'exam-answer': case 'exam-back': {
+      const expected=JSON.stringify(data.active?.examBlind);
+      await mutate(d=>{
+        if(JSON.stringify(d.active?.examBlind)!==expected)throw Error('O simulado mudou em outra aba.');
+        if(key==='exam-back')Exams.back(d.active);
+        else Exams.answer(d.active,value==='null'?null:Number(value));
+      });render();return;
+    }
+    case 'exam-submit': {
+      const expected=JSON.stringify(data.active?.examBlind);
+      const id=await mutate(d=>{
+        if(JSON.stringify(d.active?.examBlind)!==expected)throw Error('O simulado mudou em outra aba.');
+        return Exams.submit(d);
+      });
+      go('resultado/'+id);return;
+    }
     case 'exam-start': {
       const exam=data.atlas.rpg?.exams?.byId[value];if(!exam)throw Error('Concurso indisponível.');
-      return startSagaSession(d=>{
-        const pool=d.decks.filter(r=>!r.archived&&exam.deckIds.includes(r.deck.deckId)).flatMap(r=>r.deck.cards.map(card=>({deckId:r.deck.deckId,card})));
-        return pool.filter(i=>i.card.correct!==null).slice(0,50);
-      },{type:'exam',combatMode:'exam',examId:exam.id,penalty:0});
+      return startSagaSession(d=>Exams.questions(d,exam),{type:'exam',combatMode:'exam',examId:exam.id,penalty:exam.penalty??0,blind:true});
     }
   }
 }

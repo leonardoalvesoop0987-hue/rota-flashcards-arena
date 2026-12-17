@@ -27,7 +27,8 @@ function startSagaSession(pick,details) {
       d.active.atlasOrigin=true;
       d.active.mode=Worlds.preferences(d.atlas).experience==='full'?'game':'normal';
       if(details.examId)d.active.examId=details.examId;
-      if(details.penalty)d.active.penalty=details.penalty;
+      if(details.penalty!==undefined)d.active.penalty=details.penalty;
+      if(details.blind){d.active.examBlind={answers:[],ready:false};d.active.mode='normal';}
       if(d.active.mode==='game')Combat.start(d,d.active,{mode:details.combatMode??'duo'});
       if(details.fusion)Saga.unlockFusions(d);
       return id;

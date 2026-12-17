@@ -102,6 +102,7 @@ function study() {
   const s=data.active;
   if(!s)return header('Sem sessão em andamento','',link('baralhos','Escolher baralho',true));
 
+  if(s.examBlind)return examBlindView(s);
   const card=s.order[s.pos], p=s.pending, deckId=s.sources?.[s.pos]??s.deckId, row=entry(deckId);
   const game=s.mode==='game', form=equipped(data), hasChoices=card.options.length>0;
   const inAtlas=page()[2];
@@ -184,6 +185,7 @@ function results(id) {
   if(!session)return header('Sessão não encontrada','',link('inicio','Voltar ao início'));
   const rows=data.attempts.filter(r=>r.sessionId===id);
   const score=summarize(rows), row=entry(session.deckId), inAtlas=page()[2];
+  if(session.examId&&session.examResponses)return examResultView(session,rows);
   const here=new Set(rows.map(r=>r.deckId+'/'+r.cardId));
   const pending=reviewQueue(data).filter(r=>here.has(r.deckId+'/'+r.cardId));
   const {unlocked,recovered,combos}=sessionAchievements(data,id);
@@ -192,6 +194,10 @@ function results(id) {
   const fightLabel=c?({won:'Encontro vencido.',lost:'Encontro encerrado por revés.',completed:'Encontro concluído.'}[c.state]??''):fight?(fight.hp===0?'Inimigo derrotado.':'O inimigo fugiu com '+fight.hp+'/'+fight.max+' de vida.'):'';
   const actions=(fight?.hp&&fight.errors.length?btn('fight-review','Revisar os erros',{value:id,primary:true}):'')+(row.archived?'': (pending.length?btn('result-review','Revisar '+countText(pending.length),{value:id,primary:true}):'')+
     btn('repeat','Repetir treino',{value:id,primary:!pending.length}))+(inAtlas&&Atlas.territoryKey(row)?link(atlasTerritoryRoute(Atlas.territoryKey(row)),'Voltar ao território'):link('baralho/'+session.deckId,'Voltar ao baralho'));
+  const exam= session.examId?data.atlas.rpg?.exams?.byId[session.examId]:null;
+  const examResult=exam?.history.find(h=>h.id===id);
+  const examPanel=examResult?'<section class="panel"><h2>Resultado do simulado</h2><p>'+e(exam.name)+' · '+e(String(examResult.score))+' pontos</p><p>Desconto por erro: '+e(String(session.penalty??0))+' do peso. Questões em branco: 0.</p>'+
+    [...new Set(rows.map(r=>r.deckId))].map(deckId=>{const items=rows.filter(r=>r.deckId===deckId);return '<p>'+e(title(entry(deckId)))+' · '+items.filter(r=>r.outcome==='hit').length+' acertos · '+items.filter(r=>r.outcome==='miss').length+' erros · '+items.filter(r=>r.outcome==='skip').length+' em branco</p>';}).join('')+'</section>':'';
   const rewards=(!inAtlas&&unlocked.length)||combos||recovered.length?'<section class="panel result-achievements"><div class="panel-heading"><h2>Conquistas da sessão</h2></div>'+
     '<ul class="reward-list">'+(inAtlas?'':unlocked.map(i=>'<li class="unlock-row">'+art(i)+'<div><strong>'+e(forms[i].name)+'</strong><p class="fine">Forma conquistada nesta sessão</p></div></li>').join(''))+
     (combos&&!c?'<li><strong>'+combos+' '+(combos===1?'combo':'combos')+' de acertos</strong><p class="fine">'+combos*5+' XP de bônus incluídos no total da sessão.</p></li>':'')+
@@ -208,7 +214,7 @@ function results(id) {
     stat(session.best>=3?'×'+session.best:'—','Melhor combo')+stat(pending.length,'Para revisar')+'</div>'+
     '<div class="actions">'+actions+'</div></div>'+
     '<div class="arena-result-fox" data-form="'+equipped(data)+'">'+(inAtlas?atlasArenaCharacter(session.fusion):arenaCharacter(equipped(data),'hit'))+'</div></section>'+
-    atlasNext()+'<section class="panel result-overview">'+metrics(score)+'</section>'+rewards+difficultyChart(score)+'</div>';
+    examPanel+atlasNext()+'<section class="panel result-overview">'+metrics(score)+'</section>'+rewards+difficultyChart(score)+'</div>';
 }
 
 function selectedRows() {
@@ -336,4 +342,37 @@ function render(focus=false) {
     window.scrollTo({top:0,behavior:'instant'});
     focusNode(view==='estudo'?$('question')||main:$('ax-prompt')||main);
   }
+}
+
+function examBlindView(s){
+  const b=s.examBlind,card=s.order[s.pos],exam=data.atlas.rpg?.exams?.byId[s.examId];
+  const choices=b.ready?'':s.options[s.pos].map((i,n)=>btn('rpg-exam-answer',(n+1)+' · '+card.options[i],{value:i})).join('')+
+    btn('rpg-exam-answer','Deixar em branco',{value:'null',ghost:true});
+  return '<div class="stack"><section class="panel"><p class="ax-caption">SIMULADO · '+e(exam?.name??'Concurso')+'</p>'+
+    '<h1>'+(b.ready?'Revisar e concluir':'Questão '+(s.pos+1)+' de '+s.order.length)+'</h1>'+
+    meter(b.answers.length,s.order.length,'Respostas registradas')+
+    (b.ready?'<p>Todas as respostas foram registradas. A correção será exibida após a entrega.</p>':
+      '<h2>'+e(card.prompt)+'</h2><div class="arena-choices">'+choices+'</div>')+
+    '<div class="actions">'+(b.answers.length?btn('rpg-exam-back','Voltar à resposta anterior',{ghost:true}):'')+
+    (b.ready?btn('rpg-exam-submit','Entregar simulado',{primary:true}):'')+'</div></section></div>';
+}
+
+function examResultView(session,rows){
+  const exam=data.atlas.rpg?.exams?.byId[session.examId],result=exam?.history.find(h=>h.id===session.id);
+  const correct=rows.filter(r=>r.outcome==='hit').length,wrong=rows.filter(r=>r.outcome==='miss').length;
+  const review=reviewQueue(data).filter(r=>rows.some(x=>x.deckId===r.deckId&&x.cardId===r.cardId));
+  const details=session.examResponses.map((r,i)=>{
+    const card=r.card??entry(r.deckId)?.deck.cards.find(c=>c.id===r.cardId);
+    if(!card)return '';
+    const outcome=r.choice===null?'Em branco':r.choice===card.correct?'Correta':'Incorreta';
+    return '<details class="panel"><summary>'+String(i+1)+'. '+e(outcome)+' · '+e(card.topic)+'</summary>'+
+      '<h3>'+e(card.prompt)+'</h3><p>Sua resposta: '+e(r.choice===null?'Em branco':card.options[r.choice]??'Indisponível')+'</p>'+
+      '<p>Gabarito: '+e(card.options[card.correct]??'Indisponível')+'</p>'+answer(card)+'<p class="fine">'+e(card.source)+'</p></details>';
+  }).join('');
+  return '<div class="stack"><section class="panel"><p class="ax-caption">SIMULADO CONCLUÍDO</p><h1>Resultado do simulado</h1>'+
+    '<p>'+e(exam?.name??'Concurso')+' · '+e(String(result?.score??0))+' pontos</p>'+
+    '<p>'+correct+' acertos · '+wrong+' erros · '+(rows.length-correct-wrong)+' em branco</p>'+
+    '<p>Desconto por erro: '+e(String(session.penalty??0))+' do peso. Questões em branco: 0.</p>'+
+    '<div class="actions">'+(review.length?btn('result-review','Revisar '+countText(review.length),{value:session.id,primary:true}):'')+
+    link('rpg-exams','Voltar aos concursos')+'</div></section><h2>Correção das questões</h2>'+details+'</div>';
 }

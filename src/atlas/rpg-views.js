@@ -66,8 +66,14 @@ function rpgExams(){
   const a=data.atlas.rpg?.exams,rows=Object.values(a?.byId??{}).map(exam=>{
     const st=Exams.status(data,exam.id);
     return '<article class="ax-console-panel"><h2>'+e(exam.name)+'</h2><p>'+e(exam.date)+' · '+e(exam.board)+'</p>'+
-      '<p>Cobertura '+st.seen+'/'+st.total+' · Prontidão '+(st.readiness??0)+'%</p>'+
-      '<div class="actions">'+btn('rpg-exam-edit','Editar',{value:exam.id})+btn('rpg-exam-start','Simulado',{value:exam.id,primary:true})+'</div></article>';
+      '<p>'+e(exam.position??'')+(a.activeId===exam.id?' · Ativo':'')+(exam.archived?' · Arquivado':'')+'</p>'+
+      '<p>Cobertura de edital '+(st.syllabus?st.syllabus.coverage+'%':st.seen+'/'+st.total)+' · Prontidão '+(st.readiness===null?'Indisponível':st.readiness+'%')+'</p>'+
+      (st.syllabus?'<p>Retenção em dia '+(st.syllabus.retention===null?'Sem evidência':st.syllabus.retention+'%')+'</p>'+
+        '<details><summary>Tópicos do edital</summary><ul>'+st.syllabus.topics.map(t=>'<li>'+e(t.subject+' · '+t.module+' · '+t.topic)+
+          (t.matched?' · '+Math.round(t.mastery*100)+'%':' · Sem material')+'</li>').join('')+'</ul></details>':'')+
+      '<div class="actions">'+btn('rpg-exam-edit','Editar',{value:exam.id})+
+      (!exam.archived?btn('rpg-exam-select','Ativar',{value:exam.id,disabled:a.activeId===exam.id})+btn('rpg-exam-start','Simulado',{value:exam.id,primary:true}):'')+
+      btn('rpg-exam-archive',exam.archived?'Reativar':'Arquivar',{value:exam.id,ghost:true})+'</div></article>';
   }).join('');
   return rpgPanel('Concursos','Cadastre provas e associe os baralhos com seus pesos.',btn('rpg-exam-edit','Cadastrar concurso',{primary:true})+'<div class="rpg-grid">'+rows+'</div>');
 }

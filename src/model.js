@@ -102,6 +102,7 @@ function validateSession(s,deckIds,active=false) {
   check(Array.isArray(s.options) && s.options.length===s.order.length && s.options.every((row,i)=>
     Array.isArray(row) && row.length===s.order[i].options.length && unique(row) && row.every(n=>index(n,row.length))),'O embaralhamento da sessão é inválido.');
   const card=s.order[s.pos];
+  check(typeof Exams==='undefined'||Exams.validateBlind(s),'As respostas do simulado são inválidas.');
   if (s.pending!==null) {
     const p=s.pending;
     check(obj(p) && p.cardId===card.id && (p.choice===null || index(p.choice,card.options.length)) &&

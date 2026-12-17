@@ -46,3 +46,39 @@ test('compras, melhorias e provas mantêm saldos e recibos',async()=>{
   assert.equal(copy.atlas.rpg.economy.balances.gold,70);
   assert.equal(copy.atlas.rpg.exams.byId[id].weights.teste,2);
 });
+
+test('simulado conserva respostas sem correção até a entrega',async()=>{
+  const d=profile();api.begin(d,'teste',{mode:'normal'});
+  const session=d.active;session.examBlind={answers:[],ready:false};
+  api.Exams.answer(session,0);api.Exams.answer(session,null);
+  assert.equal(d.attempts.length,0);assert.equal(session.pos,2);
+  api.Exams.back(session);assert.equal(session.pos,1);
+  assert.equal(api.Exams.validateBlind(session),true);
+  const restored=await api.readAtlasBackup(await api.makeAtlasBackup(d));
+  assert.equal(restored.active.examBlind.answers.length,1);
+  for(let i=1;i<session.order.length;i++)api.Exams.answer(session,0);
+  assert.equal(session.examBlind.ready,true);
+  api.Exams.back(session);assert.equal(session.examBlind.ready,false);
+  assert.equal(api.Exams.validateBlind(session),true);
+});
+
+test('entrega corrige o simulado e grava pontos uma vez',()=>{
+  const d=profile(),id=api.Exams.save(d.atlas,d,{name:'Concurso',date:'2027-12-01',deckIds:['teste'],weights:{teste:2},penalty:0.5});
+  api.begin(d,'teste',{mode:'normal',type:'exam',cardIds:d.decks[0].deck.cards.map(c=>c.id)});const s=d.active;
+  s.examId=id;s.penalty=0.5;s.examBlind={answers:[],ready:false};
+  for(let i=0;i<s.order.length;i++)api.Exams.answer(s,i===0?0:i===1?1:null);
+  const result=api.Exams.submit(d);
+  assert.equal(result,s.id);assert.equal(d.active,null);assert.equal(d.attempts.length,12);
+  assert.equal(d.atlas.rpg.exams.byId[id].history[0].score,1);
+  assert.throws(()=>api.Exams.submit(d));
+});
+
+test('edital inclui tópicos sem material na prontidão ponderada',()=>{
+  const d=profile(),rows=api.Exams.parseSyllabus('disciplina;modulo;topico;peso;baralho\nTema;Módulo;Tema;1;teste\nTema;Módulo;Ausente;3;');
+  const id=api.Exams.save(d.atlas,d,{name:'Concurso',date:'2027-12-01',deckIds:['teste'],syllabus:rows});
+  const status=api.Exams.status(d,id);
+  assert.equal(status.syllabus.coverage,50);
+  assert.equal(status.syllabus.topics[1].matched,0);
+  assert.equal(status.readiness,0);
+  assert.throws(()=>api.Exams.parseSyllabus('[{"disciplina":"Tema"}]'));
+});
