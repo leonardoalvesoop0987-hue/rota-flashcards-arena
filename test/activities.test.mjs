@@ -65,3 +65,12 @@ test('script final da PWA é sintaticamente válido',async()=>{
   const code=html.match(/<script>\s*([\s\S]*?)<\/script>/)?.[1];
   assert(code);assert.doesNotThrow(()=>new Script(code));
 });
+test('prática usa turnos RPG e restaura o histórico corrigido',async()=>{
+  const p=profile(),d=await fixture('pi');A.importDoc(p,d);const id=A.start(p,d.activityId);
+  A.answer(p,id,'q1',{choice:'B'});A.confirmPI(p,id);A.nextPI(p,id);
+  A.answer(p,id,'q2',{choice:'E'});A.confirmPI(p,id);A.nextPI(p,id);
+  assert(p.activities.sessions[id].battleLast);
+  const restored=await api.readAtlasBackup(await api.makeAtlasBackup(p));
+  assert.equal(restored.activities.sessions[id].summary.hit,1);
+  assert.equal(A.validateStore(restored.activities),true);
+});

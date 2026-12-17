@@ -83,7 +83,7 @@ function activitySession(id){
     '<p>Gabarito: '+e(q.voided?'Questão anulada':q.answerKey)+'</p>'+(q.explanation?'<p class="act-text">'+e(q.explanation)+'</p>':'')+
     (q.source?'<p class="fine">'+e(typeof q.source==='string'?q.source:JSON.stringify(q.source))+'</p>':'')+'</div>':
     a.confirmed?'<p class="fine">Resposta registrada. A correção será exibida ao final do bloco.</p>':'';
-  return header(activityName(activityRow(s.activityId)),'Questão '+(s.cursor+1)+' de '+s.order.length,link('atividade/'+s.activityId,'Voltar à atividade'))+
+  return header(s.origin==='recovery'?'Treino de recuperação':activityName(activityRow(s.activityId)),'Questão '+(s.cursor+1)+' de '+s.order.length,link('atividade/'+s.activityId,'Voltar à atividade'))+
     '<div class="ax-menu-content act-layout"><section class="panel"><p class="fine">'+e(disc?.name??'')+' · '+e(q.originalNumber)+'</p>'+
     (s.deadlineAt?'<p data-act-clock="'+s.deadlineAt+'" role="timer">Tempo restante</p>':'')+meter(s.cursor+1,s.order.length,'Questão atual')+
     activityStimulus(doc,q)+'<h2 class="act-text">'+e(q.prompt)+'</h2>'+
@@ -92,7 +92,7 @@ function activitySession(id){
     '<label class="filter">Dificuldade percebida<select id="act-difficulty" class="field"'+(a.confirmed?' disabled':'')+'>'+
     options([['','Sem avaliação'],['0','Muito fácil'],['1','Fácil'],['2','Mediano'],['3','Difícil'],['4','Muito difícil']],a.difficulty==null?'':String(a.difficulty))+'</select></label>'+
     '<label><input type="checkbox" id="act-flag"'+(a.flag?' checked':'')+(a.confirmed?' disabled':'')+'> Marcar para revisar</label></div>'+
-    correction+'<div class="actions">'+(pi?(a.confirmed?actButton('next',s.cursor===s.order.length-1?'Concluir':'Próxima questão',{value:id,primary:true}):
+    correction+(c&&s.battleLast?'<p class="fine">Encontro RPG · HP '+s.battleLast.hp+'/'+s.battleLast.maxHp+' · Oponente '+s.battleLast.enemyHp+'/'+s.battleLast.enemyMax+(s.battleLast.state==='lost'?' · Encontro encerrado, continue a prática.':'')+'</p>':'')+'<div class="actions">'+(pi?(a.confirmed?actButton('next',s.cursor===s.order.length-1?'Concluir':'Próxima questão',{value:id,primary:true}):
       actButton('confirm','Confirmar e corrigir',{value:id,primary:true})):
       actButton('nav','Anterior',{value:JSON.stringify([id,s.cursor-1]),disabled:s.cursor===0})+
       actButton('nav','Próxima',{value:JSON.stringify([id,s.cursor+1]),disabled:s.cursor===s.order.length-1})+
@@ -110,9 +110,9 @@ function activityResult(id){
       (q.explanation?'<p class="act-text">'+e(q.explanation)+'</p>':'')+'</details>';
   }).join('');
   const breakdown=doc.disciplines.filter(d=>t.byDiscipline[d.id]).map(d=>'<p>'+e(d.name)+' · '+e(String(t.byDiscipline[d.id].points))+' pontos</p>').join('');
-  return header('Resultado da atividade',doc.title,link('atividade/'+s.activityId,'Voltar à atividade'))+
+  return header(s.origin==='recovery'?'Resultado da recuperação':'Resultado da atividade',doc.title,link('atividade/'+s.activityId,'Voltar à atividade'))+
     '<div class="ax-menu-content act-layout"><section class="panel"><h2>'+e(String(t.points))+' / '+e(String(t.max))+' pontos</h2>'+
-    '<p>'+t.hit+' acertos · '+t.miss+' erros · '+t.skip+' em branco · '+t.void+' anuladas</p>'+breakdown+
+    '<p>Acertos: '+t.hit+' · Erros: '+t.miss+' · Em branco: '+t.skip+' · Anuladas: '+t.void+'</p>'+breakdown+
     '<div class="actions">'+actButton('recover','Revisar erros e questões difíceis',{value:id,primary:true})+'</div></section>'+
     '<h2>Correção das questões</h2>'+details+'</div>';
 }

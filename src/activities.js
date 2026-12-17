@@ -161,6 +161,7 @@ const Activities=(()=>{
       started:now,deadlineAt:minutes&&doc.activityType!=='pratica_intercalada'&&!recoveryFrom?now+minutes*60000:null,
       feedback:doc.activityType==='pratica_intercalada'&&feedback==='block'?'block':'immediate',blockSize:[2,3,5,10].includes(blockSize)?blockSize:5,
       rules:structuredClone(doc.rules??{}),released:0};
+    if(s.type==='pratica_intercalada'||s.origin==='recovery')startBattle(profile,s,doc,0);
     st.sessions[id]=s;st.activeId=id;return id;
   }
   function current(profile,id){
@@ -181,6 +182,22 @@ const Activities=(()=>{
     if(s.type==='pratica_intercalada'||s.origin==='recovery')check(index===s.cursor,'Avance pela prática.');
     s.cursor=index;
   }
+  function startBattle(profile,s,doc,from){
+    const ids=s.order.slice(from).filter(id=>!doc.questions.find(q=>q.id===id)?.voided);
+    if(!ids.length){s.battleSession=null;return;}
+    const order=ids.map(id=>({id,topic:doc.questions.find(q=>q.id===id).topicIds[0]}));
+    const battle={id:s.id+':'+from,order,options:order.map(()=>[]),pos:0,type:s.origin==='recovery'?'review':'practice'};
+    Combat.start(profile,battle,{mode:'duel'});s.battleSession=battle;
+  }
+  function battleTurn(profile,s,doc,q,outcome,difficulty){
+    const b=s.battleSession;if(!b)return;
+    b.order[b.pos].topic=q.topicIds[0];b.pending={outcome};
+    const receipt=Combat.resolve(profile,b,difficulty??5);
+    s.battleLast={state:b.combat.state,hp:b.combat.hp,maxHp:b.combat.maxHp,enemyHp:b.combat.enemyHp,enemyMax:b.combat.enemyMax,damage:receipt?.damage??0};
+    if(b.combat.state!=='awaitingAnswer'||b.pos===b.order.length-1){
+      Combat.finish(profile,b);startBattle(profile,s,doc,s.order.indexOf(q.id)+1);
+    }else {b.pos++;delete b.pending;}
+  }
   function correct(profile,s,q){
     if(s.corrections[q.id])return;
     const a=s.answers[q.id]??{choice:null,difficulty:null};
@@ -190,6 +207,7 @@ const Activities=(()=>{
       outcome==='miss'?(s.rules.incorrectPoints??0):(s.rules.blankPoints??0));
     s.corrections[q.id]={outcome,points:value};
     if(outcome==='void')return;
+    if(s.type==='pratica_intercalada'||s.origin==='recovery')battleTurn(profile,s,documentFor(profile,s),q,outcome,a.difficulty);
     const at=Date.now(),event={id:'activity:'+s.id+':'+q.id,deckId:'activity:'+s.activityId,cardId:q.id,
       sessionId:s.id,at,outcome,difficulty:5,recalled:null};
     const receipt=Atlas.apply(profile.atlas,profile,event,null);
@@ -251,6 +269,7 @@ const Activities=(()=>{
       check(s.id===key&&doc&&['in_progress','completed'].includes(s.status)&&Array.isArray(s.order)&&s.order.length&&
         new Set(s.order).size===s.order.length&&s.order.every(q=>known.has(q))&&Number.isInteger(s.cursor)&&s.cursor>=0&&s.cursor<s.order.length&&
         s.answers&&s.corrections&&s.rules&&Number.isFinite(s.started),'Sessão de atividade inválida.');
+      check(!s.battleSession||Combat.validate(s.battleSession.combat)&&Array.isArray(s.battleSession.order)&&Number.isInteger(s.battleSession.pos)&&s.battleSession.pos>=0&&s.battleSession.pos<s.battleSession.order.length,'Encontro de atividade inválido.');
       for(const [qid,a] of Object.entries(s.answers)){
         const q=doc.questions.find(x=>x.id===qid);
         check(s.order.includes(qid)&&q&&(a.choice===null||q.options.some(o=>o.key===a.choice))&&
