@@ -224,3 +224,21 @@ powerDialog.addEventListener('close',()=>{
   powerFlow=null;
   flow?.onClose?.();
 });
+
+function atlasSpecial() {
+  const scene=main.querySelector('.arena-stage .ax-arena');
+  if(!scene)return;
+  const hero=Atlas.character(Atlas.actor(data.atlas));
+  const burst=document.createElement('div');
+  burst.className='saga-special';
+  burst.dataset.hero=hero.id;
+  const label=document.createElement('strong');
+  label.textContent=hero.attack;
+  burst.append(label);
+  scene.append(burst);
+  announce(hero.attack);
+  play('combo');
+  if(motionOK())runMotion(burst,[{opacity:.25,transform:'scale(.75)'},{opacity:1,transform:'scale(1)',offset:.2},{opacity:1,offset:.68},{opacity:0,transform:'scale(1.08)'}],
+    {duration:760,easing:'ease-out'});
+  setTimeout(()=>burst.remove(),780);
+}

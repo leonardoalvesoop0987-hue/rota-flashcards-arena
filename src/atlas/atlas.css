@@ -316,3 +316,21 @@ html[data-motion=off] .ax-shell *,html[data-motion=off] .ax-power *,html[data-mo
 .saga-episode h1 {line-height:1.08;}
 [data-motion="on"] .saga-episode-actor {animation:saga-enter 720ms ease-out both;}
 @keyframes saga-enter {from {opacity:.42;transform:scale(.9) translateY(10px);}to {opacity:1;transform:none;}}
+.saga-roster {display:flex;flex-wrap:wrap;gap:6px;}
+.saga-special {--attack:#ffb06c;position:absolute;inset:0;display:grid;place-items:end center;z-index:4;
+  padding:4px;pointer-events:none;isolation:isolate;}
+.saga-special::before {content:"";position:absolute;inset:22% 5%;z-index:-1;opacity:.7;
+  background:linear-gradient(165deg,transparent 30%,var(--attack),transparent 63%);clip-path:polygon(0 72%,92% 12%,100% 35%,14% 89%);}
+.saga-special strong {padding:4px 8px;background:#171025;border-radius:6px;color:var(--attack);font-size:.75rem;}
+.saga-special[data-hero=guara] {--attack:#8eff94;}
+.saga-special[data-hero=guara]::before {clip-path:polygon(0 56%,80% 6%,92% 13%,18% 66%,100% 30%,93% 45%,20% 83%,92% 53%,81% 66%,0 97%);}
+.saga-special[data-hero=lume] {--attack:#d8edff;}
+.saga-special[data-hero=lume]::before {background:repeating-linear-gradient(130deg,transparent 0 15%,var(--attack) 16% 22%,transparent 23% 32%);}
+.saga-special[data-hero=vertice] {--attack:#ff83d9;}
+.saga-special[data-hero=vertice]::before {background:repeating-linear-gradient(172deg,transparent 0 12%,var(--attack) 13% 16%,transparent 17% 21%);}
+.saga-special[data-hero=dorso] {--attack:#ffe176;}
+.saga-special[data-hero=bento] {--attack:#78e9c8;}
+.saga-special[data-hero=bento]::before,.saga-special[data-hero=nara]::before {
+  clip-path:none;background:repeating-radial-gradient(ellipse at center,transparent 0 17%,var(--attack) 19% 21%,transparent 23% 30%);}
+.saga-special[data-hero=nara] {--attack:#f4a9ff;}
+html[data-motion=off] .saga-special::before {display:none;}

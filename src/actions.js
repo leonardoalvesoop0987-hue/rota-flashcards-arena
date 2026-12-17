@@ -114,6 +114,7 @@ async function studyAction(key,value) {
       if(s.mode==='game'){
         animateAnswer(outcome);
         if(outcome==='hit'||outcome==='miss')play(outcome);
+        if(inAtlas&&outcome==='hit'&&(s.streak+1)%3===0)atlasSpecial();
       }
       focusNode($('feedback-title'));
     }else if(key==='recall'){
@@ -155,7 +156,7 @@ async function studyAction(key,value) {
       }else {
         advance();
         if(reward.atlasUnlocked)notify('Rota conquistada. Veja suas formas no Atlas.');
-        else if(reward.atlas.form!==null)announce(Atlas.formNames[reward.atlas.form]+' conquistada.');
+        else if(reward.atlas.form!==null)announce(Atlas.character(reward.atlas.actor).names[reward.atlas.form]+' conquistada.');
         else if(reward.atlasLevel)notify('Atlas · Nível '+Atlas.level(data.atlas.xp));
         if(s.mode==='game'&&reward.form!==null)play('power-'+reward.form);
         else if(s.mode==='game'&&reward.done)play('finish');

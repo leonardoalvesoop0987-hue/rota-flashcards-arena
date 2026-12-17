@@ -1,6 +1,16 @@
 const Atlas = (() => {
   const thresholds = [0,20,100,300];
   const formNames = ['Base','Chama Dourada','Tempestade Dourada','Juba da Aurora'];
+  const roster = [
+    ['rota','Rota',1,'Rajada de fogo',['Base','Chama Dourada','Tempestade Dourada','Juba da Aurora']],
+    ['lume','Lume',2,'Tempestade de penas de metal',['Capuz improvisado','Vigia Mascarada','Operação Noturna','Asa Mecânica']],
+    ['dorso','Dorso',4,'Míssil de dorso',['Sucata','Armadura','Propulsores','Mecha']],
+    ['vertice','Vértice',7,'Mil golpes num piscar',['Largada','Linha de Luz','Relâmpago','Cometa Vivo']],
+    ['guara','Guará',10,'Garras de energia verde',['Treino','Vórtice Roxo','Raio de Prata','Supremo Jade']],
+    ['bento','Bento',14,'Chinelada sísmica',['Zen','Marombada','Gigante','Colosso']],
+    ['nara','Nara',18,'Anéis de luz',['Lanterna','Baliza de Jade','Órbita Dupla','Aurora de Seda']],
+  ].map(([id,name,days,attack,names])=>({id,name,days,attack,names}));
+  const character=id=>roster.find(hero=>hero.id===id)??roster[0];
   const catalog = [
     ['E01','Primeiro passo',1,'Primeiro cartão avaliado'],
     ['E02','Patrulha',1,'10 cartões diferentes avaliados'],
@@ -42,23 +52,37 @@ const Atlas = (() => {
       runs:{},activeRun:null,sessionChains:{},sessionXp:{},legacyUnknown:0,migrated:false};
   }
   const check=(ok,message)=>{if(!ok)throw new Error(message);};
-  const settingsForm=a=>a.formSelected??a.form;
-  const actor=a=>a.claimed['char:rota']?'rota':null;
+  const owns=(a,id)=>a.validDays>=character(id).days||!!a.claimed['char:'+id];
+  const actor=a=>a.equippedActor&&owns(a,a.equippedActor)?a.equippedActor:owns(a,'rota')?'rota':null;
+  const reached=(a,id)=>id==='rota'?a.form:a.characterProgress?.[id]?.form??0;
+  const actorHits=(a,id)=>id==='rota'?a.hits:a.characterProgress?.[id]?.hits??0;
+  const settingsForm=(a,id=actor(a)??'rota')=>id==='rota'?a.formSelected??a.form:
+    a.characterProgress?.[id]?.selected??reached(a,id);
   function grant(a,id,at,seals=0) {
     if(a.claimed[id])return false;
     a.claimed[id]={at,seals};
     return true;
   }
-  function claimForms(a,at) {
-    let reached=null;
-    for(let index=a.form+1;index<thresholds.length;index++){
-      if(a.hits<thresholds[index])break;
-      a.form=index;
-      a.formSelected=null;
-      grant(a,'form:rota:'+index,at);
-      reached=index;
+  function claimForms(a,id,at) {
+    let current=reached(a,id);
+    let unlocked=null;
+    while(current+1<thresholds.length&&actorHits(a,id)>=thresholds[current+1]){
+      unlocked=++current;
+      grant(a,'form:'+id+':'+current,at);
     }
-    return reached;
+    if(unlocked===null)return null;
+    if(id==='rota'){a.form=current;a.formSelected=null;}
+    else{a.characterProgress[id].form=current;a.characterProgress[id].selected=null;}
+    return unlocked;
+  }
+  function equip(a,id,form) {
+    check(roster.some(item=>item.id===id)&&owns(a,id)&&Number.isInteger(form)&&form>=0&&form<=reached(a,id),'Forma ainda bloqueada.');
+    a.equippedActor=id;
+    if(id==='rota')a.formSelected=form;
+    else {
+      a.characterProgress??={};
+      (a.characterProgress[id]??={hits:0,form:0}).selected=form;
+    }
   }
   function observeClock(a,at) {
     const current=day(at);
@@ -118,15 +142,19 @@ const Atlas = (() => {
       use.answered[rewardKey]=true;
       if(++daily.answers===20){
         a.validDays++;
-        grant(a,'char:rota',r.at);
+        for(const hero of roster)if(a.validDays>=hero.days)grant(a,'char:'+hero.id,r.at);
       }
     }
     let form=null;
     if(equipped && r.outcome==='hit' && !use.form[rewardKey]){
       use.form[rewardKey]=true;
       daily.hits++;
-      a.hits++;
-      form=claimForms(a,r.at);
+      if(equipped==='rota')a.hits++;
+      else {
+        a.characterProgress??={};
+        (a.characterProgress[equipped]??={hits:0,form:0,selected:null}).hits++;
+      }
+      form=claimForms(a,equipped,r.at);
     }
     const satisfied=(r.outcome==='hit'||r.recalled===true)&&r.difficulty<=2;
     const source=a.memory[cardKey];
@@ -196,11 +224,15 @@ const Atlas = (() => {
   }
   function missing(a) {
     const today=currentDay(a);
-    if(!actor(a))return {main:'Faltam '+Math.max(0,20-(a.daily[today]?.answers??0))+' cartões hoje para liberar a Rota.',side:''};
-    const from=Math.max(a.form+1,1);
-    if(from>=thresholds.length)return {main:'Todas as formas da Rota conquistadas.',side:'Veja suas conquistas no Atlas.'};
-    const n=Math.max(0,thresholds[from]-a.hits);
-    return {main:(n===1?'Falta 1 acerto':'Faltam '+n+' acertos')+' para '+formNames[from]+'.',side:a.hits+' de '+thresholds[from]+' acertos com a Rota'};
+    const id=actor(a);
+    if(!id)return {main:'Faltam '+Math.max(0,20-(a.daily[today]?.answers??0))+' cartões hoje para liberar a Rota.',side:''};
+    const next=roster.find(hero=>!owns(a,hero.id));
+    const from=reached(a,id)+1,hits=actorHits(a,id);
+    const nextCharacter=next?'Faltam '+(next.days-a.validDays)+' dias de estudo para '+next.name+'.':'';
+    if(from>=thresholds.length)return {main:nextCharacter||'Todas as formas do personagem conquistadas.',side:''};
+    const n=thresholds[from]-hits;
+    return {main:(n===1?'Falta 1 acerto':'Faltam '+n+' acertos')+' para '+character(id).names[from]+'.',
+      side:nextCharacter||hits+' de '+thresholds[from]+' acertos com '+character(id).name};
   }
   function level(xp) {
     let result=1;
@@ -208,5 +240,5 @@ const Atlas = (() => {
     return result;
   }
   return {thresholds,formNames,catalog,day,currentDay,observeClock,blankAtlas,identity,matches,territory,apply,evaluate,
-    legacyState,settingsForm,actor,missing,grant,level,check};
+    legacyState,settingsForm,actor,missing,grant,level,check,roster,character,owns,reached,equip};
 })();

@@ -118,13 +118,10 @@ async function atlasAction(key,value) {
       if(!deckId){notify('Nenhum cartão ativo disponível para revisão.');return;}
       return startStudy(deckId,{type:'review',cardIds:pool.filter(r=>r.deckId===deckId).map(r=>r.cardId)});
     }
-    case 'equip': {
-      const form=Number(value);
-      await mutate(d=>{
-        Atlas.check(Atlas.actor(d.atlas)&&Number.isInteger(form)&&form>=0&&form<=d.atlas.form,'Forma ainda bloqueada.');
-        d.atlas.formSelected=form;
-      });
-      render();notify('Forma equipada.');
+    case 'equip-hero': {
+      const [id,form]=value.split(':');
+      await mutate(d=>Atlas.equip(d.atlas,id,Number(form)));
+      render();
       return;
     }
     case 'form-preview':

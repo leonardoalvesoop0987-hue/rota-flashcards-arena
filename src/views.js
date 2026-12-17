@@ -135,9 +135,9 @@ function study() {
     (row.deck.subject?'<p>'+e(row.deck.subject)+'</p>':'')+
     (card.module!==row.deck.subject?'<p>'+e(card.module)+'</p>':'')+
     btn('toggle-mode',game?'Modo normal':'Modo gamificado',{ghost:true})+'</div></details></header>'+
-    (game?'<aside class="arena-stage" data-form="'+form+'" data-ki="'+ki+'" data-streak="'+s.streak+'" data-outcome="'+e(p?.outcome)+'" aria-label="Mascote e placar">'+
+    (game?'<aside class="arena-stage" data-form="'+(inAtlas?atlasStageForm():form)+'" data-ki="'+ki+'" data-streak="'+s.streak+'" data-outcome="'+e(p?.outcome)+'" aria-label="Mascote e placar">'+
       (inAtlas?atlasArenaCharacter():arenaCharacter(form,p?.outcome))+floorBadge+
-      '<div class="arena-score"><div class="arena-scoreline"><strong>'+e(inAtlas?(hasActor?Atlas.formNames[atlasStageForm()]:'Rota · Guia'):forms[form].name)+'</strong>'+
+      '<div class="arena-score"><div class="arena-scoreline"><strong>'+e(inAtlas?(hasActor?Atlas.character(Atlas.actor(data.atlas)).name+' · '+Atlas.character(Atlas.actor(data.atlas)).names[atlasStageForm()]:'Rota · Guia'):forms[form].name)+'</strong>'+
       '<span class="arena-xp">'+fmt.format(s.xp)+' <small>XP</small></span></div>'+
       '<div class="arena-kiline"><div class="arena-ki" role="meter" aria-label="Ki da sequência" aria-valuemin="0" aria-valuemax="3" aria-valuenow="'+ki+'">'+
       [1,2,3].map(n=>'<i aria-hidden="true"'+(n<=ki?' class="lit"':'')+'></i>').join('')+'</div><span>Ki '+ki+'/3</span></div></div></aside>':'')+

@@ -31,7 +31,7 @@ async function readAtlasBackup(raw) {
   Atlas.check(a.form<4&&(a.formSelected===null||Number.isInteger(a.formSelected)&&a.formSelected>=0&&a.formSelected<=a.form),
     'A forma equipada é inválida.');
   for(const [id,reward] of Object.entries(a.claimed)){
-    Atlas.check(/^(char:rota|form:rota:[1-3]|chest:vale|boss:vale|[ERCDBS][0-9]{2})$/.test(id)&&
+    Atlas.check(/^(char:(rota|lume|dorso|vertice|guara|bento|nara)|form:(rota|lume|dorso|vertice|guara|bento|nara):[1-3]|chest:vale|boss:vale|[ERCDBS][0-9]{2})$/.test(id)&&
       object(reward)&&Number.isSafeInteger(reward.at)&&reward.at>0&&Number.isInteger(reward.seals)&&reward.seals>=0&&reward.seals<=3,
       'O backup tem uma recompensa inválida.');
   }
@@ -58,5 +58,13 @@ function mergeAtlasRewards(previous,next) {
     if(!Object.hasOwn(next.claimed,id))next.claimed[id]=reward;
   }
   next.form=Math.max(next.form,previous.form);
+  for(const hero of Atlas.roster.slice(1)){
+    const form=[1,2,3].filter(n=>next.claimed['form:'+hero.id+':'+n]).at(-1);
+    if(!form)continue;
+    next.characterProgress??={};
+    const item=next.characterProgress[hero.id]??={hits:0,form:0,selected:null};
+    item.form=Math.max(item.form,form);
+    item.hits=Math.max(item.hits,Atlas.thresholds[item.form]);
+  }
   return next;
 }

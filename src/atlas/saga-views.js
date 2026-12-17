@@ -40,7 +40,7 @@ function atlasExamVictory(id) {
   const exam=data.atlas.exam;
   if(!exam?.wonAt)return atlasExam();
   return atlasShell(atlasScene('<section class="saga-episode"><p class="ax-caption">CHEFÃO FINAL</p><h1>Prova dominada</h1>'+
-    rotaImg(atlasStageForm(),'saga-episode-actor')+'<p>Você zerou a vida do chefão de '+e(exam.name)+'.</p>'+
+    atlasFighter('saga-episode-actor')+'<p>Você zerou a vida do chefão de '+e(exam.name)+'.</p>'+
     atlasLink(id?'resultado/'+id:'chefao','Continuar','ax-main')+'</section>'),'Vitória','atlas','chefao');
 }
 
@@ -54,7 +54,7 @@ function atlasEpisode(id) {
   const destination=run?'desafio/'+id:'resultado/'+id;
   return atlasShell(atlasScene('<section class="saga-episode">'+
     '<p class="ax-caption">'+(wonExam?'NO PRÓXIMO EPISÓDIO':'SESSÃO CONCLUÍDA')+'</p><h1>'+title+'</h1>'+
-    rotaImg(atlasStageForm(),'saga-episode-actor')+
+    atlasFighter('saga-episode-actor')+
     (lines.length?'<ol class="saga-episode-lines">'+lines.map(line=>'<li>'+e(line)+'</li>').join('')+'</ol>':'<p>Seu resultado está pronto.</p>')+
     atlasLink(destination,'Ver resultado','ax-main')+'</section>'),'Encerramento','atlas',destination);
 }
