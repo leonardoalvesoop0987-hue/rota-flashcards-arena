@@ -170,7 +170,7 @@ Estado inicial registrado: mapa atual visto no Preview em 390×844 e treino atua
 - [x] vertice-3
 - [x] vertice-4
 - [x] guara-1
-- [ ] guara-2
+- [x] guara-2
 - [ ] guara-3
 - [ ] guara-4
 - [ ] bento-1
