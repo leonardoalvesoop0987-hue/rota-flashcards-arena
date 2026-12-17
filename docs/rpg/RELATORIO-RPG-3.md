@@ -2,18 +2,22 @@
 
 ## Entrega
 
-A branch rpg reúne os três universos, preferências independentes de carreira e intensidade, cinco avatares policiais com variantes individuais e três auditores. O motor compartilhado registra estudo, combate, inventário e recompensas. Há revisão adaptativa, rival pessoal, mapas por tópico, missões, concursos e simulados com correção após a entrega.
+A revisão amplia os encontros com pausa e retomada, troca de suporte entre fases, sequência entre tópicos, seleção por território e registros por modalidade. O mapa oferece eventos opcionais, contratos de estudo e missões. A base e a garagem compartilham progresso entre universos compatíveis. O Hall reúne recursos e prestígio.
 
-O Preview está em https://rota-flashcards-arena-rpg.vercel.app/#atlas . O SHA publicado pode ser conferido no histórico da branch rpg. O alias de produção e a branch main foram preservados.
+A revisão adaptativa considera o concurso ativo e permite classificação manual. O cadastro legado de concurso é convertido com preservação de vitória. Simulados aceitam pontuação personalizada e revisão após entrega. O desafio de prontidão registra vitória separadamente.
+
+O cache de universos informa tamanho e arquivos presentes, permite retomar o download e remover o pacote. A arena foi ajustada após inspeção visual em largura móvel.
 
 ## Verificação
 
-A suíte de 30 testes passou na execução com arquivos virtuais da revisão. Os arquivos de arte foram representados por seus hashes nessa execução. O build real foi concluído pela Vercel. No navegador local foram verificados a troca de universo, variantes, importação de exemplo, resposta, avaliação, recarga, cadastro de concurso, entrega de simulado e navegação por tópico. O acesso direto ao Preview exigiu autenticação da Vercel.
+A suíte de 36 testes passou com o código da revisão e sistema de arquivos virtual. Os binários de arte foram representados por hashes nessa execução. A Vercel executa o build com os arquivos reais.
 
-## Arte
+O teste local no navegador, em 390 × 844, confirmou importação do exemplo, início de campanha, pausa, recarga, retomada, correção e avaliação. Também foi verificado o aceite de evento. O teste local serviu os fontes da revisão e a arte remota.
 
-Foram geradas 57 folhas-fonte. Os recortes, manifestos e a folha de contato estão no repositório. O ledger registra a origem e a meta de geração. Algumas poses apresentam resíduos de efeitos de quadros vizinhos. A cobertura visual usa recortes e efeitos de apresentação, com diferenças de acabamento entre cenas.
+## Publicação
 
-## Limites da verificação e do escopo
+Preview em https://rota-flashcards-arena-rpg.vercel.app/#atlas . A revisão publicada consta no histórico da branch rpg. A produção e a branch main foram preservadas.
 
-A verificação no navegador local cobriu fluxos representativos, com uma instância dos arquivos da revisão. O teste direto autenticado no domínio de Preview e a validação completa de instalação e uso offline em dispositivo móvel permanecem pendentes. As modalidades de combate compartilham regras de ondas e ainda têm diferenças limitadas entre si. A troca de aliado entre ondas e os ataques ligados a dois tópicos ainda não têm fluxo próprio. A árvore de estudo oferece seleção por concurso e tópico; eventos surpresa e uma campanha completa de reconquista ainda não estão presentes.
+## Limites
+
+As poses de dupla são compostas a partir dos sprites individuais. Parte da arte apresenta resíduos de quadros vizinhos e diferenças de acabamento. A validação completa de instalação e uso offline em aparelho móvel permanece pendente. O cronômetro configurado no concurso é informativo. A sincronização automática entre aparelhos depende de infraestrutura e autorização próprias.
