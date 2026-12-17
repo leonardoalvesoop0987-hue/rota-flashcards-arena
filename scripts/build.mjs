@@ -11,7 +11,9 @@ const [shell, theme, training, arena, atlas, worker] = await Promise.all(
   ['shell.html','theme.css','training.css','arena.css','atlas/atlas.css','sw.template.js'].map(read)
 );
 const preview = process.env.ROTA_PREVIEW==='1'||process.env.VERCEL_ENV==='preview';
-const inline = "'use strict';\n(async()=>{\nconst ATLAS_PREVIEW="+preview+";\n"+modules.join('\n\n')+'\n})();\n';
+const poseFiles = await readdir(new URL('poses/', assets)).catch(()=>[]);
+const poses = poseFiles.filter(name=>name.endsWith('.webp')).map(name=>name.slice(0,-5));
+const inline = "'use strict';\n(async()=>{\nconst ATLAS_PREVIEW="+preview+";\nconst ATLAS_POSES="+JSON.stringify(poses)+";\n"+modules.join('\n\n')+'\n})();\n';
 
 if (/<\/script/i.test(inline)) throw new Error('O script contém um fechamento de tag inesperado.');
 if (!shell.includes('<!-- STYLES -->') || !shell.includes('<!-- APP -->')) throw new Error('Marcadores do HTML ausentes.');

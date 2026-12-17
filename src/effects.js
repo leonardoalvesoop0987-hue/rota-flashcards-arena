@@ -272,10 +272,27 @@ function atlasMoment(message) {
     {duration:260,easing:'ease-out'});
 }
 
+const duelPreloads=new Map();
+let preloadKey="";
+function preloadDuelPoses(scene) {
+  const nodes=[...scene.querySelectorAll('[data-pose-id]')];
+  const key=nodes.map(node=>node.dataset.poseId).join('|');
+  if(key!==preloadKey){duelPreloads.clear();preloadKey=key;}
+  for(const node of nodes){
+    const id=node.dataset.poseId;
+    for(const pose of node.matches('.ax-fight-hero')?duelPoses:enemyPoses){
+      const src=atlasPoseSrc(id,pose);
+      if(src&&!duelPreloads.has(src)){
+        const image=new Image();image.src=src;duelPreloads.set(src,image);
+      }
+    }
+  }
+}
 let lastDuelSession=null;
 function studyDuelIntro() {
   const scene=main.querySelector('.ax-duel-study');
-  if(!scene){lastDuelSession=null;return;}
+  if(!scene){lastDuelSession=null;duelPreloads.clear();preloadKey='';return;}
+  preloadDuelPoses(scene);
   if(lastDuelSession===data.active?.id)return;
   lastDuelSession=data.active?.id;
   if(!motionOK())return;
@@ -295,11 +312,13 @@ function atlasFightEffect(kind) {
   if(!scene||!motionOK())return;
   const actor=scene.querySelector('.arena-character'), hero=scene.querySelector('.ax-fight-hero');
   const foe=scene.querySelector('.study-enemy-art'), hp=Number(scene.querySelector('.study-enemy progress').value);
-  const base=hero?.classList.contains('ax-fight-hero')&&hero.getAttribute('src').includes('rota-fight-');
   const heroSrc=hero?.getAttribute('src');
-  const pose=(node,src)=>{if(node&&src)node.setAttribute('src',src);};
-  const heroPose=name=>{if(base)pose(hero,atlasAsset('rota-fight-'+name));};
-  const foePose=name=>pose(foe,atlasAsset('sentinel-fight-'+name));
+  const heroPose=name=>{
+    if(hero)hero.setAttribute('src',atlasPoseSrc(hero.dataset.poseId,name)??hero.dataset.fallback);
+  };
+  const foePose=name=>{
+    if(foe)foe.innerHTML=atlasEnemyVisual(foe.dataset.poseId,Number(foe.dataset.portrait),name);
+  };
   const later=(ms,fn)=>setTimeout(()=>{if(scene.isConnected)fn();},ms);
   if(kind==='skip'||kind==='recall'){
     foePose('laugh');duelLabel(scene,'Ha!',500);
@@ -307,7 +326,10 @@ function atlasFightEffect(kind) {
   }
   const hit=kind==='hit', critical=hit&&!!data.active?.pending?.risk;
   const strike=hit?actor:foe, victim=hit?foe:actor;
-  if(hit)heroPose((data.active.streak+1)%3===2?'kick':'punch');
+  if(hit){
+    const chain=(data.active.streak+1)%3;
+    heroPose(chain===0?'special':chain===2?'kick':'punch');
+  }
   else foePose('attack');
   const dir=hit?1:-1;
   runMotion(strike,[{transform:'none'},{transform:'translateX('+(-dir*9)+'%)',offset:.133},
@@ -322,9 +344,9 @@ function atlasFightEffect(kind) {
   });
   later(310,()=>scene.classList.remove('duel-flash'));
   later(750,()=>{
-    if(base)pose(hero,heroSrc);
+    if(hero)hero.setAttribute('src',heroSrc);
     if(!hp){foePose('fall');heroPose('win');duelLabel(scene,'K.O.',900);
-      later(900,()=>{if(base)pose(hero,heroSrc);});}
+      later(900,()=>{if(hero)hero.setAttribute('src',heroSrc);});}
     else foePose('guard');
   });
 }

@@ -1,6 +1,7 @@
 'use strict';
 
 const cacheName = 'rota-flashcards-shell-__BUILD_ID__';
+const poseCache = cacheName + '-poses';
 const shell = __SHELL_FILES__.map(path => new URL(path, self.registration.scope).href);
 const scopePath = new URL(self.registration.scope).pathname;
 const indexUrl = new URL('index.html', self.registration.scope).href;
@@ -14,7 +15,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter(key => key.startsWith('rota-flashcards-shell-') && key !== cacheName)
+    await Promise.all(keys.filter(key => key.startsWith('rota-flashcards-shell-') && key !== cacheName && key !== poseCache)
       .map(key => caches.delete(key)));
     await self.clients.claim();
   })());
@@ -35,6 +36,17 @@ self.addEventListener('fetch', event => {
       }
       const cache = await caches.open(cacheName);
       return await cache.match(indexUrl) || Response.error();
+    })());
+    return;
+  }
+  if (url.pathname.startsWith(scopePath + 'poses/')) {
+    event.respondWith((async () => {
+      const cache = await caches.open(poseCache);
+      const saved = await cache.match(request);
+      if (saved) return saved;
+      const response = await fetch(request);
+      if (response.ok) await cache.put(request, response.clone());
+      return response;
     })());
     return;
   }

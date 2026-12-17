@@ -151,3 +151,47 @@ Estado inicial registrado: mapa atual visto no Preview em 390×844 e treino atua
 - [x] E. Poses e combate animado em celular e desktop.
 - [x] F. Cenários horizontais exclusivos do desktop.
 - [x] G. Validar, publicar Preview e atualizar alias.
+
+## Poses
+
+- [x] rota-2
+- [ ] rota-3
+- [ ] rota-4
+- [ ] lume-1
+- [ ] lume-2
+- [ ] lume-3
+- [ ] lume-4
+- [ ] dorso-1
+- [ ] dorso-2
+- [ ] dorso-3
+- [ ] dorso-4
+- [ ] vertice-1
+- [ ] vertice-2
+- [ ] vertice-3
+- [ ] vertice-4
+- [ ] guara-1
+- [ ] guara-2
+- [ ] guara-3
+- [ ] guara-4
+- [ ] bento-1
+- [ ] bento-2
+- [ ] bento-3
+- [ ] bento-4
+- [ ] nara-1
+- [ ] nara-2
+- [ ] nara-3
+- [ ] nara-4
+- [ ] rotara
+- [ ] beijaruja
+- [ ] capitatu
+- [ ] vilao-0
+- [ ] vilao-1
+- [ ] vilao-2
+- [ ] vilao-4
+- [ ] vilao-5
+- [ ] vilao-6
+- [ ] vilao-7
+- [ ] vilao-8
+- [ ] vilao-9
+- [ ] vilao-10
+- [ ] vilao-11

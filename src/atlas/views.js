@@ -282,14 +282,36 @@ function atlasLevel(){
     atlasLink('atlas','Voltar ao mapa','ax-main')+'</div>','ax-small-scene'),'Progresso','atlas','atlas');
 }
 
+const duelPoses=['guard','punch','kick','special','hit','win'];
+const enemyPoses=['guard','attack','hit','laugh','fall'];
+const poseList=()=>typeof ATLAS_POSES==='undefined'?[]:ATLAS_POSES;
+function atlasPoseSrc(id,pose) {
+  const key=id+'-'+pose;
+  if(poseList().includes(key))return './poses/'+key+'.webp';
+  if(id==='rota-1')return atlasAsset('rota-fight-'+({special:'punch'}[pose]??pose));
+  if(id==='sentinel')return atlasAsset('sentinel-fight-'+pose);
+  return null;
+}
+function atlasDuelHeroId(fusionId=null) {
+  return Saga.fusion(fusionId)?.id??(Atlas.actor(data.atlas)??'rota')+'-'+(atlasStageForm()+1);
+}
+function atlasEnemyVisual(id,portrait,pose='guard') {
+  const src=atlasPoseSrc(id,pose);
+  if(src)return '<img src="'+src+'" alt="" draggable="false">';
+  return '<span class="saga-villain" style="--col:'+(portrait%4*100/3)+'%;--row:'+(Math.floor(portrait/4)*50)+'%" aria-hidden="true"></span>';
+}
 function atlasArenaCharacter(fusionId=null,enemy=null) {
   const equipped=data.atlas.cosmetics??{};
   const style=equipped.aura?' style="--energy-bright:hsl('+Atlas.cosmetic(equipped.aura).hue+' 90% 70%)"':'';
   const stance=equipped.pose?' ax-cosmetic-pose':'';
-  const base=!fusionId&&(Atlas.actor(data.atlas)??'rota')==='rota'&&atlasStageForm()===0;
-  const hero=base?atlasImg('rota-fight-guard','ax-arena-fox ax-fight-hero'):atlasFighter('ax-arena-fox ax-fight-hero','',fusionId);
-  const opponent=enemy?'<div class="study-enemy'+(enemy.hp===0?' fallen':'')+'">'+
-    atlasImg(enemy.hp===0?'sentinel-fight-fall':'sentinel-fight-guard','study-enemy-art')+
+  const heroId=atlasDuelHeroId(fusionId);
+  const heroFallback='./atlas/'+heroId+'.webp';
+  const hero='<img class="ax-arena-fox ax-fight-hero" data-pose-id="'+heroId+'" data-fallback="'+heroFallback+
+    '" src="'+(atlasPoseSrc(heroId,'guard')??heroFallback)+'" alt="" draggable="false">';
+  const foeId=enemy?(enemy.key&&enemy.portrait!==3?'vilao-'+enemy.portrait:'sentinel'):'';
+  const opponent=enemy?'<div class="study-enemy'+(enemy.hp===0?' fallen':'')+'" data-rank="'+(enemy.key?enemy.rank:1)+'">'+
+    '<div class="study-enemy-art" data-pose-id="'+foeId+'" data-portrait="'+enemy.portrait+'">'+
+    atlasEnemyVisual(foeId,enemy.portrait,enemy.hp===0?'fall':'guard')+'</div>'+
     '<div class="study-enemy-hud"><strong title="'+e(enemy.name)+'">'+e(enemy.name)+'</strong><div>'+
     atlasProgress(enemy.hp,enemy.max,'Vida de '+enemy.name)+'<span>'+enemy.hp+'/'+enemy.max+'</span></div></div></div>':'';
   return '<div class="arena-scene ax-arena'+(enemy?' ax-duel-study':'')+stance+'"'+(enemy?'':' aria-hidden="true"')+style+'>'+
@@ -297,3 +319,4 @@ function atlasArenaCharacter(fusionId=null,enemy=null) {
     '<div class="arena-sparks">'+'<i></i>'.repeat(12)+'</div></div><div class="arena-character">'+hero+
     '</div>'+opponent+'<div class="arena-shock"></div><div class="arena-burst"></div></div>';
 }
+
