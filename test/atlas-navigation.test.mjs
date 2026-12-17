@@ -40,7 +40,7 @@ function createApp(){
 test('biblioteca, detalhes, estatísticas, ajustes e coleção mantêm a navegação do Atlas',()=>{
   const {render,classes}=createApp();
   const map=render('#atlas');
-  assert.match(map,/href="#atlas\/baralhos"/);
+  assert.match(map,/href="#estudos"/);
   assert.match(map,/href="#atlas\/ajustes"/);
   assert.match(map,/href="#inicio" aria-label="Sair do Atlas"/);
   const library=render('#atlas/baralhos');

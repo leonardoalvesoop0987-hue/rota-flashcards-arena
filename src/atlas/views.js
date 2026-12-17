@@ -144,7 +144,7 @@ function atlasMap(detail=false,requested='vale') {
     node('mural','Procurados','procurados')+node('portal','Fusões','fusoes')+
     node('observatory','Revisar',atlasTerritoryRoute(key,'review'),t.due.length?t.due.length+' pendentes':'')+
     node('vault',chestName,atlasTerritoryRoute(key,'chest'),chest?.opened?'Aberto':chest?'Disponível':'Requer domínio',!chest)+
-    node('lodge','Baralhos',territory,countText(t.size))+atlasWalker(t.coverage)+'</div>';
+    node('lodge','Estudos','estudos',countText(t.size))+atlasWalker(t.coverage)+'</div>';
   const body='<div class="ax-map-lead"><div class="ax-map-tools"><label for="atlas-territory-select" class="sr-only">Selecionar território</label>'+
     '<select id="atlas-territory-select" class="field">'+options(list,key)+'</select>'+atlasGoalRing(a)+'</div><h1>'+e(name)+'</h1>'+
     '<p>'+e(has?(t.dominated?'Território dominado':t.coverage+'% de cobertura · '+t.mastery+'% de domínio'):'Importe um baralho para começar')+'</p></div>'+trail+

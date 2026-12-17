@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {runInNewContext} from 'node:vm';
+import {runInNewContext,Script} from 'node:vm';
 import {webcrypto} from 'node:crypto';
 const modules=['model.js','atlas/rules.js','atlas/worlds.js','atlas/learning.js','atlas/combat.js','atlas/economy.js','atlas/exams.js','atlas/campaign.js','atlas/boss.js','atlas/saga.js','atlas/backup.js','activities.js'];
 const code=(await Promise.all(modules.map(p=>readFile(new URL('../src/'+p,import.meta.url),'utf8')))).join('\n');
@@ -50,4 +50,18 @@ test('backup conserva atividades, sessão e revisões',async()=>{
   A.answer(p,id,'q1',{choice:'B'});const backup=await api.makeAtlasBackup(p),restored=await api.readAtlasBackup(backup);
   assert.equal(restored.activities.activeId,id);assert.equal(restored.activities.sessions[id].answers.q1.choice,'B');
   assert.equal(A.validateStore(restored.activities),true);
+});
+test('vínculo exige cobertura correta e conserva documento',async()=>{
+  const p=profile(),d=await fixture('mini');A.importDoc(p,d);
+  p.atlas.rpg.exams={byId:{exam:{id:'exam',syllabus:[{subject:'Matemática',module:'M',topic:'Frações'},
+    {subject:'Português',module:'P',topic:'Substantivos'},{subject:'Lógica',module:'L',topic:'Paridade'}]}}};
+  assert.throws(()=>A.linkExam(p,d.activityId,'exam',{mat:'Matemática',port:'Matemática'}));
+  A.linkExam(p,d.activityId,'exam',{mat:'Matemática',port:'Português'});
+  assert.equal(p.activities.documents[d.activityId].links[0].topics.length,2);
+  assert.equal(p.activities.documents[d.activityId].revisions[1].document.title,d.title);
+});
+test('script final da PWA é sintaticamente válido',async()=>{
+  const html=await readFile(new URL('../dist/index.html',import.meta.url),'utf8');
+  const code=html.match(/<script>\s*([\s\S]*?)<\/script>/)?.[1];
+  assert(code);assert.doesNotThrow(()=>new Script(code));
 });
