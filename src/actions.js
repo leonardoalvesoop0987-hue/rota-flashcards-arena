@@ -55,6 +55,7 @@ async function readFile(file,kind) {
   if(file.size>40*1024*1024)throw new Error('Escolha um JSON com até 40 MiB.');
   try{value=JSON.parse(await file.text());}catch{throw new Error('Arquivo ilegível. Selecione um JSON válido.');}
   if(kind==='backup') return restoreBackup(value);
+  if(value?.format==='rota-arena.activity')return previewActivities([{name:file.name,document:value}]);
   if(value?.format===BACKUP)throw new Error('Este arquivo é um backup. Abra Ajustes e dados → Restaurar backup.');
   const origin=atlasImportOrigin;
   atlasImportOrigin='';
@@ -210,6 +211,7 @@ async function studyAction(key,value) {
 }
 
 async function handle(key,value) {
+  if(key.startsWith('act-'))return activityAction(key.slice(4),value);
   if(key.startsWith('rpg-'))return rpgAction(key.slice(4),value);
   if(key.startsWith('atlas-'))return atlasAction(key.slice(6),value);
   switch(key) {

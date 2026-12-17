@@ -298,6 +298,8 @@ function applySearch() {
   if($('no-decks')) $('no-decks').hidden=visible>0;
 }
 const atlasSections={
+  estudos:['Estudos','estudos','atlas'],atividade:['Atividade','estudos','estudos'],
+  'atividade-sessao':['Sessão','estudos','estudos'],'atividade-resultado':['Resultado','estudos','estudos'],
   baralhos:['Biblioteca','baralhos','atlas'],
   baralho:['Baralho','baralhos','baralhos'],
   estatisticas:['Estatísticas','baralhos','baralhos'],
@@ -320,7 +322,7 @@ function render(focus=false) {
     const selected=a.dataset.nav===view||(view==='baralho'&&a.dataset.nav==='baralhos');
     if(selected)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
   });
-  const content=({inicio:home,baralhos:library,baralho:detail,estudo:study,resultado:results,
+  const content=({estudos:activityLibrary,atividade:activityDetail,'atividade-sessao':activitySession,'atividade-resultado':activityResult,inicio:home,baralhos:library,baralho:detail,estudo:study,resultado:results,
     estatisticas:statistics,colecao:collection,ajustes:settings,atlas:()=>atlasMap(),mapa:id=>atlasMap(false,atlasDecode(id)),territorio:atlasTerritory,desafio:atlasBossView,personagens:atlasCharacters,conquistas:atlasAchievements,nivel:atlasLevel,procurados:atlasWanted,chefao:atlasExam,'vitoria-prova':atlasExamVictory,episodio:atlasEpisode,certeza:atlasRiskReport,fusoes:atlasFusions,'teste-atlas':atlasTestPanel,'rpg-hub':rpgHub,'rpg-study':rpgStudy,'rpg-combat':rpgCombat,'rpg-shop':rpgShop,'rpg-exams':rpgExams,'rpg-campaign':rpgCampaign,'rpg-team':rpgTeam,'rpg-rival':rpgRival,'rpg-base':rpgBase,'rpg-hall':rpgHall})[view](id);
   const section=atlasPage&&!fullStudy&&atlasSections[view];
   main.innerHTML=section?atlasShell('<section class="ax-screen ax-shared">'+content+'</section>',...section):content;

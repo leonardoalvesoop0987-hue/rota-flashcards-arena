@@ -15,7 +15,7 @@ async function readAtlasBackup(raw) {
     Worlds.ensure(atlas);
     Exams.migrate(atlas,replacement);
     Learning.migrate(atlas,replacement);
-    return {...replacement,atlas};
+    return {...replacement,atlas,activities:undefined};
   }
   Atlas.check([2,3].includes(raw?.schemaVersion)&&raw.algorithmVersion===1,'Formato de backup incompatível.');
   const {checksum,...payload}=raw;
@@ -69,7 +69,8 @@ async function readAtlasBackup(raw) {
   Atlas.check(Worlds.validate(a)&&Economy.validate(a)&&Exams.validate(a),'As preferências ou os dados de jogo são inválidos.');
   if(replacement.active?.combat)Atlas.check(Combat.validate(replacement.active.combat),'O encontro em andamento é inválido.');
   Learning.migrate(a,replacement);
-  return {...replacement,atlas:a};
+  Activities.validateStore(raw.data.activities);
+  return {...replacement,atlas:a,activities:raw.data.activities};
 }
 function mergeAtlasRewards(previous,next) {
   for(const [id,reward] of Object.entries(previous.claimed)){

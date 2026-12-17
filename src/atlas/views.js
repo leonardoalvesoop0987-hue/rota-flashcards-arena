@@ -46,8 +46,8 @@ const atlasFighter=(cls='',alt='',fusionId=null)=>atlasImg(
 
 const atlasProgress=(x,n,label)=>'<progress class="ax-progress" max="'+Math.max(n,1)+'" value="'+x+'" aria-label="'+e(label)+'"></progress>';
 const atlasNav=active=>'<nav class="ax-nav" aria-label="Atlas">'+
-  [['atlas','Mapa','map'],['baralhos','Baralhos','book'],['personagens/rota',Worlds.preferences(data.atlas).universeId==='aurora'?'Rota':'Personagens','face'],['conquistas','Conquistas','star'],['ajustes','Ajustes','gear']]
-  .map(([url,label,glyph])=>'<a href="#'+appRoute(url,true)+'"'+(active===url?' aria-current="page"':'')+'>'+atlasIcon(glyph)+'<span>'+label+'</span></a>').join('')+'</nav>';
+  [['atlas','Mapa','map'],['estudos','Estudos','book'],['personagens/rota',Worlds.preferences(data.atlas).universeId==='aurora'?'Rota':'Personagens','face'],['conquistas','Conquistas','star'],['ajustes','Ajustes','gear']]
+  .map(([url,label,glyph])=>'<a href="#'+appRoute(url,true)+'"'+((active===url||active==='baralhos'&&url==='estudos')?' aria-current="page"':'')+'>'+atlasIcon(glyph)+'<span>'+label+'</span></a>').join('')+'</nav>';
 const atlasTop=(name,back='inicio')=>'<header class="ax-top"><a class="ax-icon-link" href="#'+(back==='inicio'?back:appRoute(back,true))+'" aria-label="'+(back==='inicio'?'Sair do Atlas':'Voltar')+'">'+atlasIcon('arrow')+'</a>'+
   '<div><span class="ax-caption">'+(testProfile?'ATLAS · SIMULAÇÃO':e(Worlds.pack(data.atlas).name))+'</span><strong>'+e(name)+'</strong></div>'+
   '<a class="ax-level" href="#nivel" aria-label="Nível '+Atlas.levelFor(data.atlas)+'">'+atlasIcon('star')+'<b>'+Atlas.levelFor(data.atlas)+'</b></a></header>';
