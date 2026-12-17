@@ -181,7 +181,7 @@ Estado inicial registrado: mapa atual visto no Preview em 390×844 e treino atua
 - [x] nara-2
 - [x] nara-3
 - [x] nara-4
-- [ ] rotara
+- [x] rotara
 - [ ] beijaruja
 - [ ] capitatu
 - [ ] vilao-0
