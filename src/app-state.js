@@ -50,7 +50,7 @@ const percent=value=>value===null?'—':value+'%';
 const options=(values,selected)=>values.map(([id,label])=>'<option value="'+e(id)+'"'+(id===selected?' selected':'')+'>'+e(label)+'</option>').join('');
 const btn=(id,label,{value='',primary=false,ghost=false,disabled=false,type='button'}={})=>'<button class="button'+(primary?' primary':'')+(ghost?' ghost':'')+'" type="'+type+'" data-act="'+e(id)+'" data-value="'+e(value)+'"'+(disabled?' disabled':'')+'>'+e(label)+'</button>';
 const link=(route,label,primary=false)=>'<a class="button'+(primary?' primary':'')+'" href="#'+e(appRoute(route))+'">'+e(label)+'</a>';
-const header=(name,note='',actions='')=>'<div class="page-head"><div><h1>'+e(name)+'</h1>'+(note?'<p>'+e(note)+'</p>':'')+'</div>'+(actions?'<div class="actions">'+actions+'</div>':'')+'</div>';
+const header=(name,note='',actions='')=>page()[2]?atlasMenuHeading(name,note,actions):'<div class="page-head"><div><h1>'+e(name)+'</h1>'+(note?'<p>'+e(note)+'</p>':'')+'</div>'+(actions?'<div class="actions">'+actions+'</div>':'')+'</div>';
 const meter=(value,max,label)=>'<progress class="progress" value="'+value+'" max="'+Math.max(1,max)+'" aria-label="'+e(label)+'"></progress>';
 const stat=(value,label)=>'<div class="number"><b>'+e(value)+'</b><span>'+e(label)+'</span></div>';
 const missionRows=list=>list.map(m=>'<div class="row"><div class="label"><strong>'+e(m.title)+'</strong><span class="fine">'+(m.count===m.goal?'Concluída':m.count+' de '+m.goal)+'</span></div><mark>'+m.count+'/'+m.goal+'</mark></div>').join('');

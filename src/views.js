@@ -59,6 +59,7 @@ function deckCards() {
   const term=query.trim().toLocaleLowerCase('pt-BR');
   return list.map(row=>{
     const deck=row.deck, total=deck.cards.length, seen=cardsStudied(row), match=(title(row)+' '+deck.subject+' '+deck.cards.map(c=>c.module).join(' ')).toLocaleLowerCase('pt-BR');
+    if(page()[2])return atlasDeckCard(row,match,!!(term&&!match.includes(term)));
     return '<article class="panel deck-card" data-search="'+e(match)+'"'+(term&&!match.includes(term)?' hidden':'')+'><h2><a href="#'+e(appRoute('baralho/'+deck.deckId))+'">'+e(title(row))+'</a></h2>'+
       '<p class="fine">'+e(countText(total))+' · '+new Set(deck.cards.map(c=>c.module)).size+' módulos</p>'+meter(seen,total,'Cartões estudados')+
       '<p class="fine">'+seen+' de '+total+' estudados</p><div class="actions">'+
@@ -66,6 +67,7 @@ function deckCards() {
   }).join('');
 }
 function library() {
+  if(page()[2])return atlasLibraryView();
   return header('Baralhos','Organize seus materiais e escolha o que estudar.',btn('import','Importar',{primary:true})+(page()[2]?link('estatisticas','Estatísticas'):''))+
     '<div class="stack"><div id="drop" class="drop"><strong>Importe um arquivo de baralho</strong><p class="fine">Selecione ou arraste um arquivo .flashcards.json.</p>'+
     '<div class="actions">'+btn('import','Escolher arquivo')+btn('example','Experimentar baralho de exemplo')+'</div></div>'+
@@ -76,6 +78,7 @@ function library() {
 function detail(id) {
   const row=entry(id);
   if(!row) return header('Baralho indisponível','',link('baralhos','Voltar aos baralhos'));
+  if(page()[2])return atlasDeckDetail(row);
   const deck=row.deck;
   const groups=Map.groupBy?Map.groupBy(deck.cards,c=>c.module):deck.cards.reduce((m,c)=>(m.set(c.module,[...(m.get(c.module)??[]),c]),m),new Map());
   const studied=new Set(allRows(id).map(r=>r.cardId));

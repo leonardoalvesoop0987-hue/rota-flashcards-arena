@@ -28,7 +28,7 @@ const atlasNav=active=>'<nav class="ax-nav" aria-label="Atlas">'+
 const atlasTop=(name,back='inicio')=>'<header class="ax-top"><a class="ax-icon-link" href="#'+(back==='inicio'?back:appRoute(back,true))+'" aria-label="'+(back==='inicio'?'Sair do Atlas':'Voltar')+'">'+atlasIcon('arrow')+'</a>'+
   '<div><span class="ax-caption">'+(testProfile?'ATLAS · SIMULAÇÃO':'ATLAS DA AURORA')+'</span><strong>'+e(name)+'</strong></div>'+
   '<a class="ax-level" href="#nivel" aria-label="Nível '+Atlas.levelFor(data.atlas)+'">'+atlasIcon('star')+'<b>'+Atlas.levelFor(data.atlas)+'</b></a></header>';
-const atlasShell=(inside,name,active='atlas',back='inicio')=>'<div class="ax-shell">'+atlasTop(name,back)+inside+atlasNav(active)+'</div>';
+const atlasShell=(inside,name,active='atlas',back='inicio')=>'<div class="ax-shell" data-screen="'+e(page()[0])+'">'+atlasTop(name,back)+inside+atlasNav(active)+'</div>';
 const atlasScene=(content,cls='',scene='vale')=>'<section class="ax-scene '+cls+'" style="--ax-landscape:url('+atlasAsset(scene)+');--ax-desktop-scape:url(./desktop/'+scene+'.webp)"><div class="ax-backdrop" aria-hidden="true"></div><div class="ax-mist" aria-hidden="true"></div>'+content+'</section>';
 
 function atlasGoalRing(a) {
@@ -162,9 +162,11 @@ function atlasTerritory(id) {
       (reviewing?due+' pendentes':e(countText(r.deck.cards.length)))+'</small></div>'+
       atlasButton(reviewing?'review':'study',reviewing?'Revisar':'Iniciar',deckId,'ax-main')+'</article>';
   }).join('');
-  return atlasShell('<div class="ax-screen"><h1>'+(reviewing?'Revisão':'Baralhos')+'</h1><p>'+e(name)+'</p>'+
-    (list||'<p>'+(reviewing?'A fila está em dia.':'O território ainda está sem baralhos.')+'</p>')+
-    (reviewing?'':atlasButton('import','Importar baralho',atlasTerritoryRoute(key,'decks'),'ax-sub')+atlasLink('baralhos','Todos os baralhos','ax-sub'))+'</div>',name,'atlas',home);
+  return atlasShell(atlasMenuHeading(reviewing?'Revisão':'Baralhos',name,'',Saga.terrain(key).scene)+
+    '<div class="ax-screen ax-territory-list">'+
+    (list||'<p class="ax-empty">'+(reviewing?'A fila está em dia.':'O território ainda está sem baralhos.')+'</p>')+
+    '<div class="actions">'+(reviewing?'':atlasButton('import','Importar baralho',atlasTerritoryRoute(key,'decks'),'ax-sub')+
+      atlasLink('baralhos','Todos os baralhos','ax-sub'))+'</div></div>',name,'atlas',home);
 }
 function atlasNext() {
   const {main,side}=Atlas.missing(data.atlas);
