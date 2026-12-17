@@ -523,3 +523,33 @@ html[data-motion=off] .ax-walker {animation:none!important;}
 .study-impact {left:50%;top:35%;transform:translateX(-50%);font-size:clamp(14px,3vw,25px);color:#ffe9a0;}
 .study-impact.critical {color:#fff;background:#a52c49;border-color:#ffbb86;}
 html[data-motion=off] .ax-duel-study * {animation:none!important;transition:none!important;}
+
+@media (min-width:850px) and (hover:hover) and (pointer:fine) {
+  .ax-map-world {min-height:calc(100dvh - 68px);padding-bottom:0;display:block;}
+  .ax-map-world .ax-backdrop {
+    background-image:linear-gradient(180deg,#180f2caa,transparent 30%,transparent 78%,#171027c9),var(--ax-desktop-scape);
+    background-size:100% 100%;background-position:center;background-repeat:no-repeat;
+  }
+  .ax-map-world .ax-map-lead {position:relative;z-index:2;pointer-events:none;}
+  .ax-map-world .ax-map-tools {pointer-events:auto;width:fit-content;}
+  .ax-map-world .ax-trail-world,.ax-open .ax-map-world .ax-trail-world {
+    position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;max-height:none;
+  }
+  .ax-map-world .ax-trail-line {display:none;}
+  .ax-map-world .ax-landmark {width:min(13%,105px);}
+  .ax-map-world .ax-landmark img {height:clamp(32px,7vh,72px);width:90%;}
+  .ax-map-world .ax-landmark>span {padding:3px 4px;}
+  .ax-map-world .ax-landmark small {font-size:.57rem;}
+  .ax-map-world .ax-landmark-castle {left:89%;top:49%;}
+  .ax-map-world .ax-landmark-guardian {left:76%;top:51%;}
+  .ax-map-world .ax-landmark-mural {left:63%;top:53%;}
+  .ax-map-world .ax-landmark-portal {left:50%;top:50%;}
+  .ax-map-world .ax-landmark-observatory {left:36%;top:52%;}
+  .ax-map-world .ax-landmark-vault {left:23%;top:56%;}
+  .ax-map-world .ax-landmark-lodge {left:10%;top:53%;}
+  .ax-map-world .ax-walker {left:var(--desk-x);top:var(--desk-y);width:clamp(32px,5vw,75px);}
+  .ax-map-world .ax-map-foot {position:absolute;bottom:12px;left:0;right:0;padding:0;z-index:4;}
+  .atlas-mode .arena-session::before {
+    background-image:linear-gradient(180deg,var(--cosmetic-scene,#120a2560),#1a0d3b38 31%,#100b23e8 74%,#100b23),var(--ax-desktop-scape);
+  }
+}

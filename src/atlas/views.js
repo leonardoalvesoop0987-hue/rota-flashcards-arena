@@ -29,7 +29,7 @@ const atlasTop=(name,back='inicio')=>'<header class="ax-top"><a class="ax-icon-l
   '<div><span class="ax-caption">'+(testProfile?'ATLAS · SIMULAÇÃO':'ATLAS DA AURORA')+'</span><strong>'+e(name)+'</strong></div>'+
   '<a class="ax-level" href="#nivel" aria-label="Nível '+Atlas.levelFor(data.atlas)+'">'+atlasIcon('star')+'<b>'+Atlas.levelFor(data.atlas)+'</b></a></header>';
 const atlasShell=(inside,name,active='atlas',back='inicio')=>'<div class="ax-shell">'+atlasTop(name,back)+inside+atlasNav(active)+'</div>';
-const atlasScene=(content,cls='',scene='vale')=>'<section class="ax-scene '+cls+'" style="--ax-landscape:url('+atlasAsset(scene)+')"><div class="ax-backdrop" aria-hidden="true"></div><div class="ax-mist" aria-hidden="true"></div>'+content+'</section>';
+const atlasScene=(content,cls='',scene='vale')=>'<section class="ax-scene '+cls+'" style="--ax-landscape:url('+atlasAsset(scene)+');--ax-desktop-scape:url(./desktop/'+scene+'.webp)"><div class="ax-backdrop" aria-hidden="true"></div><div class="ax-mist" aria-hidden="true"></div>'+content+'</section>';
 
 function atlasGoalRing(a) {
   const goal=Atlas.dailyGoal(a);
@@ -65,7 +65,11 @@ function atlasWalker(coverage) {
   const before=main.querySelector?.('.ax-walker');
   const fromX=before?.style.getPropertyValue('--walker-x')||x+'%';
   const fromY=before?.style.getPropertyValue('--walker-y')||y+'%';
-  const style='--walker-x:'+(x+(nextX-x)*mix)+'%;--walker-y:'+(y+(nextY-y)*mix)+'%;--from-x:'+fromX+';--from-y:'+fromY;
+  const desktopPath=[[10,55],[23,58],[36,54],[50,52],[63,55],[76,53],[89,51]];
+  const [dx,dy]=desktopPath[edge], [nx,ny]=desktopPath[edge+1];
+  const deskX=dx+(nx-dx)*mix, deskY=dy+(ny-dy)*mix;
+  const style='--walker-x:'+(x+(nextX-x)*mix)+'%;--walker-y:'+(y+(nextY-y)*mix)+'%;--from-x:'+fromX+';--from-y:'+fromY+
+    ';--desk-x:'+deskX+'%;--desk-y:'+deskY+'%';
   return '<div class="ax-walker" style="'+style+'" aria-hidden="true">'+atlasFighter('ax-map-fox')+'</div>';
 }
 function atlasMap(detail=false,requested='vale') {

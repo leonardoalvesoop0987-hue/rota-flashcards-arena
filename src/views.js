@@ -105,7 +105,7 @@ function study() {
   const hasActor=!!Atlas.actor(data.atlas);
   const showFight=inAtlas&&game;
   const cosmetic=data.atlas?.cosmetics?.scene;
-  const scene=showFight?' style="--ax-studyscape:url('+atlasAsset(Saga.terrain(Atlas.territoryKey(row)??'vale').scene)+');'+
+  const scene=showFight?' style="--ax-studyscape:url('+atlasAsset(Saga.terrain(Atlas.territoryKey(row)??'vale').scene)+');--ax-desktop-scape:url(./desktop/'+Saga.terrain(Atlas.territoryKey(row)??'vale').scene+'.webp);'+
     (cosmetic?'--cosmetic-scene:hsl('+Atlas.cosmetic(cosmetic).hue+' 56% 29% / .48)':'')+'"':'';
   const enemy=showFight?{...Saga.opponent(data,s,deckId,card),...Saga.fight(data,s,{pending:true,damage:testProfile?s.testDamage??0:0})}:null;
   const back=s.type==='fusion'?'fusoes':s.type==='hunt'?'procurados':inAtlas&&Atlas.territoryKey(row)?atlasTerritoryRoute(Atlas.territoryKey(row)):'baralho/'+deckId;
