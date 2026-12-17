@@ -40,6 +40,25 @@ function atlasFanfare(message,tone='finish'){
 async function atlasAction(key,value) {
   const run=ValeBoss.live(data.atlas);
   switch(key){
+    case 'exam-edit': {
+      const exam=data.atlas.exam;
+      const territories=Saga.territories(data);
+      if(!territories.length){
+        openDialog('Cadastre um baralho','<p>Importe primeiro os cartões da sua prova.</p>'+link('baralhos','Abrir biblioteca',true));
+        return;
+      }
+      const fields=territories.map(t=>'<label class="saga-check"><input type="checkbox" name="saga-territory" value="'+e(t.key)+
+        '"'+(exam?.territories.includes(t.key)?' checked':'')+'><span>'+e(t.name)+'</span></label>').join('');
+      openDialog('Cadastrar prova','<div class="saga-form"><label>Nome da prova<input class="field" id="exam-name" maxlength="120" value="'+
+        e(exam?.name??'')+'"></label><label>Data da prova<input class="field" type="date" id="exam-date" value="'+e(exam?.date??'')+'"></label>'+
+        '<fieldset><legend>Territórios</legend>'+fields+'</fieldset></div>','Salvar prova',async()=>{
+        const next={name:$('exam-name').value,date:$('exam-date').value,
+          territories:[...dialog.querySelectorAll('input[name="saga-territory"]:checked')].map(input=>input.value)};
+        const won=await mutate(d=>{Saga.saveExam(d,next);return Saga.finishExam(d);});
+        go(won?'vitoria-prova':'chefao');
+      });
+      return;
+    }
     case 'hunt': return startSagaSession(Saga.wanted,{type:'hunt'});
     case 'example':
       await importDeck(JSON.parse($('example-data').textContent), 'territorio/vale-decks');

@@ -5,7 +5,7 @@ import {runInNewContext} from 'node:vm';
 import test from 'node:test';
 
 const source=new URL('../src/',import.meta.url);
-const files=['model.js','atlas/rules.js','atlas/boss.js','atlas/backup.js'];
+const files=['model.js','atlas/rules.js','atlas/boss.js','atlas/saga.js','atlas/backup.js'];
 const scripts=await Promise.all(files.map(file=>readFile(new URL(file,source),'utf8')));
 const html=await readFile(new URL('shell.html',source),'utf8');
 const example=JSON.parse(html.match(/id="example-data">([\s\S]*?)<\/script>/)[1]);

@@ -50,6 +50,7 @@ async function readAtlasBackup(raw) {
   }
   Atlas.check(a.activeRun===null||typeof a.activeRun==='string'&&a.runs[a.activeRun]?.status==='in-progress',
     'O desafio em andamento não está completo.');
+  Atlas.check(!a.exam||Saga.validateExam(a.exam),'O cadastro da prova é inválido.');
   return {...replacement,atlas:a};
 }
 function mergeAtlasRewards(previous,next) {

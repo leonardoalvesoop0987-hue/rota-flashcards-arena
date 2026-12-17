@@ -134,14 +134,15 @@ async function studyAction(key,value) {
         const beforeLevel=Atlas.level(d.atlas.xp);
         const owned=Atlas.actor(d.atlas);
         const receipt=Atlas.apply(d.atlas,d,d.attempts.at(-1),s.order[s.pos]);
-        return {...base,atlas:receipt,atlasLevel:Atlas.level(d.atlas.xp)>beforeLevel,
+        const examVictory=Saga.finishExam(d);
+        return {...base,atlas:receipt,examVictory,atlasLevel:Atlas.level(d.atlas.xp)>beforeLevel,
           atlasUnlocked:!owned&&Atlas.actor(d.atlas)};
       });
       if(location.hash!==studyRoute)return;
       const after=sessionSnapshot(data.active);
       const advance=()=>{
         if(location.hash!==studyRoute||after!==sessionSnapshot(data.active))return;
-        if(reward.done)go('resultado/'+reward.id);
+        if(reward.done)go(inAtlas&&reward.examVictory?'vitoria-prova/'+reward.id:'resultado/'+reward.id);
         else {
           render();
           focusNode($('question'));

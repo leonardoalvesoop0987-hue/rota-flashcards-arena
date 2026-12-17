@@ -42,3 +42,18 @@ test('caçada conserva a posição e a origem dos cartões no backup',()=>{
   const restored=api.validateBackup(api.makeBackup(d));
   assert.deepEqual(Array.from(restored.active.sources),['drogas','outro']);
 });
+test('vida do chefão usa cartões dominados, volta a subir com atraso e trata a data passada',()=>{
+  const {d,card}=profile();
+  const deck=d.decks[0].deck;
+  deck.cards=Array.from({length:500},(_,i)=>({...card,id:'c'+i,prompt:'Pergunta '+i+'?'}));
+  const today=api.Atlas.day(now);
+  for(const c of deck.cards.slice(0,190))d.atlas.memory['drogas/'+c.id]={
+    edition:api.Atlas.identity(c).edition,good:2,due:today,
+  };
+  d.atlas.exam={name:'PCPE',date:'2026-12-30',territories:['subject:direito penal'],wonAt:null};
+  const first=api.Saga.examStatus(d,now);
+  assert.equal(first.life,62);
+  assert.equal(first.weekly,155);
+  assert.equal(api.Saga.examStatus(d,now+dayMs).life,100);
+  assert.equal(api.Saga.examStatus(d,now+15*dayMs).weekly,null);
+});

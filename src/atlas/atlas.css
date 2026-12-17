@@ -294,3 +294,20 @@ html[data-motion=off] .ax-shell *,html[data-motion=off] .ax-power *,html[data-mo
 .saga-poster-copy h2 {font-size:1rem;line-height:1.2;}
 .saga-poster-copy>p:last-child {font-size:.76rem;}
 .saga-poster-copy .ax-caption {color:var(--rank);}
+.saga-exam-summary {display:grid;gap:2px;padding:7px 10px;max-width:min(100%,330px);border:1px solid #a8838b;
+  border-radius:9px;background:#201634ed;color:var(--ax-text);text-align:center;overflow-wrap:anywhere;}
+.saga-exam-summary span {color:var(--ax-muted);font-size:.73rem;}
+.saga-exam-stage {width:min(100%,700px);padding:17px;margin:auto;display:grid;gap:12px;justify-items:center;}
+.saga-exam-art {height:clamp(155px,32dvh,278px);max-width:100%;object-fit:contain;filter:drop-shadow(0 12px 18px #0e0a25);}
+.saga-exam-card,.saga-episode {width:100%;display:grid;gap:10px;background:#21172feb;border:1px solid #765985;padding:15px;border-radius:14px;}
+.saga-exam-card h1 {overflow-wrap:anywhere;line-height:1.1;}
+.saga-meter {display:grid;gap:4px;}
+.saga-meter>div {display:flex;justify-content:space-between;gap:8px;}
+.saga-meter strong {color:var(--ax-gold);}
+.saga-meter progress {width:100%;accent-color:#fe879e;}
+.saga-meter p {color:var(--ax-muted);font-size:.82rem;}
+.saga-form,.saga-form label:not(.saga-check),.saga-form fieldset {display:grid;gap:8px;}
+.saga-form fieldset {padding:9px;border:1px solid var(--line);}
+.saga-check {display:flex;gap:8px;align-items:center;min-height:36px;}
+.saga-episode {width:min(calc(100% - 26px),520px);margin:22px auto;justify-items:center;text-align:center;overflow-wrap:anywhere;}
+.saga-episode-actor {width:min(100%,290px);height:clamp(125px,29dvh,240px);object-fit:contain;}

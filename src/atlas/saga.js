@@ -40,5 +40,69 @@ const Saga = (() => {
     }
     return results.sort((a,b)=>a.left-b.left||b.errors-a.errors||a.key.localeCompare(b.key));
   }
-  return {hash,wanted};
+  const clean=value=>value.normalize('NFD').replace(/\p{M}/gu,'').toLocaleLowerCase('pt-BR').trim().replace(/\s+/g,' ');
+  const today=(atlas,time=Date.now())=>Math.max(Atlas.day(time),atlas.dayMax);
+  function territories(profile) {
+    const groups=new Map();
+    for(const row of profile.decks){
+      if(row.archived)continue;
+      const name=Atlas.matches(row)?'Vale da Aurora · Contabilidade Pública':row.deck.subject.trim()||row.deck.title;
+      const key=Atlas.matches(row)?'vale':'subject:'+clean(name);
+      const territory=groups.get(key)??{key,name,items:[]};
+      territory.items.push(...row.deck.cards.map(card=>({deckId:row.deck.deckId,card})));
+      groups.set(key,territory);
+    }
+    return [...groups.values()].sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
+  }
+  function mastery(profile,territoryKeys,time=Date.now(),strict=false) {
+    const selected=new Set(territoryKeys);
+    const day=today(profile.atlas,time);
+    const cards=new Map();
+    for(const territory of territories(profile)){
+      if(!selected.has(territory.key))continue;
+      for(const {deckId,card} of territory.items){
+        const {rewardKey,edition}=Atlas.identity(card);
+        const mem=profile.atlas.memory[deckId+'/'+card.id];
+        const mastered=mem?.edition===edition&&mem.good>=(card.correct===null?3:2)&&
+          (strict?day<=mem.due:day-mem.due<8);
+        cards.set(rewardKey,!!mastered||cards.get(rewardKey)===true);
+      }
+    }
+    return {total:cards.size,dominated:[...cards.values()].filter(Boolean).length};
+  }
+  function ordinal(value) {
+    if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value))return null;
+    const stamp=Date.parse(value+'T00:00:00Z');
+    return Number.isFinite(stamp)&&new Date(stamp).toISOString().slice(0,10)===value?stamp/86400000:null;
+  }
+  function validateExam(exam) {
+    return !!exam&&typeof exam.name==='string'&&exam.name.trim()===exam.name&&exam.name.length>0&&exam.name.length<=120&&
+      ordinal(exam.date)!==null&&Array.isArray(exam.territories)&&exam.territories.length>0&&exam.territories.length<=1000&&
+      new Set(exam.territories).size===exam.territories.length&&exam.territories.every(key=>typeof key==='string'&&key.length>0)&&
+      (exam.wonAt===null||Number.isSafeInteger(exam.wonAt)&&exam.wonAt>0);
+  }
+  function examStatus(profile,time=Date.now()) {
+    const exam=profile.atlas.exam;
+    if(!exam)return null;
+    const days=ordinal(exam.date)-today(profile.atlas,time);
+    const {total,dominated}=mastery(profile,exam.territories,time,true);
+    const unfinished=total-dominated;
+    return {exam,days,total,dominated,unfinished,life:total?unfinished*100/total:100,
+      weekly:days>=0&&total?Math.ceil(unfinished/Math.max(1,days/7)):null};
+  }
+  function saveExam(profile,exam) {
+    const cleanExam={name:exam.name.trim(),date:exam.date,territories:exam.territories,wonAt:null};
+    Atlas.check(validateExam(cleanExam),'Preencha nome, data e ao menos um território.');
+    const available=new Set(territories(profile).map(t=>t.key));
+    Atlas.check(cleanExam.territories.every(key=>available.has(key)),'Selecione territórios disponíveis.');
+    Atlas.check(ordinal(cleanExam.date)>=today(profile.atlas),'Escolha a data de uma prova futura ou de hoje.');
+    profile.atlas.exam=cleanExam;
+  }
+  function finishExam(profile,time=Date.now()) {
+    const stats=examStatus(profile,time);
+    if(!stats||stats.days<0||!stats.total||stats.unfinished||stats.exam.wonAt)return false;
+    stats.exam.wonAt=time;
+    return true;
+  }
+  return {hash,wanted,today,territories,mastery,ordinal,validateExam,examStatus,saveExam,finishExam};
 })();

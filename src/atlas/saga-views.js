@@ -9,3 +9,37 @@ function atlasWanted() {
     '</p></header>'+(hunted.length?atlasButton('hunt','Caçar · '+countText(hunted.length),'','ax-main')+
     '<div class="saga-posters">'+cards+'</div>':atlasLink('baralhos','Estudar cartões','ax-main'))+'</section>','Procurados','atlas','atlas');
 }
+
+function examPercent(value) {
+  return fmt.format(Math.round(value*10)/10)+'%';
+}
+function atlasExamSummary() {
+  const stats=Saga.examStatus(data);
+  if(!stats)return '';
+  const {exam,days,life,weekly}=stats;
+  return '<a class="saga-exam-summary" href="#chefao"><strong>'+e(exam.name)+'</strong><span>'+
+    (days<0?'Data da prova passou · Cadastrar próxima':(days===0?'Prova hoje':days+(days===1?' dia':' dias'))+
+    ' · '+examPercent(life)+' de vida'+(weekly===null?'':' · Meta '+weekly+'/semana'))+'</span></a>';
+}
+function atlasExam() {
+  const stats=Saga.examStatus(data);
+  const text=stats?(stats.days<0?'A data da prova passou. Cadastre a próxima para acompanhar seu avanço.':
+    stats.total===0?'Adicione cartões aos territórios da prova.':'Domine os cartões da prova e mantenha as revisões em dia.'):
+    'Informe o nome, a data e os territórios que fazem parte da próxima prova.';
+  const details=stats?'<div class="saga-meter"><div><b>Vida do chefão</b><strong>'+examPercent(stats.life)+'</strong></div>'+
+    '<progress max="100" value="'+stats.life+'" aria-label="Vida do chefão"></progress><p>'+
+    stats.dominated+' de '+stats.total+' cartões dominados</p></div><div class="ax-territory-metrics"><div>'+
+    '<span>Dias restantes</span><b>'+Math.max(0,stats.days)+'</b></div><div><span>Meta por semana</span><b>'+
+    (stats.weekly??'—')+'</b></div></div>':'';
+  return atlasShell(atlasScene('<div class="saga-exam-stage">'+atlasImg('balanco','saga-exam-art')+
+    '<section class="saga-exam-card"><p class="ax-caption">CHEFÃO FINAL</p><h1>'+e(stats?.exam.name??'Chefão da prova')+'</h1><p>'+e(text)+
+    '</p>'+details+'<div class="actions">'+atlasButton('exam-edit',stats?(stats.days<0?'Cadastrar próxima prova':'Editar prova'):'Cadastrar prova','','ax-main')+
+    (stats?.exam.wonAt?atlasLink('vitoria-prova','Ver vitória','ax-sub'):'')+'</div></section></div>'),'Chefão da prova','atlas','atlas');
+}
+function atlasExamVictory(id) {
+  const exam=data.atlas.exam;
+  if(!exam?.wonAt)return atlasExam();
+  return atlasShell(atlasScene('<section class="saga-episode"><p class="ax-caption">CHEFÃO FINAL</p><h1>Prova dominada</h1>'+
+    rotaImg(atlasStageForm(),'saga-episode-actor')+'<p>Você zerou a vida do chefão de '+e(exam.name)+'.</p>'+
+    atlasLink(id?'resultado/'+id:'chefao','Continuar','ax-main')+'</section>'),'Vitória','atlas','chefao');
+}
