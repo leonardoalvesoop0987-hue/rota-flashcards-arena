@@ -185,7 +185,7 @@ Estado inicial registrado: mapa atual visto no Preview em 390×844 e treino atua
 - [x] beijaruja
 - [x] capitatu
 - [x] vilao-0
-- [ ] vilao-1
+- [x] vilao-1
 - [ ] vilao-2
 - [ ] vilao-4
 - [ ] vilao-5
@@ -193,5 +193,5 @@ Estado inicial registrado: mapa atual visto no Preview em 390×844 e treino atua
 - [ ] vilao-7
 - [ ] vilao-8
 - [ ] vilao-9
-- [ ] vilao-10
-- [ ] vilao-11
+- [x] vilao-10
+- [x] vilao-11
