@@ -1,7 +1,9 @@
 const Learning=(()=>{
   const intervals=[1,3,7,14,30,60,90], dimensions=['recognition','recall','contrast','application'];
   const key=(deckId,cardId)=>deckId+'/'+cardId;
-  function dimension(card){
+  function dimension(card,tag=null){
+    if(dimensions.includes(tag))return tag;
+    if(dimensions.includes(card.competency))return card.competency;
     if(card.correct===null)return 'recall';
     const label=[card.kind,card.cognitiveLevel??''].join(' ').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
     if(/contraste|diferenci|comparac/.test(label))return 'contrast';
@@ -18,9 +20,9 @@ const Learning=(()=>{
     const old=s.byCard[id],prev=old?.edition===edition?old:null;
     const good=event.outcome==='hit'||event.outcome==='recall'&&event.recalled===true;
     const eligible=!prev||day>=prev.due;
-    const stage=good&&event.difficulty<=2?(eligible?Math.min((prev?.stage??0)+1,intervals.length):prev.stage):good?(prev?.stage??0):0;
+    const stage=good&&event.difficulty<=2?(eligible?Math.min((prev?.stage??0)+1,intervals.length):(prev?.stage??0)):good?(prev?.stage??0):0;
     const due=good&&event.difficulty<=2?(eligible?day+intervals[Math.max(0,stage-1)]:prev.due):day+1;
-    const dims={...(prev?.dimensions??{})},dim=dimension(card);
+    const dims={...(prev?.dimensions??{})},dim=dimension(card,s.tags?.[id]);
     const evidence=dims[dim]??={days:[],positive:0,negative:0};
     if(good){evidence.positive++;if(!evidence.days.includes(day))evidence.days.push(day);}else evidence.negative++;
     s.byCard[id]={edition,stage,due,lastDay:day,difficulty:event.difficulty,outcome:event.outcome,
@@ -36,9 +38,16 @@ const Learning=(()=>{
     }
     s.migrated=true;
   }
+  function mark(a,deckId,cardId,dim){
+    if(dim&&!dimensions.includes(dim))throw Error('Dimensão inválida.');
+    const s=state(a);s.tags??={};const id=key(deckId,cardId);
+    if(dim)s.tags[id]=dim;else delete s.tags[id];
+  }
   function queue(profile,{preset='mixed',limit=20,time=Date.now(),weights={},examDays=null}={}){
     const a=profile.atlas,s=a.rpg?.learning??{byCard:{}},today=Atlas.currentDay(a,time);
     const pools={due:[],weak:[],new:[]},seen=new Set();
+    const exams=a.rpg?.exams,exam=exams?.byId[exams.activeId];
+    const days=examDays??(exam?Exams.ordinal(exam.date)-today:null);
     for(const row of profile.decks.filter(r=>!r.archived))for(const card of row.deck.cards){
       const identity=Atlas.identity(card),id=key(row.deck.deckId,card.id);
       if(seen.has(identity.rewardKey))continue;seen.add(identity.rewardKey);
@@ -47,7 +56,9 @@ const Learning=(()=>{
       const overdue=mem?today-mem.due:0;
       const bucket=!mem?'new':overdue>=0?'due':mem.outcome==='miss'||mem.outcome==='skip'||mem.recalled===false||mem.difficulty>=3?'weak':null;
       if(!bucket)continue;
-      const score=(bucket==='due'?100+overdue*3:bucket==='weak'?60:10)+weight*3+(mem?.difficulty??0)*2+(examDays!==null&&examDays<30?5:0);
+      const examWeight=exam?.deckIds.includes(row.deck.deckId)?Math.min(20,Exams.topicWeight(profile,exam,row.deck.deckId,card)):0;
+      const urgency=days!==null&&days>=0?Math.max(0,30-days)/3:0;
+      const score=(bucket==='due'?100+overdue*3:bucket==='weak'?60:10)+weight*3+(mem?.difficulty??0)*2+examWeight*(1+urgency);
       pools[bucket].push({deckId:row.deck.deckId,card,score,bucket});
     }
     for(const list of Object.values(pools))list.sort((a,b)=>b.score-a.score||key(a.deckId,a.card.id).localeCompare(key(b.deckId,b.card.id)));
@@ -64,19 +75,21 @@ const Learning=(()=>{
   function rival(profile){
     const groups=new Map(),cards=new Map();
     for(const row of profile.decks.filter(r=>!r.archived))for(const card of row.deck.cards)cards.set(key(row.deck.deckId,card.id),{deckId:row.deck.deckId,card});
-    for(const event of profile.attempts){
-      if(event.outcome!=='miss'&&event.outcome!=='skip'&&event.recalled!==false)continue;
+    for(const event of [...profile.attempts].sort((a,b)=>a.at-b.at)){
       const item=cards.get(key(event.deckId,event.cardId));if(!item)continue;
-      const topic=item.card.topic.trim().toLocaleLowerCase('pt-BR');
-      const g=groups.get(topic)??{topic:item.card.topic,errors:0,items:new Map(),gap:'Retenção'};
-      g.errors++;g.items.set(key(event.deckId,event.cardId),item);
-      if(event.risk)g.gap='Certeza indevida';
-      else if(dimension(item.card)==='contrast')g.gap='Diferenciação';
-      else if(dimension(item.card)==='application')g.gap='Aplicação';
-      groups.set(topic,g);
+      const id=JSON.stringify([item.deckId,item.card.module,item.card.topic]).toLocaleLowerCase('pt-BR');
+      const g=groups.get(id)??{topic:item.card.topic,errors:0,items:new Map(),gap:'Retenção',days:new Set()};
+      const bad=event.outcome==='miss'||event.outcome==='skip'||event.recalled===false;
+      if(bad){
+        g.errors++;g.days.clear();g.items.set(key(event.deckId,event.cardId),item);
+        const label=[item.card.kind,item.card.cognitiveLevel,...(item.card.tags??[])].join(' ').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+        g.gap=event.risk?'Certeza indevida':/prazo|data/.test(label)?'Prazos':/exce[cç]/.test(label)?'Exceções':
+          /calcul/.test(label)?'Cálculo':dimension(item.card)==='contrast'?'Diferenciação':dimension(item.card)==='application'?'Aplicação':'Retenção';
+      }else if(event.outcome==='hit'||event.recalled===true)g.days.add(Atlas.day(event.at));
+      groups.set(id,g);
     }
-    return [...groups.entries()].sort((x,y)=>y[1].errors-x[1].errors||x[0].localeCompare(y[0])).slice(0,3)
-      .map(([id,g])=>({...g,id,seed:Saga.hash(id)}));
+    return [...groups.entries()].filter(([,g])=>g.errors>=3&&g.days.size<3).sort((x,y)=>y[1].errors-x[1].errors||x[0].localeCompare(y[0])).slice(0,3)
+      .map(([id,g])=>({...g,id,seed:Saga.hash(id),remaining:3-g.days.size}));
   }
   function reviewRecords(profile,deckId){
     const a=profile.atlas,today=Atlas.currentDay(a),memory=a.rpg?.learning?.byCard??{};
@@ -90,5 +103,5 @@ const Learning=(()=>{
       return m&&m.edition===Atlas.identity(card).edition&&(m.due<=today||m.outcome==='miss'||m.outcome==='skip'||m.recalled===false||m.difficulty>=3);
     }).map(([,r])=>r);
   }
-  return {intervals,dimensions,dimension,state,record,migrate,queue,reviewRecords,rival};
+  return {intervals,dimensions,dimension,state,mark,record,migrate,queue,reviewRecords,rival};
 })();

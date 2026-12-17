@@ -8,7 +8,7 @@ function worldCharacter(id){
   const base=Atlas.character(id),w=Worlds.pack(data.atlas);
   if(w===Worlds.packs.aurora)return base;
   const h=Worlds.hero(data.atlas,id);
-  return {...base,name:h.name,names:w===Worlds.packs.operacao?['Inicial','Intermediária','Avançada','Sênior']:['Base','Pulso','Fluxo','Plenitude'],
+  return {...base,name:h.name,names:w===Worlds.packs.operacao?['Recruta','Operacional','Especialista','Elite']:['Base','Pulso','Fluxo','Plenitude'],
     attack:Combat.classes[id]?.name+' · '+Combat.classes[id]?.passive};
 }
 function worldSettings(){
@@ -22,6 +22,7 @@ function worldSettings(){
     (r.career.id==='outras'?'<div class="row"><label for="rpg-career-label">Nome da carreira</label><input class="field" id="rpg-career-label" maxlength="120" value="'+e(r.career.label)+'"></div>':'')+
     '<div class="row"><label for="rpg-experience">Experiência</label>'+select('rpg-experience',[['full','RPG completo'],['light','Gamificação leve'],['conventional','Estudo convencional']],p.experience)+'</div>'+
     '<div class="row"><label for="rpg-goal">Meta pessoal de cartões</label><input class="field" id="rpg-goal" type="number" min="5" max="100" value="'+p.goalCards+'"></div>'+
+    '<div class="rpg-world-previews">'+Object.entries(Worlds.packs).map(([id,w])=>'<figure><img src="'+(id==='aurora'?'./atlas/vale.webp':'./universes/'+id+'/maps/world.webp')+'" alt=""><figcaption>'+e(w.name)+(id===p.universeId?' · Atual':'')+'</figcaption></figure>').join('')+'</div>'+
     variants+'<div class="actions">'+link('rpg-hub','Central do RPG',true)+'</div>'+
     (p.universeId==='aurora'?'':'<div class="actions">'+btn('rpg-offline','Baixar universo offline',{value:'download-pack:'+p.universeId})+btn('rpg-offline','Remover cache',{value:'remove-pack:'+p.universeId})+'</div>')+'</section>';
 }
@@ -31,12 +32,13 @@ function rpgPanel(name,note,body){
 function rpgHub(){
   const a=data.atlas,bal=Economy.state(a).balances;
   return rpgPanel('Central do RPG','Escolha sua próxima atividade.',
-    '<div class="rpg-grid">'+[['rpg-rival','Rival pessoal','Lacunas recorrentes'],['rpg-study','Revisão inteligente','Fila adaptativa e pontos fracos'],['rpg-combat','Encontros','Duelo, campanha e desafios'],['rpg-shop','Loja e inventário','Equipamentos e recursos'],['rpg-exams','Concursos','Editais, pesos e simulados'],['rpg-campaign','Mapa de estudo','Módulos, tópicos e missões'],['rpg-team','Equipe','Principal, suporte e afinidade']].map(([id,n,d])=>
+    '<div class="rpg-grid">'+[['rpg-rival','Rival pessoal','Lacunas recorrentes'],['rpg-study','Revisão inteligente','Fila adaptativa e pontos fracos'],['rpg-combat','Encontros','Duelo, campanha e desafios'],['rpg-shop','Loja e inventário','Equipamentos e recursos'],['rpg-exams','Concursos','Editais, pesos e simulados'],['rpg-campaign','Mapa de estudo','Módulos, tópicos e missões'],['rpg-team','Equipe','Principal, suporte e afinidade'],['rpg-hall','Hall','Histórico e prestígio'],...(Worlds.pack(a).capabilities.baseUpgrades?[['rpg-base','Base e garagem','Melhorias e veículos']]:[])].map(([id,n,d])=>
       '<article class="ax-console-panel"><h2>'+e(n)+'</h2><p>'+e(d)+'</p>'+link(id,'Abrir')+'</article>').join('')+'</div>'+
     '<p class="fine">Créditos '+bal.gold+' · Fragmentos '+bal.fragments+' · Medalhas '+bal.medals+'</p>');
 }
 function rpgStudy(){
-  const queue=Learning.queue(data,{limit:20}),rows=queue.slice(0,8).map(i=>'<div class="row"><span>'+e(i.card.topic)+'</span><small>'+e({due:'Vencido',weak:'Ponto fraco',new:'Novo'}[i.bucket])+'</small></div>').join('');
+  const queue=Learning.queue(data,{limit:20}),rows=queue.slice(0,8).map(i=>'<div class="rpg-topic"><strong>'+e(i.card.topic)+'</strong><small>'+e({due:'Vencido',weak:'Ponto fraco',new:'Novo'}[i.bucket])+' · '+e(i.card.prompt)+'</small>'+
+    btn('rpg-mark','Classificar dimensão',{value:JSON.stringify([i.deckId,i.card.id])})+'</div>').join('');
   return rpgPanel('Revisão inteligente','A fila considera vencimento, dificuldade e cartões novos.',
     '<section class="ax-console-panel"><label>Seleção<select class="field" id="rpg-preset">'+options([['mixed','Mista'],['review','Vencidos'],['weak','Pontos fracos'],['new','Novos']],'mixed')+'</select></label>'+
     '<label>Quantidade<input class="field" type="number" id="rpg-limit" min="1" max="100" value="20"></label>'+
@@ -50,29 +52,58 @@ function rpgCombat(){
       ['duel','Duelo rápido'],['campaign','Campanha'],['survival','Sobrevivência'],['tower','Torre'],['rematch','Revanche'],['duo','Dupla'],['tournament','Torneio']],'duel')+'</select></label>'+
     btn('rpg-start-combat','Iniciar encontro',{primary:true,disabled:!kept().length})+'</section>');
 }
+function rpgItemArt(id){
+  const w=Worlds.preferences(data.atlas).universeId,index=[...Economy.catalog,...Economy.consumables].findIndex(i=>i.id===id);
+  if(w==='aurora'||index<0)return '<span class="rpg-item-glyph" aria-hidden="true">◇</span>';
+  return '<img class="rpg-item-art" src="./universes/'+w+'/items/'+Math.floor((index%24)/12)+'-'+index%12+'.webp" alt="">';
+}
+function rpgBase(){
+  const a=data.atlas,b=Economy.base(a),w=Worlds.preferences(a).universeId;
+  if(!Worlds.pack(a).capabilities.baseUpgrades)return rpgPanel('Base','Este universo não dispõe de base evolutiva.',link('rpg-hub','Central'));
+  return rpgPanel('Base e garagem','Melhorias visuais e transporte para destinos de estudo.',
+    '<section class="ax-console-panel"><h2>Base · nível '+(b.level+1)+'</h2><img class="rpg-base-art" src="./universes/'+w+'/base/0-'+b.level+'.webp" alt="Base no nível '+(b.level+1)+'">'+
+      btn('rpg-base-upgrade','Melhorar · '+(b.level+1)*30+' créditos',{disabled:b.level>=5||Economy.state(a).balances.gold<(b.level+1)*30})+'</section>'+
+    '<section class="ax-console-panel"><h2>Garagem</h2><div class="rpg-grid">'+Array.from({length:6},(_,i)=>
+      '<article><img class="rpg-base-art" src="./universes/'+w+'/base/1-'+i+'.webp" alt="Veículo '+(i+1)+'">'+
+      btn('rpg-vehicle',b.vehicle===i?'Selecionado':'Selecionar veículo '+(i+1),{value:String(i),disabled:b.vehicle===i})+'</article>').join('')+
+      '</div><div class="actions">'+link('rpg-campaign','Escolher destino')+'</div></section>');
+}
+function rpgHall(){
+  const a=data.atlas,p=Economy.prestigeStatus(data),s=Economy.state(a);
+  const history=Object.entries(s.receipts).sort((x,y)=>(y[1].at??0)-(x[1].at??0)).slice(0,30);
+  return rpgPanel('Hall','Histórico de recompensas e progresso de prestígio.',
+    '<section class="ax-console-panel"><h2>Prestígio '+p.rank+'/3</h2><p>Forma '+(p.form+1)+'/4 · '+p.retained+' cartões com retenção · '+p.days+' dias com acertos.</p>'+
+      '<p>Próximo nível exige forma 4, '+3*(p.rank+1)+' cartões retidos e '+3*(p.rank+1)+' dias distintos.</p>'+
+      btn('rpg-prestige','Registrar prestígio',{disabled:!p.ready})+'</section>'+
+    '<section class="ax-console-panel"><h2>Histórico de recursos</h2>'+history.map(([id,r])=>
+      '<div class="row"><span>'+e(r.reason)+'</span><small>'+e(date.format(r.at))+' · '+e(Object.entries(r.amount).map(([k,v])=>v+' '+k).join(', '))+'</small></div>').join('')+
+      (!history.length?'<p>Sem registros de recursos.</p>':'')+'</section>');
+}
 function rpgShop(){
   const a=data.atlas,s=Economy.state(a);
   const items=[...Economy.catalog,...Economy.consumables].map(item=>{
     const own=s.inventory[item.id],equipped=!!item.slot&&s.equipped[item.slot]===item.id;
-    return '<article class="ax-console-panel"><h3>'+e(item.name)+'</h3><p>'+e(item.rarity??'Consumível')+(item.bonus?' · +'+item.bonus:' · '+e(item.effect))+'</p>'+
+    const current=item.slot?s.equipped[item.slot]:null,old=Economy.catalog.find(i=>i.id===current);
+    return '<article class="ax-console-panel rpg-item" data-rarity="'+e(item.rarity??'consumível')+'">'+rpgItemArt(item.id)+'<h3>'+e(item.name)+'</h3><p>'+e(item.rarity??'Consumível')+(item.bonus?' · +'+item.bonus:' · '+e(item.effect))+'</p>'+
+      (old?'<small>Equipado no slot: '+e(old.name)+' · +'+(old.bonus+(s.inventory[old.id]?.level??1)-1)+'</small>':'')+
       (own?'<small>Nível '+own.level+' · '+own.quantity+' un.</small>':'')+
       '<div class="actions">'+(!own||!item.slot?btn('rpg-buy','Comprar · '+item.price,{value:item.id,disabled:s.balances.gold<item.price||!Economy.unlocked(a,item)}):'')+
       (own&&item.slot?btn('rpg-equip',equipped?'Equipado':'Equipar',{value:item.id,disabled:equipped})+
         btn('rpg-upgrade','Melhorar',{value:item.id,disabled:own.level>=3||s.balances.fragments<own.level*3}):'')+'</div></article>';
   }).join('');
-  return rpgPanel('Loja e inventário','Créditos '+s.balances.gold+' · Fragmentos '+s.balances.fragments+' · Medalhas '+s.balances.medals,'<div class="rpg-grid">'+items+'</div>');
+  return rpgPanel('Loja e inventário','Créditos '+s.balances.gold+' · Fragmentos '+s.balances.fragments+' · Medalhas '+s.balances.medals,'<label>Raridade<select class="field" id="rpg-shop-filter">'+options([['','Todas'],...Economy.rarities.map(x=>[x,x]),['consumível','Consumíveis']],'')+'</select></label><div class="rpg-grid" id="rpg-shop-grid">'+items+'</div>');
 }
 function rpgExams(){
   const a=data.atlas.rpg?.exams,rows=Object.values(a?.byId??{}).map(exam=>{
     const st=Exams.status(data,exam.id);
     return '<article class="ax-console-panel"><h2>'+e(exam.name)+'</h2><p>'+e(exam.date)+' · '+e(exam.board)+'</p>'+
       '<p>'+e(exam.position??'')+(a.activeId===exam.id?' · Ativo':'')+(exam.archived?' · Arquivado':'')+'</p>'+
-      '<p>Cobertura de edital '+(st.syllabus?st.syllabus.coverage+'%':st.seen+'/'+st.total)+' · Prontidão '+(st.readiness===null?'Indisponível':st.readiness+'%')+'</p>'+
+      '<p>'+(Saga.ordinal(exam.date)-Atlas.currentDay(data.atlas))+' dias até a prova'+(exam.wonAt?' · Concluído':'')+'</p><p>Cobertura de edital '+(st.syllabus?st.syllabus.coverage+'%':st.seen+'/'+st.total)+' · Prontidão '+(st.readiness===null?'Indisponível':st.readiness+'%')+'</p>'+
       (st.syllabus?'<p>Retenção em dia '+(st.syllabus.retention===null?'Sem evidência':st.syllabus.retention+'%')+'</p>'+
         '<details><summary>Tópicos do edital</summary><ul>'+st.syllabus.topics.map(t=>'<li>'+e(t.subject+' · '+t.module+' · '+t.topic)+
           (t.matched?' · '+Math.round(t.mastery*100)+'%':' · Sem material')+'</li>').join('')+'</ul></details>':'')+
       '<div class="actions">'+btn('rpg-exam-edit','Editar',{value:exam.id})+
-      (!exam.archived?btn('rpg-exam-select','Ativar',{value:exam.id,disabled:a.activeId===exam.id})+btn('rpg-exam-start','Simulado',{value:exam.id,primary:true}):'')+
+      (!exam.archived?btn('rpg-exam-select','Ativar',{value:exam.id,disabled:a.activeId===exam.id})+btn('rpg-exam-start','Simulado',{value:exam.id,primary:true})+btn('rpg-exam-boss','Chefão de prontidão',{value:exam.id,disabled:st.total<6}):'')+
       btn('rpg-exam-archive',exam.archived?'Reativar':'Arquivar',{value:exam.id,ghost:true})+'</div></article>';
   }).join('');
   return rpgPanel('Concursos','Cadastre provas e associe os baralhos com seus pesos.',btn('rpg-exam-edit','Cadastrar concurso',{primary:true})+'<div class="rpg-grid">'+rows+'</div>');
@@ -83,6 +114,9 @@ function rpgCampaign(){
     options([['geral','Geral'],...Object.values(exams?.byId??{}).filter(x=>!x.archived).map(x=>[x.id,x.name])],tree.world)+'</select></label>';
   const missions=Campaign.missions(data).map(m=>'<div class="row"><span>'+e(m.title)+' · '+m.count+'/'+m.goal+'</span>'+
     btn('rpg-claim','Receber',{value:m.id,disabled:m.count<m.goal||!!data.atlas.rpg?.economy?.receipts['mission:'+m.id]})+'</div>').join('');
+  const events=Campaign.events(data).map(v=>'<div class="rpg-topic"><strong>'+e(v.title)+' · '+e(v.topic)+'</strong><small>'+v.done+'/'+v.goal+' acertos distintos</small><div class="actions">'+
+    (!v.accepted?btn('rpg-event-accept','Aceitar',{value:v.id}):btn('rpg-topic','Estudar',{value:JSON.stringify([v.deckId,v.module,v.topic,'all'])})+
+      btn('rpg-claim',v.claimed?'Recebido':'Receber',{value:v.id,disabled:v.claimed||v.done<v.goal}))+'</div></div>').join('');
   const territories=tree.territories.map(t=>'<article class="ax-console-panel"><h2>'+e(t.name)+'</h2>'+
     t.modules.map(m=>'<details><summary>'+e(m.name)+'</summary>'+m.topics.map(topic=>{
       const h=Campaign.heat(data,t.id,m.name,topic);
@@ -92,7 +126,10 @@ function rpgCampaign(){
         (h.due?btn('rpg-topic','Revisar vencidos',{value:JSON.stringify([t.id,m.name,topic,'due']),ghost:true}):'')+'</div></div>';
     }).join('')+'</details>').join('')+link('baralho/'+t.id,'Abrir baralho')+'</article>').join('');
   return rpgPanel('Mapa de estudo','Territórios, módulos, tópicos e missões.',
-    selector+'<section class="ax-console-panel"><h2>Missões</h2>'+missions+'</section><div class="rpg-grid">'+territories+'</div>');
+    selector+'<section class="ax-console-panel"><h2>Missões</h2>'+missions+'</section>'+
+    '<section class="ax-console-panel"><h2>Eventos do dia</h2>'+events+'</section>'+
+    '<section class="ax-console-panel"><h2>Contratos de estudo</h2><p>Selecione a duração aproximada.</p><div class="actions">'+[5,10,20].map(n=>btn('rpg-contract',n+' minutos',{value:String(n),disabled:!kept().length})).join('')+
+    '</div></section><div class="rpg-grid">'+territories+'</div>');
 }
 function rpgTeam(){
   const a=data.atlas,team=a.rpg?.team??{},hero=Atlas.actor(a);
@@ -104,10 +141,12 @@ function rpgTeam(){
 function rpgCombatControls(session){
   const c=session.combat;if(!c)return '';
   if(c.state!=='awaitingAnswer')return '<p class="rpg-combat-note">Encontro '+({won:'vencido',lost:'encerrado por revés',completed:'concluído'}[c.state]??'pausado')+'. O estudo pode continuar.</p>';
-  return '<details class="rpg-combat-note"><summary>Ação · '+e(Combat.actions[c.action])+' · '+c.energy+'/6 '+e(Worlds.pack(data.atlas).terms.energy)+'</summary>'+
+  const swap=c.swapWindow?'<div class="actions">'+Atlas.roster.filter(h=>Atlas.owns(data.atlas,h.id)&&Worlds.hero(data.atlas,h.id).id!==Worlds.hero(data.atlas,c.hero).id).map(h=>btn('rpg-swap',worldCharacter(h.id).name,{value:h.id,disabled:!!session.pending})).join('')+'</div>':'';
+  return '<details class="rpg-combat-note"><summary>Ação · '+e(!Worlds.pack(data.atlas).capabilities.supernaturalEffects&&c.action==='special'?'Sequência':Combat.actions[c.action])+' · '+c.energy+'/6 '+e(Worlds.pack(data.atlas).terms.energy)+'</summary>'+
     '<p>Vida '+c.hp+'/'+c.maxHp+' · Fase '+c.phase+' · '+e(c.enemy)+'</p><div class="actions">'+Object.entries(Combat.actions).map(([id,label])=>
-      btn('rpg-action',label,{value:id,disabled:!!session.pending||id==='special'&&c.energy<3||id==='recover'&&c.energy<2||['form','team'].includes(id)&&c.energy<3||id==='form'&&!c.heroForm||id==='team'&&!c.ally})).join('')+
-    Economy.consumables.filter(i=>data.atlas.rpg?.economy?.inventory[i.id]).map(i=>btn('rpg-action','Usar '+i.name,{value:'item:'+i.id,disabled:!!session.pending})).join('')+'</div></details>';
+      btn('rpg-action',!Worlds.pack(data.atlas).capabilities.supernaturalEffects&&id==='special'?'Sequência':label,{value:id,disabled:!!session.pending||id==='special'&&c.energy<3||id==='recover'&&c.energy<2||['form','team','link'].includes(id)&&c.energy<3||id==='form'&&!c.heroForm||id==='team'&&!c.ally||id==='link'&&(!c.ally||!c.lastHitTopic||c.lastHitTopic===session.order[session.pos]?.topic)})).join('')+
+    Economy.consumables.filter(i=>data.atlas.rpg?.economy?.inventory[i.id]).map(i=>btn('rpg-action','Usar '+i.name,{value:'item:'+i.id,disabled:!!session.pending})).join('')+
+    btn('rpg-pause','Pausar encontro',{disabled:!!session.pending})+'</div>'+swap+'</details>';
 }
 
 function worldCharacters(id){
@@ -124,7 +163,7 @@ function worldCharacters(id){
     atlasImg(hero.id+'-'+(i+1),'',name)+'<strong>'+e(name)+'</strong>'+
     (Atlas.owns(a,hero.id)&&i<=Atlas.reached(a,hero.id)?atlasButton('equip-hero',active===hero.id&&Atlas.settingsForm(a)===i?'Equipada':'Equipar',hero.id+':'+i,'ax-sub'):'<small>Bloqueada</small>')+'</article>').join('');
   return atlasShell('<section class="ax-screen rpg-screen"><header class="saga-head"><p class="ax-caption">'+e(pack.name)+'</p><h1>'+e(hero.name)+'</h1><p>'+e(hero.attack)+'</p></header>'+
-    '<div class="saga-roster">'+roster+'</div><h2>Especializações</h2><div class="actions">'+specs+'</div><h2>'+e(pack.terms.form)+'</h2>'+
+    '<p class="fine">Forma alcançada '+(Atlas.reached(a,hero.id)+1)+'/4 · '+e(Combat.classes[hero.id].passive)+'</p><div class="saga-roster">'+roster+'</div><h2>Especializações</h2><div class="actions">'+specs+'</div><h2>'+e(pack.terms.form)+'</h2>'+
     '<div class="ax-form-grid">'+forms+'</div></section>','Personagens','personagens/'+hero.id,'atlas');
 }
 

@@ -226,6 +226,7 @@ powerDialog.addEventListener('close',()=>{
 });
 
 function atlasSpecial(counter=false) {
+  if(!Worlds.pack(data.atlas).capabilities.supernaturalEffects){announce(counter?'Resposta registrada':'Sequência registrada');return;}
   const scene=main.querySelector('.arena-stage .ax-arena');
   if(!scene)return;
   const hero=Atlas.character(Atlas.actor(data.atlas));

@@ -13,6 +13,7 @@ async function readAtlasBackup(raw) {
     const replacement=validateBackup(raw);
     const atlas=Atlas.legacyState(replacement);
     Worlds.ensure(atlas);
+    Exams.migrate(atlas,replacement);
     Learning.migrate(atlas,replacement);
     return {...replacement,atlas};
   }
@@ -64,6 +65,7 @@ async function readAtlasBackup(raw) {
   Atlas.giveRotaHistory(a,replacement);
   Atlas.reconcileSeals(a);
   Worlds.ensure(a);
+  Exams.migrate(a,replacement);
   Atlas.check(Worlds.validate(a)&&Economy.validate(a)&&Exams.validate(a),'As preferências ou os dados de jogo são inválidos.');
   if(replacement.active?.combat)Atlas.check(Combat.validate(replacement.active.combat),'O encontro em andamento é inválido.');
   Learning.migrate(a,replacement);

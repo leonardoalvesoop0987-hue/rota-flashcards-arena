@@ -1,3 +1,9 @@
+.rpg-item-art,.rpg-item-glyph{width:5rem;height:5rem;object-fit:cover;border-radius:.65rem;display:grid;place-items:center}
+.rpg-item-glyph{font-size:2rem;color:var(--ax-gold);background:var(--ax-popup)}
+.rpg-base-art{display:block;width:100%;max-width:26rem;aspect-ratio:3/2;object-fit:cover;border-radius:.7rem}
+.rpg-world-previews{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.6rem}
+.rpg-world-previews figure{margin:0}.rpg-world-previews img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:.5rem}.rpg-world-previews figcaption{font-size:.8rem}
+#rpg-shop-grid [hidden]{display:none!important}
 .rpg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem;margin:1rem 0}
 .rpg-screen .ax-console-panel{display:flex;flex-direction:column;gap:.7rem;align-items:flex-start}
 .rpg-screen .field,.rpg-settings .field{max-width:100%}

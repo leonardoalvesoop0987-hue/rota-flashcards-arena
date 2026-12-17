@@ -70,9 +70,9 @@ async function atlasAction(key,value) {
   if(key.startsWith('test-'))return atlasTestAction(key);
   const run=ValeBoss.live(data.atlas);
   switch(key){
-    case 'fusion-start': {
+    case 'fusion-start': case 'fusion-simple': {
       const keys=[$('fusion-territory-a').value,$('fusion-territory-b').value];
-      return startSagaSession(d=>Saga.fusionCards(d,value,keys),{type:'fusion',fusion:value});
+      return startSagaSession(d=>Saga.fusionCards(d,value,keys,key==='fusion-simple'),{type:'fusion',fusion:value,combatMode:'duo'});
     }
     case 'exam-edit': {
       const exam=data.atlas.exam;

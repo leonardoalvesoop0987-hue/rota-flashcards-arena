@@ -82,15 +82,15 @@ function atlasFusions(id) {
         atlasLink('fusoes/'+item.id,'Ver fusão','ax-main')+'</div></article>').join('')+'</div></section>','Fusões','atlas','atlas');
   }
   const owned=fusion.heroes.every(hero=>Atlas.owns(data.atlas,hero));
-  const pool=(data.atlas.fusions?.[id]?all:qualified).filter(t=>t.total>=10);
+  const pool=(data.atlas.fusions?.[id]?all:qualified).filter(t=>t.total>=1);
   const select=pool.map(t=>[t.key,t.name+' · '+Math.round(t.dominated*100/t.total)+'%']);
   return atlasShell('<section class="ax-screen saga-screen"><header class="saga-head"><p class="ax-caption">FUSÃO</p><h1>'+e(fusion.name)+'</h1></header>'+
     '<figure class="saga-fusion-art">'+atlasImg(id,'',fusion.name)+'</figure>'+
     (owned&&pool.length>=2?'<div class="saga-form"><label>Primeiro território<select id="fusion-territory-a" class="field">'+
       options(select,pool[0].key)+'</select></label><label>Segundo território<select id="fusion-territory-b" class="field">'+
       options(select,pool[1].key)+'</select></label>'+
-      atlasButton('fusion-start','Iniciar fusão · 20 cartões',id,'ax-main')+'</div>':
+      atlasButton('fusion-start','Iniciar fusão · até 20 cartões',id,'ax-main')+atlasButton('fusion-simple','Dupla simplificada',id,'ax-sub')+'</div>':
       '<p>'+(!owned?'Conquiste '+e(fusion.heroes.map(hero=>Atlas.character(hero).name).join(' e '))+'.':
-        'Alcance 60% de domínio em dois territórios, com dez cartões em cada.')+'</p>')+
+        'Alcance 60% de domínio em dois territórios, com pelo menos cinco cartões distintos em cada.')+'</p>')+
     '</section>','Fusões','atlas','fusoes');
 }

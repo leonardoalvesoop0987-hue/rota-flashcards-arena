@@ -27,6 +27,10 @@ async function rpgAction(key,value){
         return pool;
       },{type:mode,combatMode:mode});
     }
+    case 'pause':
+      await mutate(d=>{if(!d.active)throw Error('Sessão indisponível.');Combat.pause(d.active);});render();return;
+    case 'swap':
+      await mutate(d=>Combat.swap(d,d.active,value));render();return;
     case 'action':
       await mutate(d=>{if(!d.active)throw Error('Sessão indisponível.');if(value.startsWith('item:'))Combat.chooseItem(d,d.active,value.slice(5));else Combat.choose(d.active,value);});
       render();return;
@@ -41,16 +45,45 @@ async function rpgAction(key,value){
       await mutate(d=>Economy.equip(d.atlas,value));render();return;
     case 'offline': {
       if(!('serviceWorker' in navigator))throw Error('O cache offline exige HTTPS.');
-      const registration=await navigator.serviceWorker.ready,channel=new MessageChannel();
+      const registration=await navigator.serviceWorker.ready;
       const [action,pack]=value.split(':');
-      channel.port1.onmessage=event=>{
-        const m=event.data;
-        if(m.error)notify(m.error);
-        else if(m.done)notify('Cache atualizado.');
-        else notify('Download '+m.current+'/'+m.total);
-      };
-      registration.active.postMessage({action,pack},[channel.port2]);return;
+      const send=op=>new Promise((resolve,reject)=>{
+        const channel=new MessageChannel();
+        channel.port1.onmessage=event=>{
+          const m=event.data;
+          if(m.error){channel.port1.close();reject(Error(m.error));}
+          else if(m.done){channel.port1.close();resolve(m);}
+          else notify('Download '+m.current+'/'+m.total);
+        };
+        registration.active.postMessage({action:op,pack},[channel.port2]);
+      });
+      if(action==='download-pack'){
+        const info=await send('pack-info');
+        openDialog('Baixar universo offline','<p>'+Math.ceil(info.bytes/1048576)+' MB · '+info.cached+'/'+info.total+' arquivos em cache.</p>',
+          'Baixar',async()=>{await send(action);notify('Cache atualizado.');});return;
+      }
+      await send(action);notify('Cache atualizado.');return;
     }
+    case 'base-upgrade':
+      await mutate(d=>Economy.upgradeBase(d.atlas));render();return;
+    case 'vehicle':
+      await mutate(d=>Economy.vehicle(d.atlas,Number(value)));render();return;
+    case 'prestige':
+      openDialog('Confirmar prestígio','<p>Seu progresso e sua coleção serão preservados.</p>','Confirmar',async()=>{
+        await mutate(d=>Economy.prestige(d));render();notify('Prestígio registrado.');
+      });return;
+    case 'mark': {
+      const [deckId,cardId]=JSON.parse(value);
+      const card=data.decks.find(r=>r.deck.deckId===deckId)?.deck.cards.find(c=>c.id===cardId);
+      if(!card)throw Error('Cartão indisponível.');
+      openDialog('Dimensão de estudo','<p>'+e(card.prompt)+'</p><label>Dimensão<select class="field" id="rpg-dimension">'+
+        options([['','Automática'],...Learning.dimensions.map((k,i)=>[k,['Reconhecimento','Recordação','Diferenciação','Aplicação'][i]])],data.atlas.rpg?.learning?.tags?.[deckId+'/'+cardId]??'')+'</select></label>',
+        'Salvar',async()=>{await mutate(d=>Learning.mark(d.atlas,deckId,cardId,$('rpg-dimension').value));render();});return;
+    }
+    case 'contract':
+      return startSagaSession(d=>Campaign.contract(d,Number(value)),{type:'review',combatMode:'review'});
+    case 'event-accept':
+      await mutate(d=>Campaign.accept(d,value));render();return;
     case 'claim':
       await mutate(d=>Campaign.claim(d,value));render();notify('Recompensa recebida.');return;
     case 'team-save': {
@@ -81,14 +114,18 @@ async function rpgAction(key,value){
         '<label>Data<input class="field" type="date" id="rpg-exam-date" value="'+e(exam?.date??'')+'"></label>'+
         '<label>Banca<input class="field" id="rpg-exam-board" value="'+e(exam?.board??'')+'"></label>'+
         '<label>Cargo<input class="field" id="rpg-exam-position" value="'+e(exam?.position??'')+'"></label>'+
-        '<label>Desconto por erro (em pontos do peso)<input class="field" type="number" min="0" max="5" step="0.1" id="rpg-exam-penalty" value="'+(exam?.penalty??0)+'"></label><fieldset><legend>Baralhos e pesos</legend>'+rows+'</fieldset>'+
+        '<fieldset><legend>Pontuação por peso</legend><label>Modelo<select class="field" id="rpg-exam-template"><option value="custom">Personalizado</option>'+options([['basic','Sem desconto'],['penalized','Erro desconta 1'],['partial','Erro desconta 0,5']],'')+'</select></label>'+
+        [['hit','Acerto'],['miss','Erro'],['blank','Em branco'],['cut','Nota de corte'],['minutes','Tempo em minutos']].map(([k,label])=>
+          '<label>'+label+'<input class="field" type="number" step="any" id="rpg-score-'+k+'" value="'+e((exam?.scoring??Exams.scoring({},exam?.penalty??0))[k]??'')+'"></label>').join('')+
+        '</fieldset><fieldset><legend>Baralhos e pesos</legend>'+rows+'</fieldset>'+
         '<fieldset><legend>Edital por tópico</legend><p>Informe JSON ou CSV com disciplina, módulo, tópico, peso e baralho (ID). Tópicos sem material podem ficar sem baralho.</p>'+
         '<input type="file" id="rpg-syllabus-file" accept=".json,.csv">'+btn('rpg-syllabus-suggest','Sugerir pelos baralhos',{ghost:true})+
         '<textarea class="field" id="rpg-syllabus" rows="6" aria-label="Edital em JSON ou CSV">'+e(Array.isArray(exam?.syllabus)?JSON.stringify(exam.syllabus,null,2):'')+'</textarea></fieldset></div>','Salvar',async()=>{
         const ids=[...dialog.querySelectorAll('[name="rpg-exam-deck"]:checked')].map(x=>x.value);
         const weights=Object.fromEntries([...dialog.querySelectorAll('[data-weight]')].map(x=>[x.dataset.weight,Number(x.value)]));
         await mutate(d=>Exams.save(d.atlas,d,{id:exam?.id,name:$('rpg-exam-name').value,date:$('rpg-exam-date').value,
-          board:$('rpg-exam-board').value,position:$('rpg-exam-position').value,penalty:Number($('rpg-exam-penalty').value),deckIds:ids,weights,
+          board:$('rpg-exam-board').value,position:$('rpg-exam-position').value,
+          scoring:Object.fromEntries(['hit','miss','blank','cut','minutes'].map(k=>[k,$('rpg-score-'+k).value===''?null:Number($('rpg-score-'+k).value)])),deckIds:ids,weights,
           ...($('rpg-syllabus').value.trim()?{syllabus:Exams.parseSyllabus($('rpg-syllabus').value)}:{})}));
         render();
       });return;
@@ -109,6 +146,14 @@ async function rpgAction(key,value){
       });
       go('resultado/'+id);return;
     }
+    case 'exam-boss': {
+      const exam=data.atlas.rpg?.exams?.byId[value];if(!exam||exam.archived)throw Error('Concurso indisponível.');
+      return startSagaSession(d=>{
+        const q=Exams.questions(d,exam,24);
+        if(q.length<6)throw Error('O desafio exige pelo menos seis questões objetivas.');
+        return q;
+      },{type:'exam-boss',combatMode:'exam',examId:exam.id});
+    }
     case 'exam-start': {
       const exam=data.atlas.rpg?.exams?.byId[value];if(!exam)throw Error('Concurso indisponível.');
       return startSagaSession(d=>Exams.questions(d,exam),{type:'exam',combatMode:'exam',examId:exam.id,penalty:exam.penalty??0,blind:true});
@@ -117,7 +162,12 @@ async function rpgAction(key,value){
 }
 async function rpgPreference(field){
   const id=field.id,value=field.value;
+  if(id==='rpg-exam-template'){
+    const rules=Exams.templates[value];if(rules)for(const [k,v] of Object.entries(rules))$('rpg-score-'+k).value=v??'';
+    return;
+  }
   await mutate(d=>{
+    if(id==='rpg-exam-template')return;
     if(id==='rpg-universe')Worlds.select(d.atlas,{universeId:value});
     else if(id==='rpg-experience')Worlds.select(d.atlas,{experience:value});
     else if(id==='rpg-goal')Worlds.select(d.atlas,{goalCards:Number(value)});

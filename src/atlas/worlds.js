@@ -10,7 +10,7 @@ const Worlds=(()=>{
       avatars:classes.map(id=>({id,name:Atlas.character(id).name,art:id})),mapping:classes},
     operacao:{name:'Operação Rota',terms:{world:'Distrito',territory:'Setor',fight:'Operação',form:'Graduação',energy:'Foco',fusion:'Força-tarefa'},
       capabilities:{supernaturalEffects:false,wardrobe:false,avatarVariants:true,vehicles:true,baseUpgrades:true},
-      avatars:police,mapping:['pf','prf','pp','pm','pc','pm','pf']},
+      avatars:police,mapping:['pf','pc','pp','prf','pm','pm','pf']},
     fiscal:{name:'Código Fiscal',terms:{world:'Jurisdição',territory:'Setor',fight:'Caso',form:'Evolução',energy:'Energia',fusion:'Auditoria integrada'},
       capabilities:{supernaturalEffects:true,wardrobe:false,avatarVariants:false,vehicles:true,baseUpgrades:true},
       avatars:fiscal,mapping:['fiscal-1','fiscal-2','fiscal-3','fiscal-3','fiscal-2','fiscal-1','fiscal-3']}

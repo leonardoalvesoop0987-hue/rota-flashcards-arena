@@ -1,5 +1,30 @@
 const Exams=(()=>{
   function state(a){return Worlds.ensure(a).exams??={version:1,byId:{},activeId:null};}
+  function migrate(a,profile){
+    const legacy=a.exam;
+    if(!legacy||a.rpg?.examMigration===1)return;
+    const st=state(a),keys=new Set(legacy.territories??[]);
+    const ids=profile.decks.filter(row=>keys.has(Atlas.territoryKey(row))||keys.has('vale')&&!legacy.scopeVersion&&Atlas.matches(row)).map(row=>row.deck.deckId);
+    if(ids.length){
+      const id='legacy-'+Saga.hash(JSON.stringify([legacy.name,legacy.date,legacy.territories])).toString(16);
+      st.byId[id]??={id,name:legacy.name,date:legacy.date,board:'',position:'',archived:false,deckIds:ids,
+        weights:Object.fromEntries(ids.map(d=>[d,1])),syllabus:suggest(profile,ids),penalty:0,history:[],wonAt:legacy.wonAt??null};
+      st.activeId??=id;
+    }
+    a.rpg.examMigration=1;
+  }
+  const templates={
+    basic:{hit:1,miss:0,blank:0,cut:null,minutes:null},
+    penalized:{hit:1,miss:-1,blank:0,cut:null,minutes:null},
+    partial:{hit:1,miss:-0.5,blank:0,cut:null,minutes:null}
+  };
+  function scoring(raw={},penalty=0){
+    const v={...templates.basic,miss:-penalty,...raw};
+    for(const k of ['hit','miss','blank'])if(!Number.isFinite(v[k])||Math.abs(v[k])>100)throw Error('Pontuação inválida.');
+    if(v.hit<=0||v.miss>v.hit||v.blank>v.hit)throw Error('Confira os valores de pontuação.');
+    for(const k of ['cut','minutes'])if(v[k]!==null&&(!Number.isFinite(v[k])||v[k]<0||v[k]>10000))throw Error('Limite inválido.');
+    return {hit:v.hit,miss:v.miss,blank:v.blank,cut:v.cut,minutes:v.minutes};
+  }
   const dateOK=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v+'T00:00:00Z'))&&new Date(v+'T00:00:00Z').toISOString().slice(0,10)===v;
   const norm=v=>String(v??'').normalize('NFD').replace(/\p{M}/gu,'').trim().toLocaleLowerCase('pt-BR');
   function suggest(profile,ids){
@@ -83,8 +108,9 @@ const Exams=(()=>{
     const id=exam.id??crypto.randomUUID();
     if(exam.id&&!s.byId[id])throw Error('Concurso não encontrado.');
     const old=s.byId[id];
+    const rules=scoring(exam.scoring??old?.scoring??{},exam.penalty??old?.penalty??0);
     s.byId[id]={id,name,date:exam.date,board:String(exam.board??'').trim().slice(0,100),position:String(exam.position??'').trim().slice(0,120),archived:old?.archived??false,deckIds,weights,
-      syllabus:exam.syllabus===undefined?(old?.syllabus??suggest(profile,deckIds)):parseSyllabus(JSON.stringify(exam.syllabus)),penalty:exam.penalty??old?.penalty??0,history:old?.history??[],wonAt:old?.wonAt??null};
+      scoring:rules,syllabus:exam.syllabus===undefined?(old?.syllabus??suggest(profile,deckIds)):parseSyllabus(JSON.stringify(exam.syllabus)),penalty:exam.penalty??old?.penalty??0,history:old?.history??[],wonAt:old?.wonAt??null};
     if(!Number.isFinite(s.byId[id].penalty)||s.byId[id].penalty<0||s.byId[id].penalty>5)throw Error('Penalidade inválida.');
     s.activeId??=id;return id;
   }
@@ -179,17 +205,30 @@ const Exams=(()=>{
     const exam=state(profile.atlas).byId[id];if(!exam||exam.history.some(h=>h.id===session.id))return;
     const rows=profile.attempts.filter(r=>r.sessionId===session.id);
     const weighted=rows.map(r=>({...r,weight:topicWeight(profile,exam,r.deckId,r)}));
-    const points=weighted.reduce((sum,r)=>sum+(r.outcome==='hit'?r.weight:r.outcome==='miss'?-r.weight*(session.penalty??0):0),0);
-    const max=weighted.reduce((sum,r)=>sum+r.weight,0);
-    exam.history.push({id:session.id,at:Date.now(),score:points,count:rows.length});
-    if(max&&points/max>=.7&&status(profile,id)?.readiness>=80&&!exam.wonAt){
+    const rules=scoring(exam.scoring??{},exam.penalty??0);
+    const points=weighted.reduce((sum,r)=>sum+r.weight*(r.outcome==='hit'?rules.hit:r.outcome==='miss'?rules.miss:rules.blank),0);
+    const max=weighted.reduce((sum,r)=>sum+r.weight*rules.hit,0);
+    const breakdown={};
+    for(const r of weighted){
+      const key=r.deckId+' / '+(r.topic??'');
+      const entry=breakdown[key]??={count:0,hits:0,points:0};
+      entry.count++;entry.hits+=Number(r.outcome==='hit');
+      entry.points+=r.weight*(r.outcome==='hit'?rules.hit:r.outcome==='miss'?rules.miss:rules.blank);
+    }
+    exam.history.push({id:session.id,at:Date.now(),score:points,max,count:rows.length,breakdown});
+    if(max&&points>=(rules.cut??max*.7)&&status(profile,id)?.readiness>=80&&!exam.wonAt){
       exam.wonAt=Date.now();Economy.credit(profile.atlas,'exam:'+id,{gold:50,medals:1},'Concurso concluído');
     }
+  }
+  function finishBoss(profile,id,session){
+    const exam=state(profile.atlas).byId[id];
+    if(!exam||session.combat?.state!=='won'||(status(profile,id)?.readiness??0)<80||exam.wonAt)return false;
+    exam.wonAt=Date.now();Economy.credit(profile.atlas,'exam:'+id,{gold:50,medals:1},'Concurso concluído');return true;
   }
   function validate(a){
     const s=a.rpg?.exams;if(!s)return true;
     return s.version===1&&!!s.byId&&Object.entries(s.byId).every(([id,e])=>e.id===id&&typeof e.name==='string'&&dateOK(e.date)&&
-      (e.penalty===undefined||Number.isFinite(e.penalty)&&e.penalty>=0&&e.penalty<=5)&&Array.isArray(e.deckIds)&&e.deckIds.length>0&&e.deckIds.every(d=>Number.isFinite(e.weights?.[d])&&e.weights[d]>0&&e.weights[d]<=100)&&Array.isArray(e.history)&&(e.syllabus===undefined||!Array.isArray(e.syllabus)||(()=>{try{parseSyllabus(JSON.stringify(e.syllabus));return true;}catch{return false;}})()));
+      (!e.scoring||(()=>{try{scoring(e.scoring);return true;}catch{return false;}})())&&(e.penalty===undefined||Number.isFinite(e.penalty)&&e.penalty>=0&&e.penalty<=5)&&Array.isArray(e.deckIds)&&e.deckIds.length>0&&e.deckIds.every(d=>Number.isFinite(e.weights?.[d])&&e.weights[d]>0&&e.weights[d]<=100)&&Array.isArray(e.history)&&(e.syllabus===undefined||!Array.isArray(e.syllabus)||(()=>{try{parseSyllabus(JSON.stringify(e.syllabus));return true;}catch{return false;}})()));
   }
-  return {state,save,status,score,record,validate,dateOK,answer,back,validateBlind,submit,suggest,parseSyllabus,questions};
+  return {state,migrate,templates,scoring,ordinal:v=>Saga.ordinal(v),topicWeight,finishBoss,save,status,score,record,validate,dateOK,answer,back,validateBlind,submit,suggest,parseSyllabus,questions};
 })();

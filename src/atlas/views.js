@@ -319,7 +319,11 @@ function atlasPoseSrc(id,pose) {
   if(data.atlas.rpg&&Worlds.preferences(data.atlas).universeId!=='aurora'){
     const enemies=['sentinela','regenerador','blindado','ilusionista','revivente','guardiao'];
     const index=enemies.indexOf(id);
-    if(index>=0)return './universes/'+Worlds.preferences(data.atlas).universeId+'/enemies/enemy-'+index+'-'+pose+'.webp';
+    if(index>=0){
+      const pack=Worlds.preferences(data.atlas).universeId;
+      const mapped=({punch:'attack',kick:'attack',special:'attack',win:'fall'})[pose]??pose;
+      return id==='guardiao'?'./universes/'+pack+'/enemies/boss-'+pose+'.webp':'./universes/'+pack+'/enemies/enemy-'+index+'-'+mapped+'.webp';
+    }
   }
   const key=id+'-'+pose;
   if(poseList().includes(key))return './poses/'+key+'.webp';
@@ -338,7 +342,7 @@ function atlasEnemyVisual(id,portrait,pose='guard') {
   return '<span class="saga-villain" style="--col:'+(portrait%4*100/3)+'%;--row:'+(Math.floor(portrait/4)*50)+'%" aria-hidden="true"></span>';
 }
 function atlasArenaCharacter(fusionId=null,enemy=null) {
-  const equipped=data.atlas.cosmetics??{};
+  const equipped=Worlds.pack(data.atlas).capabilities.supernaturalEffects?(data.atlas.cosmetics??{}):{};
   const style=equipped.aura?' style="--energy-bright:hsl('+Atlas.cosmetic(equipped.aura).hue+' 90% 70%)"':'';
   const stance=equipped.pose?' ax-cosmetic-pose':'';
   const heroId=atlasDuelHeroId(fusionId);

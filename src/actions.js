@@ -159,9 +159,9 @@ async function studyAction(key,value) {
         const receipt=Atlas.apply(d.atlas,d,attempt,s.order[s.pos]);
         Learning.record(d.atlas,attempt,s.order[s.pos]);
         Economy.rewards(d.atlas,attempt,receipt,s.order[s.pos]);
-        if(base.done&&s.examId)Exams.record(d,s.examId,s);
-        if(base.done&&s.combat?.mode==='duo'&&s.combat.ally&&s.combat.state==='won'){
-          const team=Worlds.ensure(d.atlas).team;if(team)team.affinity=(team.affinity??0)+1;
+        if(base.done&&s.examId){
+          if(s.type==='exam-boss')Exams.finishBoss(d,s.examId,s);
+          else Exams.record(d,s.examId,s);
         }
         if(Saga.finishExam(d))d.atlas.exam.victorySession=base.id;
         Saga.unlockFusions(d);
@@ -342,8 +342,9 @@ document.addEventListener('click',event=>{
 });
 document.addEventListener('change',event=>{
   const field=event.target;
-  if(['rpg-universe','rpg-experience','rpg-goal','rpg-career','rpg-career-label'].includes(field.id)||field.id.startsWith('rpg-variant-'))actionEvent(()=>rpgPreference(field));
+  if(['rpg-universe','rpg-experience','rpg-goal','rpg-career','rpg-career-label','rpg-exam-template'].includes(field.id)||field.id.startsWith('rpg-variant-'))actionEvent(()=>rpgPreference(field));
   if(field.id==='atlas-territory-select')go(atlasMapRoute(field.value));
+  if(field.id==='rpg-shop-filter')for(const item of document.querySelectorAll('#rpg-shop-grid [data-rarity]'))item.hidden=!!field.value&&item.dataset.rarity!==field.value;
   if(field.id==='rpg-map-world')actionEvent(()=>rpgAction('map-world',field.value));
   if(field.id==='rpg-syllabus-file'&&field.files[0]){
     const file=field.files[0];actionEvent(async()=>{
@@ -418,7 +419,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshPro
 try {
   database=await openLocalProfile();
   data=await localSnapshot(database);
-  if(data.atlas?.rotaCreditVersion!==1||data.atlas?.sealVersion!==1||data.atlas?.version!==3||!data.atlas?.rpg?.learning?.migrated)await mutate(d=>{
+  if(data.atlas?.rotaCreditVersion!==1||data.atlas?.sealVersion!==1||data.atlas?.version!==3||data.atlas?.exam&&data.atlas?.rpg?.examMigration!==1||!data.atlas?.rpg?.learning?.migrated)await mutate(d=>{
     Worlds.ensure(d.atlas);
     Economy.state(d.atlas);
     Learning.migrate(d.atlas,d);

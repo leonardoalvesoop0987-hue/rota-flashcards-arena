@@ -165,22 +165,28 @@ const Saga = (() => {
     a.fusions??={};
     for(const f of pending)a.fusions[f.id]=at;
   }
-  function fusionCards(profile,id,keys) {
+  function fusionCards(profile,id,keys,simplified=false) {
     const f=fusion(id);
     Atlas.check(f&&f.heroes.every(hero=>Atlas.owns(profile.atlas,hero)), 'Conquiste os dois personagens primeiro.');
     const valid=fusionTerritories(profile).filter(t=>profile.atlas.fusions?.[id]||qualifies(t));
     Atlas.check(keys.length===2&&new Set(keys).size===2,'Selecione dois territórios diferentes.');
     const selected=keys.map(key=>valid.find(t=>t.key===key));
     Atlas.check(selected.every(Boolean),'Atinja 60% de domínio em dois territórios para começar.');
+    const memory=profile.atlas.rpg?.learning?.byCard??{},today=Atlas.currentDay(profile.atlas);
     const makePool=t=>new Map(t.items.map(item=>[Atlas.identity(item.card).rewardKey,item]));
-    const [a,b]=selected.map(makePool);
-    const first=[...a.entries()].filter(([key])=>!b.has(key)).map(([,item])=>item).slice(0,10);
-    const second=[...b.entries()].filter(([key])=>!a.has(key)).map(([,item])=>item).slice(0,10);
-    const common=[...a.keys()].filter(key=>b.has(key));
-    while(first.length<10&&common.length)first.push(a.get(common.shift()));
-    while(second.length<10&&common.length)second.push(b.get(common.shift()));
-    Atlas.check(first.length===10&&second.length===10,'A fusão precisa de dez cartões diferentes de cada território.');
-    return first.flatMap((item,i)=>[item,second[i]]);
+    const pools=selected.map(makePool);
+    const priority=item=>{
+      const m=memory[item.deckId+'/'+item.card.id];
+      return !m?5:m.due<=today?100+Math.min(50,today-m.due):m.outcome==='miss'?80:m.difficulty>=3?50:0;
+    };
+    const chosen=[[],[]],used=new Set(),ordered=pools.map(pool=>[...pool].sort((a,b)=>priority(b[1])-priority(a[1])||a[0].localeCompare(b[0])));
+    for(let i=0;i<10;i++)for(let side=0;side<2;side++){
+      const item=ordered[side].find(([key])=>!used.has(key)&&!pools[1-side].has(key))??ordered[side].find(([key])=>!used.has(key));
+      if(item){used.add(item[0]);chosen[side].push(item[1]);}
+    }
+    const n=Math.min(...chosen.map(x=>x.length));
+    Atlas.check(n>=(simplified?1:5),'Há poucos cartões distintos. Escolha o treino de dupla simplificado.');
+    return Array.from({length:n},(_,i)=>[chosen[0][i],chosen[1][i]]).flat();
   }
   const guardians=['Vigia do Gelo','Mandíbula de Jade','Escaravelho de Brasa','Foice Lunar','Casco das Marés','Titã de Ametista'];
   function terrain(key) {

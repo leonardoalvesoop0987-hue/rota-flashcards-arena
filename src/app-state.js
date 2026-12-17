@@ -7,7 +7,7 @@ const date=new Intl.DateTimeFormat('pt-BR',{dateStyle:'short'});
 const systemTheme=matchMedia('(prefers-color-scheme: light)');
 const channel=typeof BroadcastChannel==='function'?new BroadcastChannel('rota-flashcards-data'):null;
 const sharedViews=new Set(['baralhos','baralho','estudo','resultado','estatisticas','colecao','ajustes']);
-const atlasViews=new Set(['atlas','mapa','territorio','desafio','personagens','conquistas','nivel','procurados','chefao','vitoria-prova','episodio','certeza','fusoes','teste-atlas','rpg-hub','rpg-study','rpg-combat','rpg-shop','rpg-exams','rpg-campaign','rpg-team','rpg-rival']);
+const atlasViews=new Set(['atlas','mapa','territorio','desafio','personagens','conquistas','nivel','procurados','chefao','vitoria-prova','episodio','certeza','fusoes','teste-atlas','rpg-hub','rpg-study','rpg-combat','rpg-shop','rpg-exams','rpg-campaign','rpg-team','rpg-rival','rpg-base','rpg-hall']);
 let database,data,busy=false,noticeTimer,modalAction,modalDownload, audio, master;
 let atlasImportOrigin='';
 let nextFusionIntro=null,nextTestBurst=null;

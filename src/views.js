@@ -103,12 +103,13 @@ function study() {
   if(!s)return header('Sem sessão em andamento','',link('baralhos','Escolher baralho',true));
 
   if(s.examBlind)return examBlindView(s);
+  if(s.combat?.state==='paused')return header('Encontro pausado','Suas respostas e o estado do encontro estão salvos.',btn('rpg-pause','Retomar encontro',{primary:true})+link('rpg-campaign','Abrir mapa'));
   const card=s.order[s.pos], p=s.pending, deckId=s.sources?.[s.pos]??s.deckId, row=entry(deckId);
   const game=s.mode==='game', form=equipped(data), hasChoices=card.options.length>0;
   const inAtlas=page()[2];
   const hasActor=!!Atlas.actor(data.atlas);
   const showFight=inAtlas&&game;
-  const cosmetic=data.atlas?.cosmetics?.scene;
+  const cosmetic=Worlds.pack(data.atlas).capabilities.supernaturalEffects?data.atlas?.cosmetics?.scene:null;
   const scene=showFight?' style="--ax-studyscape:url('+(worldArt(Saga.terrain(Atlas.territoryKey(row)??'vale').scene,'guard','arena')??atlasAsset(Saga.terrain(Atlas.territoryKey(row)??'vale').scene))+');--ax-desktop-scape:url('+(worldArt(Saga.terrain(Atlas.territoryKey(row)??'vale').scene,'guard','arena')??atlasDesktop(Saga.terrain(Atlas.territoryKey(row)??'vale').scene))+');'+
     (cosmetic?'--cosmetic-scene:hsl('+Atlas.cosmetic(cosmetic).hue+' 56% 29% / .48)':'')+'"':'';
   const enemy=showFight?(s.combat?(s.combat.state==='awaitingAnswer'?{name:s.combat.enemy,art:s.combat.enemy,portrait:0,hp:s.combat.enemyHp,max:s.combat.enemyMax}:null): {...Saga.opponent(data,s,deckId,card),...Saga.fight(data,s,{pending:true,damage:testProfile?s.testDamage??0:0})}):null;
@@ -321,7 +322,7 @@ function render(focus=false) {
     if(selected)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
   });
   const content=({inicio:home,baralhos:library,baralho:detail,estudo:study,resultado:results,
-    estatisticas:statistics,colecao:collection,ajustes:settings,atlas:()=>atlasMap(),mapa:id=>atlasMap(false,atlasDecode(id)),territorio:atlasTerritory,desafio:atlasBossView,personagens:atlasCharacters,conquistas:atlasAchievements,nivel:atlasLevel,procurados:atlasWanted,chefao:atlasExam,'vitoria-prova':atlasExamVictory,episodio:atlasEpisode,certeza:atlasRiskReport,fusoes:atlasFusions,'teste-atlas':atlasTestPanel,'rpg-hub':rpgHub,'rpg-study':rpgStudy,'rpg-combat':rpgCombat,'rpg-shop':rpgShop,'rpg-exams':rpgExams,'rpg-campaign':rpgCampaign,'rpg-team':rpgTeam,'rpg-rival':rpgRival})[view](id);
+    estatisticas:statistics,colecao:collection,ajustes:settings,atlas:()=>atlasMap(),mapa:id=>atlasMap(false,atlasDecode(id)),territorio:atlasTerritory,desafio:atlasBossView,personagens:atlasCharacters,conquistas:atlasAchievements,nivel:atlasLevel,procurados:atlasWanted,chefao:atlasExam,'vitoria-prova':atlasExamVictory,episodio:atlasEpisode,certeza:atlasRiskReport,fusoes:atlasFusions,'teste-atlas':atlasTestPanel,'rpg-hub':rpgHub,'rpg-study':rpgStudy,'rpg-combat':rpgCombat,'rpg-shop':rpgShop,'rpg-exams':rpgExams,'rpg-campaign':rpgCampaign,'rpg-team':rpgTeam,'rpg-rival':rpgRival,'rpg-base':rpgBase,'rpg-hall':rpgHall})[view](id);
   const section=atlasPage&&!fullStudy&&atlasSections[view];
   main.innerHTML=section?atlasShell('<section class="ax-screen ax-shared">'+content+'</section>',...section):content;
   if(atlasPage&&!fullStudy&&data.atlas.pendingClock>data.atlas.dayMax){
@@ -372,7 +373,7 @@ function examResultView(session,rows){
   return '<div class="stack"><section class="panel"><p class="ax-caption">SIMULADO CONCLUÍDO</p><h1>Resultado do simulado</h1>'+
     '<p>'+e(exam?.name??'Concurso')+' · '+e(String(result?.score??0))+' pontos</p>'+
     '<p>'+correct+' acertos · '+wrong+' erros · '+(rows.length-correct-wrong)+' em branco</p>'+
-    '<p>Desconto por erro: '+e(String(session.penalty??0))+' do peso. Questões em branco: 0.</p>'+
+    '<p>Pontuação máxima: '+e(String(result?.max??rows.length))+' pontos.</p>'+
     '<div class="actions">'+(review.length?btn('result-review','Revisar '+countText(review.length),{value:session.id,primary:true}):'')+
     link('rpg-exams','Voltar aos concursos')+'</div></section><h2>Correção das questões</h2>'+details+'</div>';
 }

@@ -19,20 +19,52 @@ const Campaign=(()=>{
     const status=due?(mastered?'Reconquista':'Revisão pendente'):mastered===cards.length&&cards.length?'Dominado':seen?'Em curso':'Novo';
     return {total:cards.length,seen,mastered,due,status};
   }
+  function events(profile,time=Date.now()){
+    const day=Atlas.currentDay(profile.atlas,time),list=[];
+    for(const t of tree(profile).territories)for(const m of t.modules)for(const topic of m.topics){
+      const h=heat(profile,t.id,m.name,topic,time);
+      if(h.total)list.push({deckId:t.id,module:m.name,topic,recovery:h.status==='Reconquista'});
+    }
+    list.sort((a,b)=>Saga.hash(day+JSON.stringify([a.deckId,a.module,a.topic]))-Saga.hash(day+JSON.stringify([b.deckId,b.module,b.topic])));
+    return list.slice(0,3).map((item,i)=>{
+      const id='event:'+day+':'+Saga.hash(JSON.stringify([item.deckId,item.module,item.topic])).toString(16);
+      const accepted=profile.atlas.rpg?.campaign?.events?.[id];
+      const cards=profile.decks.find(r=>r.deck.deckId===item.deckId)?.deck.cards.filter(c=>c.module===item.module&&c.topic===item.topic)??[];
+      const ids=new Set(cards.map(c=>c.id));
+      const done=new Set(profile.attempts.filter(r=>accepted&&r.at>=accepted.at&&Atlas.day(r.at)===day&&r.deckId===item.deckId&&ids.has(r.cardId)&&(r.outcome==='hit'||r.recalled===true)).map(r=>r.cardId)).size;
+      return {...item,id,title:item.recovery?'Reconquista':'Ronda de estudo',goal:Math.min(3,cards.length),done,accepted:!!accepted,claimed:!!profile.atlas.rpg?.economy?.receipts[id]};
+    });
+  }
+  function accept(profile,id){
+    const event=events(profile).find(x=>x.id===id);if(!event)throw Error('Evento indisponível.');
+    const r=Worlds.ensure(profile.atlas);r.campaign??={version:1,events:{}};
+    r.campaign.events[id]??={at:Date.now()};return event;
+  }
   function missions(profile,time=Date.now()){
     const a=profile.atlas,day=Atlas.currentDay(a,time),week=Math.floor(day/7);
     const rows=profile.attempts.filter(r=>Atlas.day(r.at)===day);
     const distinct=new Set(rows.filter(r=>r.outcome!=='skip').map(r=>r.deckId+'/'+r.cardId)).size;
-    const reviews=rows.filter(r=>r.outcome==='hit'||r.recalled===true).filter(r=>a.recovered[r.deckId+'/'+r.cardId]).length;
+    const lookup=new Map(profile.decks.flatMap(row=>row.deck.cards.map(c=>[row.deck.deckId+'/'+c.id,Atlas.identity(c).rewardKey])));
+    const reviews=new Set(rows.map(r=>lookup.get(r.deckId+'/'+r.cardId)).filter(k=>k&&a.recovered[k])).size;
+    const weekly=new Set(profile.attempts.filter(r=>Atlas.day(r.at)>=week*7&&Atlas.day(r.at)<=day&&r.outcome==='hit').map(r=>lookup.get(r.deckId+'/'+r.cardId)).filter(Boolean)).size;
     const goal=Worlds.preferences(a).goalCards;
     return [{id:'daily:'+day,title:'Estudo diário',count:Math.min(goal,distinct),goal},
       {id:'recovery:'+day,title:'Recuperação',count:Math.min(3,reviews),goal:3},
-      {id:'weekly:'+week,title:'Revisão semanal',count:Math.min(10,profile.attempts.filter(r=>Atlas.day(r.at)>=week*7&&r.outcome==='hit').length),goal:10}];
+      {id:'weekly:'+week,title:'Revisão semanal',count:Math.min(10,weekly),goal:10}];
   }
   function claim(profile,id){
+    const event=events(profile).find(x=>x.id===id);
+    if(event){
+      if(!event.accepted||event.done<event.goal)throw Error('Evento ainda incompleto.');
+      return Economy.credit(profile.atlas,id,{gold:15,fragments:1},event.title);
+    }
     const m=missions(profile).find(x=>x.id===id);
     if(!m||m.count<m.goal)throw Error('Missão ainda incompleta.');
     return Economy.credit(profile.atlas,'mission:'+id,{gold:20},m.title);
   }
-  return {tree,heat,missions,claim};
+  function contract(profile,minutes){
+    if(![5,10,20].includes(minutes))throw Error('Duração inválida.');
+    return Learning.queue(profile,{limit:minutes*2});
+  }
+  return {tree,heat,events,accept,missions,claim,contract};
 })();

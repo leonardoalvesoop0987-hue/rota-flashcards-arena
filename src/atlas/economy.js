@@ -72,11 +72,41 @@ const Economy=(()=>{
     }
     return out;
   }
+  function base(a){return Worlds.ensure(a).base??={version:1,level:0,vehicle:0};}
+  function upgradeBase(a){
+    const b=base(a);
+    if(!Worlds.pack(a).capabilities.baseUpgrades||b.level>=5)throw Error('Base indisponível.');
+    const level=b.level+1,cost=level*30;
+    if(state(a).balances.gold<cost)throw Error('Créditos insuficientes.');
+    if(credit(a,'base:'+level,{gold:-cost},'Melhoria da base'))b.level=level;
+  }
+  function vehicle(a,index){
+    if(!Worlds.pack(a).capabilities.vehicles||!Number.isInteger(index)||index<0||index>5)throw Error('Veículo indisponível.');
+    base(a).vehicle=index;
+  }
+  function prestigeStatus(profile){
+    const a=profile.atlas,p=Worlds.ensure(a).prestige??={version:1,rank:0,history:[]};
+    const memory=Object.values(a.rpg?.learning?.byCard??{});
+    const retained=memory.filter(m=>m.stage>=3&&Atlas.currentDay(a)-m.due<8).length;
+    const days=new Set(profile.attempts.filter(r=>r.outcome==='hit'||r.recalled===true).map(r=>Atlas.day(r.at))).size;
+    const form=Atlas.reached(a,Atlas.actor(a)??'rota');
+    return {rank:p.rank,retained,days,form,ready:p.rank<3&&form===3&&retained>=3*(p.rank+1)&&days>=3*(p.rank+1)};
+  }
+  function prestige(profile){
+    const a=profile.atlas,status=prestigeStatus(profile);
+    if(!status.ready)throw Error('Requisitos de prestígio ainda pendentes.');
+    const p=a.rpg.prestige;p.rank++;
+    p.history.push({rank:p.rank,at:Date.now()});
+    credit(a,'prestige:'+p.rank,{medals:1,fragments:5},'Prestígio');
+  }
   function validate(a){
     const s=a.rpg?.economy;if(!s)return true;
+    const b=a.rpg?.base,p=a.rpg?.prestige;
+    if(b&&!(b.version===1&&Number.isInteger(b.level)&&b.level>=0&&b.level<=5&&Number.isInteger(b.vehicle)&&b.vehicle>=0&&b.vehicle<=5))return false;
+    if(p&&!(p.version===1&&Number.isInteger(p.rank)&&p.rank>=0&&p.rank<=3&&Array.isArray(p.history)))return false;
     return s.version===1&&['gold','fragments','medals'].every(k=>Number.isSafeInteger(s.balances?.[k])&&s.balances[k]>=0)&&
       Object.entries(s.inventory??{}).every(([id,v])=>[...catalog,...consumables].some(i=>i.id===id)&&Number.isInteger(v.level)&&v.level>=1&&v.level<=3&&Number.isInteger(v.quantity)&&v.quantity>0)&&
       Object.entries(s.equipped??{}).every(([slot,id])=>catalog.some(i=>i.id===id&&i.slot===slot)&&!!s.inventory[id])&&!!s.receipts;
   }
-  return {slots,rarities,catalog,consumables,state,credit,rewards,unlocked,buy,equip,upgrade,consume,attributes,validate};
+  return {slots,rarities,catalog,consumables,state,credit,rewards,unlocked,buy,equip,upgrade,consume,attributes,base,upgradeBase,vehicle,prestigeStatus,prestige,validate};
 })();

@@ -7,7 +7,7 @@ function openDatabase(factory=globalThis.indexedDB) {
     const request=factory.open('rota-flashcards',2);
     request.onupgradeneeded=()=>{
       if(!request.result.objectStoreNames.contains('profile')) request.result.createObjectStore('profile');
-      request.result.createObjectStore('atlasMeta');
+      if(!request.result.objectStoreNames.contains('atlasMeta')) request.result.createObjectStore('atlasMeta');
     };
     request.onsuccess=()=>{
       const db=request.result;
@@ -39,6 +39,8 @@ function change(db,fn) {
       data=profileRequest.result??blank();
       try {
         data.atlas=atlasRequest.result??Atlas.legacyState(data);
+        Worlds.ensure(data.atlas);
+        Exams.migrate(data.atlas,data);
         result=fn(data);
         data.revision++;
         const {atlas,...original}=data;
@@ -87,9 +89,10 @@ async function openLocalProfile() {
       }
     }
     return {type:'indexed', db};
-  } catch {
+  } catch (error) {
     db?.close();
-    return openFallback();
+    if(!globalThis.indexedDB||['SecurityError','InvalidStateError','NotSupportedError'].includes(error?.name))return openFallback();
+    throw error;
   }
 }
 
@@ -105,6 +108,7 @@ async function localChange(profile, update) {
     const value = profile.storage.getItem(localKey);
     const data = value === null ? blank() : JSON.parse(value);
     data.atlas??=Atlas.legacyState(data);
+    Worlds.ensure(data.atlas);Exams.migrate(data.atlas,data);
     const result = update(data);
     data.revision++;
     profile.storage.setItem(localKey, JSON.stringify(data));
