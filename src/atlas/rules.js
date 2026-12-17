@@ -166,8 +166,15 @@ const Atlas = (() => {
       use.xp[rewardKey]=true;
       a.distinct[rewardKey]=true;
       const values={hit:first?10:6,miss:first?2:1,skip:0,recall:r.recalled?(first?5:3):1};
-      xp=daily.positive<40?Math.min(values[r.outcome],300-daily.xp):0;
-      if(xp){daily.positive++;daily.xp+=xp;a.xp+=xp;}
+      const cap=daily.positive<40?300-daily.xp:0;
+      const base=Math.min(values[r.outcome],cap);
+      const rightCredit=Math.min(values.hit,cap);
+      if(base){daily.positive++;daily.xp+=base;}
+      const before=a.xp;
+      const riskDelta=!r.risk?0:r.outcome==='hit'?rightCredit:r.outcome==='miss'?-3*rightCredit:0;
+      a.xp=Math.max(0,before+base+riskDelta);
+      a.peakXp=Math.max(a.peakXp??before,a.xp);
+      xp=a.xp-before;
       if(prev && satisfied){
         a.revised[rewardKey]=true;
         if(!prev.satisfied && prev.lastDay<today)a.recovered[rewardKey]=true;
@@ -239,6 +246,7 @@ const Atlas = (() => {
     for(let n=2;n<=50 && Math.round(14*(n-1)*(n-1)+36*(n-1))<=xp;n++)result=n;
     return result;
   }
+  const levelFor=a=>level(Math.max(a.xp,a.peakXp??0));
   return {thresholds,formNames,catalog,day,currentDay,observeClock,blankAtlas,identity,matches,territory,apply,evaluate,
-    legacyState,settingsForm,actor,missing,grant,level,check,roster,character,owns,reached,equip};
+    legacyState,settingsForm,actor,missing,grant,level,levelFor,check,roster,character,owns,reached,equip};
 })();

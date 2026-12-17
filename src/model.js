@@ -72,7 +72,8 @@ function validateRecord(record,deckIds) {
   return obj(record) && idOK(record.id) && deckIds.has(record.deckId) && idOK(record.cardId) && idOK(record.sessionId) &&
     str(record.topic) && str(record.module) && outcomes.includes(record.outcome) && index(record.difficulty,5) &&
     (record.outcome==='recall' ? typeof record.recalled==='boolean' : record.recalled===null) && validTime(record.at) &&
-    Number.isInteger(record.xp) && record.xp>=0 && record.xp<=15;
+    Number.isInteger(record.xp) && record.xp>=0 && record.xp<=15 &&
+    (record.risk===undefined||record.risk===true&&['hit','miss'].includes(record.outcome));
 }
 function validateSession(s,deckIds,active=false) {
   check(obj(s) && idOK(s.id) && deckIds.has(s.deckId) && modes.includes(s.mode) && types.includes(s.type) &&
@@ -204,7 +205,7 @@ function reveal(data,sessionId,pos,choice) {
   const card=s.order[pos];
   check(choice===null || index(choice,card.options.length),'Alternativa inválida.');
   const outcome=card.correct===null?'recall':choice===null?'skip':choice===card.correct?'hit':'miss';
-  s.pending={cardId:card.id,choice,outcome,recalled:null};
+  s.pending={cardId:card.id,choice,outcome,recalled:null,...(choice!==null&&s.sure?{risk:true}:{})};
 }
 function recall(data,sessionId,pos,recalled) {
   const s=current(data,sessionId,pos);
@@ -232,9 +233,10 @@ function grade(data,sessionId,pos,difficulty) {
   s.best=Math.max(s.best,s.streak);
   s.xp+=xp;
   data.attempts.push({id:uid(),deckId:s.sources?.[pos]??s.deckId,cardId:card.id,topic:card.topic,module:card.module,sessionId:s.id,
-    at:Date.now(),outcome,recalled:p.recalled,difficulty,xp});
+    at:Date.now(),outcome,recalled:p.recalled,difficulty,xp,...(p.risk?{risk:true}:{})});
   s.pos++;
   s.pending=null;
+  delete s.sure;
   const done=s.pos===s.order.length;
   if (done) {
     const {order,options,pending,sources,...summary}=s;

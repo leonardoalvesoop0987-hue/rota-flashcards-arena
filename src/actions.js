@@ -84,7 +84,7 @@ function flashInGallery(i) {
     {duration:590,easing:'ease-out'});
 }
 function sessionSnapshot(s) {
-  return s ? JSON.stringify([s.id,s.pos,s.mode,s.pending]) : null;
+  return s ? JSON.stringify([s.id,s.pos,s.mode,s.pending,s.sure??false]) : null;
 }
 
 async function studyAction(key,value) {
@@ -115,6 +115,7 @@ async function studyAction(key,value) {
         animateAnswer(outcome);
         if(outcome==='hit'||outcome==='miss')play(outcome);
         if(inAtlas&&outcome==='hit'&&(s.streak+1)%3===0)atlasSpecial();
+        if(inAtlas&&outcome==='miss'&&data.active.pending.risk)atlasSpecial(true);
       }
       focusNode($('feedback-title'));
     }else if(key==='recall'){
@@ -123,6 +124,12 @@ async function studyAction(key,value) {
       render();
       focusNode(main.querySelector('[aria-pressed="true"][data-act="recall"]'));
       if(s.mode==='game')animateRecall(data.active.pending.recalled);
+    }else if(key==='toggle-risk'){
+      if(!inAtlas||s.pending||s.order[s.pos].correct===null)return;
+      await work(d=>{d.active.sure=!d.active.sure;});
+      if(location.hash!==studyRoute)return;
+      render();
+      focusNode(main.querySelector('[data-act="toggle-risk"]'));
     }else if(key==='toggle-mode'){
       await work(d=>{d.active.mode=s.mode==='game'?'normal':'game';});
       if(location.hash!==studyRoute)return;
@@ -131,11 +138,11 @@ async function studyAction(key,value) {
     }else {
       const reward=await work(d=>{
         const base=grade(d,s.id,s.pos,Number(value));
-        const beforeLevel=Atlas.level(d.atlas.xp);
+        const beforeLevel=Atlas.levelFor(d.atlas);
         const owned=Atlas.actor(d.atlas);
         const receipt=Atlas.apply(d.atlas,d,d.attempts.at(-1),s.order[s.pos]);
         if(Saga.finishExam(d))d.atlas.exam.victorySession=base.id;
-        return {...base,atlas:receipt,atlasLevel:Atlas.level(d.atlas.xp)>beforeLevel,
+        return {...base,atlas:receipt,atlasLevel:Atlas.levelFor(d.atlas)>beforeLevel,
           atlasUnlocked:!owned&&Atlas.actor(d.atlas)};
       });
       if(location.hash!==studyRoute)return;
@@ -146,9 +153,10 @@ async function studyAction(key,value) {
         else {
           render();
           focusNode($('question'));
-          if(s.mode==='game')animateAdvance(reward.xp);
+          if(s.mode==='game')animateAdvance(inAtlas?Math.max(0,reward.atlas.xp):reward.xp);
         }
-        if(s.mode==='game'&&reward.xp)announce((reward.xp===15?'Combo. ':'')+'Mais '+reward.xp+' XP.');
+        const earned=inAtlas?reward.atlas.xp:reward.xp;
+        if(earned)announce((earned>0?'Mais ':'Menos ')+Math.abs(earned)+' XP.');
         if(reward.form!==null&&!motionOK())announce(forms[reward.form].name+' conquistada. '+reward.xp+' XP.');
       };
       if(reward.form!==null&&s.mode==='game'&&motionOK()&&!inAtlas){
@@ -157,7 +165,7 @@ async function studyAction(key,value) {
         advance();
         if(reward.atlasUnlocked)notify('Rota conquistada. Veja suas formas no Atlas.');
         else if(reward.atlas.form!==null)announce(Atlas.character(reward.atlas.actor).names[reward.atlas.form]+' conquistada.');
-        else if(reward.atlasLevel)notify('Atlas · Nível '+Atlas.level(data.atlas.xp));
+        else if(reward.atlasLevel)notify('Atlas · Nível '+Atlas.levelFor(data.atlas));
         if(s.mode==='game'&&reward.form!==null)play('power-'+reward.form);
         else if(s.mode==='game'&&reward.done)play('finish');
         else if(s.mode==='game'&&reward.xp===15)play('combo');
@@ -240,7 +248,7 @@ async function handle(key,value) {
       });
       render();notify(row.archived?'Baralho reativado.':'Baralho arquivado.');break;
     }
-    case 'choose': case 'recall': case 'grade': case 'toggle-mode':
+    case 'choose': case 'recall': case 'grade': case 'toggle-mode': case 'toggle-risk':
       await studyAction(key,value);break;
     case 'equip': {
       const i=Number(value);

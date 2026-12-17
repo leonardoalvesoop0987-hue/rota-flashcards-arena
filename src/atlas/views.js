@@ -25,7 +25,7 @@ const atlasNav=active=>'<nav class="ax-nav" aria-label="Atlas">'+
   .map(([url,label,glyph])=>'<a href="#'+appRoute(url,true)+'"'+(active===url?' aria-current="page"':'')+'>'+atlasIcon(glyph)+'<span>'+label+'</span></a>').join('')+'</nav>';
 const atlasTop=(name,back='inicio')=>'<header class="ax-top"><a class="ax-icon-link" href="#'+(back==='inicio'?back:appRoute(back,true))+'" aria-label="'+(back==='inicio'?'Sair do Atlas':'Voltar')+'">'+atlasIcon('arrow')+'</a>'+
   '<div><span class="ax-caption">ATLAS DA AURORA</span><strong>'+e(name)+'</strong></div>'+
-  '<a class="ax-level" href="#nivel" aria-label="Nível '+Atlas.level(data.atlas.xp)+'">'+atlasIcon('star')+'<b>'+Atlas.level(data.atlas.xp)+'</b></a></header>';
+  '<a class="ax-level" href="#nivel" aria-label="Nível '+Atlas.levelFor(data.atlas)+'">'+atlasIcon('star')+'<b>'+Atlas.levelFor(data.atlas)+'</b></a></header>';
 const atlasShell=(inside,name,active='atlas',back='inicio')=>'<div class="ax-shell">'+atlasTop(name,back)+inside+atlasNav(active)+'</div>';
 const atlasScene=(content,cls='')=>'<section class="ax-scene '+cls+'"><div class="ax-backdrop" aria-hidden="true"></div><div class="ax-mist" aria-hidden="true"></div>'+content+'</section>';
 
@@ -58,7 +58,7 @@ function atlasMap(detail=false) {
     node('Revisar','loop','ax-node-review','territorio/vale-review')+
     node('Contabilidade Pública','book','ax-node-decks','territorio/vale')+
     atlasFighter('ax-map-fox')+'</div>'+
-    (detail?'': '<div class="ax-map-foot"><div class="saga-links">'+atlasLink('procurados','Procurados','ax-sub')+atlasLink('chefao','Chefão da prova','ax-sub')+'</div>'+atlasExamSummary()+(active?atlasLink('estudo','Continuar treino','ax-main'):atlasLink('territorio/vale','Entrar no Vale','ax-main'))+
+    (detail?'': '<div class="ax-map-foot"><div class="saga-links">'+atlasLink('procurados','Procurados','ax-sub')+atlasLink('chefao','Chefão da prova','ax-sub')+atlasLink('certeza','Achei que sabia','ax-sub')+'</div>'+atlasExamSummary()+(active?atlasLink('estudo','Continuar treino','ax-main'):atlasLink('territorio/vale','Entrar no Vale','ax-main'))+
     '<small>'+((t.size>0?t.coverage+'% de cobertura': 'Primeiro território')+(boss.reason?'': ' · Desafio aberto'))+'</small></div>'),'ax-map');
   return atlasShell('<div class="ax-map-layout'+(detail?' ax-open':'')+'">'+map+panel+'</div>','Mapa','atlas',detail?'atlas':'inicio');
 }
@@ -168,7 +168,7 @@ function atlasAchievements(){
     '<div class="ax-rewards">'+rows+'</div></section>','Conquistas','conquistas','atlas');
 }
 function atlasLevel(){
-  const xp=data.atlas.xp,n=Atlas.level(xp);
+  const xp=data.atlas.xp,n=Atlas.levelFor(data.atlas);
   const next=14*n*n+36*n;
   return atlasShell(atlasScene('<div class="ax-vault">'+atlasIcon('star')+'<span class="ax-caption">PROGRESSO DO ATLAS</span><h1>Nível '+n+'</h1>'+
     '<p>'+xp+' XP acumulados</p>'+(n<50?atlasProgress(xp,next,'XP para o próximo nível')+'<p>'+Math.max(0,next-xp)+' XP até o nível '+(n+1)+'</p>':'')+

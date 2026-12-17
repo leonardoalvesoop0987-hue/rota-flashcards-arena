@@ -123,6 +123,8 @@ function study() {
     '<p id="arena-grade-title">Dificuldade <span>· Toque para '+(s.pos+1===s.order.length?'concluir':'avançar')+'</span></p>'+
     '<div class="arena-grade-options">'+labels.map((label,i)=>'<button type="button" class="button" data-act="grade" data-value="'+i+
       '" aria-keyshortcuts="'+(i+1)+'">'+e(label)+'</button>').join('')+'</div></div>':'';
+  const risk=inAtlas&&hasChoices&&!p?'<div class="saga-risk"><button class="button" type="button" data-act="toggle-risk" aria-pressed="'+
+    !!s.sure+'">Tenho certeza</button><span>2× XP no acerto · perde o XP de 3 acertos no erro elegível</span></div>':'';
   const reveal=!p?btn('choose',hasChoices?'Revelar sem responder':'Revelar resposta',{value:'null',primary:!hasChoices,ghost:hasChoices}):'';
   const floorBadge=s.streak>=3?'<span class="arena-combo">Combo ×'+s.streak+'</span>':'';
 
@@ -138,13 +140,13 @@ function study() {
     (game?'<aside class="arena-stage" data-form="'+(inAtlas?atlasStageForm():form)+'" data-ki="'+ki+'" data-streak="'+s.streak+'" data-outcome="'+e(p?.outcome)+'" aria-label="Mascote e placar">'+
       (inAtlas?atlasArenaCharacter():arenaCharacter(form,p?.outcome))+floorBadge+
       '<div class="arena-score"><div class="arena-scoreline"><strong>'+e(inAtlas?(hasActor?Atlas.character(Atlas.actor(data.atlas)).name+' · '+Atlas.character(Atlas.actor(data.atlas)).names[atlasStageForm()]:'Rota · Guia'):forms[form].name)+'</strong>'+
-      '<span class="arena-xp">'+fmt.format(s.xp)+' <small>XP</small></span></div>'+
+      '<span class="arena-xp">'+fmt.format(inAtlas?(data.atlas.sessionXp['id:'+s.id]??0):s.xp)+' <small>XP</small></span></div>'+
       '<div class="arena-kiline"><div class="arena-ki" role="meter" aria-label="Ki da sequência" aria-valuemin="0" aria-valuemax="3" aria-valuenow="'+ki+'">'+
       [1,2,3].map(n=>'<i aria-hidden="true"'+(n<=ki?' class="lit"':'')+'></i>').join('')+'</div><span>Ki '+ki+'/3</span></div></div></aside>':'')+
     '<article class="arena-panel" aria-labelledby="question"><div class="arena-reading"><div class="arena-question">'+
     '<p class="arena-kind">'+e(card.kind)+'</p><h1 class="question" id="question" tabindex="-1">'+e(card.prompt)+'</h1>'+
     (!hasChoices&&!p?'<p class="arena-instruction">Responda de memória antes de revelar.</p>':'')+'</div>'+
-    (hasChoices?'<div class="arena-choices" role="group" aria-label="Alternativas">'+choices+'</div>':'')+
+    risk+(hasChoices?'<div class="arena-choices" role="group" aria-label="Alternativas">'+choices+'</div>':'')+
     (hasChoices?reveal:'')+feedback+'</div><footer class="arena-bar">'+(!hasChoices?reveal:'')+
     recallChoices+gradeControls+'</footer></article></div>';
 }
@@ -289,7 +291,7 @@ function render(focus=false) {
     if(selected)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
   });
   const content=({inicio:home,baralhos:library,baralho:detail,estudo:study,resultado:results,
-    estatisticas:statistics,colecao:collection,ajustes:settings,atlas:()=>atlasMap(),territorio:atlasTerritory,desafio:atlasBossView,personagens:atlasCharacters,conquistas:atlasAchievements,nivel:atlasLevel,procurados:atlasWanted,chefao:atlasExam,'vitoria-prova':atlasExamVictory,episodio:atlasEpisode})[view](id);
+    estatisticas:statistics,colecao:collection,ajustes:settings,atlas:()=>atlasMap(),territorio:atlasTerritory,desafio:atlasBossView,personagens:atlasCharacters,conquistas:atlasAchievements,nivel:atlasLevel,procurados:atlasWanted,chefao:atlasExam,'vitoria-prova':atlasExamVictory,episodio:atlasEpisode,certeza:atlasRiskReport})[view](id);
   const section=atlasPage&&!fullStudy&&atlasSections[view];
   main.innerHTML=section?atlasShell('<section class="ax-screen ax-shared">'+content+'</section>',...section):content;
   if(atlasPage&&!fullStudy&&data.atlas.pendingClock>data.atlas.dayMax){

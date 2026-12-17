@@ -116,5 +116,19 @@ const Saga = (() => {
     else if(stats&&stats.days>=0&&stats.total)calls.push('O chefão de '+stats.exam.name+' está com '+Math.round(stats.life*10)/10+'% de vida.');
     return calls;
   }
-  return {hash,wanted,episode,today,territories,mastery,ordinal,validateExam,examStatus,saveExam,finishExam};
+  function riskyTopics(profile) {
+    const groups=new Map(),decks=new Map(profile.decks.filter(r=>!r.archived).map(r=>[r.deck.deckId,new Map(r.deck.cards.map(card=>[card.id,card]))]));
+    for(const attempt of profile.attempts){
+      if(!attempt.risk||attempt.outcome!=='miss')continue;
+      const card=decks.get(attempt.deckId)?.get(attempt.cardId);
+      if(!card||card.correct===null)continue;
+      const key=clean(card.topic);
+      const group=groups.get(key)??{key,topic:card.topic,errors:0,items:new Map()};
+      group.errors++;
+      group.items.set(attempt.deckId+'/'+card.id,{deckId:attempt.deckId,card});
+      groups.set(key,group);
+    }
+    return [...groups.values()].sort((a,b)=>b.errors-a.errors||a.topic.localeCompare(b.topic,'pt-BR'));
+  }
+  return {hash,wanted,riskyTopics,episode,today,territories,mastery,ordinal,validateExam,examStatus,saveExam,finishExam};
 })();

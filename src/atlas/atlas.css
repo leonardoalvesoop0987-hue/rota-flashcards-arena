@@ -334,3 +334,9 @@ html[data-motion=off] .ax-shell *,html[data-motion=off] .ax-power *,html[data-mo
   clip-path:none;background:repeating-radial-gradient(ellipse at center,transparent 0 17%,var(--attack) 19% 21%,transparent 23% 30%);}
 .saga-special[data-hero=nara] {--attack:#f4a9ff;}
 html[data-motion=off] .saga-special::before {display:none;}
+.saga-risk {display:flex;align-items:center;gap:7px;margin:0 0 9px;}
+.saga-risk span {color:#e5d7ee;font-size:.71rem;line-height:1.3;}
+.arena-reading .saga-risk .button {min-height:44px;flex:none;border:1px solid #ae8755;background:#3a2a45;color:#ffdc9e;}
+.arena-reading .saga-risk .button[aria-pressed=true] {background:#ffce7b;color:#241933;}
+.saga-special[data-hero=counter] {--attack:#ff91a3;}
+.saga-special[data-hero=counter]::before {transform:scaleX(-1);}

@@ -57,3 +57,20 @@ test('vida do chefão usa cartões dominados, volta a subir com atraso e trata a
   assert.equal(api.Saga.examStatus(d,now+dayMs).life,100);
   assert.equal(api.Saga.examStatus(d,now+15*dayMs).weekly,null);
 });
+test('ataque arriscado dobra crédito, desconta três acertos e preserva o nível recorde',()=>{
+  const {d,card}=profile();
+  const record=(id,outcome,risk,at=now)=>({id,deckId:'drogas',cardId:'c1',sessionId:'test',
+    at,outcome,recalled:null,difficulty:1,risk});
+  d.atlas.xp=100;
+  const hit=api.Atlas.apply(d.atlas,d,record('a','hit',true),card);
+  assert.equal(hit.xp,20);
+  const early=api.Atlas.apply(d.atlas,d,record('b','miss',true),card);
+  assert.equal(early.xp,0);
+  const miss=api.Atlas.apply(d.atlas,d,record('c','miss',true,now+dayMs),card);
+  assert.equal(miss.xp,1-3*6);
+  assert.equal(d.atlas.xp,103);
+  assert.equal(d.atlas.peakXp,120);
+  assert.equal(api.Atlas.levelFor(d.atlas),api.Atlas.level(120));
+  const p=.75;
+  assert.equal(p*(hit.xp/2)+(1-p)*(-3*hit.xp/2),0);
+});

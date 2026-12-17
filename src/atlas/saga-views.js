@@ -58,3 +58,14 @@ function atlasEpisode(id) {
     (lines.length?'<ol class="saga-episode-lines">'+lines.map(line=>'<li>'+e(line)+'</li>').join('')+'</ol>':'<p>Seu resultado está pronto.</p>')+
     atlasLink(destination,'Ver resultado','ax-main')+'</section>'),'Encerramento','atlas',destination);
 }
+
+function atlasRiskReport() {
+  const topics=Saga.riskyTopics(data);
+  return atlasShell('<section class="ax-screen saga-screen"><header class="saga-head"><p class="ax-caption">ATAQUE ARRISCADO</p>'+
+    '<h1>Achei que sabia</h1><p>'+(!topics.length?'Erros em cartões marcados com “Tenho certeza” aparecem aqui.':
+      'Revise os assuntos em que a confiança ficou acima do desempenho.')+'</p></header>'+
+    topics.map(item=>'<article class="ax-row">'+atlasIcon('loop')+'<div><strong>'+e(item.topic)+'</strong><small>'+item.errors+
+      (item.errors===1?' erro':' erros')+' com certeza · '+e(countText(item.items.size))+'</small></div>'+
+      atlasButton('review-risk','Estudar',item.key,'ax-main')+'</article>').join('')+
+    '</section>','Achei que sabia','atlas','atlas');
+}
