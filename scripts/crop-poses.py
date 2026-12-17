@@ -50,6 +50,8 @@ for mask in masks:
     sprite = Image.fromarray(pixels)
     box = sprite.getbbox()
     sprites.append(sprite.crop(box) if box else None)
+if sum(sprite is None for sprite in sprites) > 1:
+    raise SystemExit("Mais de uma pose ausente, possível junção entre células.")
 if not sprites[0]:
     raise SystemExit("Guarda ausente.")
 # Uma escala comum preserva as proporções entre as poses.

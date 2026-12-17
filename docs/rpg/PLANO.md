@@ -155,7 +155,7 @@ Estado inicial registrado: mapa atual visto no Preview em 390×844 e treino atua
 ## Poses
 
 - [x] rota-2
-- [ ] rota-3
+- [x] rota-3
 - [ ] rota-4
 - [ ] lume-1
 - [ ] lume-2
