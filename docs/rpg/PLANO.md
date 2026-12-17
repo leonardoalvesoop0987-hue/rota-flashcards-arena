@@ -141,3 +141,13 @@ Estado inicial registrado: mapa atual visto no Preview em 390×844 e treino atua
 - Bloco 3 implementado. Seis pares de cenário/guardião e sete pontos ilustrados foram exportados em WebP. Revisões, recompensas e chefes usam o mesmo identificador do território. Os testes de importação, isolamento do Vale, abertura e restauração de desafio extra estão na suíte.
 - O mesmo IndexedDB guarda `profile` e `atlasMeta`. As adições são campos opcionais e IDs de recompensa. A derivação do adversário usa o histórico existente. O hash do worker é reconstruído pelo build e inclui as artes novas.
 - Evidências visuais produzidas em navegador. O teste em modo avião e a medição de quadros em Android físico exigem o aparelho.
+
+## Retomada
+
+- [ ] A. Preferência de animação controlada pelo aplicativo.
+- [ ] B. Atalhos de teclado e indicações nos botões.
+- [ ] C. Arena e pergunta lado a lado no desktop.
+- [ ] D. Painel contextual do mapa no desktop.
+- [ ] E. Poses e combate animado em celular e desktop.
+- [ ] F. Cenários horizontais exclusivos do desktop.
+- [ ] G. Validar, publicar Preview e atualizar alias.
