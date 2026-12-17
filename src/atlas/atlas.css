@@ -487,3 +487,13 @@ html[data-motion=off] .ax-walker {animation:none!important;}
   .atlas-mode .arena-stage {width:100%;min-width:0;}
   .atlas-mode .arena-score {padding:5px 10px;}
 }
+
+.ax-desktop-panel {display:none;}
+@media (min-width:850px) {
+  .ax-open .ax-territory {display:none;}
+  .ax-desktop-panel {display:grid;align-content:start;gap:16px;flex:0 0 min(31vw,414px);padding:25px 20px;
+    background:linear-gradient(165deg,#332147,#22192f 58%);border-left:1px solid #7d5378;}
+  .ax-desktop-panel h2 {font-size:.82rem;color:var(--ax-gold);margin-bottom:5px;}
+  .ax-desktop-panel>div:not(.ax-territory-metrics) {display:grid;gap:4px;}
+  .ax-context {padding:12px;border:1px solid #685174;border-radius:10px;background:#251a36;}
+}

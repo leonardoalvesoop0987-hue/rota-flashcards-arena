@@ -91,7 +91,7 @@ function atlasMap(detail=false,requested='vale') {
     '<div><span>Domínio</span><b>'+t.mastery+'%</b>'+atlasProgress(t.mastered,t.size,'Domínio')+'</div></div>';
   const node=(asset,label,route,note='',locked=false,bar='')=>{
     const [x,y]=atlasTrailmaps[asset];
-    return '<a href="#'+e(route)+'" class="ax-landmark ax-landmark-'+asset+(locked?' locked':'')+
+    return '<a href="#'+e(route)+'" data-detail-title="'+e(label)+'" data-detail-note="'+e(note||label)+'" class="ax-landmark ax-landmark-'+asset+(locked?' locked':'')+
       '" style="--map-x:'+x+'%;--map-y:'+y+'%">'+atlasImg('landmark-'+asset)+
       '<span><strong>'+e(label)+'</strong>'+(note?'<small>'+e(note)+'</small>':'')+bar+'</span></a>';
   };
@@ -121,7 +121,14 @@ function atlasMap(detail=false,requested='vale') {
     '<p>'+e(has?(t.dominated?'Território dominado':t.coverage+'% de cobertura · '+t.mastery+'% de domínio'):'Importe um baralho para começar')+'</p></div>'+trail+
     (detail?'':'<div class="ax-map-foot">'+mainAction+'<small>'+atlasSealHint(a)+' para o próximo baú de cosmético.</small></div>');
   const map=atlasScene(body,'ax-map ax-map-world',art.scene);
-  return atlasShell('<div class="ax-map-layout'+(detail?' ax-open':'')+'">'+map+panel+'</div>','Mapa','atlas',detail?mapRoute:'inicio');
+  const next=Atlas.missing(a);
+  const wanted=Saga.wanted(data);
+  const desktop='<aside class="ax-desktop-panel"><p class="ax-caption">Território</p><h1>'+e(subject)+'</h1>'+metrics+
+    atlasGoalRing(a)+'<div><h2>Próxima evolução</h2><p>'+e(next.main)+'</p>'+(next.side?'<small>'+e(next.side)+'</small>':'')+'</div>'+
+    '<div><h2>Procurados</h2><p>'+wanted.length+' ativos</p>'+atlasLink('procurados','Ver procurados','ax-sub')+'</div>'+
+    '<div class="ax-context" aria-live="polite"><h2>Construções</h2><p>Selecione uma construção no mapa para ver os detalhes.</p></div>'+
+    (active?mainAction:atlasLink(territory,'Explorar território','ax-main'))+'</aside>';
+  return atlasShell('<div class="ax-map-layout'+(detail?' ax-open':'')+'">'+map+panel+desktop+'</div>','Mapa','atlas',detail?mapRoute:'inicio');
 }
 function atlasTerritory(id) {
   const [encoded,part]=id.startsWith('vale-')?['vale',id.slice(5)]:id.split('|');

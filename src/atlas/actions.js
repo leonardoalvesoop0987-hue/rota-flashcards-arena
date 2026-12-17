@@ -172,3 +172,13 @@ async function atlasAction(key,value) {
       return;
   }
 }
+
+for(const type of ['pointerover','focusin']){
+  main.addEventListener(type,event=>{
+    const landmark=event.target.closest('.ax-landmark[data-detail-title]');
+    const context=main.querySelector('.ax-context');
+    if(!landmark||!context)return;
+    context.querySelector('h2').textContent=landmark.dataset.detailTitle;
+    context.querySelector('p').textContent=landmark.dataset.detailNote;
+  });
+}
