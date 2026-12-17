@@ -447,6 +447,7 @@ body.study-mode { overflow: hidden; background: #100b23; }
   color: inherit;
   font-size: .86rem;
 }
+.arena-choice > span { grid-column: 2; min-width: 0; overflow-wrap: break-word; word-break: normal; }
 .arena-choice small { display: block; margin-top: 3px; color: inherit; font-size: .75rem; font-weight: 840; }
 .arena-choice.correct {
   --option-edge: #83deb3;
@@ -636,7 +637,9 @@ body.study-mode { overflow: hidden; background: #100b23; }
   .arena-session [data-key]::after {content:attr(data-key);font-size:.7rem;opacity:.75;border:1px solid currentColor;border-radius:4px;padding:2px 4px;margin-left:5px;}
 }
 @media (hover:none), (pointer:coarse) {
+  .arena-choice {grid-template-columns: minmax(0, 1fr);}
   .arena-choice>b {display:none;}
+  .arena-choice>span {grid-column: 1;}
 }
 
 .arena-kiline .arena-combo {position:static;flex:none;order:2;}
