@@ -99,11 +99,11 @@ function study() {
   const s=data.active;
   if(!s)return header('Sem sessão em andamento','',link('baralhos','Escolher baralho',true));
 
-  const card=s.order[s.pos], p=s.pending, row=entry(s.deckId);
+  const card=s.order[s.pos], p=s.pending, deckId=s.sources?.[s.pos]??s.deckId, row=entry(deckId);
   const game=s.mode==='game', form=equipped(data), hasChoices=card.options.length>0;
   const inAtlas=page()[2];
   const hasActor=!!Atlas.actor(data.atlas);
-  const back=inAtlas&&Atlas.matches(row)?'territorio/vale':'baralho/'+s.deckId;
+  const back=s.type==='hunt'?'procurados':inAtlas&&Atlas.matches(row)?'territorio/vale':'baralho/'+deckId;
   const ki=s.streak%3||(s.streak>0?3:0);
   const compact=!!p || card.prompt.length>164 || card.options.some(option=>option.length>160);
   const message=p?{hit:'Resposta correta',miss:'Resposta incorreta',skip:'Resposta revelada',recall:'Confira sua resposta'}[p.outcome]:'';
@@ -289,7 +289,7 @@ function render(focus=false) {
     if(selected)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
   });
   const content=({inicio:home,baralhos:library,baralho:detail,estudo:study,resultado:results,
-    estatisticas:statistics,colecao:collection,ajustes:settings,atlas:()=>atlasMap(),territorio:atlasTerritory,desafio:atlasBossView,personagens:atlasCharacters,conquistas:atlasAchievements,nivel:atlasLevel})[view](id);
+    estatisticas:statistics,colecao:collection,ajustes:settings,atlas:()=>atlasMap(),territorio:atlasTerritory,desafio:atlasBossView,personagens:atlasCharacters,conquistas:atlasAchievements,nivel:atlasLevel,procurados:atlasWanted})[view](id);
   const section=atlasPage&&!fullStudy&&atlasSections[view];
   main.innerHTML=section?atlasShell('<section class="ax-screen ax-shared">'+content+'</section>',...section):content;
   if(atlasPage&&!fullStudy&&data.atlas.pendingClock>data.atlas.dayMax){

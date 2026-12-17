@@ -1,3 +1,15 @@
+function startSagaSession(pick,details) {
+  const prior=sessionSnapshot(data.active);
+  const start=async()=>{
+    await mutate(d=>{
+      Atlas.check(sessionSnapshot(d.active)===prior,'A sessão mudou em outra aba.');
+      beginMixed(d,pick(d),details);
+    });
+    go('atlas/estudo');
+  };
+  if(!prior)return start();
+  openDialog('Substituir sessão?','<p>As respostas gravadas ficam no histórico.</p>','Iniciar treino',start);
+}
 function showAtlasPower(form,{previous=0,earned=false,onClose=null}={}) {
   const motion=motionOK();
   const current=motion?previous:form;
@@ -28,6 +40,7 @@ function atlasFanfare(message,tone='finish'){
 async function atlasAction(key,value) {
   const run=ValeBoss.live(data.atlas);
   switch(key){
+    case 'hunt': return startSagaSession(Saga.wanted,{type:'hunt'});
     case 'example':
       await importDeck(JSON.parse($('example-data').textContent), 'territorio/vale-decks');
       return;

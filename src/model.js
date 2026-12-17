@@ -40,7 +40,7 @@ function validateDeck(input) {
 
 return {DECK,validateDeck};
 })();
-const {BACKUP,labels,forms,blank,validateBackup,makeBackup,compareDeck,applyDeck,reviewQueue,begin,reveal,recall,grade,rank,equipped,missions,sessionAchievements,summarize} = (() => {
+const {BACKUP,labels,forms,blank,validateBackup,makeBackup,compareDeck,applyDeck,reviewQueue,begin,beginMixed,reveal,recall,grade,rank,equipped,missions,sessionAchievements,summarize} = (() => {
 
 const BACKUP = 'rota-flashcards.backup';
 const labels = ['Muito fácil','Fácil','Mediano','Difícil','Muito difícil'];
@@ -67,7 +67,7 @@ function blank() {
 }
 const outcomes=['hit','miss','skip','recall'];
 const modes=['game','normal'];
-const types=['train','review','errors','mission'];
+const types=['train','review','errors','mission','hunt','fusion'];
 function validateRecord(record,deckIds) {
   return obj(record) && idOK(record.id) && deckIds.has(record.deckId) && idOK(record.cardId) && idOK(record.sessionId) &&
     str(record.topic) && str(record.module) && outcomes.includes(record.outcome) && index(record.difficulty,5) &&
@@ -79,9 +79,17 @@ function validateSession(s,deckIds,active=false) {
     typeof s.module==='string' && validTime(s.started) && (active || validTime(s.ended) && s.ended>=s.started),'Há uma sessão inválida no backup.');
   check([s.xp,s.streak,s.best].every(n=>Number.isSafeInteger(n) && n>=0) && s.streak<=s.best,'O placar de uma sessão é inválido.');
   if (!active) return;
-  check(Array.isArray(s.order) && s.order.length && unique(s.order.map(card=>card?.id)) &&
-    index(s.pos,s.order.length),'A sessão em andamento está incompleta.');
-  validateDeck({format:DECK,schemaVersion:1,deckId:s.deckId,revision:1,title:'Sessão',subject:'',source:'',cards:s.order});
+  check(Array.isArray(s.order) && s.order.length && index(s.pos,s.order.length),'A sessão em andamento está incompleta.');
+  const sources=s.sources??s.order.map(()=>s.deckId);
+  check(Array.isArray(sources)&&sources.length===s.order.length&&sources.every(id=>deckIds.has(id))&&
+    unique(s.order.map((card,i)=>pair(sources[i],card?.id))),'A origem dos cartões da sessão é inválida.');
+  const groups=new Map();
+  s.order.forEach((card,i)=>{
+    if(!groups.has(sources[i]))groups.set(sources[i],[]);
+    groups.get(sources[i]).push(card);
+  });
+  for(const [deckId,cards] of groups)
+    validateDeck({format:DECK,schemaVersion:1,deckId,revision:1,title:'Sessão',subject:'',source:'',cards});
   check(Array.isArray(s.options) && s.options.length===s.order.length && s.options.every((row,i)=>
     Array.isArray(row) && row.length===s.order[i].options.length && unique(row) && row.every(n=>index(n,row.length))),'O embaralhamento da sessão é inválido.');
   const card=s.order[s.pos];
@@ -106,7 +114,7 @@ function validateBackup(input) {
   if (d.active!==null) validateSession(d.active,deckIds,true);
   check(unique([...d.sessions,...(d.active?[d.active]:[])].map(s=>s.id)),'Há sessões duplicadas no backup.');
   check(d.attempts.every(record=>validateRecord(record,deckIds)) && unique(d.attempts.map(record=>record.id)) &&
-    unique(d.attempts.map(record=>record.sessionId+'/'+record.cardId)),'Há tentativas inválidas ou duplicadas.');
+    unique(d.attempts.map(record=>record.sessionId+'/'+pair(record.deckId,record.cardId))),'Há tentativas inválidas ou duplicadas.');
   const p=d.prefs;
   check(modes.includes(p.mode) && ['system','light','dark'].includes(p.theme) && Number.isInteger(p.font) && p.font>=17 && p.font<=34 &&
     typeof p.sound==='boolean' && (p.volume===undefined || Number.isInteger(p.volume) && p.volume>=0 && p.volume<=100) && typeof p.motion==='boolean' && (p.form===null || index(p.form,forms.length)),'As preferências do backup são inválidas.');
@@ -169,10 +177,21 @@ function begin(data, deckId,{mode=data.prefs.mode,type='train',module='',mix=fal
   }
   check(cards.length,'Nenhum cartão disponível para este treino.');
   const order=mix?shuffle(cards):cards;
+  return startSession(data,{deckId,mode,type,module,order});
+}
+function startSession(data,{deckId,mode,type,module,order,...extra}) {
   const s={id:uid(),deckId,mode,type,module,started:Date.now(),order,options:order.map(card=>shuffle(card.options.map((_,i)=>i))),
-    pos:0,pending:null,xp:0,streak:0,best:0};
+    pos:0,pending:null,xp:0,streak:0,best:0,...extra};
   data.active=s;
   return s.id;
+}
+function beginMixed(data,items,{type, fusion=null}) {
+  const active=new Map(data.decks.filter(r=>!r.archived).map(r=>[r.deck.deckId,r.deck]));
+  const order=items.map(item=>active.get(item.deckId)?.cards.find(card=>card.id===item.card.id));
+  const sources=items.map(item=>item.deckId);
+  check(order.length&&order.every(Boolean)&&unique(order.map((card,i)=>pair(sources[i],card.id))),
+    'Os cartões deste treino mudaram. Abra a seleção novamente.');
+  return startSession(data,{deckId:sources[0],mode:'game',type,module:'',order,sources,atlasOrigin:true,fusion});
 }
 function current(data, sessionId, pos) {
   const s=data.active;
@@ -212,13 +231,13 @@ function grade(data,sessionId,pos,difficulty) {
   const xp=xpFor(outcome,s.streak);
   s.best=Math.max(s.best,s.streak);
   s.xp+=xp;
-  data.attempts.push({id:uid(),deckId:s.deckId,cardId:card.id,topic:card.topic,module:card.module,sessionId:s.id,
+  data.attempts.push({id:uid(),deckId:s.sources?.[pos]??s.deckId,cardId:card.id,topic:card.topic,module:card.module,sessionId:s.id,
     at:Date.now(),outcome,recalled:p.recalled,difficulty,xp});
   s.pos++;
   s.pending=null;
   const done=s.pos===s.order.length;
   if (done) {
-    const {order,options,pending,...summary}=s;
+    const {order,options,pending,sources,...summary}=s;
     data.sessions.push({...summary,ended:Date.now()});
     data.active=null;
   }
@@ -278,5 +297,5 @@ function summarize(rows) {
     xp:rows.reduce((sum,r)=>sum+r.xp,0),difficulty:labels.map((_,i)=>rows.filter(r=>r.difficulty===i).length)};
 }
 
-return {BACKUP,labels,forms,blank,validateBackup,makeBackup,compareDeck,applyDeck,reviewQueue,begin,reveal,recall,grade,rank,equipped,missions,sessionAchievements,summarize};
+return {BACKUP,labels,forms,blank,validateBackup,makeBackup,compareDeck,applyDeck,reviewQueue,begin,beginMixed,reveal,recall,grade,rank,equipped,missions,sessionAchievements,summarize};
 })();

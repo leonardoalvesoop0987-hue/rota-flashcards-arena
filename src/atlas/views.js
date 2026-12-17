@@ -57,7 +57,7 @@ function atlasMap(detail=false) {
     node('Revisar','loop','ax-node-review','territorio/vale-review')+
     node('Contabilidade Pública','book','ax-node-decks','territorio/vale')+
     rotaImg(atlasStageForm(),'ax-map-fox')+'</div>'+
-    (detail?'': '<div class="ax-map-foot">'+(active?atlasLink('estudo','Continuar treino','ax-main'):atlasLink('territorio/vale','Entrar no Vale','ax-main'))+
+    (detail?'': '<div class="ax-map-foot"><div class="saga-links">'+atlasLink('procurados','Procurados','ax-sub')+'</div>'+(active?atlasLink('estudo','Continuar treino','ax-main'):atlasLink('territorio/vale','Entrar no Vale','ax-main'))+
     '<small>'+((t.size>0?t.coverage+'% de cobertura': 'Primeiro território')+(boss.reason?'': ' · Desafio aberto'))+'</small></div>'),'ax-map');
   return atlasShell('<div class="ax-map-layout'+(detail?' ax-open':'')+'">'+map+panel+'</div>','Mapa','atlas',detail?'atlas':'inicio');
 }

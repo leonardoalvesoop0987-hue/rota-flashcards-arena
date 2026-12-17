@@ -279,3 +279,18 @@ html[data-motion=off] .ax-shell *,html[data-motion=off] .ax-power *,html[data-mo
 .ax-arena {overflow:clip;}
 .ax-arena .arena-character {position:absolute;inset:4% 0 8%;height:auto;margin-inline:auto;translate:none;}
 .ax-arena .ax-arena-fox {position:absolute;inset:0;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;}
+
+.saga-links {display:flex;flex-wrap:wrap;justify-content:center;gap:8px;}
+.ax-map-foot .saga-links .ax-button {min-width:0;}
+.saga-head {display:grid;gap:8px;}
+.saga-head>p:last-child,.saga-poster-copy>p:last-child {color:var(--ax-muted);}
+.saga-posters {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:9px;}
+.saga-poster {--rank:#a583d0;display:grid;grid-template-columns:88px minmax(0,1fr);align-items:stretch;overflow:hidden;
+  border:1px solid var(--rank);border-radius:12px;background:#271b38;}
+.saga-poster[data-rank="2"] {--rank:#ffae6f;background:linear-gradient(120deg,#4a2941,#271b38);}
+.saga-poster[data-rank="3"] {--rank:#ffa1b7;background:linear-gradient(120deg,#5c243f,#291b38);box-shadow:0 0 17px #d04c733f;}
+.saga-villain {width:88px;aspect-ratio:1;background:url('./atlas/procurados.webp') var(--col) var(--row)/400% 300%;}
+.saga-poster-copy {padding:8px 10px;min-width:0;overflow-wrap:anywhere;}
+.saga-poster-copy h2 {font-size:1rem;line-height:1.2;}
+.saga-poster-copy>p:last-child {font-size:.76rem;}
+.saga-poster-copy .ax-caption {color:var(--rank);}

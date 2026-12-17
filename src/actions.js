@@ -233,10 +233,10 @@ async function handle(key,value) {
     }
     case 'archive': {
       const row=entry(value);
-      if(!row.archived&&data.active?.deckId===value)throw new Error('Conclua ou troque a sessão em andamento antes de arquivar este baralho.');
+      if(!row.archived&&[data.active?.deckId,...(data.active?.sources??[])].includes(value))throw new Error('Conclua ou troque a sessão em andamento antes de arquivar este baralho.');
       await mutate(d=>{
         const target=d.decks.find(r=>r.deck.deckId===value);
-        if(!target.archived&&d.active?.deckId===value)throw new Error('Este baralho possui uma sessão em andamento.');
+        if(!target.archived&&[d.active?.deckId,...(d.active?.sources??[])].includes(value))throw new Error('Este baralho possui uma sessão em andamento.');
         target.archived=!target.archived;
       });
       render();notify(row.archived?'Baralho reativado.':'Baralho arquivado.');break;
