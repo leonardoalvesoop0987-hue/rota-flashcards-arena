@@ -142,6 +142,7 @@ async function studyAction(key,value) {
         const owned=Atlas.actor(d.atlas);
         const receipt=Atlas.apply(d.atlas,d,d.attempts.at(-1),s.order[s.pos]);
         if(Saga.finishExam(d))d.atlas.exam.victorySession=base.id;
+        Saga.unlockFusions(d);
         return {...base,atlas:receipt,atlasLevel:Atlas.levelFor(d.atlas)>beforeLevel,
           atlasUnlocked:!owned&&Atlas.actor(d.atlas)};
       });
@@ -215,15 +216,20 @@ async function handle(key,value) {
     }
     case 'result-review': {
       const session=data.sessions.find(s=>s.id===value);
-      const here=new Set(data.attempts.filter(r=>r.sessionId===value).map(r=>r.cardId));
-      const ids=reviewQueue(data,session.deckId).filter(r=>here.has(r.cardId)).map(r=>r.cardId);
-      if(!ids.length){notify('Esses cartões já saíram da fila de revisão.');render();break;}
-      await startStudy(session.deckId,{type:'review',cardIds:ids});break;
+      const here=new Set(data.attempts.filter(r=>r.sessionId===value).map(r=>r.deckId+'/'+r.cardId));
+      const pending=reviewQueue(data).filter(r=>here.has(r.deckId+'/'+r.cardId));
+      if(!pending.length){notify('Esses cartões já saíram da fila de revisão.');render();break;}
+      if(page()[2]){
+        await startSagaSession(d=>sagaStudyItems(d,pending),{type:'review'});
+      }else await startStudy(session.deckId,{type:'review',cardIds:pending.map(r=>r.cardId)});
+      break;
     }
     case 'repeat': {
       const session=data.sessions.find(s=>s.id===value);
-      const ids=data.attempts.filter(r=>r.sessionId===value).map(r=>r.cardId);
-      await startStudy(session.deckId,{type:session.type,module:session.module,cardIds:ids});break;
+      const attempts=data.attempts.filter(r=>r.sessionId===value);
+      if(page()[2])await startSagaSession(d=>sagaStudyItems(d,attempts),{type:session.type,fusion:session.fusion});
+      else await startStudy(session.deckId,{type:session.type,module:session.module,cardIds:attempts.map(r=>r.cardId)});
+      break;
     }
     case 'export': download(value+'.flashcards.json',entry(value).deck);break;
     case 'rename': {

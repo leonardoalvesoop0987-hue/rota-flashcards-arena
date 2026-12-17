@@ -79,6 +79,7 @@ function validateSession(s,deckIds,active=false) {
   check(obj(s) && idOK(s.id) && deckIds.has(s.deckId) && modes.includes(s.mode) && types.includes(s.type) &&
     typeof s.module==='string' && validTime(s.started) && (active || validTime(s.ended) && s.ended>=s.started),'Há uma sessão inválida no backup.');
   check([s.xp,s.streak,s.best].every(n=>Number.isSafeInteger(n) && n>=0) && s.streak<=s.best,'O placar de uma sessão é inválido.');
+  check(s.fusion==null||s.type==='fusion'&&['rotara','beijaruja','capitatu'].includes(s.fusion),'A fusão da sessão é inválida.');
   if (!active) return;
   check(Array.isArray(s.order) && s.order.length && index(s.pos,s.order.length),'A sessão em andamento está incompleta.');
   const sources=s.sources??s.order.map(()=>s.deckId);

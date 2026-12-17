@@ -51,6 +51,8 @@ async function readAtlasBackup(raw) {
   Atlas.check(a.activeRun===null||typeof a.activeRun==='string'&&a.runs[a.activeRun]?.status==='in-progress',
     'O desafio em andamento não está completo.');
   Atlas.check(a.peakXp===undefined||Number.isSafeInteger(a.peakXp)&&a.peakXp>=a.xp,'O XP máximo é inválido.');
+  Atlas.check(a.fusions===undefined||object(a.fusions)&&Object.entries(a.fusions).every(([id,at])=>
+    Saga.fusion(id)&&Number.isSafeInteger(at)&&at>0),'O histórico de fusões é inválido.');
   Atlas.check(!a.exam||Saga.validateExam(a.exam),'O cadastro da prova é inválido.');
   return {...replacement,atlas:a};
 }
@@ -59,6 +61,7 @@ function mergeAtlasRewards(previous,next) {
     if(!Object.hasOwn(next.claimed,id))next.claimed[id]=reward;
   }
   next.form=Math.max(next.form,previous.form);
+  if(previous.fusions)next.fusions={...previous.fusions,...next.fusions};
   next.peakXp=Math.max(next.peakXp??next.xp,previous.peakXp??previous.xp);
   for(const hero of Atlas.roster.slice(1)){
     const form=[1,2,3].filter(n=>next.claimed['form:'+hero.id+':'+n]).at(-1);

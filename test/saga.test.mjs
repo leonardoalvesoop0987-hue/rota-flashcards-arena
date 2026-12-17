@@ -74,3 +74,29 @@ test('ataque arriscado dobra crédito, desconta três acertos e preserva o níve
   const p=.75;
   assert.equal(p*(hit.xp/2)+(1-p)*(-3*hit.xp/2),0);
 });
+test('fusão exige o par e 60% de domínio em dois territórios e alterna vinte cartões',()=>{
+  const {d,card}=profile();
+  const other=structuredClone(d.decks[0]);
+  other.deck.deckId='outro';
+  other.deck.subject='Português';
+  d.decks.push(other);
+  for(const {deck} of d.decks){
+    deck.cards=Array.from({length:10},(_,i)=>({...card,id:'c'+i,prompt:deck.deckId+' pergunta '+i+'?'}));
+    for(const item of deck.cards.slice(0,6)){
+      d.atlas.memory[deck.deckId+'/'+item.id]={edition:api.Atlas.identity(item).edition,good:2,due:api.Atlas.day(Date.now())+2};
+    }
+  }
+  const pair=['subject:direito penal','subject:portugues'];
+  assert.throws(()=>api.Saga.fusionCards(d,'rotara',pair),/dois personagens/);
+  d.atlas.validDays=10;
+  delete d.atlas.memory['outro/c0'];
+  assert.throws(()=>api.Saga.fusionCards(d,'rotara',pair),/60%/);
+  d.atlas.memory['outro/c0']={edition:api.Atlas.identity(other.deck.cards[0]).edition,good:2,due:api.Atlas.day(Date.now())+2};
+  api.Saga.unlockFusions(d);
+  assert(d.atlas.fusions.rotara);
+  const run=api.Saga.fusionCards(d,'rotara',pair);
+  assert.equal(run.length,20);
+  assert(run.every((item,i)=>item.deckId===(i%2?'outro':'drogas')));
+  api.beginMixed(d,run,{type:'fusion',fusion:'rotara'});
+  assert.equal(api.validateBackup(api.makeBackup(d)).active.fusion,'rotara');
+});

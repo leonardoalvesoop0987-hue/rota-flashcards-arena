@@ -1,10 +1,33 @@
+function sagaStudyItems(profile,attempts) {
+  const decks=new Map(profile.decks.filter(r=>!r.archived).map(r=>[r.deck.deckId,new Map(r.deck.cards.map(card=>[card.id,card]))]));
+  return attempts.flatMap(({deckId,cardId})=>{
+    const card=decks.get(deckId)?.get(cardId);
+    return card?[{deckId,card}]:[];
+  });
+}
+function showFusionIntro(id) {
+  const fusion=Saga.fusion(id);
+  if(!fusion)return;
+  announce('Fusão '+fusion.name);
+  if(!motionOK())return;
+  $('power-content').innerHTML='<div class="ax-power" data-phase="arrive">'+atlasImg(id,'ax-power-image',fusion.name)+
+    '<div class="ax-power-copy"><p class="ax-caption">FUSÃO</p><h2 id="power-title">'+e(fusion.name)+'</h2>'+
+    btn('power-close','Pular cena',{primary:true})+'</div></div>';
+  powerFlow={onClose:()=>focusNode($('question'))};
+  powerDialog.showModal();
+  play('power-2');
+  powerEnd=setTimeout(()=>powerDialog.close(),2600);
+}
 function startSagaSession(pick,details) {
   const prior=sessionSnapshot(data.active);
   const start=async()=>{
-    await mutate(d=>{
+    const id=await mutate(d=>{
       Atlas.check(sessionSnapshot(d.active)===prior,'A sessão mudou em outra aba.');
-      beginMixed(d,pick(d),details);
+      const id=beginMixed(d,pick(d),details);
+      if(details.fusion)Saga.unlockFusions(d);
+      return id;
     });
+    if(details.fusion)nextFusionIntro=id;
     go('atlas/estudo');
   };
   if(!prior)return start();
@@ -40,6 +63,10 @@ function atlasFanfare(message,tone='finish'){
 async function atlasAction(key,value) {
   const run=ValeBoss.live(data.atlas);
   switch(key){
+    case 'fusion-start': {
+      const keys=[$('fusion-territory-a').value,$('fusion-territory-b').value];
+      return startSagaSession(d=>Saga.fusionCards(d,value,keys),{type:'fusion',fusion:value});
+    }
     case 'exam-edit': {
       const exam=data.atlas.exam;
       const territories=Saga.territories(data);

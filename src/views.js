@@ -103,7 +103,7 @@ function study() {
   const game=s.mode==='game', form=equipped(data), hasChoices=card.options.length>0;
   const inAtlas=page()[2];
   const hasActor=!!Atlas.actor(data.atlas);
-  const back=s.type==='hunt'?'procurados':inAtlas&&Atlas.matches(row)?'territorio/vale':'baralho/'+deckId;
+  const back=s.type==='fusion'?'fusoes':s.type==='hunt'?'procurados':inAtlas&&Atlas.matches(row)?'territorio/vale':'baralho/'+deckId;
   const ki=s.streak%3||(s.streak>0?3:0);
   const compact=!!p || card.prompt.length>164 || card.options.some(option=>option.length>160);
   const message=p?{hit:'Resposta correta',miss:'Resposta incorreta',skip:'Resposta revelada',recall:'Confira sua resposta'}[p.outcome]:'';
@@ -138,8 +138,8 @@ function study() {
     (card.module!==row.deck.subject?'<p>'+e(card.module)+'</p>':'')+
     btn('toggle-mode',game?'Modo normal':'Modo gamificado',{ghost:true})+'</div></details></header>'+
     (game?'<aside class="arena-stage" data-form="'+(inAtlas?atlasStageForm():form)+'" data-ki="'+ki+'" data-streak="'+s.streak+'" data-outcome="'+e(p?.outcome)+'" aria-label="Mascote e placar">'+
-      (inAtlas?atlasArenaCharacter():arenaCharacter(form,p?.outcome))+floorBadge+
-      '<div class="arena-score"><div class="arena-scoreline"><strong>'+e(inAtlas?(hasActor?Atlas.character(Atlas.actor(data.atlas)).name+' · '+Atlas.character(Atlas.actor(data.atlas)).names[atlasStageForm()]:'Rota · Guia'):forms[form].name)+'</strong>'+
+      (inAtlas?atlasArenaCharacter(s.fusion):arenaCharacter(form,p?.outcome))+floorBadge+
+      '<div class="arena-score"><div class="arena-scoreline"><strong>'+e(inAtlas?(Saga.fusion(s.fusion)?.name??(hasActor?Atlas.character(Atlas.actor(data.atlas)).name+' · '+Atlas.character(Atlas.actor(data.atlas)).names[atlasStageForm()]:'Rota · Guia')):forms[form].name)+'</strong>'+
       '<span class="arena-xp">'+fmt.format(inAtlas?(data.atlas.sessionXp['id:'+s.id]??0):s.xp)+' <small>XP</small></span></div>'+
       '<div class="arena-kiline"><div class="arena-ki" role="meter" aria-label="Ki da sequência" aria-valuemin="0" aria-valuemax="3" aria-valuenow="'+ki+'">'+
       [1,2,3].map(n=>'<i aria-hidden="true"'+(n<=ki?' class="lit"':'')+'></i>').join('')+'</div><span>Ki '+ki+'/3</span></div></div></aside>':'')+
@@ -166,8 +166,8 @@ function results(id) {
   if(!session)return header('Sessão não encontrada','',link('inicio','Voltar ao início'));
   const rows=data.attempts.filter(r=>r.sessionId===id);
   const score=summarize(rows), row=entry(session.deckId), inAtlas=page()[2];
-  const here=new Set(rows.map(r=>r.cardId));
-  const pending=reviewQueue(data,session.deckId).filter(r=>here.has(r.cardId));
+  const here=new Set(rows.map(r=>r.deckId+'/'+r.cardId));
+  const pending=reviewQueue(data).filter(r=>here.has(r.deckId+'/'+r.cardId));
   const {unlocked,recovered,combos}=sessionAchievements(data,id);
   const actions=(row.archived?'': (pending.length?btn('result-review','Revisar '+countText(pending.length),{value:id,primary:true}):'')+
     btn('repeat','Repetir treino',{value:id,primary:!pending.length}))+(inAtlas&&Atlas.matches(row)?link('territorio/vale','Voltar ao território'):link('baralho/'+session.deckId,'Voltar ao baralho'));
@@ -176,7 +176,7 @@ function results(id) {
     (combos?'<li><strong>'+combos+' '+(combos===1?'combo':'combos')+' de acertos</strong><p class="fine">'+combos*5+' XP de bônus incluídos no total da sessão.</p></li>':'')+
     (recovered.length?'<li><details><summary>'+e(countText(recovered.length))+' '+(recovered.length===1?'recuperado':'recuperados')+'</summary><ul>'+
       recovered.map(r=>{
-        const card=row.deck.cards.find(c=>c.id===r.cardId);
+        const card=entry(r.deckId)?.deck.cards.find(c=>c.id===r.cardId);
         return '<li><span>'+e(card?.prompt||r.topic)+'</span><small class="fine">'+e(r.module)+'</small></li>';
       }).join('')+'</ul></details></li>':'')+'</ul></section>':'';
   return '<div class="stack"><section class="arena-result"><div class="arena-result-copy">'+
@@ -185,7 +185,7 @@ function results(id) {
     '<div class="arena-result-stats">'+stat(score.hits,'Acertos')+stat(inAtlas?(data.atlas.sessionXp['id:'+id]??0):score.xp,inAtlas?'XP Atlas':'XP')+
     stat(session.best>=3?'×'+session.best:'—','Melhor combo')+stat(pending.length,'Para revisar')+'</div>'+
     '<div class="actions">'+actions+'</div></div>'+
-    '<div class="arena-result-fox" data-form="'+equipped(data)+'">'+(inAtlas?atlasArenaCharacter():arenaCharacter(equipped(data),'hit'))+'</div></section>'+
+    '<div class="arena-result-fox" data-form="'+equipped(data)+'">'+(inAtlas?atlasArenaCharacter(session.fusion):arenaCharacter(equipped(data),'hit'))+'</div></section>'+
     atlasNext()+'<section class="panel result-overview">'+metrics(score)+'</section>'+rewards+difficultyChart(score)+'</div>';
 }
 
@@ -291,7 +291,7 @@ function render(focus=false) {
     if(selected)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
   });
   const content=({inicio:home,baralhos:library,baralho:detail,estudo:study,resultado:results,
-    estatisticas:statistics,colecao:collection,ajustes:settings,atlas:()=>atlasMap(),territorio:atlasTerritory,desafio:atlasBossView,personagens:atlasCharacters,conquistas:atlasAchievements,nivel:atlasLevel,procurados:atlasWanted,chefao:atlasExam,'vitoria-prova':atlasExamVictory,episodio:atlasEpisode,certeza:atlasRiskReport})[view](id);
+    estatisticas:statistics,colecao:collection,ajustes:settings,atlas:()=>atlasMap(),territorio:atlasTerritory,desafio:atlasBossView,personagens:atlasCharacters,conquistas:atlasAchievements,nivel:atlasLevel,procurados:atlasWanted,chefao:atlasExam,'vitoria-prova':atlasExamVictory,episodio:atlasEpisode,certeza:atlasRiskReport,fusoes:atlasFusions})[view](id);
   const section=atlasPage&&!fullStudy&&atlasSections[view];
   main.innerHTML=section?atlasShell('<section class="ax-screen ax-shared">'+content+'</section>',...section):content;
   if(atlasPage&&!fullStudy&&data.atlas.pendingClock>data.atlas.dayMax){
@@ -299,6 +299,10 @@ function render(focus=false) {
       atlasButton('clock','Usar data atual','','ax-sub')+'</aside>');
   }
   hydrateFoxes();
+  if(fullStudy&&nextFusionIntro===data.active.id){
+    nextFusionIntro=null;
+    showFusionIntro(data.active.fusion);
+  }
   if(focus)main.firstElementChild?.classList.add('view-enter');
   if(view==='baralhos')applySearch();
   if(focus) {

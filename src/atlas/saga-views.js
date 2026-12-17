@@ -54,7 +54,7 @@ function atlasEpisode(id) {
   const destination=run?'desafio/'+id:'resultado/'+id;
   return atlasShell(atlasScene('<section class="saga-episode">'+
     '<p class="ax-caption">'+(wonExam?'NO PRÓXIMO EPISÓDIO':'SESSÃO CONCLUÍDA')+'</p><h1>'+title+'</h1>'+
-    atlasFighter('saga-episode-actor')+
+    atlasFighter('saga-episode-actor','',session?.fusion)+
     (lines.length?'<ol class="saga-episode-lines">'+lines.map(line=>'<li>'+e(line)+'</li>').join('')+'</ol>':'<p>Seu resultado está pronto.</p>')+
     atlasLink(destination,'Ver resultado','ax-main')+'</section>'),'Encerramento','atlas',destination);
 }
@@ -68,4 +68,29 @@ function atlasRiskReport() {
       (item.errors===1?' erro':' erros')+' com certeza · '+e(countText(item.items.size))+'</small></div>'+
       atlasButton('review-risk','Estudar',item.key,'ax-main')+'</article>').join('')+
     '</section>','Achei que sabia','atlas','atlas');
+}
+
+function atlasFusions(id) {
+  const fusion=Saga.fusion(id);
+  const all=Saga.fusionTerritories(data);
+  const qualified=all.filter(Saga.qualifies);
+  if(!fusion){
+    return atlasShell('<section class="ax-screen saga-screen"><header class="saga-head"><p class="ax-caption">TREINO EM DUPLA</p><h1>Fusões</h1>'+
+      '<p>Conquiste dois personagens do mesmo universo e alcance 60% de domínio em dois territórios.</p></header><div class="saga-fusions">'+
+      Saga.fusions.map(item=>'<article>'+atlasImg(item.id,'',item.name)+'<div><h2>'+e(item.name)+'</h2><p>'+
+        e(item.heroes.map(hero=>Atlas.character(hero).name).join(' + '))+'</p>'+
+        atlasLink('fusoes/'+item.id,'Ver fusão','ax-main')+'</div></article>').join('')+'</div></section>','Fusões','atlas','atlas');
+  }
+  const owned=fusion.heroes.every(hero=>Atlas.owns(data.atlas,hero));
+  const pool=(data.atlas.fusions?.[id]?all:qualified).filter(t=>t.total>=10);
+  const select=pool.map(t=>[t.key,t.name+' · '+Math.round(t.dominated*100/t.total)+'%']);
+  return atlasShell('<section class="ax-screen saga-screen"><header class="saga-head"><p class="ax-caption">FUSÃO</p><h1>'+e(fusion.name)+'</h1></header>'+
+    '<figure class="saga-fusion-art">'+atlasImg(id,'',fusion.name)+'</figure>'+
+    (owned&&pool.length>=2?'<div class="saga-form"><label>Primeiro território<select id="fusion-territory-a" class="field">'+
+      options(select,pool[0].key)+'</select></label><label>Segundo território<select id="fusion-territory-b" class="field">'+
+      options(select,pool[1].key)+'</select></label>'+
+      atlasButton('fusion-start','Iniciar fusão · 20 cartões',id,'ax-main')+'</div>':
+      '<p>'+(!owned?'Conquiste '+e(fusion.heroes.map(hero=>Atlas.character(hero).name).join(' e '))+'.':
+        'Alcance 60% de domínio em dois territórios, com dez cartões em cada.')+'</p>')+
+    '</section>','Fusões','atlas','fusoes');
 }

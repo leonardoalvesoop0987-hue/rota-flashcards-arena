@@ -18,7 +18,9 @@ const atlasLink=(route,label,cls='')=>'<a class="ax-button '+cls+'" href="#'+e(a
 const atlasImg=(name,cls='',alt='')=>'<img class="'+cls+'" src="'+atlasAsset(name)+'" alt="'+e(alt)+'" draggable="false">';
 const rotaImg=(stage,cls='',alt='')=>atlasImg('rota-'+(stage+1),cls,alt);
 const atlasStageForm=()=>Atlas.actor(data.atlas)?Atlas.settingsForm(data.atlas):0;
-const atlasFighter=(cls='',alt='')=>atlasImg((Atlas.actor(data.atlas)??'rota')+'-'+(atlasStageForm()+1),cls,alt);
+const atlasFighter=(cls='',alt='',fusionId=null)=>atlasImg(
+  Saga.fusion(fusionId)?.id??(Atlas.actor(data.atlas)??'rota')+'-'+(atlasStageForm()+1),cls,alt);
+
 const atlasProgress=(x,n,label)=>'<progress class="ax-progress" max="'+Math.max(n,1)+'" value="'+x+'" aria-label="'+e(label)+'"></progress>';
 const atlasNav=active=>'<nav class="ax-nav" aria-label="Atlas">'+
   [['atlas','Mapa','map'],['baralhos','Baralhos','book'],['personagens/rota','Rota','face'],['conquistas','Conquistas','star'],['ajustes','Ajustes','gear']]
@@ -58,7 +60,7 @@ function atlasMap(detail=false) {
     node('Revisar','loop','ax-node-review','territorio/vale-review')+
     node('Contabilidade Pública','book','ax-node-decks','territorio/vale')+
     atlasFighter('ax-map-fox')+'</div>'+
-    (detail?'': '<div class="ax-map-foot"><div class="saga-links">'+atlasLink('procurados','Procurados','ax-sub')+atlasLink('chefao','Chefão da prova','ax-sub')+atlasLink('certeza','Achei que sabia','ax-sub')+'</div>'+atlasExamSummary()+(active?atlasLink('estudo','Continuar treino','ax-main'):atlasLink('territorio/vale','Entrar no Vale','ax-main'))+
+    (detail?'': '<div class="ax-map-foot"><div class="saga-links">'+atlasLink('procurados','Procurados','ax-sub')+atlasLink('chefao','Chefão da prova','ax-sub')+atlasLink('certeza','Achei que sabia','ax-sub')+atlasLink('fusoes','Fusões','ax-sub')+'</div>'+atlasExamSummary()+(active?atlasLink('estudo','Continuar treino','ax-main'):atlasLink('territorio/vale','Entrar no Vale','ax-main'))+
     '<small>'+((t.size>0?t.coverage+'% de cobertura': 'Primeiro território')+(boss.reason?'': ' · Desafio aberto'))+'</small></div>'),'ax-map');
   return atlasShell('<div class="ax-map-layout'+(detail?' ax-open':'')+'">'+map+panel+'</div>','Mapa','atlas',detail?'atlas':'inicio');
 }
@@ -175,10 +177,10 @@ function atlasLevel(){
     atlasLink('atlas','Voltar ao mapa','ax-main')+'</div>','ax-small-scene'),'Progresso','atlas','atlas');
 }
 
-function atlasArenaCharacter(){
+function atlasArenaCharacter(fusionId=null){
   return '<div class="arena-scene ax-arena" aria-hidden="true"><div class="arena-ground"></div><div class="arena-aura">'+
     '<div class="arena-glow"></div><div class="arena-flames">'+'<i></i>'.repeat(7)+'</div>'+
     '<div class="arena-sparks">'+'<i></i>'.repeat(12)+'</div></div><div class="arena-character">'+
-    atlasFighter('ax-arena-fox')+
+    atlasFighter('ax-arena-fox','',fusionId)+
     '</div><div class="arena-shock"></div><div class="arena-burst"></div></div>';
 }

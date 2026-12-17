@@ -130,5 +130,39 @@ const Saga = (() => {
     }
     return [...groups.values()].sort((a,b)=>b.errors-a.errors||a.topic.localeCompare(b.topic,'pt-BR'));
   }
-  return {hash,wanted,riskyTopics,episode,today,territories,mastery,ordinal,validateExam,examStatus,saveExam,finishExam};
+  const fusions=[
+    {id:'rotara',name:'Rotará',heroes:['rota','guara']},
+    {id:'beijaruja',name:'Beijaruja',heroes:['lume','vertice']},
+    {id:'capitatu',name:'Capitatu',heroes:['dorso','bento']},
+  ];
+  const fusion=id=>fusions.find(item=>item.id===id);
+  function fusionTerritories(profile) {
+    return territories(profile).map(t=>({...t,...mastery(profile,[t.key])}));
+  }
+  const qualifies=t=>t.total>0&&t.dominated*5>=t.total*3;
+  function unlockFusions(profile,at=Date.now()) {
+    const a=profile.atlas;
+    const pending=fusions.filter(f=>!a.fusions?.[f.id]&&f.heroes.every(id=>Atlas.owns(a,id)));
+    if(!pending.length||fusionTerritories(profile).filter(qualifies).length<2)return;
+    a.fusions??={};
+    for(const f of pending)a.fusions[f.id]=at;
+  }
+  function fusionCards(profile,id,keys) {
+    const f=fusion(id);
+    Atlas.check(f&&f.heroes.every(hero=>Atlas.owns(profile.atlas,hero)), 'Conquiste os dois personagens primeiro.');
+    const valid=fusionTerritories(profile).filter(t=>profile.atlas.fusions?.[id]||qualifies(t));
+    Atlas.check(keys.length===2&&new Set(keys).size===2,'Selecione dois territórios diferentes.');
+    const selected=keys.map(key=>valid.find(t=>t.key===key));
+    Atlas.check(selected.every(Boolean),'Atinja 60% de domínio em dois territórios para começar.');
+    const makePool=t=>new Map(t.items.map(item=>[Atlas.identity(item.card).rewardKey,item]));
+    const [a,b]=selected.map(makePool);
+    const first=[...a.entries()].filter(([key])=>!b.has(key)).map(([,item])=>item).slice(0,10);
+    const second=[...b.entries()].filter(([key])=>!a.has(key)).map(([,item])=>item).slice(0,10);
+    const common=[...a.keys()].filter(key=>b.has(key));
+    while(first.length<10&&common.length)first.push(a.get(common.shift()));
+    while(second.length<10&&common.length)second.push(b.get(common.shift()));
+    Atlas.check(first.length===10&&second.length===10,'A fusão precisa de dez cartões diferentes de cada território.');
+    return first.flatMap((item,i)=>[item,second[i]]);
+  }
+  return {hash,wanted,riskyTopics,episode,fusions,fusion,fusionTerritories,qualifies,unlockFusions,fusionCards,today,territories,mastery,ordinal,validateExam,examStatus,saveExam,finishExam};
 })();
