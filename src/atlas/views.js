@@ -26,7 +26,7 @@ const atlasNav=active=>'<nav class="ax-nav" aria-label="Atlas">'+
   [['atlas','Mapa','map'],['baralhos','Baralhos','book'],['personagens/rota','Rota','face'],['conquistas','Conquistas','star'],['ajustes','Ajustes','gear']]
   .map(([url,label,glyph])=>'<a href="#'+appRoute(url,true)+'"'+(active===url?' aria-current="page"':'')+'>'+atlasIcon(glyph)+'<span>'+label+'</span></a>').join('')+'</nav>';
 const atlasTop=(name,back='inicio')=>'<header class="ax-top"><a class="ax-icon-link" href="#'+(back==='inicio'?back:appRoute(back,true))+'" aria-label="'+(back==='inicio'?'Sair do Atlas':'Voltar')+'">'+atlasIcon('arrow')+'</a>'+
-  '<div><span class="ax-caption">ATLAS DA AURORA</span><strong>'+e(name)+'</strong></div>'+
+  '<div><span class="ax-caption">'+(testProfile?'ATLAS · SIMULAÇÃO':'ATLAS DA AURORA')+'</span><strong>'+e(name)+'</strong></div>'+
   '<a class="ax-level" href="#nivel" aria-label="Nível '+Atlas.levelFor(data.atlas)+'">'+atlasIcon('star')+'<b>'+Atlas.levelFor(data.atlas)+'</b></a></header>';
 const atlasShell=(inside,name,active='atlas',back='inicio')=>'<div class="ax-shell">'+atlasTop(name,back)+inside+atlasNav(active)+'</div>';
 const atlasScene=(content,cls='')=>'<section class="ax-scene '+cls+'"><div class="ax-backdrop" aria-hidden="true"></div><div class="ax-mist" aria-hidden="true"></div>'+content+'</section>';
@@ -60,7 +60,7 @@ function atlasMap(detail=false) {
     node('Revisar','loop','ax-node-review','territorio/vale-review')+
     node('Contabilidade Pública','book','ax-node-decks','territorio/vale')+
     atlasFighter('ax-map-fox')+'</div>'+
-    (detail?'': '<div class="ax-map-foot"><div class="saga-links">'+atlasLink('procurados','Procurados','ax-sub')+atlasLink('chefao','Chefão da prova','ax-sub')+atlasLink('certeza','Achei que sabia','ax-sub')+atlasLink('fusoes','Fusões','ax-sub')+'</div>'+atlasExamSummary()+(active?atlasLink('estudo','Continuar treino','ax-main'):atlasLink('territorio/vale','Entrar no Vale','ax-main'))+
+    (detail?'': '<div class="ax-map-foot"><div class="saga-links">'+atlasLink('procurados','Procurados','ax-sub')+atlasLink('chefao','Chefão da prova','ax-sub')+atlasLink('certeza','Achei que sabia','ax-sub')+atlasLink('fusoes','Fusões','ax-sub')+(previewAtlas?atlasLink('teste-atlas','Painel de teste','ax-sub'):'')+'</div>'+atlasExamSummary()+(active?atlasLink('estudo','Continuar treino','ax-main'):atlasLink('territorio/vale','Entrar no Vale','ax-main'))+
     '<small>'+((t.size>0?t.coverage+'% de cobertura': 'Primeiro território')+(boss.reason?'': ' · Desafio aberto'))+'</small></div>'),'ax-map');
   return atlasShell('<div class="ax-map-layout'+(detail?' ax-open':'')+'">'+map+panel+'</div>','Mapa','atlas',detail?'atlas':'inicio');
 }

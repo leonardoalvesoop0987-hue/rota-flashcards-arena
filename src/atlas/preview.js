@@ -1,0 +1,108 @@
+const previewAtlas = (typeof ATLAS_PREVIEW!=='undefined'&&ATLAS_PREVIEW)||
+  location.hostname==='rota-flashcards-arena-rpg.vercel.app';
+
+function demoDecks(profile) {
+  const demo=JSON.parse($('example-data').textContent);
+  const testVale={...demo,deckId:'atlas-demo-vale',title:'Contabilidade Pública · amostra'};
+  const words=['casa','livro','rua','janela','relógio','papel','lago','rio','cidade','praça','porta','árvore'];
+  const portuguese={format:demo.format,schemaVersion:1,revision:1,deckId:'atlas-demo-portugues',
+    title:'Português · amostra',subject:'Português · amostra',source:'Simulação isolada do Preview',
+    cards:words.map((word,i)=>({id:'demo-'+i,topic:'Classes de palavras',module:'Morfologia',kind:'Identificação',
+      prompt:'A palavra “'+word+'”, sozinha, que classe representa neste exemplo?',options:['Substantivo','Verbo'],
+      correct:0,answer:'Substantivo. A palavra dá nome a algo.',source:'Simulação do Atlas'}))};
+  for(const deck of [testVale,portuguese])applyDeck(profile,validateDeck(deck));
+}
+function fillTestMastery(profile,key,percentage) {
+  const target=Saga.territories(profile).find(t=>t.key===key);
+  Atlas.check(target,'Selecione um território de teste.');
+  const day=Saga.today(profile.atlas);
+  const unique=new Map();
+  for(const item of target.items){
+    const {rewardKey,edition}=Atlas.identity(item.card);
+    const cardKey=item.deckId+'/'+item.card.id;
+    profile.atlas.memory[cardKey]={edition,good:0,due:day+14,stage:1,satisfied:false,
+      needed:item.card.correct===null?3:2,lastDay:day,difficulty:1};
+    if(!unique.has(rewardKey))unique.set(rewardKey,cardKey);
+  }
+  for(const cardKey of [...unique.values()].slice(0,Math.ceil(unique.size*percentage/100))){
+    const mem=profile.atlas.memory[cardKey];
+    Object.assign(mem,{good:mem.needed,satisfied:true,stage:3});
+  }
+}
+function atlasTestPanel() {
+  if(!previewAtlas)return atlasMap();
+  const available=Saga.territories(data);
+  const optionsList=available.map(t=>[t.key,t.name]);
+  if(!testProfile)return atlasShell('<section class="ax-screen saga-screen"><header class="saga-head"><p class="ax-caption">PREVIEW</p>'+
+    '<h1>Painel de teste</h1><p>Use uma cópia temporária do perfil com dois baralhos de amostra. Ao sair, todos os dados de teste são descartados.</p></header>'+
+    atlasButton('test-start','Iniciar simulação','','ax-main')+'</section>','Painel de teste','atlas','atlas');
+  return atlasShell('<section class="ax-screen saga-screen"><header class="saga-head"><p class="ax-caption">SIMULAÇÃO ATIVA</p>'+
+    '<h1>Painel de teste</h1><p>Dia simulado '+e(new Date(Saga.today(data.atlas)*86400000).toISOString().slice(0,10))+
+    '. Os dados reais ficam separados.</p></header><div class="saga-test-grid">'+
+    atlasButton('test-day','Avançar 1 dia','','ax-sub')+atlasButton('test-villain','Criar vilão','','ax-sub')+
+    atlasButton('test-ki','Encher o Ki','','ax-sub')+atlasButton('test-fusion','Liberar fusões','','ax-sub')+'</div>'+
+    '<div class="saga-form"><label>Território<select class="field" id="test-territory">'+options(optionsList,'vale')+
+    '</select></label><label>Domínio<select class="field" id="test-mastery"><option value="0">0%</option><option value="60">60%</option>'+
+    '<option value="100">100%</option></select></label>'+atlasButton('test-mastery','Definir domínio do território','','ax-main')+'</div>'+
+    atlasButton('test-clear','Zerar dados de teste e sair','','ax-sub')+'</section>','Painel de teste','atlas','atlas');
+}
+async function atlasTestAction(key) {
+  if(!previewAtlas)return;
+  if(key==='test-start'){
+    if(!testProfile){
+      const snapshot=structuredClone(data);
+      demoDecks(snapshot);
+      testProfile=true;
+      data=snapshot;
+    }
+    render();
+    return;
+  }
+  if(!testProfile)return;
+  if(key==='test-clear'){
+    data=await localSnapshot(database);
+    testProfile=false;
+    nextTestBurst=null;
+    go('atlas');
+    return;
+  }
+  const territory=$('test-territory')?.value;
+  const percentage=Number($('test-mastery')?.value);
+  const session=await mutate(d=>{
+    if(key==='test-day'){
+      d.atlas.dayMax=Saga.today(d.atlas)+1;
+      d.atlas.pendingClock=0;
+    } else if(key==='test-villain'){
+      const deck=d.decks.find(row=>row.deck.deckId==='atlas-demo-vale').deck;
+      const card=deck.cards.find(item=>item.correct!==null);
+      const day=Saga.today(d.atlas);
+      for(let i=0;i<3;i++){
+        const id=crypto.randomUUID();
+        d.attempts.push({id,deckId:deck.deckId,cardId:card.id,topic:card.topic,module:card.module,
+          at:day*86400000+15*3600000+i,atlasDay:day,sessionId:id,outcome:'miss',recalled:null,difficulty:3,xp:0});
+      }
+    } else if(key==='test-ki'){
+      const deck=d.decks.find(row=>row.deck.deckId==='atlas-demo-vale').deck;
+      const cards=deck.cards.filter(card=>card.correct!==null).slice(0,5);
+      const id=beginMixed(d,cards.map(card=>({deckId:deck.deckId,card})),{type:'train'});
+      d.active.streak=3;
+      d.active.best=3;
+      return id;
+    } else if(key==='test-mastery'&&[0,60,100].includes(percentage)){
+      fillTestMastery(d,territory,percentage);
+      Saga.unlockFusions(d);
+    } else if(key==='test-fusion'){
+      d.atlas.validDays=Math.max(18,d.atlas.validDays);
+      fillTestMastery(d,'vale',100);
+      fillTestMastery(d,'subject:portugues · amostra',100);
+      Saga.unlockFusions(d);
+    }
+    return null;
+  });
+  if(session){
+    nextTestBurst=session;
+    go('atlas/estudo');
+  }else if(key==='test-villain')go('procurados');
+  else if(key==='test-fusion')go('fusoes');
+  else {render();notify(key==='test-day'?'Avançou um dia no teste.':'Domínio simulado atualizado.');}
+}

@@ -5,12 +5,13 @@ const source = new URL('../src/', import.meta.url);
 const output = new URL('../dist/', import.meta.url);
 const assets = new URL('../assets/', import.meta.url);
 const read = name => readFile(new URL(name, source), 'utf8');
-const parts = ['model.js','storage.js','atlas/rules.js','atlas/boss.js','atlas/saga.js','atlas/backup.js','app-state.js','effects.js','atlas/views.js','atlas/saga-views.js','atlas/actions.js','views.js','actions.js'];
+const parts = ['model.js','storage.js','atlas/rules.js','atlas/boss.js','atlas/saga.js','atlas/backup.js','app-state.js','effects.js','atlas/views.js','atlas/saga-views.js','atlas/preview.js','atlas/actions.js','views.js','actions.js'];
 const modules = await Promise.all(parts.map(read));
 const [shell, theme, training, arena, atlas, worker] = await Promise.all(
   ['shell.html','theme.css','training.css','arena.css','atlas/atlas.css','sw.template.js'].map(read)
 );
-const inline = "'use strict';\n(async()=>{\n"+modules.join('\n\n')+'\n})();\n';
+const preview = process.env.ROTA_PREVIEW==='1'||process.env.VERCEL_ENV==='preview';
+const inline = "'use strict';\n(async()=>{\nconst ATLAS_PREVIEW="+preview+";\n"+modules.join('\n\n')+'\n})();\n';
 
 if (/<\/script/i.test(inline)) throw new Error('O script contém um fechamento de tag inesperado.');
 if (!shell.includes('<!-- STYLES -->') || !shell.includes('<!-- APP -->')) throw new Error('Marcadores do HTML ausentes.');

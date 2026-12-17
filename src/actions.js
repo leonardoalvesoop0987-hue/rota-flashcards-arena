@@ -14,6 +14,7 @@ function download(file,json) {
   setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 async function downloadBackup() {
+  if(testProfile)throw new Error('Saia da simulação para exportar o progresso real.');
   download('rota-flashcards.backup.json',await makeAtlasBackup(data));
 }
 async function importDeck(raw,origin='') {
@@ -31,6 +32,7 @@ async function importDeck(raw,origin='') {
   });
 }
 async function restoreBackup(raw) {
+  if(testProfile)throw new Error('Saia da simulação para restaurar um backup.');
   const replacement=await readAtlasBackup(raw);
   const expected=data.revision;
   openDialog('Restaurar backup','<p>'+replacement.decks.length+' baralhos · '+replacement.attempts.length+' avaliações · '+replacement.sessions.length+
@@ -140,7 +142,9 @@ async function studyAction(key,value) {
         const base=grade(d,s.id,s.pos,Number(value));
         const beforeLevel=Atlas.levelFor(d.atlas);
         const owned=Atlas.actor(d.atlas);
-        const receipt=Atlas.apply(d.atlas,d,d.attempts.at(-1),s.order[s.pos]);
+        const attempt=d.attempts.at(-1);
+        if(testProfile){attempt.atlasDay=Saga.today(d.atlas);attempt.at=attempt.atlasDay*86400000+attempt.at%86400000;}
+        const receipt=Atlas.apply(d.atlas,d,attempt,s.order[s.pos]);
         if(Saga.finishExam(d))d.atlas.exam.victorySession=base.id;
         Saga.unlockFusions(d);
         return {...base,atlas:receipt,atlasLevel:Atlas.levelFor(d.atlas)>beforeLevel,

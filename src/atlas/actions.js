@@ -61,6 +61,7 @@ function atlasFanfare(message,tone='finish'){
     {duration:420,easing:'ease-out'});
 }
 async function atlasAction(key,value) {
+  if(key.startsWith('test-'))return atlasTestAction(key);
   const run=ValeBoss.live(data.atlas);
   switch(key){
     case 'fusion-start': {

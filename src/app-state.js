@@ -7,10 +7,11 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const systemTheme=matchMedia('(prefers-color-scheme: light)');
 const channel=typeof BroadcastChannel==='function'?new BroadcastChannel('rota-flashcards-data'):null;
 const sharedViews=new Set(['baralhos','baralho','estudo','resultado','estatisticas','colecao','ajustes']);
-const atlasViews=new Set(['atlas','territorio','desafio','personagens','conquistas','nivel','procurados','chefao','vitoria-prova','episodio','certeza','fusoes']);
+const atlasViews=new Set(['atlas','territorio','desafio','personagens','conquistas','nivel','procurados','chefao','vitoria-prova','episodio','certeza','fusoes','teste-atlas']);
 let database,data,busy=false,noticeTimer,modalAction,modalDownload, audio, master;
 let atlasImportOrigin='';
-let nextFusionIntro=null;
+let nextFusionIntro=null,nextTestBurst=null;
+let testProfile=false;
 let studyWriting=false, refreshPending=false;
 let query='',archived=false,filters={period:'30',deck:'',module:''};
 function page(hash=location.hash) {
@@ -68,6 +69,13 @@ async function mutate(update) {
   if (busy) throw new Error('Aguarde a gravação atual.');
   busy=true;
   try {
+    if(testProfile){
+      const draft=structuredClone(data);
+      const result=update(draft);
+      draft.revision++;
+      data=draft;
+      return result;
+    }
     const response=await localChange(database,update);
     data=response.data;
     channel?.postMessage({revision:data.revision});
@@ -78,7 +86,7 @@ async function mutate(update) {
   }
 }
 async function refreshProfile() {
-  if(!database)return;
+  if(!database||testProfile)return;
   if(busy||studyWriting){
     refreshPending=true;
     return;

@@ -291,7 +291,7 @@ function render(focus=false) {
     if(selected)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
   });
   const content=({inicio:home,baralhos:library,baralho:detail,estudo:study,resultado:results,
-    estatisticas:statistics,colecao:collection,ajustes:settings,atlas:()=>atlasMap(),territorio:atlasTerritory,desafio:atlasBossView,personagens:atlasCharacters,conquistas:atlasAchievements,nivel:atlasLevel,procurados:atlasWanted,chefao:atlasExam,'vitoria-prova':atlasExamVictory,episodio:atlasEpisode,certeza:atlasRiskReport,fusoes:atlasFusions})[view](id);
+    estatisticas:statistics,colecao:collection,ajustes:settings,atlas:()=>atlasMap(),territorio:atlasTerritory,desafio:atlasBossView,personagens:atlasCharacters,conquistas:atlasAchievements,nivel:atlasLevel,procurados:atlasWanted,chefao:atlasExam,'vitoria-prova':atlasExamVictory,episodio:atlasEpisode,certeza:atlasRiskReport,fusoes:atlasFusions,'teste-atlas':atlasTestPanel})[view](id);
   const section=atlasPage&&!fullStudy&&atlasSections[view];
   main.innerHTML=section?atlasShell('<section class="ax-screen ax-shared">'+content+'</section>',...section):content;
   if(atlasPage&&!fullStudy&&data.atlas.pendingClock>data.atlas.dayMax){
@@ -299,6 +299,7 @@ function render(focus=false) {
       atlasButton('clock','Usar data atual','','ax-sub')+'</aside>');
   }
   hydrateFoxes();
+  if(fullStudy&&nextTestBurst===data.active.id){nextTestBurst=null;atlasSpecial();}
   if(fullStudy&&nextFusionIntro===data.active.id){
     nextFusionIntro=null;
     showFusionIntro(data.active.fusion);

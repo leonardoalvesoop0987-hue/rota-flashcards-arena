@@ -346,3 +346,4 @@ html[data-motion=off] .saga-special::before {display:none;}
 .saga-fusions article>div {padding:8px 10px;text-align:center;display:grid;gap:4px;}
 .saga-fusion-art {margin:0;display:grid;place-items:center;background:radial-gradient(ellipse,#4d356b,transparent);}
 .saga-fusion-art img {width:min(100%,380px);height:min(42dvh,340px);object-fit:contain;}
+.saga-test-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;}
