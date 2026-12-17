@@ -195,3 +195,7 @@ Estado inicial registrado: mapa atual visto no Preview em 390×844 e treino atua
 - [x] vilao-9
 - [x] vilao-10
 - [x] vilao-11
+
+## Entrega RPG 3
+
+O código de universos, aprendizagem, combate, economia, campanhas e concursos está em src/atlas. Consulte GDD.md para as regras atuais, ARTE.md para os recursos e QA.md para as verificações. A publicação destina-se somente ao Preview da branch rpg.

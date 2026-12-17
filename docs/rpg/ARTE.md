@@ -122,3 +122,7 @@ O Vale preserva o cenário e Balanço de Bronze originais. A trilha recebe const
 Os cenários foram gerados em grade 3×2 com trilha central ascendente, luz crepuscular e pincelada de fantasia. Os guardiões foram gerados em folha transparente 3×2, em cartoon de ação chibi, com contorno forte e seis silhuetas distintas. Os prédios usam folha transparente 4×2, vista isométrica e relevo dourado. São recortados individualmente, convertidos em WebP e incluídos no cache offline.
 
 No treino, a personagem contracena com um retrato do rival e seu medidor. O palco compacto reserva ao menos 140 px de cena. A barra de dificuldade permanece no rodapé. O movimento de ataque dura 420–530 ms, o indicador de impacto 640 ms e o golpe especial 760 ms. O aviso de avanço dura 780 ms. Com movimento reduzido, ficam os estados de vida e os indicadores textuais. Rostos bloqueados usam silhueta. Formas bloqueadas usam brilho reduzido, cadeado e progresso.
+
+## Packs Operação Rota e Código Fiscal
+
+As fontes e recortes originais gerados por imagem estão em assets/universes. Os manifestos registram dimensões, origem e hashes; a folha de contato está em docs/rpg/ARTE-CONTATO.webp. O ledger registra as fontes e os recortes. Os estados lógicos combinam recortes e efeitos de apresentação. A aparência policial tem variantes individuais por carreira. Os auditores usam energia corporal, sem lâminas ou armaduras de fantasia.

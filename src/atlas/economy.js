@@ -41,7 +41,8 @@ const Economy=(()=>{
     if(!item||item.slot&&!unlocked(a,item)||s.balances.gold<item.price)throw Error('Item indisponível ou saldo insuficiente.');
     if(item.slot&&s.inventory[id])throw Error('Este equipamento já está na coleção.');
     credit(a,receipt,{gold:-item.price},'Compra: '+id);
-    s.inventory[id]={level:1,quantity:1};return true;
+    if(s.inventory[id]&&!item.slot)s.inventory[id].quantity++;
+    else s.inventory[id]={level:1,quantity:1};return true;
   }
   function equip(a,id){
     const s=state(a),item=catalog.find(x=>x.id===id);
@@ -55,6 +56,13 @@ const Economy=(()=>{
     const cost=entry.level*3;
     if(s.balances.fragments<cost)throw Error('Fragmentos insuficientes.');
     credit(a,receipt,{fragments:-cost},'Melhoria: '+id);entry.level++;return true;
+  }
+  function consume(a,id,receipt){
+    const s=state(a);
+    if(s.receipts[receipt])return false;
+    if(!consumables.some(i=>i.id===id)||!s.inventory[id]?.quantity)throw Error('Consumível indisponível.');
+    if(--s.inventory[id].quantity===0)delete s.inventory[id];
+    s.receipts[receipt]={amount:{},reason:'Uso: '+id,at:Date.now()};return true;
   }
   function attributes(a){
     const s=state(a),out={attack:0,defense:0,vitality:0,mobility:0,focus:0};
@@ -70,5 +78,5 @@ const Economy=(()=>{
       Object.entries(s.inventory??{}).every(([id,v])=>[...catalog,...consumables].some(i=>i.id===id)&&Number.isInteger(v.level)&&v.level>=1&&v.level<=3&&Number.isInteger(v.quantity)&&v.quantity>0)&&
       Object.entries(s.equipped??{}).every(([slot,id])=>catalog.some(i=>i.id===id&&i.slot===slot)&&!!s.inventory[id])&&!!s.receipts;
   }
-  return {slots,rarities,catalog,consumables,state,credit,rewards,unlocked,buy,equip,upgrade,attributes,validate};
+  return {slots,rarities,catalog,consumables,state,credit,rewards,unlocked,buy,equip,upgrade,consume,attributes,validate};
 })();

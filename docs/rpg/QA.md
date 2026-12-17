@@ -31,3 +31,7 @@ O teste automatizado gera o backup v1 pelas funções da própria Arena. A fixtu
 ## Limites da primeira fatia
 
 Os onze mockups incluem telas da visão completa. Os outros territórios, guardiões, personagens, recompensas e o anúncio completo de subida de nível seguem o plano de fases. A aprovação desta fatia antecede esse trabalho.
+
+## Verificação RPG 3
+
+Execute npm test e npm run build. Para conferir o painel de teste, gere também o build com ROTA_PREVIEW=1. Verifique a troca de universo, variantes individuais, retomada de sessão, importação de backup e cache offline por pack em HTTPS ou localhost. O cache de arte depende do download local de cada pack.

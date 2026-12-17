@@ -23,13 +23,26 @@ const Combat=(()=>{
     const c=session.combat;
     if(!c||session.pending||c.state!=='awaitingAnswer'||!Object.hasOwn(actions,action))throw Error('Ação indisponível.');
     if(action==='special'&&c.energy<3||action==='team'&&(!c.ally||c.energy<3)||action==='recover'&&c.energy<2||action==='form'&&c.energy<3)throw Error('Energia insuficiente.');
-    c.action=action;
+    c.action=action;delete c.item;
+  }
+  function chooseItem(profile,session,id){
+    const c=session.combat;
+    if(!c||session.pending||c.state!=='awaitingAnswer'||!Economy.consumables.some(i=>i.id===id)||!profile.atlas.rpg?.economy?.inventory[id]?.quantity)throw Error('Consumível indisponível.');
+    c.item=id;c.action='basic';
   }
   function resolve(profile,session,difficulty){
     const c=session.combat;if(!c)return null;
     const id=session.id+':'+session.pos;if(c.receipts[id])return c.receipts[id];
     const p=session.pending;if(!p||c.state!=='awaitingAnswer')return null;
     const hit=p.outcome==='hit'||p.outcome==='recall'&&p.recalled===true;
+    if(c.item){
+      if(Economy.consume(profile.atlas,c.item,'combat:'+id)){
+        if(c.item==='restore')c.hp=Math.min(c.maxHp,c.hp+Math.max(1,Math.ceil(c.maxHp*.2)));
+        if(c.item==='focus')c.energy=Math.min(6,c.energy+2);
+        if(c.item==='shield')c.shield=1;
+      }
+      delete c.item;
+    }
     const action=c.action,spend={special:3,recover:2,form:3,team:3}[action]??0;
     c.energy=Math.max(0,c.energy-spend);
     if(action==='defend')c.shield=1;
@@ -70,5 +83,5 @@ const Combat=(()=>{
       [c.hp,c.maxHp,c.enemyHp,c.enemyMax,c.energy,c.turn,c.phase].every(n=>Number.isSafeInteger(n)&&n>=0)&&
       c.hp<=c.maxHp&&c.enemyHp<=c.enemyMax&&c.energy<=6&&Object.hasOwn(actions,c.action)&&!!c.receipts;
   }
-  return {modes,classes,actions,start,choose,resolve,validate};
+  return {modes,classes,actions,start,choose,chooseItem,resolve,validate};
 })();

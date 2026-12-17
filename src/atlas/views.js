@@ -31,7 +31,14 @@ const atlasGlyphs={
 const atlasIcon=name=>'<svg class="ax-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="'+atlasGlyphs[name]+'"/></svg>';
 const atlasButton=(key,label,value='',cls='')=>'<button type="button" class="ax-button '+cls+'" data-act="atlas-'+key+'" data-value="'+e(value)+'">'+e(label)+'</button>';
 const atlasLink=(route,label,cls='')=>'<a class="ax-button '+cls+'" href="#'+e(appRoute(route,true))+'">'+e(label)+'</a>';
-const atlasImg=(name,cls='',alt='')=>'<img class="'+cls+'" src="'+atlasAsset(name)+'" alt="'+e(alt)+'" draggable="false">';
+function atlasImg(name,cls='',alt=''){
+  const fusion=worldFusion(name);
+  if(fusion&&Worlds.preferences(data.atlas).universeId!=='aurora'){
+    return '<span class="world-pair '+e(cls)+'" aria-label="'+e(alt||fusion.name)+'">'+fusion.heroes.map(id=>
+      '<img src="'+atlasAsset(id+'-1')+'" alt="" draggable="false">').join('')+'</span>';
+  }
+  return '<img class="'+cls+'" src="'+atlasAsset(name)+'" alt="'+e(alt)+'" draggable="false">';
+}
 const rotaImg=(stage,cls='',alt='')=>atlasImg('rota-'+(stage+1),cls,alt);
 const atlasStageForm=()=>Atlas.actor(data.atlas)?Atlas.settingsForm(data.atlas):0;
 const atlasFighter=(cls='',alt='',fusionId=null)=>atlasImg(
@@ -39,7 +46,7 @@ const atlasFighter=(cls='',alt='',fusionId=null)=>atlasImg(
 
 const atlasProgress=(x,n,label)=>'<progress class="ax-progress" max="'+Math.max(n,1)+'" value="'+x+'" aria-label="'+e(label)+'"></progress>';
 const atlasNav=active=>'<nav class="ax-nav" aria-label="Atlas">'+
-  [['atlas','Mapa','map'],['baralhos','Baralhos','book'],['personagens/rota','Rota','face'],['conquistas','Conquistas','star'],['ajustes','Ajustes','gear']]
+  [['atlas','Mapa','map'],['baralhos','Baralhos','book'],['personagens/rota',Worlds.preferences(data.atlas).universeId==='aurora'?'Rota':'Personagens','face'],['conquistas','Conquistas','star'],['ajustes','Ajustes','gear']]
   .map(([url,label,glyph])=>'<a href="#'+appRoute(url,true)+'"'+(active===url?' aria-current="page"':'')+'>'+atlasIcon(glyph)+'<span>'+label+'</span></a>').join('')+'</nav>';
 const atlasTop=(name,back='inicio')=>'<header class="ax-top"><a class="ax-icon-link" href="#'+(back==='inicio'?back:appRoute(back,true))+'" aria-label="'+(back==='inicio'?'Sair do Atlas':'Voltar')+'">'+atlasIcon('arrow')+'</a>'+
   '<div><span class="ax-caption">'+(testProfile?'ATLAS · SIMULAÇÃO':e(Worlds.pack(data.atlas).name))+'</span><strong>'+e(name)+'</strong></div>'+
@@ -48,9 +55,9 @@ const atlasShell=(inside,name,active='atlas',back='inicio')=>'<div class="ax-she
 const atlasScene=(content,cls='',scene='vale')=>'<section class="ax-scene '+cls+'" style="--ax-landscape:url('+atlasAsset(scene)+');--ax-desktop-scape:url('+atlasDesktop(scene)+')"><div class="ax-backdrop" aria-hidden="true"></div><div class="ax-mist" aria-hidden="true"></div>'+content+'</section>';
 
 function atlasGoalRing(a) {
-  const goal=Atlas.dailyGoal(a);
-  return '<div class="ax-daily-goal'+(goal===20?' complete':'')+'"><span class="ax-daily-ring" style="--goal:'+goal*5+'%" aria-hidden="true"></span>'+
-    '<span>Hoje: <b>'+goal+'/20</b></span></div>';
+  const target=Worlds.preferences(a).goalCards,goal=Math.min(target,a.daily[Atlas.currentDay(a)]?.answers??0);
+  return '<div class="ax-daily-goal'+(goal===target?' complete':'')+'"><span class="ax-daily-ring" style="--goal:'+goal*100/target+'%" aria-hidden="true"></span>'+
+    '<span>Hoje: <b>'+goal+'/'+target+'</b></span></div>';
 }
 function atlasGuardLabel(t) {
   if(!t.size)return 'Importe um baralho';
@@ -101,24 +108,26 @@ function atlasMap(detail=false,requested='vale') {
   const guard=run?'Retomar desafio':a.claimed['boss:'+key]?'Guardião vencido':t.open?'Guardião disponível':atlasGuardLabel(t);
   const chest=a.claimed['chest:'+key];
   const exam=Saga.examStatus(data);
-  const chestName=valley?'Baú do Vale':'Baú do território';
+  const world=Worlds.preferences(a).universeId,modern=world!=='aurora';
+  const chestName=modern?'Recompensas':valley?'Baú do Vale':'Baú do território';
   const mapRoute=atlasMapRoute(key), territory=atlasTerritoryRoute(key);
-  const name=valley?'Vale da Aurora':region.name;
+  const central=world==='operacao'?'Distrito central':world==='fiscal'?'Jurisdição central':'Vale da Aurora';
+  const name=valley?central:region.name;
   const subject=valley?'Contabilidade Pública':region.name;
   const mainAction=active?atlasLink('estudo','Continuar treino','ax-main'):atlasLink(territory,has?'Explorar território':'Abrir território','ax-main');
-  const list=[['vale','Vale da Aurora'],...Saga.territories(data).filter(item=>item.key!=='vale').map(item=>[item.key,item.name])];
+  const list=[['vale',central],...Saga.territories(data).filter(item=>item.key!=='vale').map(item=>[item.key,item.name])];
   const metrics='<div class="ax-territory-metrics"><div><span>Cobertura</span><b>'+t.coverage+'%</b>'+atlasProgress(t.covered,t.size,'Cobertura')+'</div>'+
     '<div><span>Domínio</span><b>'+t.mastery+'%</b>'+atlasProgress(t.mastered,t.size,'Domínio')+'</div></div>';
   const node=(asset,label,route,note='',locked=false,bar='')=>{
     const [x,y]=atlasTrailmaps[asset];
     return '<a href="#'+e(route)+'" data-detail-title="'+e(label)+'" data-detail-note="'+e(note||label)+'" class="ax-landmark ax-landmark-'+asset+(locked?' locked':'')+
-      '" style="--map-x:'+x+'%;--map-y:'+y+'%">'+atlasImg('landmark-'+asset)+
+      '" style="--map-x:'+x+'%;--map-y:'+y+'%">'+(modern?'<span class="world-landmark">'+atlasIcon(({castle:'home',guardian:'star',mural:'face',portal:'loop',observatory:'book',vault:'chest',lodge:'book'})[asset]??'star')+'</span>':atlasImg('landmark-'+asset))+
       '<span><strong>'+e(label)+'</strong>'+(note?'<small>'+e(note)+'</small>':'')+bar+'</span></a>';
   };
   const guardianRoute=run?'desafio/'+run.id:atlasBossRoute(key);
   const panel=detail?
     '<section class="ax-territory" aria-labelledby="ax-territory-title"><a class="ax-icon-link ax-close" href="#'+e(mapRoute)+'" aria-label="Fechar território">×</a>'+
-    '<div class="ax-grabber"></div><p class="ax-caption">'+e(valley?'VALE DA AURORA':'TERRITÓRIO DE ESTUDO')+'</p><h1 id="ax-territory-title">'+e(subject)+'</h1>'+
+    '<div class="ax-grabber"></div><p class="ax-caption">'+e(valley?central.toUpperCase():'TERRITÓRIO DE ESTUDO')+'</p><h1 id="ax-territory-title">'+e(subject)+'</h1>'+
     (has?metrics:'<p>Importe um baralho para abrir a trilha.</p>')+
     (has?'<div class="ax-encounters"><a href="#'+e(atlasTerritoryRoute(key,'decks'))+'">'+atlasIcon('book')+'<span><b>Baralhos</b><small>'+countText(t.size)+'</small></span></a>'+
     '<a href="#'+e(atlasTerritoryRoute(key,'review'))+'">'+atlasIcon('loop')+'<span><b>Revisão</b><small>'+t.due.length+' pendentes</small></span></a>'+
@@ -131,7 +140,7 @@ function atlasMap(detail=false,requested='vale') {
     '<svg class="ax-trail-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M34 90 Q52 81 46 76 T38 65 Q41 58 54 55 Q62 51 37 43 Q33 36 56 30 T53 16"/></svg>'+
     node('castle','Chefão da prova','chefao',exam?examPercent(exam.life)+' de vida':'Cadastrar prova',false,
       exam?atlasProgress(exam.life,100,'Vida do chefão da prova'):'')+
-    node('guardian',art.guardian,guardianRoute,guard,!t.open)+
+    node('guardian',modern?'Desafio do setor':art.guardian,guardianRoute,guard,!t.open)+
     node('mural','Procurados','procurados')+node('portal','Fusões','fusoes')+
     node('observatory','Revisar',atlasTerritoryRoute(key,'review'),t.due.length?t.due.length+' pendentes':'')+
     node('vault',chestName,atlasTerritoryRoute(key,'chest'),chest?.opened?'Aberto':chest?'Disponível':'Requer domínio',!chest)+
@@ -139,7 +148,7 @@ function atlasMap(detail=false,requested='vale') {
   const body='<div class="ax-map-lead"><div class="ax-map-tools"><label for="atlas-territory-select" class="sr-only">Selecionar território</label>'+
     '<select id="atlas-territory-select" class="field">'+options(list,key)+'</select>'+atlasGoalRing(a)+'</div><h1>'+e(name)+'</h1>'+
     '<p>'+e(has?(t.dominated?'Território dominado':t.coverage+'% de cobertura · '+t.mastery+'% de domínio'):'Importe um baralho para começar')+'</p></div>'+trail+
-    (detail?'':'<div class="ax-map-foot">'+mainAction+'<small>'+atlasSealHint(a)+' para o próximo baú de cosmético.</small></div>');
+    (detail?'':'<div class="ax-map-foot">'+mainAction+(modern?atlasLink('rpg-hub','Central do RPG','ax-sub'):'')+'<small>'+atlasSealHint(a)+' para o próximo baú de cosmético.</small></div>');
   const map=atlasScene(body,'ax-map ax-map-world',art.scene);
   const next=Atlas.missing(a);
   const wanted=Saga.wanted(data);
@@ -319,7 +328,9 @@ function atlasPoseSrc(id,pose) {
   return null;
 }
 function atlasDuelHeroId(fusionId=null) {
-  return Saga.fusion(fusionId)?.id??(Atlas.actor(data.atlas)??'rota')+'-'+(atlasStageForm()+1);
+  const fusion=worldFusion(fusionId);
+  if(fusion&&Worlds.preferences(data.atlas).universeId!=='aurora')return fusion.heroes[0]+'-'+(Atlas.reached(data.atlas,fusion.heroes[0])+1);
+  return fusion?.id??(Atlas.actor(data.atlas)??'rota')+'-'+(atlasStageForm()+1);
 }
 function atlasEnemyVisual(id,portrait,pose='guard') {
   const src=atlasPoseSrc(id,pose);
@@ -334,6 +345,9 @@ function atlasArenaCharacter(fusionId=null,enemy=null) {
   const heroFallback=atlasAsset(heroId);
   const hero='<img class="ax-arena-fox ax-fight-hero" data-pose-id="'+heroId+'" data-fallback="'+heroFallback+
     '" src="'+(atlasPoseSrc(heroId,'guard')??heroFallback)+'" alt="" draggable="false">';
+  const fusion=worldFusion(fusionId);
+  const partner=fusion&&Worlds.preferences(data.atlas).universeId!=='aurora'?
+    '<img class="ax-fight-support" src="'+atlasAsset(fusion.heroes[1]+'-'+(Atlas.reached(data.atlas,fusion.heroes[1])+1))+'" alt="">':'';
   const foeId=enemy?(enemy.art??(enemy.key&&enemy.portrait!==3?'vilao-'+enemy.portrait:'sentinel')):'';
   const opponent=enemy?'<div class="study-enemy'+(enemy.hp===0?' fallen':'')+'" data-rank="'+(enemy.key?enemy.rank:1)+'">'+
     '<div class="study-enemy-art" data-pose-id="'+foeId+'" data-portrait="'+enemy.portrait+'">'+
@@ -342,7 +356,7 @@ function atlasArenaCharacter(fusionId=null,enemy=null) {
     atlasProgress(enemy.hp,enemy.max,'Vida de '+enemy.name)+'<span>'+enemy.hp+'/'+enemy.max+'</span></div></div></div>':'';
   return '<div class="arena-scene ax-arena'+(enemy?' ax-duel-study':'')+stance+'"'+(enemy?'':' aria-hidden="true"')+style+'>'+
     '<div class="arena-ground"></div><div class="arena-aura"><div class="arena-glow"></div><div class="arena-flames">'+'<i></i>'.repeat(7)+'</div>'+
-    '<div class="arena-sparks">'+'<i></i>'.repeat(12)+'</div></div><div class="arena-character">'+hero+
+    '<div class="arena-sparks">'+'<i></i>'.repeat(12)+'</div></div><div class="arena-character">'+hero+partner+
     '</div>'+opponent+'<div class="arena-shock"></div><div class="arena-burst"></div></div>';
 }
 

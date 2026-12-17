@@ -12,3 +12,10 @@ body[data-universe="operacao"] .ax-arena .arena-character{filter:none}
 .world-pair{display:inline-flex;align-items:end;justify-content:center;isolation:isolate}
 .world-pair img{width:48%;object-fit:contain}
 @media(max-width:600px){.rpg-grid{grid-template-columns:1fr}.rpg-combat-note{margin:.3rem .5rem}}
+
+.ax-fight-support{position:absolute;left:-24%;bottom:0;width:65%;height:78%;object-fit:contain;object-position:bottom}
+body[data-universe="operacao"] .ax-shell{--ax-accent:#e5b956}
+body[data-universe="fiscal"] .ax-shell{--ax-accent:#71d4ca}
+
+.world-landmark{display:grid;place-items:center;width:2.6rem;height:2.6rem;border:1px solid #e8c278;border-radius:.65rem;background:#252434;color:#ffe2a1;box-shadow:0 3px 10px #0007}
+.world-landmark .ax-icon{width:1.5rem;height:1.5rem}

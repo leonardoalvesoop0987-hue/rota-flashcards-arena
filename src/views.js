@@ -313,7 +313,7 @@ function render(focus=false) {
     if(selected)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
   });
   const content=({inicio:home,baralhos:library,baralho:detail,estudo:study,resultado:results,
-    estatisticas:statistics,colecao:collection,ajustes:settings,atlas:()=>atlasMap(),mapa:id=>atlasMap(false,atlasDecode(id)),territorio:atlasTerritory,desafio:atlasBossView,personagens:atlasCharacters,conquistas:atlasAchievements,nivel:atlasLevel,procurados:atlasWanted,chefao:atlasExam,'vitoria-prova':atlasExamVictory,episodio:atlasEpisode,certeza:atlasRiskReport,fusoes:atlasFusions,'teste-atlas':atlasTestPanel,'rpg-hub':rpgHub,'rpg-study':rpgStudy,'rpg-combat':rpgCombat,'rpg-shop':rpgShop,'rpg-exams':rpgExams,'rpg-campaign':rpgCampaign,'rpg-team':rpgTeam})[view](id);
+    estatisticas:statistics,colecao:collection,ajustes:settings,atlas:()=>atlasMap(),mapa:id=>atlasMap(false,atlasDecode(id)),territorio:atlasTerritory,desafio:atlasBossView,personagens:atlasCharacters,conquistas:atlasAchievements,nivel:atlasLevel,procurados:atlasWanted,chefao:atlasExam,'vitoria-prova':atlasExamVictory,episodio:atlasEpisode,certeza:atlasRiskReport,fusoes:atlasFusions,'teste-atlas':atlasTestPanel,'rpg-hub':rpgHub,'rpg-study':rpgStudy,'rpg-combat':rpgCombat,'rpg-shop':rpgShop,'rpg-exams':rpgExams,'rpg-campaign':rpgCampaign,'rpg-team':rpgTeam,'rpg-rival':rpgRival})[view](id);
   const section=atlasPage&&!fullStudy&&atlasSections[view];
   main.innerHTML=section?atlasShell('<section class="ax-screen ax-shared">'+content+'</section>',...section):content;
   if(atlasPage&&!fullStudy&&data.atlas.pendingClock>data.atlas.dayMax){

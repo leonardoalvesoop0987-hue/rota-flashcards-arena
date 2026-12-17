@@ -6,7 +6,7 @@ function sagaStudyItems(profile,attempts) {
   });
 }
 function showFusionIntro(id) {
-  const fusion=Saga.fusion(id);
+  const fusion=worldFusion(id);
   if(!fusion)return;
   announce('Fusão '+fusion.name);
   if(!motionOK())return;

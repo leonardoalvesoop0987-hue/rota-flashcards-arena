@@ -460,3 +460,9 @@ Esta seção registra as regras em vigor no Preview e prevalece sobre os marcos 
 | Dia válido | Vinte cartões canônicos distintos avaliados na data do Atlas em Fortaleza. Revelações de objetiva sem resposta não contam. O mapa exibe anel de meta diária. O 20º cartão rende um selo e mostra o próximo personagem. |
 | Galeria | Marcos fixos de 5 selos acumulados abrem uma recompensa cosmética. O primeiro é Aura Boreal, o segundo Pose de Investida, o terceiro Cenário do Crepúsculo. A ordem se repete com variações, e cada marco tem uma chave persistente. Os selos de conquistas anteriores continuam no total. |
 | Conquistas | As dez implementadas mostram progresso. Ficam primeiro as pendentes com maior proporção atingida, seguidas das concluídas. A conquista recém-atingida aparece sem bloquear a troca de cartão. |
+
+## RPG 3: universos e regras
+
+Carreira, universo e intensidade são preferências independentes. Aurora, Operação Rota e Código Fiscal compartilham progresso, inventário e registros. Operação usa foco e equipamentos convencionais, sem efeitos sobrenaturais. A experiência leve e o estudo convencional mantêm os registros acadêmicos. O combate usa ações escolhidas antes da resposta e preserva o estado da sessão.
+
+A revisão considera vencimento e evidências disponíveis. As recompensas são limitadas por dia e identificadas por recibos. Os pesos dos concursos afetam a prontidão e a pontuação de simulados. As regras de balanceamento estão nos módulos de domínio.

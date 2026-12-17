@@ -71,13 +71,13 @@ function atlasRiskReport() {
 }
 
 function atlasFusions(id) {
-  const fusion=Saga.fusion(id);
+  const fusion=worldFusion(id);
   const all=Saga.fusionTerritories(data);
   const qualified=all.filter(Saga.qualifies);
   if(!fusion){
     return atlasShell('<section class="ax-screen saga-screen"><header class="saga-head"><p class="ax-caption">TREINO EM DUPLA</p><h1>Fusões</h1>'+
       '<p>Conquiste dois personagens do mesmo universo e alcance 60% de domínio em dois territórios.</p></header><div class="saga-fusions">'+
-      Saga.fusions.map(item=>'<article>'+atlasImg(item.id,'',item.name)+'<div><h2>'+e(item.name)+'</h2><p>'+
+      Saga.fusions.map(item=>worldFusion(item.id)).map(item=>'<article>'+atlasImg(item.id,'',item.name)+'<div><h2>'+e(item.name)+'</h2><p>'+
         e(item.heroes.map(hero=>Atlas.character(hero).name).join(' + '))+'</p>'+
         atlasLink('fusoes/'+item.id,'Ver fusão','ax-main')+'</div></article>').join('')+'</div></section>','Fusões','atlas','atlas');
   }

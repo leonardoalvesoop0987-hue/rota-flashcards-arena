@@ -162,6 +162,7 @@ function shuffle(values) {
 }
 const trouble = r => r.outcome==='skip' || r.outcome==='miss' || r.recalled===false || r.difficulty>=3;
 function reviewQueue(data, deckId) {
+  if(data.atlas?.rpg?.learning&&typeof Learning!=='undefined')return Learning.reviewRecords(data,deckId);
   const valid=new Set(data.decks.filter(e=>!e.archived && (!deckId || e.deck.deckId===deckId))
     .flatMap(e=>e.deck.cards.map(card=>pair(e.deck.deckId,card.id))));
   const queue=new Map();

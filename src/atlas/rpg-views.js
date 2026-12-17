@@ -1,3 +1,9 @@
+function worldFusion(id){
+  const f=Saga.fusion(id),w=Worlds.preferences(data.atlas).universeId;
+  if(!f||w==='aurora')return f;
+  const index=Saga.fusions.findIndex(x=>x.id===id),suffix=['Alfa','Beta','Gama'][index];
+  return {...f,name:(w==='operacao'?'Força-tarefa ':'Auditoria integrada ')+suffix};
+}
 function worldCharacter(id){
   const base=Atlas.character(id),w=Worlds.pack(data.atlas);
   if(w===Worlds.packs.aurora)return base;
@@ -16,7 +22,8 @@ function worldSettings(){
     (r.career.id==='outras'?'<div class="row"><label for="rpg-career-label">Nome da carreira</label><input class="field" id="rpg-career-label" maxlength="120" value="'+e(r.career.label)+'"></div>':'')+
     '<div class="row"><label for="rpg-experience">Experiência</label>'+select('rpg-experience',[['full','RPG completo'],['light','Gamificação leve'],['conventional','Estudo convencional']],p.experience)+'</div>'+
     '<div class="row"><label for="rpg-goal">Meta pessoal de cartões</label><input class="field" id="rpg-goal" type="number" min="5" max="100" value="'+p.goalCards+'"></div>'+
-    variants+'<div class="actions">'+link('rpg-hub','Central do RPG',true)+'</div></section>';
+    variants+'<div class="actions">'+link('rpg-hub','Central do RPG',true)+'</div>'+
+    (p.universeId==='aurora'?'':'<div class="actions">'+btn('rpg-offline','Baixar universo offline',{value:'download-pack:'+p.universeId})+btn('rpg-offline','Remover cache',{value:'remove-pack:'+p.universeId})+'</div>')+'</section>';
 }
 function rpgPanel(name,note,body){
   return atlasShell('<section class="ax-screen rpg-screen"><header class="saga-head"><p class="ax-caption">'+e(Worlds.pack(data.atlas).name)+'</p><h1>'+e(name)+'</h1><p>'+e(note)+'</p></header>'+body+'</section>',name,'atlas','atlas');
@@ -24,7 +31,7 @@ function rpgPanel(name,note,body){
 function rpgHub(){
   const a=data.atlas,bal=Economy.state(a).balances;
   return rpgPanel('Central do RPG','Escolha sua próxima atividade.',
-    '<div class="rpg-grid">'+[['rpg-study','Revisão inteligente','Fila adaptativa e pontos fracos'],['rpg-combat','Encontros','Duelo, campanha e desafios'],['rpg-shop','Loja e inventário','Equipamentos e recursos'],['rpg-exams','Concursos','Editais, pesos e simulados'],['rpg-campaign','Mapa de estudo','Módulos, tópicos e missões'],['rpg-team','Equipe','Principal, suporte e afinidade']].map(([id,n,d])=>
+    '<div class="rpg-grid">'+[['rpg-rival','Rival pessoal','Lacunas recorrentes'],['rpg-study','Revisão inteligente','Fila adaptativa e pontos fracos'],['rpg-combat','Encontros','Duelo, campanha e desafios'],['rpg-shop','Loja e inventário','Equipamentos e recursos'],['rpg-exams','Concursos','Editais, pesos e simulados'],['rpg-campaign','Mapa de estudo','Módulos, tópicos e missões'],['rpg-team','Equipe','Principal, suporte e afinidade']].map(([id,n,d])=>
       '<article class="ax-console-panel"><h2>'+e(n)+'</h2><p>'+e(d)+'</p>'+link(id,'Abrir')+'</article>').join('')+'</div>'+
     '<p class="fine">Créditos '+bal.gold+' · Fragmentos '+bal.fragments+' · Medalhas '+bal.medals+'</p>');
 }
@@ -84,7 +91,8 @@ function rpgCombatControls(session){
   if(c.state!=='awaitingAnswer')return '<p class="rpg-combat-note">Encontro '+({won:'vencido',lost:'encerrado por revés',completed:'concluído'}[c.state]??'pausado')+'. O estudo pode continuar.</p>';
   return '<details class="rpg-combat-note"><summary>Ação · '+e(Combat.actions[c.action])+' · '+c.energy+'/6 '+e(Worlds.pack(data.atlas).terms.energy)+'</summary>'+
     '<p>Vida '+c.hp+'/'+c.maxHp+' · Fase '+c.phase+' · '+e(c.enemy)+'</p><div class="actions">'+Object.entries(Combat.actions).map(([id,label])=>
-      btn('rpg-action',label,{value:id,disabled:!!session.pending||id==='special'&&c.energy<3||id==='recover'&&c.energy<2||['form','team'].includes(id)&&c.energy<3||id==='team'&&!c.ally})).join('')+'</div></details>';
+      btn('rpg-action',label,{value:id,disabled:!!session.pending||id==='special'&&c.energy<3||id==='recover'&&c.energy<2||['form','team'].includes(id)&&c.energy<3||id==='team'&&!c.ally})).join('')+
+    Economy.consumables.filter(i=>data.atlas.rpg?.economy?.inventory[i.id]).map(i=>btn('rpg-action','Usar '+i.name,{value:'item:'+i.id,disabled:!!session.pending})).join('')+'</div></details>';
 }
 
 function worldCharacters(id){
@@ -103,4 +111,12 @@ function worldCharacters(id){
   return atlasShell('<section class="ax-screen rpg-screen"><header class="saga-head"><p class="ax-caption">'+e(pack.name)+'</p><h1>'+e(hero.name)+'</h1><p>'+e(hero.attack)+'</p></header>'+
     '<div class="saga-roster">'+roster+'</div><h2>Especializações</h2><div class="actions">'+specs+'</div><h2>'+e(pack.terms.form)+'</h2>'+
     '<div class="ax-form-grid">'+forms+'</div></section>','Personagens','personagens/'+hero.id,'atlas');
+}
+
+function rpgRival(){
+  const rows=Learning.rival(data);
+  return rpgPanel('Rival pessoal','As lacunas refletem erros e recordações falhas do seu histórico.',
+    '<div class="rpg-grid">'+rows.map(r=>'<article class="ax-console-panel"><h2>'+e(r.topic)+'</h2><p>'+e(r.gap)+' · '+r.errors+' registros</p>'+
+      btn('rpg-rival-start','Revisar',{value:r.id,primary:true})+'</article>').join('')+'</div>'+
+    (!rows.length?'<p>Sem lacunas registradas até agora.</p>':''));
 }

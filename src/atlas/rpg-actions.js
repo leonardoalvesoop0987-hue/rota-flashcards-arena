@@ -1,5 +1,7 @@
 async function rpgAction(key,value){
   switch(key){
+    case 'rival-start':
+      return startSagaSession(d=>[...(Learning.rival(d).find(r=>r.id===value)?.items.values()??[])],{type:'hunt',combatMode:'rematch'});
     case 'start-study': {
       const preset=$('rpg-preset').value,limit=Number($('rpg-limit').value);
       return startSagaSession(d=>Learning.queue(d,{preset,limit}),{type:'review',combatMode:'review'});
@@ -14,7 +16,7 @@ async function rpgAction(key,value){
       },{type:mode,combatMode:mode});
     }
     case 'action':
-      await mutate(d=>{if(!d.active)throw Error('Sessão indisponível.');Combat.choose(d.active,value);});
+      await mutate(d=>{if(!d.active)throw Error('Sessão indisponível.');if(value.startsWith('item:'))Combat.chooseItem(d,d.active,value.slice(5));else Combat.choose(d.active,value);});
       render();return;
     case 'buy': case 'upgrade': {
       const id=crypto.randomUUID(),buy=key==='buy';
@@ -25,6 +27,18 @@ async function rpgAction(key,value){
     }
     case 'equip':
       await mutate(d=>Economy.equip(d.atlas,value));render();return;
+    case 'offline': {
+      if(!('serviceWorker' in navigator))throw Error('O cache offline exige HTTPS.');
+      const registration=await navigator.serviceWorker.ready,channel=new MessageChannel();
+      const [action,pack]=value.split(':');
+      channel.port1.onmessage=event=>{
+        const m=event.data;
+        if(m.error)notify(m.error);
+        else if(m.done)notify('Cache atualizado.');
+        else notify('Download '+m.current+'/'+m.total);
+      };
+      registration.active.postMessage({action,pack},[channel.port2]);return;
+    }
     case 'claim':
       await mutate(d=>Campaign.claim(d,value));render();notify('Recompensa recebida.');return;
     case 'team-save': {

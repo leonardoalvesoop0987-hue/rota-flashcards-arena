@@ -248,8 +248,8 @@ const Atlas = (() => {
       }
       if(card){
         const stage=prev?.stage??0;
-        a.memory[cardKey]={edition,due:today+(satisfied?[1,3,7,14,30][stage]:1),
-          stage:satisfied?Math.min(stage+1,4):0,good:satisfied?(prev?.good??0)+1:0,
+        a.memory[cardKey]={edition,due:today+(satisfied?[1,3,7,14,30,60,90][Math.min(stage,6)]:1),
+          stage:satisfied?Math.min(stage+1,6):0,good:satisfied?(prev?.good??0)+1:0,
           satisfied,needed:card.correct===null?3:2,lastDay:today,difficulty:r.difficulty};
       }
     }

@@ -160,6 +160,9 @@ async function studyAction(key,value) {
         Learning.record(d.atlas,attempt,s.order[s.pos]);
         Economy.rewards(d.atlas,attempt,receipt,s.order[s.pos]);
         if(base.done&&s.examId)Exams.record(d,s.examId,s);
+        if(base.done&&s.combat?.mode==='duo'&&s.combat.ally&&s.combat.state==='won'){
+          const team=Worlds.ensure(d.atlas).team;if(team)team.affinity=(team.affinity??0)+1;
+        }
         if(Saga.finishExam(d))d.atlas.exam.victorySession=base.id;
         Saga.unlockFusions(d);
         return {...base,combat,atlas:receipt,atlasLevel:Atlas.levelFor(d.atlas)>beforeLevel,

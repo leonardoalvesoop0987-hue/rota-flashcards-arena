@@ -61,5 +61,34 @@ const Learning=(()=>{
     out.push(...Object.values(pools).flat().sort((a,b)=>b.score-a.score).slice(0,limit-out.length));
     return out;
   }
-  return {intervals,dimensions,dimension,state,record,migrate,queue};
+  function rival(profile){
+    const groups=new Map(),cards=new Map();
+    for(const row of profile.decks.filter(r=>!r.archived))for(const card of row.deck.cards)cards.set(key(row.deck.deckId,card.id),{deckId:row.deck.deckId,card});
+    for(const event of profile.attempts){
+      if(event.outcome!=='miss'&&event.outcome!=='skip'&&event.recalled!==false)continue;
+      const item=cards.get(key(event.deckId,event.cardId));if(!item)continue;
+      const topic=item.card.topic.trim().toLocaleLowerCase('pt-BR');
+      const g=groups.get(topic)??{topic:item.card.topic,errors:0,items:new Map(),gap:'Retenção'};
+      g.errors++;g.items.set(key(event.deckId,event.cardId),item);
+      if(event.risk)g.gap='Certeza indevida';
+      else if(dimension(item.card)==='contrast')g.gap='Diferenciação';
+      else if(dimension(item.card)==='application')g.gap='Aplicação';
+      groups.set(topic,g);
+    }
+    return [...groups.entries()].sort((x,y)=>y[1].errors-x[1].errors||x[0].localeCompare(y[0])).slice(0,3)
+      .map(([id,g])=>({...g,id,seed:Saga.hash(id)}));
+  }
+  function reviewRecords(profile,deckId){
+    const a=profile.atlas,today=Atlas.currentDay(a),memory=a.rpg?.learning?.byCard??{};
+    const valid=new Map();
+    for(const row of profile.decks.filter(r=>!r.archived&&(!deckId||r.deck.deckId===deckId)))for(const card of row.deck.cards)
+      valid.set(key(row.deck.deckId,card.id),card);
+    const latest=new Map();
+    for(const r of profile.attempts)if(valid.has(key(r.deckId,r.cardId)))latest.set(key(r.deckId,r.cardId),r);
+    return [...latest.entries()].filter(([id,r])=>{
+      const m=memory[id],card=valid.get(id);
+      return m&&m.edition===Atlas.identity(card).edition&&(m.due<=today||m.outcome==='miss'||m.outcome==='skip'||m.recalled===false||m.difficulty>=3);
+    }).map(([,r])=>r);
+  }
+  return {intervals,dimensions,dimension,state,record,migrate,queue,reviewRecords,rival};
 })();
