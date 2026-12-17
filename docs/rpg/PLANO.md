@@ -164,7 +164,7 @@ Estado inicial registrado: mapa atual visto no Preview em 390×844 e treino atua
 - [x] dorso-1
 - [x] dorso-2
 - [x] dorso-3
-- [ ] dorso-4
+- [x] dorso-4
 - [ ] vertice-1
 - [ ] vertice-2
 - [ ] vertice-3
