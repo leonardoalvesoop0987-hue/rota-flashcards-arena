@@ -93,13 +93,13 @@ async function atlasAction(key,value) {
       await importDeck(JSON.parse($('example-data').textContent), 'territorio/vale-decks');
       return;
     case 'import':
-      atlasImportOrigin='territorio/vale-decks';
+      atlasImportOrigin=value||'territorio/vale-decks';
       $('deck-file').click();
       return;
     case 'study':
       return startStudy(value);
     case 'review': {
-      const ids=Atlas.territory(data.atlas,data).due.filter(x=>x.deckId===value).map(x=>x.card.id);
+      const ids=Atlas.territory(data.atlas,data,Date.now(),Atlas.territoryKey(entry(value))).due.filter(x=>x.deckId===value).map(x=>x.card.id);
       Atlas.check(ids.length,'A fila está em dia.');
       return startStudy(value,{type:'review',cardIds:ids});
     }
@@ -111,7 +111,7 @@ async function atlasAction(key,value) {
       render();notify('Data do Atlas atualizada.');
       return;
     case 'boss-start': {
-      const id=await mutate(d=>ValeBoss.beginRun(d.atlas,d));
+      const id=await mutate(d=>ValeBoss.beginRun(d.atlas,d,value||'vale'));
       go('desafio/'+id);
       return;
     }
@@ -136,7 +136,7 @@ async function atlasAction(key,value) {
       if(!run)return;
       openDialog('Abandonar desafio?','<p>O guardião guarda o placar. Se preferir, volte ao mapa para pausar.</p>','Abandonar',async()=>{
         await mutate(d=>ValeBoss.step(d.atlas,d,run.id,run.cursor,true));
-        go('territorio/vale');
+        go(atlasTerritoryRoute(run.territory??'vale'));
       });
       return;
     case 'boss-review': {
@@ -164,11 +164,11 @@ async function atlasAction(key,value) {
       return;
     case 'chest':
       await mutate(d=>{
-        const reward=d.atlas.claimed['chest:vale'];
+        const reward=d.atlas.claimed['chest:'+(value||'vale')];
         Atlas.check(reward,'Baú ainda bloqueado.');
         reward.opened??=Date.now();
       });
-      render();atlasFanfare('Moldura de Bronze conquistada.','power-1');
+      render();atlasFanfare(value&&value!=='vale'?'Brasão do território conquistado.':'Moldura de Bronze conquistada.','power-1');
       return;
   }
 }

@@ -439,4 +439,24 @@ Evitar estrobo: uma única expansão de brilho reduzido por evento, sem alternâ
 | Ataque arriscado | “Tenho certeza” inativo em cada cartão novo. Só em objetivas. A aposta adiciona um acerto-base ao XP normal no acerto e deduz o valor de três acertos-base do XP normal no erro. Valor esperado marginal em relação ao estudo comum: pB − 3(1−p)B = (4p−3)B. Vantagem acima de 75% antes do piso de saldo e dos limites diários. Cartões sem crédito elegível não geram XP adicional nem desconto. Saldo tem piso zero, nível usa maior XP já alcançado e conquistas são permanentes. |
 | Fusão | Cada par aprovado exige ambos os personagens e dois territórios distintos com 60% de domínio ativo. Uma campanha fundida alterna 10 cartões diferentes de cada território. Com estoque insuficiente, o estudo padrão fica disponível. Rotará, Beijaruja e Capitatu têm entrada de até 3 s pulável. |
 
-Rota aparece como guia com sprite contido no palco enquanto o primeiro dia válido não é concluído. Qualquer transformação durante o baralho usa aviso breve, sem etapa modal. A posse da Nara não participa das três fusões.
+A Rota fica equipada desde o primeiro cartão em perfis novos. Qualquer transformação durante o baralho usa aviso breve, sem etapa modal. A posse da Nara não participa das três fusões.
+
+
+## 12. Atlas por disciplina e confronto durante o treino
+
+Esta seção registra as regras em vigor no Preview e prevalece sobre os marcos antigos do planejamento quando houver diferença.
+
+| Sistema | Regra |
+|---|---|
+| Território | Um território por `subject` de baralho ativo. O identificador ignora acentos, maiúsculas e espaços repetidos. Sem disciplina, usa a classificação anterior pelo título. Contabilidade Pública, a demonstração legada e baralhos sem disciplina reconhecidos como contábeis ficam no Vale. |
+| Cenário e guardião | São atribuídos pelo hash da chave da disciplina entre seis pares fixos. O Vale conserva seu cenário e Balanço de Bronze. O catálogo é reutilizável em qualquer quantidade de disciplinas. |
+| Guardião | Abre após 60% de cobertura e oito cartões objetivos únicos avaliados no território. Se houver menos de oito objetivas, mostra a quantidade que falta importar. Cada desafio mantém oito perguntas, seis pontos de vida e três corações. A vitória rende três selos uma vez por território. |
+| Defesa do progresso | Um desafio antigo sem chave continua no Vale. Para provas cadastradas na regra anterior, o Vale conserva o escopo contábil original. Provas novas seguem os territórios escolhidos. |
+| Baú territorial | Abre com 90% de cobertura e 80% de domínio. Entrega a Moldura de Bronze no Vale e um brasão nas demais trilhas. A data da abertura é preservada ao restaurar. |
+| Confronto da sessão | Vida inicial igual ao teto de 70% do total de cartões. Em 30 cartões, começa com 21. Acerto objetivo ou **Lembrei** tira um ponto, inclusive antes da escolha de dificuldade. O registro definitivo usa a tentativa salva. Erro, **Precisei ver** e revelação não tiram vida. |
+| Vilão procurado | Durante o cartão procurado, o adversário usa o nome e retrato do próprio vilão. O medidor continua compartilhado pela sessão. O golpe especial tem impacto visual, com o dano normal da resposta. |
+| Fim do confronto | A vida zerada encerra o combate e a sessão segue até o último cartão. Se sobrarem pontos, o rival foge. O resultado permite praticar as respostas erradas, esquecidas e reveladas da sessão. O treino comum segue disponível. |
+| Personagens e formas | Rota disponível desde o início. Lume, Dorso, Vértice, Guará, Bento e Nara conservam 2, 4, 7, 10, 14 e 18 dias válidos. As formas avançadas exigem 10, 100 e 300 acertos objetivos por personagem, um por cartão e dia. O histórico elegível da Rota é creditado sem tomar acertos atribuídos a outro personagem. |
+| Dia válido | Vinte cartões canônicos distintos avaliados na data do Atlas em Fortaleza. Revelações de objetiva sem resposta não contam. O mapa exibe anel de meta diária. O 20º cartão rende um selo e mostra o próximo personagem. |
+| Galeria | Marcos fixos de 5 selos acumulados abrem uma recompensa cosmética. O primeiro é Aura Boreal, o segundo Pose de Investida, o terceiro Cenário do Crepúsculo. A ordem se repete com variações, e cada marco tem uma chave persistente. Os selos de conquistas anteriores continuam no total. |
+| Conquistas | As dez implementadas mostram progresso. Ficam primeiro as pendentes com maior proporção atingida, seguidas das concluídas. A conquista recém-atingida aparece sem bloquear a troca de cartão. |

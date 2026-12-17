@@ -322,6 +322,7 @@ document.addEventListener('click',event=>{
 });
 document.addEventListener('change',event=>{
   const field=event.target;
+  if(field.id==='atlas-territory-select')go(atlasMapRoute(field.value));
   if(field.id==='deck-file'||field.id==='backup-file'){
     const file=field.files[0];field.value='';
     actionEvent(()=>readFile(file,field.id==='backup-file'?'backup':'deck'));

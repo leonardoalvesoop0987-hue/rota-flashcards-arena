@@ -18,7 +18,7 @@ const card=(n,correct=0)=>({id:'c'+n,module:'Vale',topic:'Vale',kind:'Aplicaçã
   answer:'Orçamento '+n,options:correct===null?[]:['Orçamento '+n,'Outro'],correct,source:'Demonstração'});
 function entries(cards){
   const d=blank();
-  const deck={...example,deckId:'vale-teste',cards};
+  const deck={...example,deckId:'vale-teste',subject:'Contabilidade Pública',cards};
   applyDeck(d,deck);
   return {d,deck};
 }
@@ -205,4 +205,35 @@ test('um selo por dia, baú a cada cinco selos e cosmético único após restaur
   }
   assert.equal(isolated.claimed['cosmetic:2'].at,time);
   assert.equal(Atlas.cosmetic(2).type,'pose');
+});
+
+test('disciplina importada ganha território, guardião e baú estáveis sem deslocar o Vale',async()=>{
+  const {d,deck}=entries(Array.from({length:12},(_,i)=>card(i)));
+  d.atlas=Atlas.blankAtlas();
+  d.atlas.migrated=true;
+  const imported={...deck,deckId:'tax',subject:'Direito Tributário',title:'Crédito tributário',cards:
+    deck.cards.map(item=>({...item,prompt:'Tributário: '+item.prompt}))};
+  applyDeck(d,imported);
+  applyDeck(d,{...imported,deckId:'tax-2',subject:' direito  tributario '});
+  const key='subject:direito tributario';
+  assert.equal(Atlas.territoryKey(d.decks.find(row=>row.deck.deckId==='tax-2')),key);
+  assert.equal(Atlas.territoryKey({archived:false,deck:{title:'Introdução ao MCASP',subject:''}}),'vale');
+  assert.equal(Atlas.territoryKey({archived:false,deck:{title:'Contabilidade Aplicada',subject:'Orçamento'}}),'subject:orcamento');
+  assert.equal(Atlas.territory(d.atlas,d,time,key).size,12);
+  assert.equal(Atlas.territory(d.atlas,d,time,key).open,false);
+  for(let day=0;day<2;day++){
+    for(const [i,c] of imported.cards.entries()){
+      Atlas.apply(d.atlas,d,{id:'trib-'+day+'-'+i,deckId:'tax',cardId:c.id,at:time+day*tick,
+        outcome:'hit',difficulty:1,sessionId:'tributo'},c);
+    }
+  }
+  assert.equal(Atlas.territory(d.atlas,d,time+tick,key).open,true);
+  assert.equal(Atlas.territory(d.atlas,d,time+tick).covered,0);
+  assert.ok(d.atlas.claimed['chest:'+key]);
+  const id=ValeBoss.beginRun(d.atlas,d,key);
+  assert.equal(d.atlas.runs[id].territory,key);
+  assert.ok(d.atlas.runs[id].questions.every(q=>q.deckId==='tax'));
+  const restored=await readAtlasBackup(await makeAtlasBackup(d));
+  assert.equal(restored.atlas.runs[id].territory,key);
+  assert.ok(restored.atlas.claimed['chest:'+key]);
 });

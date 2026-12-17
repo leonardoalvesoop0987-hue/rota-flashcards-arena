@@ -136,4 +136,8 @@ Estado inicial registrado: mapa atual visto no Preview em 390×844 e treino atua
 
 - Bloco 1 implementado. Inclui treino isolado com Direito Tributário, 12 cartões, quatro alternativas, uma pergunta de quatro linhas e uma pergunta longa. Testes Node cobrem migração histórica idempotente, primeira forma aos 10 acertos e estimativa da aposta. No Preview, a quarta alternativa termina em y=701 e a avaliação em y=735 na janela de 390×750. A Rota apareceu em Chama Dourada ao chegar ao cartão 11. Publicado em `9990997`.
 
-- Bloco 2 implementado. O adversário usa as tentativas já salvas na sessão, sem estado adicional no backup. A galeria guarda o cosmético pelo marco de selos. A suíte cobre dano, recordação, derrota e restauração de recompensa. Os selos de conquistas existentes continuam contribuindo.
+- Bloco 2 implementado. O adversário usa as tentativas já salvas na sessão, sem estado adicional no backup. A galeria guarda o cosmético pelo marco de selos. A suíte cobre dano, recordação, derrota e restauração de recompensa. Validado em 390×750 e 390×844 e publicado em `144c8b8`. Os selos de conquistas existentes continuam contribuindo.
+
+- Bloco 3 implementado. Seis pares de cenário/guardião e sete pontos ilustrados foram exportados em WebP. Revisões, recompensas e chefes usam o mesmo identificador do território. Os testes de importação, isolamento do Vale, abertura e restauração de desafio extra estão na suíte.
+- O mesmo IndexedDB guarda `profile` e `atlasMeta`. As adições são campos opcionais e IDs de recompensa. A derivação do adversário usa o histórico existente. O hash do worker é reconstruído pelo build e inclui as artes novas.
+- Evidências visuais produzidas em navegador. O teste em modo avião e a medição de quadros em Android físico exigem o aparelho.

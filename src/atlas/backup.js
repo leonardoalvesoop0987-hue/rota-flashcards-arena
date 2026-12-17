@@ -31,7 +31,7 @@ async function readAtlasBackup(raw) {
   Atlas.check(a.form<4&&(a.formSelected===null||Number.isInteger(a.formSelected)&&a.formSelected>=0&&a.formSelected<=a.form),
     'A forma equipada é inválida.');
   for(const [id,reward] of Object.entries(a.claimed)){
-    Atlas.check(/^(char:(rota|lume|dorso|vertice|guara|bento|nara)|form:(rota|lume|dorso|vertice|guara|bento|nara):[1-3]|chest:vale|boss:vale|day:[0-9]+|cosmetic:[1-9][0-9]*|[ERCDBS][0-9]{2})$/.test(id)&&
+    Atlas.check(/^(char:(rota|lume|dorso|vertice|guara|bento|nara)|form:(rota|lume|dorso|vertice|guara|bento|nara):[1-3]|(?:chest|boss):(?:vale|subject:.+)|day:[0-9]+|cosmetic:[1-9][0-9]*|[ERCDBS][0-9]{2})$/.test(id)&&
       object(reward)&&Number.isSafeInteger(reward.at)&&reward.at>0&&Number.isInteger(reward.seals)&&reward.seals>=0&&reward.seals<=3,
       'O backup tem uma recompensa inválida.');
   }
@@ -39,7 +39,8 @@ async function readAtlasBackup(raw) {
     Atlas.check(object(run)&&run.id===id&&['in-progress','won','lost','abandoned'].includes(run.status)&&
       Array.isArray(run.questions)&&run.questions.length===8&&Array.isArray(run.responses)&&run.responses.length<=8&&
       Number.isInteger(run.cursor)&&run.cursor>=0&&run.cursor<8&&Number.isInteger(run.hp)&&run.hp>=0&&run.hp<=6&&
-      Number.isInteger(run.hearts)&&run.hearts>=0&&run.hearts<=3,'O backup tem um desafio inválido.');
+      Number.isInteger(run.hearts)&&run.hearts>=0&&run.hearts<=3&&
+      (run.territory===undefined||/^(vale|subject:.+)$/.test(run.territory)),'O backup tem um desafio inválido.');
     for(const item of run.questions){
       const row=replacement.decks.find(r=>r.deck.deckId===item?.deckId);
       Atlas.check(row&&item.card&&Number.isInteger(item.card.correct),'O desafio contém um cartão inválido.');
@@ -64,6 +65,7 @@ async function readAtlasBackup(raw) {
 function mergeAtlasRewards(previous,next) {
   for(const [id,reward] of Object.entries(previous.claimed)){
     if(!Object.hasOwn(next.claimed,id))next.claimed[id]=reward;
+    else if(reward.opened)next.claimed[id].opened??=reward.opened;
   }
   next.form=Math.max(next.form,previous.form);
   if(previous.fusions)next.fusions={...previous.fusions,...next.fusions};

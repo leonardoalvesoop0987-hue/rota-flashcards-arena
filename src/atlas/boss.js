@@ -18,12 +18,13 @@ const ValeBoss = (() => {
     }
     return list;
   }
-  function last(a){
-    return Object.values(a.runs).filter(run=>run.status!=='in-progress').at(-1);
+  function last(a,key='vale'){
+    return Object.values(a.runs).filter(run=>run.status!=='in-progress'&&(run.territory??'vale')===key).at(-1);
   }
-  function obstacle(a,data,time=Date.now()) {
-    const t=Atlas.territory(a,data,time);
-    const prev=last(a);
+  function obstacle(a,data,time=Date.now(),key='vale') {
+    const t=Atlas.territory(a,data,time,key);
+    const prev=last(a,key);
+    if(t.objectives<8)return {reason:'Faltam '+(8-t.objectives)+' '+(t.objectives===7?'cartão objetivo':'cartões objetivos')+' no território.',t};
     if(!t.open)return {reason:'Alcance 60% de cobertura e avalie 8 cartões objetivos.',t};
     if(!prev || prev.status==='won' || Atlas.currentDay(a,time)>prev.day)return {reason:'',t};
     const errors=prev.responses.filter(r=>r.outcome!=='hit');
@@ -34,14 +35,17 @@ const ValeBoss = (() => {
       p.at>prev.ended&&p.outcome==='hit'&&p.difficulty<=2)).length;
     return {reason:recovered<need?'Recupere '+(need-recovered)+' cartões do desafio ou volte amanhã.':'',pending,t};
   }
-  function beginRun(a,data) {
-    if(live(a))return live(a).id;
+  function beginRun(a,data,territory='vale') {
+    if(live(a)){
+      Atlas.check((live(a).territory??'vale')===territory,'Conclua ou abandone o desafio em andamento.');
+      return live(a).id;
+    }
     const now=Date.now();
-    const {reason,t}=obstacle(a,data,now);
+    const {reason,t}=obstacle(a,data,now,territory);
     Atlas.check(!reason,reason);
     const key=id();
-    const random=randomFor(key+'|vale');
-    const bad=new Set(last(a)?.responses.filter(r=>r.outcome!=='hit').map(r=>r.rewardKey)??[]);
+    const random=randomFor(key+'|'+territory);
+    const bad=new Set(last(a,territory)?.responses.filter(r=>r.outcome!=='hit').map(r=>r.rewardKey)??[]);
     const groups=new Map();
     const today=Atlas.currentDay(a,now);
     const order=(x,y)=>Number(bad.has(y.rewardKey))-Number(bad.has(x.rewardKey))||
@@ -62,7 +66,7 @@ const ValeBoss = (() => {
     }
     const questions=chosen.map(({deckId,card,rewardKey})=>({deckId,card,rewardKey,
       options:shuffle(card.options.map((_,i)=>i),random)}));
-    a.runs[key]={id:key,questions,started:now,day:Atlas.observeClock(a,now),cursor:0,responses:[],
+    a.runs[key]={id:key,territory,questions,started:now,day:Atlas.observeClock(a,now),cursor:0,responses:[],
       hearts:HEARTS,hp:HP,actor:Atlas.actor(a),status:'in-progress'};
     a.activeRun=key;
     return key;
@@ -93,8 +97,9 @@ const ValeBoss = (() => {
     run.ended=at;
     run.day=Atlas.observeClock(a,at);
     a.activeRun=null;
-    if(run.status==='won')Atlas.grant(a,'boss:vale',at,3);
-    Atlas.evaluate(a,data,at);
+    const territory=run.territory??'vale';
+    if(run.status==='won')Atlas.grant(a,'boss:'+territory,at,3);
+    Atlas.evaluate(a,data,at,territory);
     return run.status;
   }
   return {Q,HP,HEARTS,live,last,obstacle,beginRun,respond,step};

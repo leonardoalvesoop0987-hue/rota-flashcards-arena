@@ -61,22 +61,24 @@ const Saga = (() => {
   function territories(profile) {
     const groups=new Map();
     for(const row of profile.decks){
-      if(row.archived)continue;
-      const name=Atlas.matches(row)?'Vale da Aurora · Contabilidade Pública':row.deck.subject.trim()||row.deck.title;
-      const key=Atlas.matches(row)?'vale':'subject:'+clean(name);
+      const key=Atlas.territoryKey(row);
+      if(!key)continue;
+      const name=key==='vale'?'Vale da Aurora · Contabilidade Pública':row.deck.subject.trim()||row.deck.title;
       const territory=groups.get(key)??{key,name,items:[]};
       territory.items.push(...row.deck.cards.map(card=>({deckId:row.deck.deckId,card})));
       groups.set(key,territory);
     }
     return [...groups.values()].sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
   }
-  function mastery(profile,territoryKeys,time=Date.now(),strict=false) {
+  function mastery(profile,territoryKeys,time=Date.now(),strict=false,legacyVale=false) {
     const selected=new Set(territoryKeys);
     const day=today(profile.atlas,time);
     const cards=new Map();
-    for(const territory of territories(profile)){
-      if(!selected.has(territory.key))continue;
-      for(const {deckId,card} of territory.items){
+    for(const row of profile.decks){
+      const key=Atlas.territoryKey(row);
+      if(!key||!selected.has(key)&&!(legacyVale&&selected.has('vale')&&Atlas.matches(row)))continue;
+      const deckId=row.deck.deckId;
+      for(const card of row.deck.cards){
         const {rewardKey,edition}=Atlas.identity(card);
         const mem=profile.atlas.memory[deckId+'/'+card.id];
         const mastered=mem?.edition===edition&&mem.good>=(card.correct===null?3:2)&&
@@ -101,13 +103,13 @@ const Saga = (() => {
     const exam=profile.atlas.exam;
     if(!exam)return null;
     const days=ordinal(exam.date)-today(profile.atlas,time);
-    const {total,dominated}=mastery(profile,exam.territories,time,true);
+    const {total,dominated}=mastery(profile,exam.territories,time,true,!exam.scopeVersion);
     const unfinished=total-dominated;
     return {exam,days,total,dominated,unfinished,life:total?unfinished*100/total:100,
       weekly:days>=0&&total?Math.ceil(unfinished/Math.max(1,days/7)):null};
   }
   function saveExam(profile,exam) {
-    const cleanExam={name:exam.name.trim(),date:exam.date,territories:exam.territories,wonAt:null};
+    const cleanExam={name:exam.name.trim(),date:exam.date,territories:exam.territories,wonAt:null,scopeVersion:1};
     Atlas.check(validateExam(cleanExam),'Preencha nome, data e ao menos um território.');
     const available=new Set(territories(profile).map(t=>t.key));
     Atlas.check(cleanExam.territories.every(key=>available.has(key)),'Selecione territórios disponíveis.');
@@ -180,5 +182,11 @@ const Saga = (() => {
     Atlas.check(first.length===10&&second.length===10,'A fusão precisa de dez cartões diferentes de cada território.');
     return first.flatMap((item,i)=>[item,second[i]]);
   }
-  return {hash,fight,opponent,wanted,riskyTopics,episode,fusions,fusion,fusionTerritories,qualifies,unlockFusions,fusionCards,today,territories,mastery,ordinal,validateExam,examStatus,saveExam,finishExam};
+  const guardians=['Vigia do Gelo','Mandíbula de Jade','Escaravelho de Brasa','Foice Lunar','Casco das Marés','Titã de Ametista'];
+  function terrain(key) {
+    if(key==='vale')return {index:0,scene:'vale',art:'balanco',guardian:'Balanço de Bronze'};
+    const index=hash(key)%guardians.length+1;
+    return {index,scene:'terrain-'+index,art:'guardian-'+index,guardian:guardians[index-1]};
+  }
+  return {terrain,hash,fight,opponent,wanted,riskyTopics,episode,fusions,fusion,fusionTerritories,qualifies,unlockFusions,fusionCards,today,territories,mastery,ordinal,validateExam,examStatus,saveExam,finishExam};
 })();

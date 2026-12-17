@@ -107,3 +107,18 @@ IDs de personagem: `rota`, `guara`, `lume`, `vertice`, `dorso`, `bento`, `nara`.
 - Próximo episódio usa a pose de ação do personagem equipado, o cenário do Vale e até três chamadas curtas.
 - Golpes usam rastros e formas em CSS, com indicação textual e áudio existente. Os efeitos ficam atrás do texto e fora da interação.
 - Rotará combina a testa e a cauda da Rota com as orelhas e a passada do Guará. Beijaruja combina olhos e asas da Coruja com a linha aerodinâmica de Vértice. Capitatu combina massa e chinelos do Bento com o casco mecânico de Dorso. As três artes partem das fichas aprovadas e são recortadas para o palco.
+
+
+## Mapa e confronto por disciplina
+
+O Vale preserva o cenário e Balanço de Bronze originais. A trilha recebe construções desenhadas no caminho. O castelo abre a prova e mostra a vida, o mural abre Procurados, o portal abre Fusões e os outros marcos abrem baralhos, revisão, guardião e baú. O cenário vem da disciplina ativa. A posição da figura equipada é interpolada ao longo da trilha pela cobertura.
+
+| Arte | Arquivo | Dimensão de exportação | Limite |
+|---|---|---:|---:|
+| Observatório de neve, manguezal de jade, desfiladeiro de brasa, bosque lunar, litoral de marés e ruínas de ametista | `terrain-1.webp` a `terrain-6.webp` | 512×512 | 80 KiB cada |
+| Vigia do Gelo, Mandíbula de Jade, Escaravelho de Brasa, Foice Lunar, Casco das Marés e Titã de Ametista | `guardian-1.webp` a `guardian-6.webp` | Até 328×328, com transparência | 68 KiB cada |
+| Castelo, mural, portal, hospedaria, observatório, cofre e arena | `landmark-{castle,mural,portal,lodge,observatory,vault,guardian}.webp` | Até 176×176, com transparência | 16 KiB cada |
+
+Os cenários foram gerados em grade 3×2 com trilha central ascendente, luz crepuscular e pincelada de fantasia. Os guardiões foram gerados em folha transparente 3×2, em cartoon de ação chibi, com contorno forte e seis silhuetas distintas. Os prédios usam folha transparente 4×2, vista isométrica e relevo dourado. São recortados individualmente, convertidos em WebP e incluídos no cache offline.
+
+No treino, a personagem contracena com um retrato do rival e seu medidor. O palco compacto reserva ao menos 140 px de cena. A barra de dificuldade permanece no rodapé. O movimento de ataque dura 420–530 ms, o indicador de impacto 640 ms e o golpe especial 760 ms. O aviso de avanço dura 780 ms. Com movimento reduzido, ficam os estados de vida e os indicadores textuais. Rostos bloqueados usam silhueta. Formas bloqueadas usam brilho reduzido, cadeado e progresso.

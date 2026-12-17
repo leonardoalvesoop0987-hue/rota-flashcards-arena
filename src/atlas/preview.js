@@ -11,7 +11,7 @@ function testAttemptTime(profile,time=Date.now(),omit=null) {
 
 function demoDecks(profile) {
   const demo=JSON.parse($('example-data').textContent);
-  const testVale={...demo,deckId:'atlas-demo-vale',title:'Contabilidade Pública · amostra'};
+  const testVale={...demo,deckId:'atlas-demo-vale',title:'Contabilidade Pública · amostra',subject:'Contabilidade Pública'};
   const words=['casa','livro','rua','janela','relógio','papel','lago','rio','cidade','praça','porta','árvore'];
   const portuguese={format:demo.format,schemaVersion:1,revision:1,deckId:'atlas-demo-portugues',
     title:'Português · amostra',subject:'Português · amostra',source:'Simulação isolada do Preview',
@@ -66,7 +66,7 @@ function atlasTestPanel() {
     atlasButton('test-day','Avançar 1 dia','','ax-sub')+atlasButton('test-villain','Criar vilão','','ax-sub')+
     atlasButton('test-ki','Encher o Ki','','ax-sub')+atlasButton('test-fusion','Liberar fusões','','ax-sub')+
     atlasButton('test-layout','Treino com 4 alternativas','','ax-sub')+
-    atlasButton('test-enemy','Derrubar inimigo','','ax-sub')+atlasButton('test-seals','Ganhar 5 selos','','ax-sub')+'</div>'+
+    atlasButton('test-territory','Criar território','','ax-sub')+atlasButton('test-enemy','Derrubar inimigo','','ax-sub')+atlasButton('test-seals','Ganhar 5 selos','','ax-sub')+'</div>'+
     '<div class="saga-form"><label>Território<select class="field" id="test-territory">'+options(optionsList,'vale')+
     '</select></label><label>Domínio<select class="field" id="test-mastery"><option value="0">0%</option><option value="60">60%</option>'+
     '<option value="100">100%</option></select></label>'+atlasButton('test-mastery','Definir domínio do território','','ax-main')+'</div>'+
@@ -107,6 +107,8 @@ async function atlasTestAction(key) {
         d.attempts.push({id,deckId:deck.deckId,cardId:card.id,topic:card.topic,module:card.module,
           at:testAttemptTime(d),atlasDay:day,sessionId:id,outcome:'miss',recalled:null,difficulty:3,xp:0});
       }
+    } else if(key==='test-territory'){
+      applyDeck(d,validateDeck(testTaxDeck()));
     } else if(key==='test-layout'){
       const deck=testTaxDeck();
       applyDeck(d,validateDeck(deck));
@@ -149,5 +151,6 @@ async function atlasTestAction(key) {
   }else if(key==='test-villain')go('procurados');
   else if(key==='test-fusion')go('fusoes');
   else if(key==='test-seals')go('personagens/rota');
+  else if(key==='test-territory')go(atlasMapRoute('subject:direito tributario'));
   else {render();notify(key==='test-day'?'Avançou um dia no teste.':'Domínio simulado atualizado.');}
 }

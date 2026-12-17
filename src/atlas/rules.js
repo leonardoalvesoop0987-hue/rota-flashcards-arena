@@ -20,7 +20,7 @@ const Atlas = (() => {
     ['C01','Dois amanheceres',1,'2 dias de estudo acumulados'],
     ['D01','Pedra firme',1,'Domine um cartão'],
     ['D02','Portal aceso',3,'Domine um território com 8 cartões ativos'],
-    ['B01','Portão aberto',3,'Primeira vitória contra Balanço de Bronze'],
+    ['B01','Portão aberto',3,'Primeira vitória contra um guardião'],
     ['S01','Depois do erro',1,'Conquista secreta'],
   ];
   const zone = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Fortaleza',year:'numeric',month:'2-digit',day:'2-digit'});
@@ -31,6 +31,15 @@ const Atlas = (() => {
   const text = value => value.normalize('NFC').replace(/\r\n?/g,'\n').trim();
   const normalize = value => text(value).normalize('NFKD').toLowerCase().replace(/\p{M}|\p{P}/gu,'').replace(/\s+/g,' ');
   const matches = row => !row.archived && /contabil|contas publicas|mcasp|pcasp|afo|cas p/.test(normalize([row.deck.subject,row.deck.title].join(' ')));
+  const subjectKey=value=>value.normalize('NFD').replace(/\p{M}/gu,'').toLocaleLowerCase('pt-BR').trim().replace(/\s+/g,' ');
+  function territoryKey(row) {
+    if(!row||row.archived)return null;
+    const subject=row.deck.subject.trim();
+    const legacyExample=row.deck.deckId==='rota-contabilidade-publica-consolidado-30-v1'&&subjectKey(subject)==='revisao para concursos';
+    if(legacyExample||(subject?subjectKey(subject)==='contabilidade publica':matches(row)))return 'vale';
+    return 'subject:'+subjectKey(subject||row.deck.title);
+  }
+  const territoryKeys=data=>[...new Set(['vale',...data.decks.map(territoryKey).filter(Boolean)])];
   const stringify = JSON.stringify;
   const mapAnswer=(answer,map)=>typeof answer==='string'?map(answer):[
     map(answer.intro??''),answer.headers.map(map),answer.rows.map(row=>row.map(map)),map(answer.extra??''),
@@ -99,9 +108,9 @@ const Atlas = (() => {
     return a.dayMax;
   }
   const currentDay=(a,time=Date.now())=>a.dayMax && day(time)>a.dayMax+2?a.dayMax:Math.max(a.dayMax,day(time));
-  function ordered(a,data) {
+  function ordered(a,data,key) {
     const results=[];
-    for(const row of data.decks.filter(matches)){
+    for(const row of data.decks.filter(row=>territoryKey(row)===key)){
       for(const card of row.deck.cards){
         const {edition,rewardKey}=identity(card);
         const mem=a.memory[row.deck.deckId+'/'+card.id];
@@ -110,13 +119,13 @@ const Atlas = (() => {
     }
     return results;
   }
-  function territory(a,data,time=Date.now()) {
+  function territory(a,data,time=Date.now(),key='vale') {
     const now=currentDay(a,time);
     const unique=new Map();
     const pool=new Map();
     const due=new Map();
     const objectives=new Set();
-    for(const item of ordered(a,data)){
+    for(const item of ordered(a,data,key)){
       const {mem,rewardKey,card}=item;
       if(card.correct!==null)objectives.add(rewardKey);
       const flags=unique.get(rewardKey)??{seen:false,mastered:false};
@@ -255,18 +264,19 @@ const Atlas = (() => {
     }
     const receipt={xp,form,actor:equipped,eligible,day:today};
     a.ledger[r.id]=receipt;
-    if(!legacy)evaluate(a,data,r.at);
+    if(!legacy)evaluate(a,data,r.at,territoryKey(data.decks.find(row=>row.deck.deckId===r.deckId)));
     return receipt;
   }
-  function evaluate(a,data,at=Date.now()) {
-    const t=territory(a,data,at);
+  function evaluate(a,data,at=Date.now(),key=null) {
+    const keys=key?[key]:territoryKeys(data);
+    const territories=keys.map(key=>({key,...territory(a,data,at,key)}));
     const count=map=>Object.keys(map).length;
     const knowsCard=Object.values(a.memory).some(m=>m.good>=m.needed && currentDay(a,at)-m.due<8);
-    const checks=[count(a.distinct)>=1,count(a.distinct)>=10,t.size>=8 && t.covered*5>=t.size*3,
-      count(a.revised)>=1,count(a.recovered)>=3,a.validDays>=2,knowsCard,t.size>=8&&t.dominated,
+    const checks=[count(a.distinct)>=1,count(a.distinct)>=10,territories.some(t=>t.size>=8&&t.covered*5>=t.size*3),
+      count(a.revised)>=1,count(a.recovered)>=3,a.validDays>=2,knowsCard,territories.some(t=>t.size>=8&&t.dominated),
       Object.values(a.runs).some(r=>r.status==='won')];
     checks.forEach((ready,i)=>{if(ready)grant(a,catalog[i][0],at,catalog[i][2]);});
-    if(t.dominated)grant(a,'chest:vale',at);
+    for(const t of territories)if(t.dominated)grant(a,'chest:'+t.key,at);
     settleChests(a,at);
   }
   function legacyState(data) {
@@ -332,13 +342,15 @@ const Atlas = (() => {
     return Math.max(0,Math.ceil(t.size*.6)-t.covered,8-t.pool.length);
   }
   function achievementProgress(a,data,at=Date.now()) {
-    const t=territory(a,data,at);
+    const territories=territoryKeys(data).map(key=>territory(a,data,at,key));
+    const closest=score=>territories.map(score).sort((x,y)=>y[0]/y[1]-x[0]/x[1])[0];
+    const explored=closest(t=>[t.size>=8?t.covered:Math.min(t.covered,4),Math.ceil(Math.max(8,t.size)*.6)]);
+    const mastered=closest(t=>[Math.min(t.covered,Math.floor(t.mastered*9/8)),Math.ceil(Math.max(8,t.size)*.9)]);
     const count=map=>Object.keys(map).length;
-    const covered=Math.min(t.covered,Math.floor(t.size/8*t.covered));
     const known=Object.values(a.memory).some(m=>m.good>=m.needed&&currentDay(a,at)-m.due<8);
-    const values=[[count(a.distinct),1],[count(a.distinct),10],[covered,Math.ceil(Math.max(8,t.size)*.6)],
+    const values=[[count(a.distinct),1],[count(a.distinct),10],explored,
       [count(a.revised),1],[count(a.recovered),3],[a.validDays,2],[Number(known),1],
-      [Math.min(t.covered,Math.floor(t.mastered*9/8)),Math.ceil(Math.max(8,t.size)*.9)],
+      mastered,
       [0,1],[0,1]];
     return catalog.map(([id,name,seals,rule],i)=>{
       const done=!!a.claimed[id];
@@ -353,5 +365,5 @@ const Atlas = (() => {
   }
   const levelFor=a=>level(Math.max(a.xp,a.peakXp??0));
   return {thresholds,formNames,catalog,day,currentDay,observeClock,blankAtlas,identity,matches,territory,apply,evaluate,
-    legacyState,settingsForm,actor,missing,grant,level,levelFor,check,roster,character,owns,reached,equip,giveRotaHistory,riskQuote,dailyGoal,dayLabel,heroGoal,actorHits,sealCount,sealsLeft,cosmeticTypes,cosmetic,settleChests,reconcileSeals,equipCosmetic,guardMissing,achievementProgress};
+    legacyState,settingsForm,actor,missing,grant,level,levelFor,check,roster,character,owns,reached,equip,giveRotaHistory,riskQuote,dailyGoal,dayLabel,heroGoal,actorHits,sealCount,sealsLeft,cosmeticTypes,cosmetic,settleChests,reconcileSeals,equipCosmetic,guardMissing,achievementProgress,territoryKey,territoryKeys};
 })();

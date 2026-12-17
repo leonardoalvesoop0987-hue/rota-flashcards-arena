@@ -277,12 +277,17 @@ function atlasMoment(message) {
 function atlasFightEffect(kind) {
   const scene=main.querySelector('.ax-duel-study');
   if(!scene)return;
+  const hp=Number(scene.querySelector('.study-enemy progress').value);
+  if(!hp){
+    const fight=Saga.fight(data,data.active,{damage:testProfile?data.active.testDamage??0:0});
+    if(!fight.hp)return;
+  }
   const foe=scene.querySelector('.study-enemy-art');
   const actor=scene.querySelector('.arena-character');
   const impact=document.createElement('span');
   impact.className='study-impact';
   impact.dataset.kind=kind;
-  impact.textContent={hit:'−1 vida',miss:'Contra-ataque',skip:'Vai desistir?'}[kind];
+  impact.textContent={hit:hp?'−1 vida':'Nocaute',miss:'Contra-ataque',skip:'Vai desistir?'}[kind];
   scene.append(impact);
   if(motionOK()){
     const attacker=kind==='hit'?actor:foe;
