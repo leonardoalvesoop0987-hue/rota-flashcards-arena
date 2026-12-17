@@ -112,7 +112,8 @@ function study() {
     (cosmetic?'--cosmetic-scene:hsl('+Atlas.cosmetic(cosmetic).hue+' 56% 29% / .48)':'')+'"':'';
   const enemy=showFight?(s.combat?(s.combat.state==='awaitingAnswer'?{name:s.combat.enemy,art:s.combat.enemy,portrait:0,hp:s.combat.enemyHp,max:s.combat.enemyMax}:null): {...Saga.opponent(data,s,deckId,card),...Saga.fight(data,s,{pending:true,damage:testProfile?s.testDamage??0:0})}):null;
   const back=s.type==='fusion'?'fusoes':s.type==='hunt'?'procurados':inAtlas&&Atlas.territoryKey(row)?atlasTerritoryRoute(Atlas.territoryKey(row)):'baralho/'+deckId;
-  const ki=s.streak%3||(s.streak>0?3:0);
+  const ki=s.combat?s.combat.energy:s.streak%3||(s.streak>0?3:0);
+  const energyMax=s.combat?6:3,energyLabel=s.combat?Worlds.pack(data.atlas).terms.energy:'Ki';
   const compact=!!p || card.prompt.length>164 || card.options.some(option=>option.length>160);
   const message=p?{hit:'Resposta correta',miss:'Resposta incorreta',skip:'Resposta revelada',recall:'Confira sua resposta'}[p.outcome]:'';
   const choices=s.options[s.pos].map((i,n)=>{
@@ -134,7 +135,7 @@ function study() {
   const risk=inAtlas&&hasChoices&&!p?Atlas.riskQuote(data.atlas,deckId,card):null;
   const riskButton=risk?'<button class="button saga-risk-button" type="button" data-act="toggle-risk" aria-describedby="risk-estimate" aria-pressed="'+
     !!s.sure+'">Tenho certeza</button>':'';
-  const riskNote=risk?'<small class="saga-risk-note" id="risk-estimate">'+(risk.eligible?'Acertou: +'+risk.hit+' XP. Errou: '+risk.miss+' XP.':
+  const riskNote=risk&&s.sure?'<small class="saga-risk-note" id="risk-estimate">'+(risk.eligible?'Acertou: +'+risk.hit+' XP. Errou: '+risk.miss+' XP.':
     'Este cartão está sem crédito de XP agora.')+'</small>':'';
   const alternatives=hasChoices?'<div class="arena-choices" role="group" aria-label="Alternativas">'+choices+'</div>':'';
   const answerChoices=inAtlas&&p&&hasChoices?'<details class="arena-answered-choices"><summary>Ver alternativas</summary>'+
@@ -155,8 +156,8 @@ function study() {
       (inAtlas?atlasArenaCharacter(s.fusion,enemy):arenaCharacter(form,p?.outcome))+
       '<div class="arena-score"><div class="arena-scoreline"><strong>'+e(inAtlas?(Saga.fusion(s.fusion)?.name??(hasActor?worldCharacter(Atlas.actor(data.atlas)).name+' · '+worldCharacter(Atlas.actor(data.atlas)).names[atlasStageForm()]:'Rota · Guia')):forms[form].name)+'</strong>'+
       '<span class="arena-xp">'+fmt.format(inAtlas?(data.atlas.sessionXp['id:'+s.id]??0):s.xp)+' <small>XP</small></span></div>'+
-      '<div class="arena-kiline">'+floorBadge+'<div class="arena-ki" role="meter" aria-label="Ki da sequência" aria-valuemin="0" aria-valuemax="3" aria-valuenow="'+ki+'">'+
-      [1,2,3].map(n=>'<i aria-hidden="true"'+(n<=ki?' class="lit"':'')+'></i>').join('')+'</div><span>Ki '+ki+'/3</span></div></div></aside>':'')+
+      '<div class="arena-kiline">'+floorBadge+'<div class="arena-ki" role="meter" aria-label="'+e(energyLabel)+'" aria-valuemin="0" aria-valuemax="'+energyMax+'" aria-valuenow="'+ki+'">'+
+      Array.from({length:energyMax},(_,i)=>i+1).map(n=>'<i aria-hidden="true"'+(n<=ki?' class="lit"':'')+'></i>').join('')+'</div><span>'+e(energyLabel)+' '+ki+'/'+energyMax+'</span></div></div></aside>':'')+
     (showFight?rpgCombatControls(s):'')+
     '<article class="arena-panel" aria-labelledby="question"><div class="arena-reading"><div class="arena-question">'+
     '<div class="arena-question-meta"><p class="arena-kind">'+e(card.kind)+'</p>'+riskButton+'</div>'+
@@ -186,13 +187,14 @@ function results(id) {
   const here=new Set(rows.map(r=>r.deckId+'/'+r.cardId));
   const pending=reviewQueue(data).filter(r=>here.has(r.deckId+'/'+r.cardId));
   const {unlocked,recovered,combos}=sessionAchievements(data,id);
-  const fight=inAtlas?Saga.fight(data,session,{damage:testProfile?session.testDamage??0:0}):null;
-  const fightLabel=fight?(fight.hp===0?'Inimigo derrotado.':'O inimigo fugiu com '+fight.hp+'/'+fight.max+' de vida.'):'';
+  const fight=inAtlas&&!session.combat?Saga.fight(data,session,{damage:testProfile?session.testDamage??0:0}):null;
+  const c=session.combat;
+  const fightLabel=c?({won:'Encontro vencido.',lost:'Encontro encerrado por revés.',completed:'Encontro concluído.'}[c.state]??''):fight?(fight.hp===0?'Inimigo derrotado.':'O inimigo fugiu com '+fight.hp+'/'+fight.max+' de vida.'):'';
   const actions=(fight?.hp&&fight.errors.length?btn('fight-review','Revisar os erros',{value:id,primary:true}):'')+(row.archived?'': (pending.length?btn('result-review','Revisar '+countText(pending.length),{value:id,primary:true}):'')+
     btn('repeat','Repetir treino',{value:id,primary:!pending.length}))+(inAtlas&&Atlas.territoryKey(row)?link(atlasTerritoryRoute(Atlas.territoryKey(row)),'Voltar ao território'):link('baralho/'+session.deckId,'Voltar ao baralho'));
   const rewards=(!inAtlas&&unlocked.length)||combos||recovered.length?'<section class="panel result-achievements"><div class="panel-heading"><h2>Conquistas da sessão</h2></div>'+
     '<ul class="reward-list">'+(inAtlas?'':unlocked.map(i=>'<li class="unlock-row">'+art(i)+'<div><strong>'+e(forms[i].name)+'</strong><p class="fine">Forma conquistada nesta sessão</p></div></li>').join(''))+
-    (combos?'<li><strong>'+combos+' '+(combos===1?'combo':'combos')+' de acertos</strong><p class="fine">'+combos*5+' XP de bônus incluídos no total da sessão.</p></li>':'')+
+    (combos&&!c?'<li><strong>'+combos+' '+(combos===1?'combo':'combos')+' de acertos</strong><p class="fine">'+combos*5+' XP de bônus incluídos no total da sessão.</p></li>':'')+
     (recovered.length?'<li><details><summary>'+e(countText(recovered.length))+' '+(recovered.length===1?'recuperado':'recuperados')+'</summary><ul>'+
       recovered.map(r=>{
         const card=entry(r.deckId)?.deck.cards.find(c=>c.id===r.cardId);

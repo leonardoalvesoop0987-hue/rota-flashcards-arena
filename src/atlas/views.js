@@ -155,7 +155,7 @@ function atlasMap(detail=false,requested='vale') {
   const desktop='<aside class="ax-desktop-panel"><p class="ax-caption">Território</p><h1>'+e(subject)+'</h1>'+metrics+
     atlasGoalRing(a)+'<div><h2>Próxima evolução</h2><p>'+e(next.main)+'</p>'+(next.side?'<small>'+e(next.side)+'</small>':'')+'</div>'+
     '<div><h2>Procurados</h2><p>'+wanted.length+' ativos</p>'+atlasLink('procurados','Ver procurados','ax-sub')+'</div>'+
-    '<div class="ax-context" aria-live="polite"><h2>Construções</h2><p>Selecione uma construção no mapa para ver os detalhes.</p></div>'+
+    '<div class="ax-context" aria-live="polite"><h2>Estruturas</h2><p>Selecione uma estrutura no mapa para ver os detalhes.</p></div>'+
     (active?mainAction:atlasLink(territory,'Explorar território','ax-main'))+'</aside>';
   return atlasShell('<div class="ax-map-layout'+(detail?' ax-open':'')+'">'+map+panel+desktop+'</div>','Mapa','atlas',detail?mapRoute:'inicio');
 }
