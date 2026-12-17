@@ -68,6 +68,8 @@ function notify(message) {
 async function mutate(update) {
   if (busy) throw new Error('Aguarde a gravação atual.');
   busy=true;
+  const status=$('save-status');
+  if(status)status.hidden=false;
   try {
     if(testProfile){
       const draft=structuredClone(data);
@@ -82,6 +84,7 @@ async function mutate(update) {
     return response.result;
   } finally {
     busy=false;
+    if(status)status.hidden=true;
     if(!studyWriting&&refreshPending)queueMicrotask(refreshProfile);
   }
 }

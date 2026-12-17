@@ -3,7 +3,7 @@ function openDialog(name,content,confirmLabel,run,download) {
   modalDownload=download;
   $('dialog-content').innerHTML='<div class="dialog-body"><h2 id="dialog-title">'+e(name)+'</h2>'+content+
     '<div class="actions">'+(download?btn('modal-download','Baixar backup atual'):'')+btn('modal-cancel',run?'Cancelar':'Fechar')+
-    (run?btn('modal-confirm',confirmLabel,{primary:true}):'')+'</div></div>';
+    (run?btn('modal-confirm',confirmLabel,{primary:true}):'')+'</div>'+(run?'<p class="dialog-loading" role="status" aria-live="polite" hidden>Processando, aguarde…</p>':'')+'</div>';
   if(!dialog.open)dialog.showModal();
 }
 function download(file,json) {
@@ -212,9 +212,19 @@ async function handle(key,value) {
     case 'modal-confirm': {
       const button=dialog.querySelector('[data-act="modal-confirm"]');
       if(!modalAction||button.disabled)return;
+      const label=button.textContent, status=dialog.querySelector('.dialog-loading');
+      const cancel=dialog.querySelector('[data-act="modal-cancel"]');
       button.disabled=true;
+      if(cancel)cancel.disabled=true;
+      button.textContent=label==='Iniciar treino'?'Iniciando treino…':'Aguarde…';
+      button.setAttribute('aria-busy','true');
+      if(status)status.hidden=false;
       try {await modalAction(); if(dialog.open)dialog.close();}
-      finally {button.disabled=false;}
+      finally {
+        button.disabled=false;button.textContent=label;button.removeAttribute('aria-busy');
+        if(cancel)cancel.disabled=false;
+        if(status)status.hidden=true;
+      }
       break;
     }
     case 'example': {
