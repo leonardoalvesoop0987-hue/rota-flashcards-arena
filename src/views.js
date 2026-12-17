@@ -149,10 +149,10 @@ function study() {
     (card.module!==row.deck.subject?'<p>'+e(card.module)+'</p>':'')+
     btn('toggle-mode',game?'Modo normal':'Modo gamificado',{ghost:true})+'</div></details></header>'+
     (game?'<aside class="arena-stage" data-form="'+(inAtlas?atlasStageForm():form)+'" data-ki="'+ki+'" data-streak="'+s.streak+'" data-outcome="'+e(p?.outcome)+'" aria-label="Mascote e placar">'+
-      (inAtlas?atlasArenaCharacter(s.fusion,enemy):arenaCharacter(form,p?.outcome))+floorBadge+
+      (inAtlas?atlasArenaCharacter(s.fusion,enemy):arenaCharacter(form,p?.outcome))+
       '<div class="arena-score"><div class="arena-scoreline"><strong>'+e(inAtlas?(Saga.fusion(s.fusion)?.name??(hasActor?Atlas.character(Atlas.actor(data.atlas)).name+' · '+Atlas.character(Atlas.actor(data.atlas)).names[atlasStageForm()]:'Rota · Guia')):forms[form].name)+'</strong>'+
       '<span class="arena-xp">'+fmt.format(inAtlas?(data.atlas.sessionXp['id:'+s.id]??0):s.xp)+' <small>XP</small></span></div>'+
-      '<div class="arena-kiline"><div class="arena-ki" role="meter" aria-label="Ki da sequência" aria-valuemin="0" aria-valuemax="3" aria-valuenow="'+ki+'">'+
+      '<div class="arena-kiline">'+floorBadge+'<div class="arena-ki" role="meter" aria-label="Ki da sequência" aria-valuemin="0" aria-valuemax="3" aria-valuenow="'+ki+'">'+
       [1,2,3].map(n=>'<i aria-hidden="true"'+(n<=ki?' class="lit"':'')+'></i>').join('')+'</div><span>Ki '+ki+'/3</span></div></div></aside>':'')+
     '<article class="arena-panel" aria-labelledby="question"><div class="arena-reading"><div class="arena-question">'+
     '<div class="arena-question-meta"><p class="arena-kind">'+e(card.kind)+'</p>'+riskButton+'</div>'+

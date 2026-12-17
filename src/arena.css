@@ -638,3 +638,13 @@ body.study-mode { overflow: hidden; background: #100b23; }
 @media (hover:none), (pointer:coarse) {
   .arena-choice>b {display:none;}
 }
+
+.arena-kiline .arena-combo {position:static;flex:none;order:2;}
+@media (min-width:760px) {
+  .arena-session .arena-panel {width:min(100%,680px);justify-self:center;max-height:100%;}
+  .arena-session .arena-question .question {font-size:clamp(18px,var(--study-font),36px);line-height:1.25;}
+  .arena-session .arena-reading {padding:clamp(12px,1.6vw,24px);}
+  .arena-session .arena-choices {gap:6px;margin-top:10px;}
+  .arena-session .arena-choice {min-height:44px;padding:5px 9px;}
+  .arena-session .arena-stage {align-self:center;}
+}

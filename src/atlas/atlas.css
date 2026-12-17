@@ -481,3 +481,9 @@ html[data-motion=off] .saga-special::before {display:none;}
   .ax-open .ax-map-world .ax-trail-world {height:455px;min-height:455px;}
 }
 html[data-motion=off] .ax-walker {animation:none!important;}
+
+@media (min-width:760px) {
+  .atlas-mode .arena-session {--stage-height:min(57dvh,460px);grid-template-columns:minmax(0,1fr) minmax(0,1.16fr);gap:12px 24px;}
+  .atlas-mode .arena-stage {width:100%;min-width:0;}
+  .atlas-mode .arena-score {padding:5px 10px;}
+}
