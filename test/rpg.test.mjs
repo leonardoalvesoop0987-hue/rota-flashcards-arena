@@ -5,7 +5,7 @@ import {runInNewContext} from 'node:vm';
 import {webcrypto} from 'node:crypto';
 const files=['model.js','atlas/rules.js','atlas/worlds.js','atlas/learning.js','atlas/combat.js','atlas/economy.js','atlas/exams.js','atlas/campaign.js','atlas/boss.js','atlas/saga.js','atlas/backup.js'];
 const code=(await Promise.all(files.map(p=>readFile(new URL('../src/'+p,import.meta.url),'utf8')))).join('\n');
-const api=runInNewContext(code+'\n({Atlas,Worlds,Learning,Combat,Economy,Exams,Campaign,blank,applyDeck,begin,reveal,grade,makeAtlasBackup,readAtlasBackup})',{crypto:webcrypto,TextEncoder,structuredClone,Date});
+const api=runInNewContext(code+'\n({Atlas,Worlds,Learning,Combat,Economy,Exams,Campaign,Saga,blank,applyDeck,begin,reveal,grade,makeAtlasBackup,readAtlasBackup})',{crypto:webcrypto,TextEncoder,structuredClone,Date});
 function profile(){
   const d=api.blank();d.atlas=api.Atlas.blankAtlas();d.atlas.migrated=true;api.Worlds.ensure(d.atlas);api.Learning.migrate(d.atlas,d);
   const cards=Array.from({length:12},(_,i)=>({id:'c'+i,module:'Módulo',topic:'Tema',kind:'Aplicação',prompt:'Pergunta '+i,answer:'Resposta '+i,source:'Teste',options:['A','B','C','D','E'],correct:0}));
@@ -16,7 +16,7 @@ test('universos preservam classes, carreira e variantes independentes',()=>{
   const d=profile(),a=d.atlas;
   api.Worlds.select(a,{universeId:'operacao',career:{id:'fiscal'},variant:{id:'pc',value:'f'}});
   assert.equal(api.Worlds.pack(a).avatars.length,5);
-  assert.equal(api.Worlds.hero(a,'guara').asset,'pc-f');
+  assert.equal(api.Worlds.hero(a,'lume').asset,'pc-f');
   api.Worlds.select(a,{universeId:'fiscal'});
   assert.equal(api.Worlds.pack(a).avatars.length,3);
   api.Worlds.select(a,{universeId:'operacao'});
@@ -90,4 +90,57 @@ test('blindado exige sequência e regenerador limita recuperação',()=>{
   assert.equal(c.shieldHits,1);assert.equal(c.enemyHp,9);
   api.grade(d,d.active.id,0,2);api.reveal(d,d.active.id,1,0);api.Combat.resolve(d,d.active,2);
   assert.equal(c.shieldHits,2);
+});
+
+test('migração de concurso legado preserva vitória e é idempotente',()=>{
+  const d=profile();d.atlas.exam={name:'Antigo',date:'2027-12-01',territories:['subject:tema'],scopeVersion:1,wonAt:1700000000000};
+  api.Exams.migrate(d.atlas,d);const exams=d.atlas.rpg.exams;
+  const id=exams.activeId;assert.ok(id);assert.equal(exams.byId[id].wonAt,1700000000000);
+  assert.equal(exams.byId[id].deckIds[0],'teste');
+  api.Exams.migrate(d.atlas,d);assert.equal(Object.keys(exams.byId).length,1);
+});
+test('pausa, troca entre fases e sequência exigem estado válido',()=>{
+  const d=profile();api.begin(d,'teste',{mode:'game'});const s=d.active,c=api.Combat.start(d,s,{mode:'campaign'});
+  api.Combat.pause(s);assert.equal(c.state,'paused');assert.equal(s.mode,'normal');
+  api.Combat.pause(s);assert.equal(c.state,'awaitingAnswer');
+  assert.throws(()=>api.Combat.choose(s,'link'));
+  assert.throws(()=>api.Combat.swap(d,s,'lume'));
+  c.swapWindow=true;assert.throws(()=>api.Combat.swap(d,s,'rota'));
+  c.swapWindow=false;
+});
+test('pontuação personalizada valida valores e conserva branco',()=>{
+  const d=profile();assert.throws(()=>api.Exams.scoring({hit:0}));
+  const id=api.Exams.save(d.atlas,d,{name:'Prova',date:'2027-12-01',deckIds:['teste'],
+    scoring:{hit:2,miss:-1,blank:.5,cut:8,minutes:60}});
+  api.begin(d,'teste',{mode:'normal',type:'exam',cardIds:d.decks[0].deck.cards.map(c=>c.id)});
+  const s=d.active;s.examId=id;s.examBlind={answers:[],ready:false};
+  for(let i=0;i<s.order.length;i++)api.Exams.answer(s,i===0?0:i===1?1:null);
+  api.Exams.submit(d);const h=d.atlas.rpg.exams.byId[id].history[0];
+  assert.equal(h.score,6);assert.equal(h.max,24);
+});
+test('eventos e missões pagam uma vez e contratos respeitam limites',()=>{
+  const d=profile(),event=api.Campaign.events(d)[0];
+  api.Campaign.accept(d,event.id);
+  assert.throws(()=>api.Campaign.claim(d,event.id));
+  assert.ok(api.Campaign.contract(d,5).length<=10);
+  assert.throws(()=>api.Campaign.contract(d,7));
+});
+test('classificação manual e prestígio preservam histórico',()=>{
+  const d=profile();api.Learning.mark(d.atlas,'teste','c0','contrast');
+  assert.equal(d.atlas.rpg.learning.tags['teste/c0'],'contrast');
+  assert.equal(api.Learning.dimension(d.decks[0].deck.cards[0],'contrast'),'contrast');
+  assert.throws(()=>api.Economy.prestige(d));
+  api.Worlds.select(d.atlas,{universeId:'operacao'});
+  api.Economy.credit(d.atlas,'seed',{gold:50},'Teste');
+  api.Economy.upgradeBase(d.atlas);assert.equal(api.Economy.base(d.atlas).level,1);
+  assert.equal(d.atlas.rpg.economy.balances.gold,20);
+  api.Economy.vehicle(d.atlas,4);assert.equal(api.Economy.base(d.atlas).vehicle,4);
+});
+test('fusão distribui cartões únicos e permite treino simplificado',()=>{
+  const d=profile();const row=d.decks[0];const second=structuredClone(row);
+  second.deck.deckId='outro';second.deck.subject='Outro';second.deck.cards=second.deck.cards.map((c,i)=>({...c,prompt:'Outra '+i,answer:'Outra resposta '+i}));
+  d.decks.push(second);d.atlas.fusions={rotara:1700000000000};d.atlas.claimed['char:guara']={at:1700000000000,seals:0};
+  const keys=api.Saga.territories(d).map(t=>t.key);
+  const cards=api.Saga.fusionCards(d,'rotara',keys,true);
+  assert.equal(new Set(cards.map(x=>api.Atlas.identity(x.card).rewardKey)).size,cards.length);
 });

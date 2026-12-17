@@ -38,10 +38,12 @@ async function walk(dir=''){
   return files;
 }
 const allAssets=(await walk()).sort();
-for(const path of allAssets)hash.update(path).update(await readFile(new URL(path,assets)));
+const assetBytes={};
+for(const path of allAssets){const bytes=await readFile(new URL(path,assets));assetBytes[path]=bytes.length;hash.update(path).update(bytes);}
 for(const path of paths)hash.update(path).update(await readFile(new URL(path,output)));
 const packFiles=Object.fromEntries(['operacao','fiscal'].map(id=>[id,allAssets.filter(p=>p.startsWith('universes/'+id+'/')&&!p.includes('/sources/'))]));
+const packBytes=Object.fromEntries(Object.entries(packFiles).map(([id,files])=>[id,files.reduce((n,p)=>n+assetBytes[p],0)]));
 const buildId = hash.digest('hex').slice(0,16);
 await writeFile(new URL('sw.js', output), worker.replace('__BUILD_ID__',buildId)
-  .replace('__SHELL_FILES__',JSON.stringify(paths)).replace('__PACK_FILES__',JSON.stringify(packFiles)));
+  .replace('__SHELL_FILES__',JSON.stringify(paths)).replace('__PACK_FILES__',JSON.stringify(packFiles)).replace('__PACK_BYTES__',JSON.stringify(packBytes)));
 console.log('PWA pronta em dist ('+buildId+').');

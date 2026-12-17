@@ -50,6 +50,8 @@ function rpgCombat(){
   return rpgPanel('Encontros','As regras de combate preservam a correção acadêmica.',
     '<section class="ax-console-panel"><label>Modalidade<select class="field" id="rpg-mode">'+options([
       ['duel','Duelo rápido'],['campaign','Campanha'],['survival','Sobrevivência'],['tower','Torre'],['rematch','Revanche'],['duo','Dupla'],['tournament','Torneio']],'duel')+'</select></label>'+
+    '<label>Território<select class="field" id="rpg-combat-scope">'+options([['geral','Todos'],...Saga.territories(data).map(t=>[t.key,t.name])],'geral')+'</select></label>'+
+    '<details><summary>Regras das modalidades</summary><ul><li>Duelo: encontro curto.</li><li>Campanha: etapas com recuperação.</li><li>Sobrevivência: ondas variadas.</li><li>Torre: fases progressivas e recorde.</li><li>Revanche: erros anteriores e revisões.</li><li>Dupla: alternância entre tópicos.</li><li>Torneio: sequência de fases.</li></ul></details>'+
     btn('rpg-start-combat','Iniciar encontro',{primary:true,disabled:!kept().length})+'</section>');
 }
 function rpgItemArt(id){

@@ -4,6 +4,7 @@ const cacheName = 'rota-flashcards-shell-__BUILD_ID__';
 const poseCache = cacheName + '-poses';
 const packCache = cacheName + '-packs';
 const packFiles = __PACK_FILES__;
+const packBytes = __PACK_BYTES__;
 const shell = __SHELL_FILES__.map(path => new URL(path, self.registration.scope).href);
 const scopePath = new URL(self.registration.scope).pathname;
 const indexUrl = new URL('index.html', self.registration.scope).href;
@@ -64,20 +65,28 @@ self.addEventListener('message',event=>{
   if(!port||!Object.hasOwn(packFiles,pack))return;
   event.waitUntil((async()=>{
     const cache=await caches.open(packCache),files=packFiles[pack];
+    if(action==='pack-info'){
+      const cached=await Promise.all(files.map(p=>cache.match(new URL(p,self.registration.scope).href)));
+      port.postMessage({done:true,bytes:packBytes[pack],cached:cached.filter(Boolean).length,total:files.length});return;
+    }
     if(action==='remove-pack'){
       await Promise.all(files.map(p=>cache.delete(new URL(p,self.registration.scope).href)));
       port.postMessage({done:true});return;
     }
     if(action!=='download-pack')return;
     try{
-      for(let i=0;i<files.length;i++){
-        const url=new URL(files[i],self.registration.scope).href;
-        if(!await cache.match(url)){
-          const response=await fetch(url);
-          if(!response.ok)throw Error('Falha ao baixar o pacote.');
-          await cache.put(url,response);
-        }
-        port.postMessage({current:i+1,total:files.length});
+      let current=0;
+      for(let i=0;i<files.length;i+=8){
+        await Promise.all(files.slice(i,i+8).map(async p=>{
+          const url=new URL(p,self.registration.scope).href;
+          if(!await cache.match(url)){
+            const response=await fetch(url);
+            if(!response.ok)throw Error('Falha ao baixar o pacote.');
+            await cache.put(url,response);
+          }
+          current++;
+        }));
+        port.postMessage({current,total:files.length});
       }
       port.postMessage({done:true});
     }catch(error){port.postMessage({error:error.message});}

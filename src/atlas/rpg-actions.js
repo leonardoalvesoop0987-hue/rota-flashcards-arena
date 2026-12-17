@@ -19,13 +19,12 @@ async function rpgAction(key,value){
       return startSagaSession(d=>Learning.queue(d,{preset,limit}),{type:'review',combatMode:'review'});
     }
     case 'start-combat': {
-      const mode=$('rpg-mode').value,limit={duel:8,campaign:30,survival:50,tower:100,rematch:12,duo:20,tournament:30}[mode]??8;
+      const mode=$('rpg-mode').value,scope=$('rpg-combat-scope').value;
       return startSagaSession(d=>{
-        let pool=Learning.queue(d,{limit});
-        if(mode==='rematch')pool=pool.filter(i=>i.bucket==='weak'||i.bucket==='due');
+        const pool=Combat.pool(d,mode,scope);
         if(!pool.length)throw Error('Nenhum cartão elegível para esta modalidade.');
         return pool;
-      },{type:mode,combatMode:mode});
+      },{type:mode,combatMode:mode,scope});
     }
     case 'pause':
       await mutate(d=>{if(!d.active)throw Error('Sessão indisponível.');Combat.pause(d.active);});render();return;

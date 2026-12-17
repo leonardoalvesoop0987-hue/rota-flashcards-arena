@@ -34,8 +34,8 @@ const atlasLink=(route,label,cls='')=>'<a class="ax-button '+cls+'" href="#'+e(a
 function atlasImg(name,cls='',alt=''){
   const fusion=worldFusion(name);
   if(fusion&&Worlds.preferences(data.atlas).universeId!=='aurora'){
-    return '<span class="world-pair '+e(cls)+'" aria-label="'+e(alt||fusion.name)+'">'+fusion.heroes.map(id=>
-      '<img src="'+atlasAsset(id+'-1')+'" alt="" draggable="false">').join('')+'</span>';
+    return '<span class="world-pair '+e(cls)+'" role="img" aria-label="'+e(alt||fusion.name)+'">'+fusion.heroes.map(id=>
+      '<img src="'+atlasAsset(id+'-'+(Atlas.reached(data.atlas,id)+1))+'" alt="" draggable="false">').join('')+'</span>';
   }
   return '<img class="'+cls+'" src="'+atlasAsset(name)+'" alt="'+e(alt)+'" draggable="false">';
 }
@@ -350,8 +350,9 @@ function atlasArenaCharacter(fusionId=null,enemy=null) {
   const hero='<img class="ax-arena-fox ax-fight-hero" data-pose-id="'+heroId+'" data-fallback="'+heroFallback+
     '" src="'+(atlasPoseSrc(heroId,'guard')??heroFallback)+'" alt="" draggable="false">';
   const fusion=worldFusion(fusionId);
-  const partner=fusion&&Worlds.preferences(data.atlas).universeId!=='aurora'?
-    '<img class="ax-fight-support" src="'+atlasAsset(fusion.heroes[1]+'-'+(Atlas.reached(data.atlas,fusion.heroes[1])+1))+'" alt="">':'';
+  const ally=fusion?.heroes[1]??(['team','link'].includes(data.active?.combat?.action)?data.active.combat.ally:null);
+  const allyId=ally?ally+'-'+(Atlas.reached(data.atlas,ally)+1):null;
+  const partner=allyId?'<img class="ax-fight-support" data-pose-id="'+allyId+'" src="'+(atlasPoseSrc(allyId,'guard')??atlasAsset(allyId))+'" alt="">':'';
   const foeId=enemy?(enemy.art??(enemy.key&&enemy.portrait!==3?'vilao-'+enemy.portrait:'sentinel')):'';
   const opponent=enemy?'<div class="study-enemy'+(enemy.hp===0?' fallen':'')+'" data-rank="'+(enemy.key?enemy.rank:1)+'">'+
     '<div class="study-enemy-art" data-pose-id="'+foeId+'" data-portrait="'+enemy.portrait+'">'+

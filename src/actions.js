@@ -159,6 +159,7 @@ async function studyAction(key,value) {
         const receipt=Atlas.apply(d.atlas,d,attempt,s.order[s.pos]);
         Learning.record(d.atlas,attempt,s.order[s.pos]);
         Economy.rewards(d.atlas,attempt,receipt,s.order[s.pos]);
+        if(base.done&&s.combat)Combat.finish(d,s);
         if(base.done&&s.examId){
           if(s.type==='exam-boss')Exams.finishBoss(d,s.examId,s);
           else Exams.record(d,s.examId,s);

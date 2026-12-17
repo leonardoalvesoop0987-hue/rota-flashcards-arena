@@ -25,11 +25,12 @@ function startSagaSession(pick,details) {
       Atlas.check(sessionSnapshot(d.active)===prior,'A sessão mudou em outra aba.');
       const id=beginMixed(d,pick(d),details);
       d.active.atlasOrigin=true;
-      d.active.mode=Worlds.preferences(d.atlas).experience==='full'?'game':'normal';
+      const explicit=['duel','campaign','survival','tower','rematch','duo','tournament','exam-boss','fusion','hunt'].includes(details.type);
+      d.active.mode=explicit||Worlds.preferences(d.atlas).experience==='full'?'game':'normal';
       if(details.examId)d.active.examId=details.examId;
       if(details.penalty!==undefined)d.active.penalty=details.penalty;
       if(details.blind){d.active.examBlind={answers:[],ready:false};d.active.mode='normal';}
-      if(d.active.mode==='game')Combat.start(d,d.active,{mode:details.combatMode??'duo'});
+      if(d.active.mode==='game'){Combat.start(d,d.active,{mode:details.combatMode??'duo'});d.active.combat.scope=details.scope??'geral';}
       if(details.fusion)Saga.unlockFusions(d);
       return id;
     });

@@ -281,7 +281,7 @@ function preloadDuelPoses(scene) {
   if(key!==preloadKey){duelPreloads.clear();preloadKey=key;}
   for(const node of nodes){
     const id=node.dataset.poseId;
-    for(const pose of node.matches('.ax-fight-hero')?duelPoses:enemyPoses){
+    for(const pose of node.matches('.ax-fight-hero, .ax-fight-support')?duelPoses:enemyPoses){
       const src=atlasPoseSrc(id,pose);
       if(src&&!duelPreloads.has(src)){
         const image=new Image();image.src=src;duelPreloads.set(src,image);
@@ -313,7 +313,7 @@ function atlasFightEffect(kind) {
   if(!scene||!motionOK())return;
   const actor=scene.querySelector('.arena-character'), hero=scene.querySelector('.ax-fight-hero');
   const foe=scene.querySelector('.study-enemy-art'), hp=Number(scene.querySelector('.study-enemy progress').value);
-  const heroSrc=hero?.getAttribute('src');
+  const heroSrc=hero?.getAttribute('src'),support=scene.querySelector('.ax-fight-support'),supportSrc=support?.getAttribute('src');
   const heroPose=name=>{
     if(hero)hero.setAttribute('src',atlasPoseSrc(hero.dataset.poseId,name)??hero.dataset.fallback);
   };
@@ -330,6 +330,7 @@ function atlasFightEffect(kind) {
   if(hit){
     const chain=(data.active.streak+1)%3;
     heroPose(chain===0?'special':chain===2?'kick':'punch');
+    if(support)support.setAttribute('src',atlasPoseSrc(support.dataset.poseId,'special')??supportSrc);
   }
   else foePose('attack');
   const dir=hit?1:-1;
@@ -346,6 +347,7 @@ function atlasFightEffect(kind) {
   later(310,()=>scene.classList.remove('duel-flash'));
   later(750,()=>{
     if(hero)hero.setAttribute('src',heroSrc);
+    if(support)support.setAttribute('src',supportSrc);
     if(!hp){foePose('fall');heroPose('win');duelLabel(scene,'K.O.',900);
       later(900,()=>{if(hero)hero.setAttribute('src',heroSrc);});}
     else foePose('guard');

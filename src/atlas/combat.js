@@ -11,6 +11,41 @@ const Combat=(()=>{
     tower:{waves:true,scale:2},rematch:{waves:false,scale:1},duo:{waves:false,scale:0},
     exam:{waves:true,scale:1},tournament:{waves:true,scale:1},review:{waves:false,scale:0}
   };
+  function pool(profile,mode,scope='geral'){
+    const rows=profile.decks.filter(r=>!r.archived&&(!scope||scope==='geral'||Atlas.territoryKey(r)===scope));
+    const eligible=new Set(rows.map(r=>r.deck.deckId));
+    const all=Learning.queue(profile,{limit:100}).filter(i=>eligible.has(i.deckId));
+    const seen=new Set(all.map(i=>Atlas.identity(i.card).rewardKey));
+    for(const row of rows)for(const card of row.deck.cards){
+      const key=Atlas.identity(card).rewardKey;if(seen.has(key))continue;
+      seen.add(key);all.push({deckId:row.deck.deckId,card,bucket:'practice',score:0});
+    }
+    let list=all;
+    if(mode==='rematch'){
+      const runs=Object.values(profile.atlas.runs).filter(r=>r.status==='lost'||r.status==='won').sort((a,b)=>(b.ended??0)-(a.ended??0));
+      const last=runs[0],misses=new Set((last?.responses??[]).filter(r=>r.outcome!=='hit').map(r=>r.deckId+'/'+r.cardId));
+      list=all.filter(i=>misses.has(i.deckId+'/'+i.card.id));
+      if(!list.length)list=all.filter(i=>i.bucket==='weak'||i.bucket==='due');
+    }
+    if(mode==='duo'||mode==='tournament'||mode==='survival'){
+      const groups=new Map();
+      for(const item of list){const key=item.deckId+'/'+item.card.module+'/'+item.card.topic;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(item);}
+      list=[];while([...groups.values()].some(g=>g.length))for(const group of groups.values())if(group.length)list.push(group.shift());
+    }
+    const limit={duel:8,campaign:30,survival:50,tower:100,rematch:12,duo:20,tournament:30}[mode]??20;
+    return list.slice(0,limit);
+  }
+  function finish(profile,session){
+    const c=session.combat;if(!c)return;
+    const a=profile.atlas,r=Worlds.ensure(a);r.combat??={version:1,records:{},receipts:{}};
+    if(r.combat.receipts[session.id])return;
+    r.combat.receipts[session.id]=true;
+    const key=c.mode+':'+(c.scope??'geral'),old=r.combat.records[key]??={bestPhase:0,completed:0,wins:0};
+    old.bestPhase=Math.max(old.bestPhase,c.phase);old.completed++;old.wins+=Number(c.state==='won');
+    if(c.state==='won'&&['campaign','survival','tower','tournament','rematch'].includes(c.mode)){
+      const day=Atlas.currentDay(a);Economy.credit(a,'encounter:'+key+':'+day,{gold:15,fragments:1},'Encontro concluído');
+    }
+  }
   function start(profile,session,{mode='duel',seed=session.id}={}){
     if(session.combat)return session.combat;
     if(!modes.includes(mode))throw Error('Modalidade inválida.');
@@ -128,5 +163,5 @@ const Combat=(()=>{
       [c.hp,c.maxHp,c.enemyHp,c.enemyMax,c.energy,c.turn,c.phase].every(n=>Number.isSafeInteger(n)&&n>=0)&&
       c.hp<=c.maxHp&&c.enemyHp<=c.enemyMax&&c.energy<=6&&Object.hasOwn(actions,c.action)&&!!c.receipts;
   }
-  return {modes,rules,classes,actions,start,choose,swap,pause,chooseItem,resolve,validate};
+  return {modes,rules,classes,actions,pool,finish,start,choose,swap,pause,chooseItem,resolve,validate};
 })();
