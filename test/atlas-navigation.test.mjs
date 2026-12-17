@@ -65,7 +65,7 @@ test('uma sessão existente mantém o Atlas no treino e no resultado ao usar as 
   const id=api.begin(api.data,example.deckId,{cardIds:[card.id]});
   assert.equal(api.data.active.atlasOrigin,undefined);
   const study=render('#atlas/estudo');
-  assert.match(study,/class="ax-arena-fox ax-fight-hero" src=".\/atlas\/rota-fight-guard.webp"/);
+  assert.match(study,/class="ax-arena-fox ax-fight-hero"[^>]* src=".\/atlas\/rota-fight-guard.webp"/);
   assert.match(study,/Rota · Base/);
   assert.equal(api.data.atlas.validDays,0);
   assert.match(study,/href="#territorio\/vale" aria-label="Voltar"/);
