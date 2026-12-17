@@ -177,7 +177,7 @@ Estado inicial registrado: mapa atual visto no Preview em 390×844 e treino atua
 - [x] bento-2
 - [x] bento-3
 - [x] bento-4
-- [ ] nara-1
+- [x] nara-1
 - [ ] nara-2
 - [ ] nara-3
 - [ ] nara-4
