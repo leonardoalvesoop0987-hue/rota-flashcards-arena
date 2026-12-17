@@ -344,6 +344,7 @@ document.addEventListener('change',event=>{
   const field=event.target;
   if(['rpg-universe','rpg-experience','rpg-goal','rpg-career','rpg-career-label'].includes(field.id)||field.id.startsWith('rpg-variant-'))actionEvent(()=>rpgPreference(field));
   if(field.id==='atlas-territory-select')go(atlasMapRoute(field.value));
+  if(field.id==='rpg-map-world')actionEvent(()=>rpgAction('map-world',field.value));
   if(field.id==='rpg-syllabus-file'&&field.files[0]){
     const file=field.files[0];actionEvent(async()=>{
       const rows=Exams.parseSyllabus(await file.text());$('rpg-syllabus').value=JSON.stringify(rows,null,2);

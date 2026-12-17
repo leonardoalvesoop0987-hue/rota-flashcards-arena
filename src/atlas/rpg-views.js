@@ -78,12 +78,21 @@ function rpgExams(){
   return rpgPanel('Concursos','Cadastre provas e associe os baralhos com seus pesos.',btn('rpg-exam-edit','Cadastrar concurso',{primary:true})+'<div class="rpg-grid">'+rows+'</div>');
 }
 function rpgCampaign(){
-  const tree=Campaign.tree(data),missions=Campaign.missions(data).map(m=>'<div class="row"><span>'+e(m.title)+' · '+m.count+'/'+m.goal+'</span>'+
+  const tree=Campaign.tree(data),exams=data.atlas.rpg?.exams;
+  const selector='<label class="filter">Mundo<select class="field" id="rpg-map-world">'+
+    options([['geral','Geral'],...Object.values(exams?.byId??{}).filter(x=>!x.archived).map(x=>[x.id,x.name])],tree.world)+'</select></label>';
+  const missions=Campaign.missions(data).map(m=>'<div class="row"><span>'+e(m.title)+' · '+m.count+'/'+m.goal+'</span>'+
     btn('rpg-claim','Receber',{value:m.id,disabled:m.count<m.goal||!!data.atlas.rpg?.economy?.receipts['mission:'+m.id]})+'</div>').join('');
+  const territories=tree.territories.map(t=>'<article class="ax-console-panel"><h2>'+e(t.name)+'</h2>'+
+    t.modules.map(m=>'<details><summary>'+e(m.name)+'</summary>'+m.topics.map(topic=>{
+      const h=Campaign.heat(data,t.id,m.name,topic);
+      return '<div class="rpg-topic"><strong>'+e(topic)+'</strong><small>'+e(h.status)+' · Cobertura '+h.seen+'/'+h.total+
+        ' · Domínio '+h.mastered+'/'+h.total+'</small><div class="actions">'+
+        btn('rpg-topic','Estudar',{value:JSON.stringify([t.id,m.name,topic,'all'])})+
+        (h.due?btn('rpg-topic','Revisar vencidos',{value:JSON.stringify([t.id,m.name,topic,'due']),ghost:true}):'')+'</div></div>';
+    }).join('')+'</details>').join('')+link('baralho/'+t.id,'Abrir baralho')+'</article>').join('');
   return rpgPanel('Mapa de estudo','Territórios, módulos, tópicos e missões.',
-    '<section class="ax-console-panel"><h2>Missões</h2>'+missions+'</section><div class="rpg-grid">'+tree.territories.map(t=>
-      '<article class="ax-console-panel"><h2>'+e(t.name)+'</h2>'+t.modules.map(m=>'<details><summary>'+e(m.name)+'</summary><p>'+e(m.topics.join(' · '))+'</p>'+
-        btn('module','Estudar',{value:JSON.stringify([t.id,m.name])})+'</details>').join('')+link('baralho/'+t.id,'Abrir baralho')+'</article>').join('')+'</div>');
+    selector+'<section class="ax-console-panel"><h2>Missões</h2>'+missions+'</section><div class="rpg-grid">'+territories+'</div>');
 }
 function rpgTeam(){
   const a=data.atlas,team=a.rpg?.team??{},hero=Atlas.actor(a);
@@ -97,7 +106,7 @@ function rpgCombatControls(session){
   if(c.state!=='awaitingAnswer')return '<p class="rpg-combat-note">Encontro '+({won:'vencido',lost:'encerrado por revés',completed:'concluído'}[c.state]??'pausado')+'. O estudo pode continuar.</p>';
   return '<details class="rpg-combat-note"><summary>Ação · '+e(Combat.actions[c.action])+' · '+c.energy+'/6 '+e(Worlds.pack(data.atlas).terms.energy)+'</summary>'+
     '<p>Vida '+c.hp+'/'+c.maxHp+' · Fase '+c.phase+' · '+e(c.enemy)+'</p><div class="actions">'+Object.entries(Combat.actions).map(([id,label])=>
-      btn('rpg-action',label,{value:id,disabled:!!session.pending||id==='special'&&c.energy<3||id==='recover'&&c.energy<2||['form','team'].includes(id)&&c.energy<3||id==='team'&&!c.ally})).join('')+
+      btn('rpg-action',label,{value:id,disabled:!!session.pending||id==='special'&&c.energy<3||id==='recover'&&c.energy<2||['form','team'].includes(id)&&c.energy<3||id==='form'&&!c.heroForm||id==='team'&&!c.ally})).join('')+
     Economy.consumables.filter(i=>data.atlas.rpg?.economy?.inventory[i.id]).map(i=>btn('rpg-action','Usar '+i.name,{value:'item:'+i.id,disabled:!!session.pending})).join('')+'</div></details>';
 }
 

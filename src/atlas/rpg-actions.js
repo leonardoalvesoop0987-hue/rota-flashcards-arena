@@ -1,5 +1,17 @@
 async function rpgAction(key,value){
   switch(key){
+    case 'topic': {
+      const [deckId,module,topic,kind]=JSON.parse(value);
+      return startSagaSession(d=>{
+        const row=d.decks.find(r=>r.deck.deckId===deckId&&!r.archived);
+        const cards=(row?.deck.cards??[]).filter(c=>c.module===module&&c.topic===topic);
+        const mem=d.atlas.rpg?.learning?.byCard??{},today=Atlas.currentDay(d.atlas);
+        return cards.filter(c=>kind!=='due'||mem[deckId+'/'+c.id]?.due<=today).map(card=>({deckId,card}));
+      },{type:'review',combatMode:'review'});
+    }
+    case 'map-world': {
+      await mutate(d=>{const exams=Exams.state(d.atlas);if(value!=='geral'&&(!exams.byId[value]||exams.byId[value].archived))throw Error('Concurso indisponível.');exams.activeId=value==='geral'?null:value;});render();return;
+    }
     case 'rival-start':
       return startSagaSession(d=>[...(Learning.rival(d).find(r=>r.id===value)?.items.values()??[])],{type:'hunt',combatMode:'rematch'});
     case 'start-study': {

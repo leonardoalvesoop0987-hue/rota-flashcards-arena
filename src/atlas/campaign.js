@@ -1,7 +1,7 @@
 const Campaign=(()=>{
   function tree(profile){
-    const exam=profile.atlas.rpg?.exams?.activeId??null;
-    return {world:exam??'geral',territories:profile.decks.filter(r=>!r.archived).map(row=>{
+    const exams=profile.atlas.rpg?.exams,exam=exams?.byId[exams.activeId]??null;
+    return {world:exam?.id??'geral',territories:profile.decks.filter(r=>!r.archived&&(!exam||exam.deckIds.includes(r.deck.deckId))).map(row=>{
       const groups=new Map();
       for(const c of row.deck.cards){
         if(!groups.has(c.module))groups.set(c.module,new Set());
@@ -9,6 +9,15 @@ const Campaign=(()=>{
       }
       return {id:row.deck.deckId,name:row.deck.subject||row.deck.title,modules:[...groups].map(([name,topics])=>({name,topics:[...topics]}))};
     })};
+  }
+  function heat(profile,deckId,module,topic,time=Date.now()){
+    const row=profile.decks.find(r=>r.deck.deckId===deckId&&!r.archived);
+    const cards=row?.deck.cards.filter(c=>c.module===module&&c.topic===topic)??[];
+    const memory=profile.atlas.rpg?.learning?.byCard??{},today=Atlas.currentDay(profile.atlas,time);
+    const items=cards.map(c=>memory[deckId+'/'+c.id]).filter((m,i)=>m&&m.edition===Atlas.identity(cards[i]).edition);
+    const seen=items.length,mastered=items.filter(m=>m.stage>=2&&today-m.due<8).length,due=items.filter(m=>m.due<=today).length;
+    const status=due?(mastered?'Reconquista':'Revisão pendente'):mastered===cards.length&&cards.length?'Dominado':seen?'Em curso':'Novo';
+    return {total:cards.length,seen,mastered,due,status};
   }
   function missions(profile,time=Date.now()){
     const a=profile.atlas,day=Atlas.currentDay(a,time),week=Math.floor(day/7);
@@ -25,5 +34,5 @@ const Campaign=(()=>{
     if(!m||m.count<m.goal)throw Error('Missão ainda incompleta.');
     return Economy.credit(profile.atlas,'mission:'+id,{gold:20},m.title);
   }
-  return {tree,missions,claim};
+  return {tree,heat,missions,claim};
 })();

@@ -82,3 +82,12 @@ test('edital inclui tópicos sem material na prontidão ponderada',()=>{
   assert.equal(status.readiness,0);
   assert.throws(()=>api.Exams.parseSyllabus('[{"disciplina":"Tema"}]'));
 });
+
+test('blindado exige sequência e regenerador limita recuperação',()=>{
+  const d=profile();api.begin(d,'teste',{mode:'game'});api.Combat.start(d,d.active,{mode:'duel'});
+  const c=d.active.combat;c.enemy='blindado';c.enemyHp=c.enemyMax=10;
+  api.reveal(d,d.active.id,0,0);api.Combat.resolve(d,d.active,2);
+  assert.equal(c.shieldHits,1);assert.equal(c.enemyHp,9);
+  api.grade(d,d.active.id,0,2);api.reveal(d,d.active.id,1,0);api.Combat.resolve(d,d.active,2);
+  assert.equal(c.shieldHits,2);
+});

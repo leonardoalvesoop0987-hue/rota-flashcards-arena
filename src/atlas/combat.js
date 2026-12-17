@@ -14,15 +14,24 @@ const Combat=(()=>{
     const stats=Economy.attributes(a);
     const maxHp=Math.max(3,Math.min(12,Math.ceil(n*.7)+2+Math.min(2,Math.floor(stats.vitality/3))));
     const maxEnemy=Math.max(1,Math.ceil(Math.min(n,waveSize)*.65));
-    return session.combat={version:1,mode,seed:String(seed),hero,ally:profile.atlas.rpg?.team?.ally??null,
+    const enemy=['campaign','tower'].includes(mode)?'guardiao':['sentinela','regenerador','blindado','ilusionista','revivente','guardiao'][Saga.hash(String(seed))%6];
+    if(enemy==='ilusionista'&&n>1){
+      const groups=new Map(),order=[];
+      session.order.forEach((card,i)=>{const key=card.topic;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(i);});
+      while(order.length<n)for(const group of groups.values())if(group.length)order.push(group.shift());
+      const cards=session.order,options=session.options,sources=session.sources;
+      session.order=order.map(i=>cards[i]);session.options=order.map(i=>options[i]);if(sources)session.sources=order.map(i=>sources[i]);
+    }
+    return session.combat={version:1,mode,seed:String(seed),hero,heroForm:Atlas.reached(a,hero),ally:profile.atlas.rpg?.team?.ally??null,
       equipment:structuredClone(profile.atlas.rpg?.economy?.equipped??{}),stats,state:'awaitingAnswer',phase:1,turn:0,
       maxHp,hp:maxHp,enemyMax:maxEnemy,enemyHp:maxEnemy,waveSize,energy:2,shield:0,combo:0,action:'basic',receipts:{},
-      enemy:['sentinela','regenerador','blindado','ilusionista','revivente','guardiao'][Saga.hash(String(seed))%6]};
+      enemy,shieldHits:0,regens:0,revived:false};
   }
   function choose(session,action){
     const c=session.combat;
     if(!c||session.pending||c.state!=='awaitingAnswer'||!Object.hasOwn(actions,action))throw Error('Ação indisponível.');
     if(action==='special'&&c.energy<3||action==='team'&&(!c.ally||c.energy<3)||action==='recover'&&c.energy<2||action==='form'&&c.energy<3)throw Error('Energia insuficiente.');
+    if(action==='form'&&!c.heroForm)throw Error('Forma ainda bloqueada.');
     c.action=action;delete c.item;
   }
   function chooseItem(profile,session,id){
@@ -55,7 +64,18 @@ const Combat=(()=>{
     if(hit&&c.hero==='lume'&&review)damage+=.5;
     if(hit&&['special','team'].includes(action))damage*=2;
     if(hit&&action==='form')damage+=.5;
-    if(hit&&c.enemy==='blindado'&&c.combo%2!==0)damage*=.5;
+    if(hit&&action==='team'){
+      if(c.ally==='guara'||c.ally==='rota')damage+=.5;
+      if(c.ally==='bento')c.hp=Math.min(c.maxHp,c.hp+1);
+      if(c.ally==='nara'||c.ally==='dorso')c.shield=1;
+      if(c.ally==='vertice')c.energy=Math.min(6,c.energy+1);
+    }
+    if(c.enemy==='blindado'){
+      c.shieldHits=hit?(c.shieldHits??0)+1:0;
+      if(hit&&c.shieldHits<2)damage=Math.min(1,damage);
+    }
+    if(hit&&c.enemy==='ilusionista'&&c.lastTopic===session.order[session.pos].topic)damage=Math.min(1,damage);
+    c.lastTopic=session.order[session.pos].topic;
     damage=hit?Math.max(1,Math.min(4,Math.round(damage))):0;
     c.enemyHp=Math.max(0,c.enemyHp-damage);
     if(hit)c.energy=Math.min(6,c.energy+1+Number(c.hero==='vertice')+Number(review&&difficulty<=2));
@@ -63,12 +83,14 @@ const Combat=(()=>{
       let harm=c.shield?1:2;
       if(['dorso','nara'].includes(c.hero)||c.stats?.defense>=3)harm=Math.max(1,harm-1);
       c.hp=Math.max(0,c.hp-harm);c.shield=0;
-      if(c.enemy==='regenerador')c.enemyHp=Math.min(c.enemyMax,c.enemyHp+1);
+      if(c.enemy==='regenerador'&&(c.regens??0)<3){c.enemyHp=Math.min(c.enemyMax,c.enemyHp+1);c.regens=(c.regens??0)+1;}
     }
     c.turn++;
     if(c.hp===0)c.state='lost';
     else if(c.enemyHp===0){
-      if(c.turn<session.order.length&&['survival','tower','tournament','campaign'].includes(c.mode)){
+      if(c.enemy==='revivente'&&!c.revived&&c.turn<session.order.length){
+        c.revived=true;c.enemyHp=Math.max(1,Math.ceil(c.enemyMax*.35));
+      }else if(c.turn<session.order.length&&['survival','tower','tournament','campaign'].includes(c.mode)){
         c.phase++;c.enemyHp=c.enemyMax=Math.max(1,Math.min(10,Math.ceil((session.order.length-c.turn>c.waveSize?c.waveSize:session.order.length-c.turn)*.65)+(c.mode==='tower'?Math.floor(c.phase/3):0)));
         c.hp=Math.min(c.maxHp,c.hp+1);
       }else c.state='won';

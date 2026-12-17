@@ -19,3 +19,13 @@ body[data-universe="fiscal"] .ax-shell{--ax-accent:#71d4ca}
 
 .world-landmark{display:grid;place-items:center;width:2.6rem;height:2.6rem;border:1px solid #e8c278;border-radius:.65rem;background:#252434;color:#ffe2a1;box-shadow:0 3px 10px #0007}
 .world-landmark .ax-icon{width:1.5rem;height:1.5rem}
+
+dialog:has(#rpg-syllabus){width:min(720px,calc(100% - 22px));text-align:left;overflow:auto}
+dialog:has(#rpg-syllabus) .stack>label,dialog:has(#rpg-syllabus) fieldset{display:grid;gap:.5rem;min-width:0}
+dialog:has(#rpg-syllabus) fieldset{border:1px solid var(--line);border-radius:10px;padding:12px}
+dialog:has(#rpg-syllabus) fieldset .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+dialog:has(#rpg-syllabus) #rpg-syllabus{display:block;width:100%;min-height:160px;resize:vertical;font: .86rem/1.45 monospace}
+dialog:has(#rpg-syllabus) #rpg-syllabus-file{max-width:100%}
+
+.rpg-topic{display:grid;gap:.35rem;padding:.7rem 0;border-bottom:1px solid var(--line)}
+.rpg-topic small{color:var(--muted)}
