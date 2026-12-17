@@ -9,7 +9,7 @@ function atlasMenuScene(row) {
   return Saga.terrain(key).scene;
 }
 function atlasMenuStyle(scene) {
-  return '--menu-scene:url('+atlasAsset(scene)+');--menu-desktop:url(./desktop/'+scene+'.webp)';
+  return '--menu-scene:url('+atlasAsset(scene)+');--menu-desktop:url('+atlasDesktop(scene)+')';
 }
 function atlasMenuHeading(name,note='',actions='',scene='vale') {
   const [caption,icon]=menuMeta[page()[0]]||['Atlas da Aurora','map'];

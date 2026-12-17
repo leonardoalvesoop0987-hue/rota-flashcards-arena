@@ -24,6 +24,11 @@ function startSagaSession(pick,details) {
     const id=await mutate(d=>{
       Atlas.check(sessionSnapshot(d.active)===prior,'A sessão mudou em outra aba.');
       const id=beginMixed(d,pick(d),details);
+      d.active.atlasOrigin=true;
+      d.active.mode=Worlds.preferences(d.atlas).experience==='full'?'game':'normal';
+      if(details.examId)d.active.examId=details.examId;
+      if(details.penalty)d.active.penalty=details.penalty;
+      if(d.active.mode==='game')Combat.start(d,d.active,{mode:details.combatMode??'duo'});
       if(details.fusion)Saga.unlockFusions(d);
       return id;
     });
@@ -127,7 +132,11 @@ async function atlasAction(key,value) {
     }
     case 'boss-next': {
       if(!run)return;
-      const state=await mutate(d=>ValeBoss.step(d.atlas,d,run.id,run.cursor));
+      const state=await mutate(d=>{
+        const result=ValeBoss.step(d.atlas,d,run.id,run.cursor);
+        if(result==='won')Economy.credit(d.atlas,'guardian:'+(run.territory??'vale'),{gold:50,medals:1},'Guardião vencido');
+        return result;
+      });
       if(state==='in-progress'){render();focusNode($('ax-prompt'));}
       else {go('episodio/'+run.id);if(state==='won')setTimeout(()=>atlasFanfare('Desafio concluído'),0);}
       return;

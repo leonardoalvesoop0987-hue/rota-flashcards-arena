@@ -5,10 +5,10 @@ const source = new URL('../src/', import.meta.url);
 const output = new URL('../dist/', import.meta.url);
 const assets = new URL('../assets/', import.meta.url);
 const read = name => readFile(new URL(name, source), 'utf8');
-const parts = ['model.js','storage.js','atlas/rules.js','atlas/boss.js','atlas/saga.js','atlas/backup.js','app-state.js','effects.js','atlas/views.js','atlas/menus.js','atlas/saga-views.js','atlas/preview.js','atlas/actions.js','views.js','actions.js'];
+const parts = ['model.js','storage.js','atlas/rules.js','atlas/worlds.js','atlas/learning.js','atlas/combat.js','atlas/economy.js','atlas/exams.js','atlas/campaign.js','atlas/boss.js','atlas/saga.js','atlas/backup.js','app-state.js','effects.js','atlas/views.js','atlas/menus.js','atlas/saga-views.js','atlas/preview.js','atlas/rpg-views.js','atlas/rpg-actions.js','atlas/actions.js','views.js','actions.js'];
 const modules = await Promise.all(parts.map(read));
-const [shell, theme, training, arena, atlas, menuStyles, worker] = await Promise.all(
-  ['shell.html','theme.css','training.css','arena.css','atlas/atlas.css','atlas/menus.css','sw.template.js'].map(read)
+const [shell, theme, training, arena, atlas, menuStyles, rpgStyles, worker] = await Promise.all(
+  ['shell.html','theme.css','training.css','arena.css','atlas/atlas.css','atlas/menus.css','atlas/rpg.css','sw.template.js'].map(read)
 );
 const preview = process.env.ROTA_PREVIEW==='1'||process.env.VERCEL_ENV==='preview';
 const poseFiles = await readdir(new URL('poses/', assets)).catch(()=>[]);
@@ -20,15 +20,28 @@ if (!shell.includes('<!-- STYLES -->') || !shell.includes('<!-- APP -->')) throw
 await mkdir(output, {recursive:true});
 await cp(assets, output, {recursive:true});
 await writeFile(new URL('index.html', output), shell
-  .replace('<!-- STYLES -->', '<style>\n'+theme+'\n'+training+'\n'+arena+'\n'+atlas+'\n'+menuStyles+'</style>')
+  .replace('<!-- STYLES -->', '<style>\n'+theme+'\n'+training+'\n'+arena+'\n'+atlas+'\n'+menuStyles+'\n'+rpgStyles+'</style>')
   .replace('<!-- APP -->','<script>\n'+inline+'</script>'));
 
 const atlasFiles = (await readdir(new URL('atlas/',output))).sort().map(name=>'atlas/'+name);
 const paths = [...atlasFiles,'index.html','install.js','manifest.webmanifest',
   ...(await readdir(new URL('icons/',output))).sort().map(name=>'icons/'+name)];
 const hash = createHash('sha256').update(worker);
-for (const path of paths) hash.update(path).update(await readFile(new URL(path,output)));
+async function walk(dir=''){
+  const entries=await readdir(new URL(dir,assets),{withFileTypes:true});
+  const files=[];
+  for(const entry of entries){
+    const path=dir+entry.name;
+    if(entry.isDirectory())files.push(...await walk(path+'/'));
+    else if(entry.isFile())files.push(path);
+  }
+  return files;
+}
+const allAssets=(await walk()).sort();
+for(const path of allAssets)hash.update(path).update(await readFile(new URL(path,assets)));
+for(const path of paths)hash.update(path).update(await readFile(new URL(path,output)));
+const packFiles=Object.fromEntries(['operacao','fiscal'].map(id=>[id,allAssets.filter(p=>p.startsWith('universes/'+id+'/')&&!p.includes('/sources/'))]));
 const buildId = hash.digest('hex').slice(0,16);
 await writeFile(new URL('sw.js', output), worker.replace('__BUILD_ID__',buildId)
-  .replace('__SHELL_FILES__',JSON.stringify(paths)));
+  .replace('__SHELL_FILES__',JSON.stringify(paths)).replace('__PACK_FILES__',JSON.stringify(packFiles)));
 console.log('PWA pronta em dist ('+buildId+').');

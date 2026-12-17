@@ -1,4 +1,20 @@
-const atlasAsset = name=>'./atlas/'+name+'.webp';
+function worldArt(name,pose='guard',kind='map'){
+  if(!data?.atlas||!data.atlas.rpg)return null;
+  const world=Worlds.preferences(data.atlas).universeId;
+  if(world==='aurora')return null;
+  const base='./universes/'+world+'/';
+  const hero=name.match(/^(rota|lume|dorso|vertice|guara|bento|nara)-([1-4])$/);
+  if(hero)return base+'heroes/'+Worlds.hero(data.atlas,hero[1]).asset+'/form-'+hero[2]+'-'+pose+'.webp';
+  if(name==='vale')return base+'maps/'+(kind==='arena'?'scene-0-arena':'world')+'.webp';
+  const terrain=name.match(/^terrain-([1-6])$/);
+  if(terrain)return base+'maps/scene-'+(Number(terrain[1])-1)+'-'+kind+'.webp';
+  const guardian=name.match(/^guardian-([1-6])$/);
+  if(guardian)return base+'enemies/enemy-'+(Number(guardian[1])-1)+'-'+pose+'.webp';
+  if(name==='balanco')return base+'enemies/boss-'+pose+'.webp';
+  return null;
+}
+const atlasAsset=name=>worldArt(name)??'./atlas/'+name+'.webp';
+const atlasDesktop=name=>worldArt(name)??'./desktop/'+name+'.webp';
 const atlasGlyphs={
   map:'M2 6l6-3 8 3 6-3v15l-6 3-8-3-6 3Z M8 3v15 M16 6v15',
   book:'M3 5c4-2 6-1 9 2 3-3 5-4 9-2v13c-5-1-7 0-9 2-2-2-4-3-9-2Z M12 7v13',
@@ -26,10 +42,10 @@ const atlasNav=active=>'<nav class="ax-nav" aria-label="Atlas">'+
   [['atlas','Mapa','map'],['baralhos','Baralhos','book'],['personagens/rota','Rota','face'],['conquistas','Conquistas','star'],['ajustes','Ajustes','gear']]
   .map(([url,label,glyph])=>'<a href="#'+appRoute(url,true)+'"'+(active===url?' aria-current="page"':'')+'>'+atlasIcon(glyph)+'<span>'+label+'</span></a>').join('')+'</nav>';
 const atlasTop=(name,back='inicio')=>'<header class="ax-top"><a class="ax-icon-link" href="#'+(back==='inicio'?back:appRoute(back,true))+'" aria-label="'+(back==='inicio'?'Sair do Atlas':'Voltar')+'">'+atlasIcon('arrow')+'</a>'+
-  '<div><span class="ax-caption">'+(testProfile?'ATLAS · SIMULAÇÃO':'ATLAS DA AURORA')+'</span><strong>'+e(name)+'</strong></div>'+
+  '<div><span class="ax-caption">'+(testProfile?'ATLAS · SIMULAÇÃO':e(Worlds.pack(data.atlas).name))+'</span><strong>'+e(name)+'</strong></div>'+
   '<a class="ax-level" href="#nivel" aria-label="Nível '+Atlas.levelFor(data.atlas)+'">'+atlasIcon('star')+'<b>'+Atlas.levelFor(data.atlas)+'</b></a></header>';
 const atlasShell=(inside,name,active='atlas',back='inicio')=>'<div class="ax-shell" data-screen="'+e(page()[0])+'">'+atlasTop(name,back)+inside+atlasNav(active)+'</div>';
-const atlasScene=(content,cls='',scene='vale')=>'<section class="ax-scene '+cls+'" style="--ax-landscape:url('+atlasAsset(scene)+');--ax-desktop-scape:url(./desktop/'+scene+'.webp)"><div class="ax-backdrop" aria-hidden="true"></div><div class="ax-mist" aria-hidden="true"></div>'+content+'</section>';
+const atlasScene=(content,cls='',scene='vale')=>'<section class="ax-scene '+cls+'" style="--ax-landscape:url('+atlasAsset(scene)+');--ax-desktop-scape:url('+atlasDesktop(scene)+')"><div class="ax-backdrop" aria-hidden="true"></div><div class="ax-mist" aria-hidden="true"></div>'+content+'</section>';
 
 function atlasGoalRing(a) {
   const goal=Atlas.dailyGoal(a);
@@ -224,6 +240,7 @@ function atlasBossResult(run){
     '</div>','ax-boss-stage',art.scene)+atlasNext(),'Resultado do desafio','atlas',home);
 }
 function atlasCharacters(id) {
+  if(Worlds.preferences(data.atlas).universeId!=='aurora')return worldCharacters(id);
   const a=data.atlas,hero=Atlas.character(id);
   const selected=Atlas.actor(a)===hero.id;
   const fig=selected?Atlas.settingsForm(a):Atlas.reached(a,hero.id);
@@ -288,6 +305,13 @@ const duelPoses=['guard','punch','kick','special','hit','win'];
 const enemyPoses=['guard','attack','hit','laugh','fall'];
 const poseList=()=>typeof ATLAS_POSES==='undefined'?[]:ATLAS_POSES;
 function atlasPoseSrc(id,pose) {
+  const custom=worldArt(id,pose);
+  if(custom)return custom;
+  if(data.atlas.rpg&&Worlds.preferences(data.atlas).universeId!=='aurora'){
+    const enemies=['sentinela','regenerador','blindado','ilusionista','revivente','guardiao'];
+    const index=enemies.indexOf(id);
+    if(index>=0)return './universes/'+Worlds.preferences(data.atlas).universeId+'/enemies/enemy-'+index+'-'+pose+'.webp';
+  }
   const key=id+'-'+pose;
   if(poseList().includes(key))return './poses/'+key+'.webp';
   if(id==='rota-1')return atlasAsset('rota-fight-'+({special:'punch'}[pose]??pose));
@@ -307,10 +331,10 @@ function atlasArenaCharacter(fusionId=null,enemy=null) {
   const style=equipped.aura?' style="--energy-bright:hsl('+Atlas.cosmetic(equipped.aura).hue+' 90% 70%)"':'';
   const stance=equipped.pose?' ax-cosmetic-pose':'';
   const heroId=atlasDuelHeroId(fusionId);
-  const heroFallback='./atlas/'+heroId+'.webp';
+  const heroFallback=atlasAsset(heroId);
   const hero='<img class="ax-arena-fox ax-fight-hero" data-pose-id="'+heroId+'" data-fallback="'+heroFallback+
     '" src="'+(atlasPoseSrc(heroId,'guard')??heroFallback)+'" alt="" draggable="false">';
-  const foeId=enemy?(enemy.key&&enemy.portrait!==3?'vilao-'+enemy.portrait:'sentinel'):'';
+  const foeId=enemy?(enemy.art??(enemy.key&&enemy.portrait!==3?'vilao-'+enemy.portrait:'sentinel')):'';
   const opponent=enemy?'<div class="study-enemy'+(enemy.hp===0?' fallen':'')+'" data-rank="'+(enemy.key?enemy.rank:1)+'">'+
     '<div class="study-enemy-art" data-pose-id="'+foeId+'" data-portrait="'+enemy.portrait+'">'+
     atlasEnemyVisual(foeId,enemy.portrait,enemy.hp===0?'fall':'guard')+'</div>'+

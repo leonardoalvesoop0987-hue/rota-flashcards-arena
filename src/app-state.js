@@ -7,7 +7,7 @@ const date=new Intl.DateTimeFormat('pt-BR',{dateStyle:'short'});
 const systemTheme=matchMedia('(prefers-color-scheme: light)');
 const channel=typeof BroadcastChannel==='function'?new BroadcastChannel('rota-flashcards-data'):null;
 const sharedViews=new Set(['baralhos','baralho','estudo','resultado','estatisticas','colecao','ajustes']);
-const atlasViews=new Set(['atlas','mapa','territorio','desafio','personagens','conquistas','nivel','procurados','chefao','vitoria-prova','episodio','certeza','fusoes','teste-atlas']);
+const atlasViews=new Set(['atlas','mapa','territorio','desafio','personagens','conquistas','nivel','procurados','chefao','vitoria-prova','episodio','certeza','fusoes','teste-atlas','rpg-hub','rpg-study','rpg-combat','rpg-shop','rpg-exams','rpg-campaign','rpg-team']);
 let database,data,busy=false,noticeTimer,modalAction,modalDownload, audio, master;
 let atlasImportOrigin='';
 let nextFusionIntro=null,nextTestBurst=null;
@@ -128,4 +128,5 @@ function applyPrefs() {
   document.querySelector('meta[name="theme-color"]').content=studying?'#100b23':inAtlas?'#1a1428':theme==='light'?'#f3f4f9':'#090d1d';
   document.documentElement.style.setProperty('--study-font',p.font+'px');
   document.documentElement.dataset.motion=motionOK()?'on':'off';
+  document.body.dataset.universe=Worlds.preferences(data.atlas).universeId;
 }

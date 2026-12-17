@@ -1,0 +1,14 @@
+.rpg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem;margin:1rem 0}
+.rpg-screen .ax-console-panel{display:flex;flex-direction:column;gap:.7rem;align-items:flex-start}
+.rpg-screen .field,.rpg-settings .field{max-width:100%}
+.rpg-screen label{display:grid;gap:.35rem;width:100%}
+.rpg-combat-note{margin:.35rem auto;padding:.55rem 1rem;max-width:60rem;border:1px solid #776b90;border-radius:.65rem;background:#201b32;color:#f2edf9}
+.rpg-combat-note summary{cursor:pointer;font-weight:700}
+.rpg-weight{width:5rem}
+body[data-universe="operacao"] .arena-aura,body[data-universe="operacao"] .arena-burst,body[data-universe="operacao"] .arena-shock,body[data-universe="operacao"] .ax-power-halo,body[data-universe="operacao"] .ax-power-ring{display:none!important}
+body[data-universe="operacao"] .ax-arena .arena-character{filter:none}
+.rpg-settings .row{gap:.7rem;flex-wrap:wrap}
+.rpg-settings .row label{font-weight:600}
+.world-pair{display:inline-flex;align-items:end;justify-content:center;isolation:isolate}
+.world-pair img{width:48%;object-fit:contain}
+@media(max-width:600px){.rpg-grid{grid-template-columns:1fr}.rpg-combat-note{margin:.3rem .5rem}}

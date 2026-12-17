@@ -30,9 +30,16 @@ function validateDeck(input) {
     }
     const options=card.options;
     check(Array.isArray(options) && (options.length===0 && card.correct===null ||
-      options.length>=2 && options.length<=4 && options.every(str) &&
+      options.length>=2 && options.length<=5 && options.every(str) &&
       unique(options.map(value=>value.trim().toLocaleLowerCase())) && index(card.correct,options.length)),where+': alternativas ou gabarito inválidos.');
-    return {id:card.id,module:card.module,topic:card.topic,kind:card.kind,prompt:card.prompt,answer,source:card.source,options,correct:card.correct};
+    const metadata={};
+    for(const key of ['competency','cognitiveLevel','sourceVersion']){
+      if(card[key]!==undefined){check(str(card[key])||key==='sourceVersion'&&Number.isSafeInteger(card[key]),where+': metadado inválido.');metadata[key]=card[key];}
+    }
+    for(const key of ['tags','examRefs']){
+      if(card[key]!==undefined){check(Array.isArray(card[key])&&card[key].every(str),where+': lista de metadados inválida.');metadata[key]=[...card[key]];}
+    }
+    return {id:card.id,module:card.module,topic:card.topic,kind:card.kind,prompt:card.prompt,answer,source:card.source,options,correct:card.correct,...metadata};
   });
   return {format:DECK,schemaVersion:1,deckId:input.deckId,revision:input.revision,title:input.title,
     subject:input.subject,source:input.source,cards};
@@ -67,7 +74,7 @@ function blank() {
 }
 const outcomes=['hit','miss','skip','recall'];
 const modes=['game','normal'];
-const types=['train','review','errors','mission','hunt','fusion'];
+const types=['train','review','errors','mission','hunt','fusion','duel','campaign','survival','tower','rematch','duo','exam','tournament'];
 function validateRecord(record,deckIds) {
   return obj(record) && idOK(record.id) && deckIds.has(record.deckId) && idOK(record.cardId) && idOK(record.sessionId) &&
     str(record.topic) && str(record.module) && outcomes.includes(record.outcome) && index(record.difficulty,5) &&

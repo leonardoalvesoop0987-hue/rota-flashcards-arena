@@ -68,8 +68,10 @@ async function startStudy(deckId,details={}) {
   const start=async()=>{
     await mutate(d=>{
       if(sessionSnapshot(d.active)!==prior)throw new Error('A sessão mudou em outra aba. Abra este treino novamente.');
-      const id=begin(d,deckId,{...details,mode:'game',mix:d.prefs.shuffle===true});
+      const experience=Worlds.preferences(d.atlas).experience;
+      const id=begin(d,deckId,{...details,mode:experience==='full'?'game':'normal',mix:d.prefs.shuffle===true});
       d.active.atlasOrigin=inAtlas;
+      if(inAtlas&&experience==='full')Combat.start(d,d.active,{mode:'duel'});
       return id;
     });
     go('estudo');
@@ -144,6 +146,7 @@ async function studyAction(key,value) {
       focusNode(main.querySelector('.arena-menu summary'));
     }else {
       const reward=await work(d=>{
+        const combat=d.active.combat?Combat.resolve(d,d.active,Number(value)):null;
         const base=grade(d,s.id,s.pos,Number(value));
         const beforeLevel=Atlas.levelFor(d.atlas);
         const validDays=d.atlas.validDays;
@@ -154,9 +157,12 @@ async function studyAction(key,value) {
           attempt.at=testAttemptTime(d,attempt.at,attempt);
         }
         const receipt=Atlas.apply(d.atlas,d,attempt,s.order[s.pos]);
+        Learning.record(d.atlas,attempt,s.order[s.pos]);
+        Economy.rewards(d.atlas,attempt,receipt,s.order[s.pos]);
+        if(base.done&&s.examId)Exams.record(d,s.examId,s);
         if(Saga.finishExam(d))d.atlas.exam.victorySession=base.id;
         Saga.unlockFusions(d);
-        return {...base,atlas:receipt,atlasLevel:Atlas.levelFor(d.atlas)>beforeLevel,
+        return {...base,combat,atlas:receipt,atlasLevel:Atlas.levelFor(d.atlas)>beforeLevel,
           dayValidated:d.atlas.validDays>validDays,
           achievements:Atlas.catalog.filter(([id])=>!claimed.has(id)&&d.atlas.claimed[id]).map(([,name])=>name),
           chests:Object.keys(d.atlas.claimed).filter(id=>id.startsWith('cosmetic:')&&!claimed.has(id))
@@ -200,6 +206,7 @@ async function studyAction(key,value) {
 }
 
 async function handle(key,value) {
+  if(key.startsWith('rpg-'))return rpgAction(key.slice(4),value);
   if(key.startsWith('atlas-'))return atlasAction(key.slice(6),value);
   switch(key) {
     case 'power-close': powerDialog.close();break;
@@ -332,6 +339,7 @@ document.addEventListener('click',event=>{
 });
 document.addEventListener('change',event=>{
   const field=event.target;
+  if(['rpg-universe','rpg-experience','rpg-goal','rpg-career','rpg-career-label'].includes(field.id)||field.id.startsWith('rpg-variant-'))actionEvent(()=>rpgPreference(field));
   if(field.id==='atlas-territory-select')go(atlasMapRoute(field.value));
   if(field.id==='deck-file'||field.id==='backup-file'){
     const file=field.files[0];field.value='';
@@ -380,7 +388,7 @@ document.addEventListener('keydown',event=>{
     if(s.pending.outcome==='recall'&&s.pending.recalled===null){focusNode(main.querySelector('[data-act="recall"]'));return;}
     primeSound();
     actionEvent(()=>handle('grade',Number(event.key)-1));
-  }else if(!s.pending&&/^[1-4]$/.test(event.key)){
+  }else if(!s.pending&&/^[1-5]$/.test(event.key)){
     const i=s.options[s.pos][Number(event.key)-1];
     if(i!==undefined){event.preventDefault();primeSound();actionEvent(()=>handle('choose',i));}
   }
@@ -401,7 +409,10 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshPro
 try {
   database=await openLocalProfile();
   data=await localSnapshot(database);
-  if(data.atlas?.rotaCreditVersion!==1||data.atlas?.sealVersion!==1)await mutate(d=>{
+  if(data.atlas?.rotaCreditVersion!==1||data.atlas?.sealVersion!==1||data.atlas?.version!==3||!data.atlas?.rpg?.learning?.migrated)await mutate(d=>{
+    Worlds.ensure(d.atlas);
+    Economy.state(d.atlas);
+    Learning.migrate(d.atlas,d);
     Atlas.giveRotaHistory(d.atlas,d);
     Atlas.reconcileSeals(d.atlas);
   });

@@ -5,22 +5,25 @@ function atlasChecksum(value) {
 }
 async function makeAtlasBackup(profile) {
   const {atlas,...original}=profile;
-  const payload={...makeBackup(original),schemaVersion:2,algorithmVersion:1,atlas};
+  const payload={...makeBackup(original),schemaVersion:3,algorithmVersion:1,atlas};
   return {...payload,checksum:await atlasChecksum(payload)};
 }
 async function readAtlasBackup(raw) {
   if(raw?.schemaVersion===1){
     const replacement=validateBackup(raw);
-    return {...replacement,atlas:Atlas.legacyState(replacement)};
+    const atlas=Atlas.legacyState(replacement);
+    Worlds.ensure(atlas);
+    Learning.migrate(atlas,replacement);
+    return {...replacement,atlas};
   }
-  Atlas.check(raw?.schemaVersion===2&&raw.algorithmVersion===1,'Formato de backup incompatível.');
+  Atlas.check([2,3].includes(raw?.schemaVersion)&&raw.algorithmVersion===1,'Formato de backup incompatível.');
   const {checksum,...payload}=raw;
   Atlas.check(checksum===await atlasChecksum(payload),'O conteúdo do backup foi alterado ou está incompleto.');
   const replacement=validateBackup({...payload,schemaVersion:1});
   const a=raw.atlas;
   const fallback=Atlas.blankAtlas();
   const object=v=>!!v && typeof v==='object' && !Array.isArray(v);
-  Atlas.check(object(a)&&Object.keys(fallback).every(k=>Object.hasOwn(a,k))&&a.version===2&&a.migrated===true,
+  Atlas.check(object(a)&&Object.keys(fallback).every(k=>Object.hasOwn(a,k))&&[2,3].includes(a.version)&&a.migrated===true,
     'A seção Atlas do backup está incompleta.');
   for(const k of ['ledger','memory','used','daily','claimed','distinct','revised','recovered','runs','sessionChains','sessionXp']){
     Atlas.check(object(a[k]),'A seção Atlas contém registros inválidos.');
@@ -60,6 +63,10 @@ async function readAtlasBackup(raw) {
     (!index||a.claimed['cosmetic:'+index]&&Atlas.cosmetic(index).type===type)),'O cosmético equipado é inválido.');
   Atlas.giveRotaHistory(a,replacement);
   Atlas.reconcileSeals(a);
+  Worlds.ensure(a);
+  Atlas.check(Worlds.validate(a)&&Economy.validate(a)&&Exams.validate(a),'As preferências ou os dados de jogo são inválidos.');
+  if(replacement.active?.combat)Atlas.check(Combat.validate(replacement.active.combat),'O encontro em andamento é inválido.');
+  Learning.migrate(a,replacement);
   return {...replacement,atlas:a};
 }
 function mergeAtlasRewards(previous,next) {
