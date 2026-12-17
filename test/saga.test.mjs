@@ -4,9 +4,9 @@ import test from 'node:test';
 import {runInNewContext} from 'node:vm';
 
 const src=new URL('../src/',import.meta.url);
-const files=['model.js','atlas/rules.js','atlas/boss.js','atlas/saga.js'];
+const files=['model.js','atlas/rules.js','atlas/boss.js','atlas/saga.js','atlas/preview.js'];
 const source=(await Promise.all(files.map(file=>readFile(new URL(file,src),'utf8')))).join('\n');
-const api=runInNewContext(source+'\n({Saga,Atlas,blank,beginMixed,makeBackup,validateBackup})');
+const api=runInNewContext(source+'\n({Saga,Atlas,blank,beginMixed,makeBackup,validateBackup,testAttemptTime})',{location:{hostname:'test.local'}});
 const dayMs=86400000;
 const now=Date.parse('2026-12-16T15:00:00Z');
 function profile(){
@@ -99,4 +99,15 @@ test('fusão exige o par e 60% de domínio em dois territórios e alterna vinte 
   assert(run.every((item,i)=>item.deckId===(i%2?'outro':'drogas')));
   api.beginMixed(d,run,{type:'fusion',fusion:'rotara'});
   assert.equal(api.validateBackup(api.makeBackup(d)).active.fusion,'rotara');
+});
+test('relógio do laboratório respeita a mudança de data em Fortaleza',()=>{
+  const {d}=profile();
+  const late=Date.parse('2026-12-17T02:30:00Z');
+  const civil=api.Atlas.day(late);
+  assert.equal(api.testAttemptTime(d,late),late);
+  d.atlas.dayMax=civil+1;
+  const first=api.testAttemptTime(d,late);
+  assert.equal(api.Atlas.day(first),civil+1);
+  d.attempts.push({atlasDay:civil+1,at:first});
+  assert.equal(api.testAttemptTime(d,late),first+1);
 });

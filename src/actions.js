@@ -143,7 +143,10 @@ async function studyAction(key,value) {
         const beforeLevel=Atlas.levelFor(d.atlas);
         const owned=Atlas.actor(d.atlas);
         const attempt=d.attempts.at(-1);
-        if(testProfile){attempt.atlasDay=Saga.today(d.atlas);attempt.at=attempt.atlasDay*86400000+attempt.at%86400000;}
+        if(testProfile){
+          attempt.atlasDay=Saga.today(d.atlas,attempt.at);
+          attempt.at=testAttemptTime(d,attempt.at,attempt);
+        }
         const receipt=Atlas.apply(d.atlas,d,attempt,s.order[s.pos]);
         if(Saga.finishExam(d))d.atlas.exam.victorySession=base.id;
         Saga.unlockFusions(d);

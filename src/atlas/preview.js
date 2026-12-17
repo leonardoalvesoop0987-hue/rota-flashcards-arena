@@ -1,6 +1,14 @@
 const previewAtlas = (typeof ATLAS_PREVIEW!=='undefined'&&ATLAS_PREVIEW)||
   location.hostname==='rota-flashcards-arena-rpg.vercel.app';
 
+function testAttemptTime(profile,time=Date.now(),omit=null) {
+  const today=Saga.today(profile.atlas,time);
+  const sameDay=Atlas.day(time)===today;
+  const civilNoon=today*86400000+15*3600000;
+  return profile.attempts.reduce((latest,attempt)=>
+    attempt!==omit&&attempt.atlasDay===today?Math.max(latest,attempt.at+1):latest,sameDay?time:civilNoon);
+}
+
 function demoDecks(profile) {
   const demo=JSON.parse($('example-data').textContent);
   const testVale={...demo,deckId:'atlas-demo-vale',title:'Contabilidade Pública · amostra'};
@@ -20,7 +28,7 @@ function fillTestMastery(profile,key,percentage) {
   for(const item of target.items){
     const {rewardKey,edition}=Atlas.identity(item.card);
     const cardKey=item.deckId+'/'+item.card.id;
-    profile.atlas.memory[cardKey]={edition,good:0,due:day+14,stage:1,satisfied:false,
+    profile.atlas.memory[cardKey]={edition,good:0,due:day,stage:1,satisfied:false,
       needed:item.card.correct===null?3:2,lastDay:day,difficulty:1};
     if(!unique.has(rewardKey))unique.set(rewardKey,cardKey);
   }
@@ -79,7 +87,7 @@ async function atlasTestAction(key) {
       for(let i=0;i<3;i++){
         const id=crypto.randomUUID();
         d.attempts.push({id,deckId:deck.deckId,cardId:card.id,topic:card.topic,module:card.module,
-          at:day*86400000+15*3600000+i,atlasDay:day,sessionId:id,outcome:'miss',recalled:null,difficulty:3,xp:0});
+          at:testAttemptTime(d),atlasDay:day,sessionId:id,outcome:'miss',recalled:null,difficulty:3,xp:0});
       }
     } else if(key==='test-ki'){
       const deck=d.decks.find(row=>row.deck.deckId==='atlas-demo-vale').deck;
@@ -91,6 +99,7 @@ async function atlasTestAction(key) {
     } else if(key==='test-mastery'&&[0,60,100].includes(percentage)){
       fillTestMastery(d,territory,percentage);
       Saga.unlockFusions(d);
+      if(Saga.finishExam(d))return 'exam-victory';
     } else if(key==='test-fusion'){
       d.atlas.validDays=Math.max(18,d.atlas.validDays);
       fillTestMastery(d,'vale',100);
@@ -99,7 +108,8 @@ async function atlasTestAction(key) {
     }
     return null;
   });
-  if(session){
+  if(session==='exam-victory')go('vitoria-prova');
+  else if(session){
     nextTestBurst=session;
     go('atlas/estudo');
   }else if(key==='test-villain')go('procurados');
