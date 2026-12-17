@@ -272,3 +272,5 @@ html[data-motion=off] .ax-shell *,html[data-motion=off] .ax-power *,html[data-mo
   background:linear-gradient(180deg,#120a2560,#1a0d3b38 31%,#100b23e8 74%,#100b23),
     url('./atlas/vale.webp') center 51% / cover no-repeat;
 }
+
+.atlas-mode .arena-score::before {inset-inline:0;}
