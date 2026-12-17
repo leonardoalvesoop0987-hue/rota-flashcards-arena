@@ -35,3 +35,7 @@ Os onze mockups incluem telas da visão completa. Os outros territórios, guardi
 ## Verificação RPG 3
 
 Execute npm test e npm run build. Para conferir o painel de teste, gere também o build com ROTA_PREVIEW=1. Verifique a troca de universo, variantes individuais, retomada de sessão, importação de backup e cache offline por pack em HTTPS ou localhost. O cache de arte depende do download local de cada pack.
+
+## Verificações adicionais
+
+A suíte cobre migração repetida de concurso legado, pausa, troca de suporte, pontuação personalizada, eventos, contratos, prestígio, base e distribuição de cartões de fusão. O cache permite consultar o tamanho do pacote, retomar o download e remover os arquivos baixados.

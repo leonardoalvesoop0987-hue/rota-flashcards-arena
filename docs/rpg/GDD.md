@@ -466,3 +466,13 @@ Esta seção registra as regras em vigor no Preview e prevalece sobre os marcos 
 Carreira, universo e intensidade são preferências independentes. Aurora, Operação Rota e Código Fiscal compartilham progresso, inventário e registros. Operação usa foco e equipamentos convencionais, sem efeitos sobrenaturais. A experiência leve e o estudo convencional mantêm os registros acadêmicos. O combate usa ações escolhidas antes da resposta e preserva o estado da sessão.
 
 A revisão considera vencimento e evidências disponíveis. As recompensas são limitadas por dia e identificadas por recibos. Os pesos dos concursos afetam a prontidão e a pontuação de simulados. As regras de balanceamento estão nos módulos de domínio.
+
+## Revisão da campanha e dos encontros
+
+A seleção de estudo considera vencimento, dificuldade e pesos do concurso ativo. A classificação manual por cartão pode corrigir a dimensão sugerida. O rival reúne três ou mais falhas por tópico e sai da lista após acertos em três dias distintos.
+
+Campanhas, torre, sobrevivência, revanche e torneio registram resultados por modalidade e território. A troca de suporte ocorre entre fases. A sequência em dupla exige dois tópicos diferentes avaliados. A pausa preserva a sessão. Recompensas de encontros têm recibos diários por modalidade e território.
+
+O mapa oferece eventos opcionais, contratos de 5, 10 ou 20 minutos estimados e revisão por tópico. O prestígio exige forma máxima e evidência de retenção, preservando a coleção. Base e garagem compartilham o progresso entre os universos que oferecem esses recursos.
+
+Os concursos aceitam pontos por acerto, erro e branco, corte e tempo informativo. A nota do simulado permanece separada dos pontos de combate. O desafio de prontidão exige evidência acadêmica e vitória no encontro.

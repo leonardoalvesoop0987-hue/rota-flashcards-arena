@@ -20,7 +20,7 @@ test('universos preservam classes, carreira e variantes independentes',()=>{
   api.Worlds.select(a,{universeId:'fiscal'});
   assert.equal(api.Worlds.pack(a).avatars.length,3);
   api.Worlds.select(a,{universeId:'operacao'});
-  assert.equal(api.Worlds.hero(a,'guara').asset,'pc-f');
+  assert.equal(api.Worlds.hero(a,'lume').asset,'pc-f');
   assert.equal(a.rpg.career.id,'fiscal');
 });
 test('cinco alternativas, aprendizagem e recibos de combate',()=>{
