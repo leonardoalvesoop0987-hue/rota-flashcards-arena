@@ -553,3 +553,5 @@ html[data-motion=off] .ax-duel-study * {animation:none!important;transition:none
     background-image:linear-gradient(180deg,var(--cosmetic-scene,#120a2560),#1a0d3b38 31%,#100b23e8 74%,#100b23),var(--ax-desktop-scape);
   }
 }
+
+.ax-duel-study .ax-arena-fox,.ax-duel-study .study-enemy-art {object-position:center bottom;}
