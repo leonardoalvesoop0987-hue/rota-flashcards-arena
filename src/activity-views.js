@@ -4,9 +4,20 @@ const activitySessions=id=>Object.values(data.activities?.sessions??{}).filter(s
 const activityName=row=>row?.alias||activityDoc(row)?.title||'Atividade';
 const activityType=type=>Activities.labels[type]??type;
 const actButton=(key,label,opts={})=>btn('act-'+key,label,opts);
-function activityLibrary(){
-  const rows=Object.values(data.activities?.documents??{}),active=data.activities?.activeId;
-  const exams=[...new Set(rows.map(r=>activityDoc(r).scope?.examTitle).filter(Boolean))].sort();
+function activityLibrary(scopeId=""){
+  const scope=scopeId?atlasDecode(scopeId):'',region=scope?atlasRegion(scope):null;
+  const decks=scope?kept().filter(row=>Atlas.territoryKey(row)===scope):kept();
+  const scopedDecks=new Set(decks.map(row=>row.deck.deckId));
+  const rows=Object.values(data.activities?.documents??{}).filter(row=>{
+    if(!scope)return true;
+    const doc=activityDoc(row);
+    return (row.links??[]).some(link=>{
+      const exam=data.atlas.rpg?.exams?.byId?.[link.examId];
+      return link.revision===doc.revision&&exam?.deckIds?.some(id=>scopedDecks.has(id));
+    });
+  }),active=data.activities?.activeId;
+  const examRows=Object.values(data.atlas.rpg?.exams?.byId??{}).filter(x=>!x.archived);
+  const declared=[...new Set(rows.map(r=>activityDoc(r).scope?.examTitle).filter(Boolean))].sort();
   const disciplines=[...new Set(rows.flatMap(r=>activityDoc(r).disciplines.map(d=>d.name)))].sort();
   const areas=Activities.types.map(type=>{
     const cards=rows.filter(r=>activityDoc(r).activityType===type).map(row=>{
@@ -15,7 +26,9 @@ function activityLibrary(){
       const status=row.archived?'archived':d.status==='draft'?'draft':live?'in_progress':done.length?'completed':'new';
       const search=[activityName(row),...d.disciplines.map(x=>x.name)].join(' ').toLocaleLowerCase('pt-BR');
       const last=done[0],best=done.length?Math.max(...done.map(s=>s.summary?.points??0)):null;
-      return '<article class="panel act-card" data-act-card data-type="'+e(type)+'" data-status="'+status+'" data-exam="'+e(d.scope?.examTitle??'')+'" data-disciplines="'+e(JSON.stringify(d.disciplines.map(x=>x.name)))+'" data-search="'+e(search)+'">'+
+      const links=(row.links??[]).filter(l=>l.revision===d.revision).map(l=>l.examId);
+      const exams=[...links,...(!links.length?['unlinked']:[]),...(d.scope?.examTitle?['declared:'+d.scope.examTitle]:[])];
+      return '<article class="panel act-card" data-act-card data-type="'+e(type)+'" data-status="'+status+'" data-exams="'+e(JSON.stringify(exams))+'" data-disciplines="'+e(JSON.stringify(d.disciplines.map(x=>x.name)))+'" data-search="'+e(search)+'">'+
         '<p class="ax-caption">'+e(activityType(type))+' · '+e(({archived:'Arquivada',draft:'Rascunho',in_progress:'Em andamento',completed:'Concluída',new:'Nova'})[status])+'</p>'+
         '<h3>'+e(activityName(row))+'</h3><p class="fine">'+e(d.scope?.examTitle??d.source.title)+'</p>'+
         '<p class="fine">'+d.questions.length+' questões · '+d.disciplines.length+' disciplinas</p>'+
@@ -28,16 +41,26 @@ function activityLibrary(){
     return '<section class="act-area" data-act-area><h3>'+e(({simulado:'Simulados',mini_simulado:'Minissimulados',pratica_intercalada:'Práticas intercaladas'})[type])+'</h3>'+
       '<div class="act-grid">'+cards+'</div><p class="fine" data-act-area-empty'+(cards?' hidden':'')+'>Nenhuma atividade nesta área.</p></section>';
   }).join('');
-  return header('Estudos','Seus baralhos e atividades de questões.',actButton('import','Importar JSONs',{primary:true})+link('baralhos','Baralhos de flashcards'))+
-    '<div class="ax-menu-content act-layout"><div id="batch-drop" class="drop"><strong>Arraste arquivos JSON para cá</strong><p class="fine">Práticas, provas e flashcards podem entrar no mesmo lote.</p>'+actButton('import','Selecionar arquivos')+'</div>'+
+  return header('Estudos',region?region.name:'Seus baralhos e atividades de questões.',actButton('import','Importar JSONs',{primary:true}))+
+    '<div class="ax-menu-content act-layout"><div id="batch-drop" class="drop act-drop"><strong>Arraste arquivos JSON para cá</strong><p class="fine">Práticas, provas e flashcards podem entrar no mesmo lote.</p></div>'+
+    (data.active&&(scope?[data.active.deckId,...(data.active.sources??[])].some(id=>scopedDecks.has(id)):true)?
+      '<section class="panel"><h2>Treino em andamento</h2><div class="actions">'+link('estudo','Continuar treino',true)+'</div></section>':'')+
     (active?'<section class="panel"><h2>Sessão em andamento</h2><div class="actions">'+actButton('resume','Retomar atividade',{value:active,primary:true})+'</div></section>':'')+
-    '<section class="panel"><h2>Flashcards</h2><p class="fine">'+kept().length+' baralhos ativos</p><div class="actions">'+link('baralhos','Abrir biblioteca')+btn('import','Importar baralho')+'</div></section>'+
-    '<section><h2>Atividades de questões</h2><div class="act-filters"><label>Buscar<input class="field" id="act-search" type="search" placeholder="Título ou disciplina"></label>'+
-    '<label>Modalidade<select class="field" id="act-type">'+options([['','Todas'],...Activities.types.map(t=>[t,activityType(t)])],'')+'</select></label>'+
-    '<label>Disciplina<select class="field" id="act-discipline">'+options([['','Todas'],...disciplines.map(x=>[x,x])],'')+'</select></label>'+
-    '<label>Edital<select class="field" id="act-exam">'+options([['','Todos'],...exams.map(x=>[x,x])],'')+'</select></label>'+
-    '<label>Estado<select class="field" id="act-status">'+options([['','Todos'],['new','Novas'],['in_progress','Em andamento'],['completed','Concluídas'],['draft','Rascunhos'],['archived','Arquivadas']],'')+'</select></label></div>'+
-    areas+'<p id="act-empty" class="fine" hidden>Nenhuma atividade encontrada.</p></section></div>';
+    '<section class="panel"><h2>Flashcards</h2><p class="fine">'+decks.length+' baralhos ativos</p><div class="actions">'+
+      link(scope?atlasTerritoryRoute(scope,'decks'):'baralhos','Abrir biblioteca')+'</div></section>'+
+    '<section><h2>Atividades de questões</h2><div class="act-modes" aria-label="Modalidades">'+
+      actButton('filter-type','Todas',{value:''})+Activities.types.map(t=>actButton('filter-type',activityType(t),{value:t})).join('')+'</div>'+
+      '<div class="act-filters"><label>Buscar<input class="field" id="act-search" type="search" placeholder="Título ou disciplina"></label></div>'+
+      '<details class="act-advanced"><summary>Filtros avançados <span id="act-filter-count"></span></summary><div class="act-filters">'+
+      '<label>Modalidade<select class="field" id="act-type">'+options([['','Todas'],...Activities.types.map(t=>[t,activityType(t)])],'')+'</select></label>'+
+      '<label>Disciplina<select class="field" id="act-discipline">'+options([['','Todas'],...disciplines.map(x=>[x,x])],'')+'</select></label>'+
+      '<label>Edital<select class="field" id="act-exam">'+options([['','Todos'],['unlinked','Sem vínculo confirmado'],
+      ...examRows.map(x=>[x.id,'Vinculado: '+x.name]),...declared.map(x=>['declared:'+x,'Declarado: '+x])],'')+'</select></label>'+
+      '<label>Estado<select class="field" id="act-status">'+options([['','Todos'],['new','Novas'],['in_progress','Em andamento'],['completed','Concluídas'],['draft','Rascunhos'],['archived','Arquivadas']],'')+'</select></label>'+
+      actButton('filter-clear','Limpar filtros')+'</div></details>'+
+      '<p id="act-result-count" class="fine" role="status">'+rows.length+' atividades</p>'+
+      areas+'<p id="act-empty" class="fine" hidden>Nenhuma atividade encontrada.</p></section></div>';
+
 }
 function activityDetail(id){
   const row=activityRow(id),d=activityDoc(row);
@@ -50,10 +73,11 @@ function activityDetail(id){
     '<p class="fine">'+d.disciplines.map(x=>e(x.name)).join(' · ')+'</p>'+
     (d.rules?.durationMinutes?'<p>Tempo previsto: '+d.rules.durationMinutes+' minutos</p>':'')+
     '<p>Pontuação por questão: '+e(String(d.rules?.correctPoints??1))+' por acerto, '+e(String(d.rules?.incorrectPoints??0))+' por erro e '+e(String(d.rules?.blankPoints??0))+' em branco. Pesos por disciplina são aplicados.</p>'+
+    '<label class="filter">Experiência nesta sessão<select id="act-experience" class="field">'+options([['full','RPG completo'],['light','Gamificação leve'],['conventional','Estudo convencional']],Worlds.preferences(data.atlas).experience)+'</select></label>'+
     (!pi?'<label class="filter">Tempo limite em minutos, vazio para sem limite<input id="act-duration" class="field" type="number" min="1" max="10080" value="'+e(d.rules?.durationMinutes??'')+'"></label>'+
       '<label><input id="act-pause-allowed" type="checkbox"> Permitir pausa do cronômetro</label>'+
       '<label class="filter">Nota mínima de referência (%)<input id="act-minimum" class="field" type="number" min="0" max="100" value="'+e(d.rules?.minimumPercent??'')+'"></label>':'')+
-    (d.status==='draft'?'<p class="notice">Rascunho com pendências. Revise no arquivo de origem antes de iniciar.</p>':'')+
+    (d.status==='draft'?'<p class="notice">Rascunho com pendências.</p>'+actButton('edit-draft','Revisar gabarito e classificação',{value:id}):'')+
     (pi?'<label class="filter">Ordem<select id="act-order" class="field">'+options([['original','Original'],['interleaved','Intercalada por tópico']],'original')+'</select></label>'+
       '<label class="filter">Correção<select id="act-feedback" class="field">'+options([['immediate','Imediata'],['block','Ao fim do bloco']],'immediate')+'</select></label>'+
       '<label class="filter">Questões por bloco<select id="act-block" class="field">'+options([['2','2'],['3','3'],['5','5'],['10','10']],'5')+'</select></label>':'')+
@@ -66,7 +90,8 @@ function activityDetail(id){
     '<section class="panel"><h2>Histórico</h2>'+(history||'<p class="fine">Nenhuma tentativa concluída.</p>')+'</section></div>';
 }
 function activityStimulus(doc,q){
-  const image=id=>{const a=doc.assets?.find(x=>x.id===id);return a?'<figure><details class="act-figure"><summary><img class="act-image" src="data:'+e(a.mimeType)+';base64,'+e(a.dataBase64)+'" alt="'+e(a.alt)+'"><span>Ampliar imagem</span></summary><img class="act-image-large" src="data:'+e(a.mimeType)+';base64,'+e(a.dataBase64)+'" alt="'+e(a.alt)+'"></details></figure>':'';};
+  const image=id=>{const a=doc.assets?.find(x=>x.id===id);return a?'<figure><img class="act-image" src="data:'+e(a.mimeType)+';base64,'+e(a.dataBase64)+'" alt="'+e(a.alt)+'">'+
+    actButton('zoom','Ampliar imagem',{value:JSON.stringify([doc.activityId,doc.revision,id])})+'</figure>':'';};
   const table=t=>t?'<div class="act-table"><table><thead><tr>'+t.headers.map(h=>'<th scope="col">'+e(h)+'</th>').join('')+
     '</tr></thead><tbody>'+t.rows.map(r=>'<tr>'+r.map(c=>'<td>'+e(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':'';
   return (q.stimulusIds??[]).map(id=>{const s=doc.stimuli.find(x=>x.id===id);return s?'<div class="act-stimulus">'+
@@ -82,12 +107,20 @@ function activitySession(id){
   const pi=s.type==='pratica_intercalada'||s.origin==='recovery',disc=doc.disciplines.find(x=>x.id===q.disciplineId);
   const choices=q.options.map(o=>'<label class="act-choice"><input type="radio" name="act-choice" value="'+e(o.key)+'"'+
     (a.choice===o.key?' checked':'')+(a.confirmed?' disabled':'')+'><span><b>'+e(o.key)+'.</b> '+e(o.text)+'</span></label>').join('');
-  const navigation=pi?'':'<div class="act-nav" aria-label="Navegar pelas questões">'+s.order.map((qid,i)=>
-    actButton('nav',String(i+1),{value:JSON.stringify([id,i]),primary:i===s.cursor,ghost:!s.answers[qid]?.choice})).join('')+'</div>';
+  const navigation=pi?'':'<div class="act-nav" aria-label="Navegar pelas questões">'+s.order.map((qid,i)=>{
+    const answer=s.answers[qid],state=answer?.flag?'Marcada para revisar':answer?.choice?'Respondida':answer?'Em branco':'Pendente';
+    return actButton('nav',String(i+1)+' · '+state+(i===s.cursor?' · Atual':''),{value:JSON.stringify([id,i]),primary:i===s.cursor,ghost:!answer});
+  }).join('')+'</div>';
   const correction=c?'<div class="act-feedback"><strong>'+e(({hit:'Correta',miss:'Incorreta',skip:'Em branco',void:'Anulada'})[c.outcome])+'</strong>'+
     '<p>Gabarito: '+e(q.voided?'Questão anulada':q.answerKey)+'</p>'+(q.explanation?'<p class="act-text">'+e(q.explanation)+'</p>':'')+
     (q.source?'<p class="fine">'+e(typeof q.source==='string'?q.source:JSON.stringify(q.source))+'</p>':'')+'</div>':
     a.confirmed?'<p class="fine">Resposta registrada. A correção será exibida ao final do bloco.</p>':'';
+  const released=pi&&s.feedback==='block'?s.order.filter(k=>s.corrections[k]).map(k=>{
+    const item=doc.questions.find(x=>x.id===k),result=s.corrections[k],answer=s.answers[k];
+    return '<details><summary>Questão '+e(item.originalNumber)+' · '+e(({hit:'Correta',miss:'Incorreta',skip:'Em branco',void:'Anulada'})[result.outcome])+
+      '</summary><p>'+e(item.prompt)+'</p><p>Resposta: '+e(answer?.choice??'Em branco')+' · Gabarito: '+e(item.answerKey??'Anulada')+'</p>'+
+      (item.explanation?'<p>'+e(item.explanation)+'</p>':'')+'</details>';
+  }).join(''):'';
   return '<header class="act-session-head"><div><p class="ax-caption">Questão '+(s.cursor+1)+' de '+s.order.length+'</p><h1>'+e(s.origin==='recovery'?'Treino de recuperação':activityName(activityRow(s.activityId)))+'</h1></div>'+
     '<div class="actions">'+link('atividade/'+s.activityId,'Voltar à atividade')+
     btn('font','Texto menor',{value:-2,disabled:data.prefs.font===17})+btn('font','Texto maior',{value:2,disabled:data.prefs.font===34})+'</div></header>'+
@@ -99,12 +132,14 @@ function activitySession(id){
     '<label class="filter">Dificuldade percebida<select id="act-difficulty" class="field"'+(a.confirmed?' disabled':'')+'>'+
     options([['','Sem avaliação'],['0','Muito fácil'],['1','Fácil'],['2','Mediano'],['3','Difícil'],['4','Muito difícil']],a.difficulty==null?'':String(a.difficulty))+'</select></label>'+
     '<label><input type="checkbox" id="act-flag"'+(a.flag?' checked':'')+(a.confirmed?' disabled':'')+'> Marcar para revisar</label></div>'+
-    correction+(c&&s.battleLast?'<p class="fine">Encontro RPG · HP '+s.battleLast.hp+'/'+s.battleLast.maxHp+' · Oponente '+s.battleLast.enemyHp+'/'+s.battleLast.enemyMax+(s.battleLast.state==='lost'?' · Encontro encerrado, continue a prática.':'')+'</p>':'')+
-    '<div class="actions">'+(s.pauseAllowed&&s.deadlineAt?actButton('pause','Pausar',{value:id}):'')+(pi?(a.confirmed?actButton('next',s.cursor===s.order.length-1?'Concluir':'Próxima questão',{value:id,primary:true}):
+    correction+(s.experience==='light'&&c?'<p role="status">Progresso · '+Object.keys(s.corrections).length+' de '+s.order.length+' questões corrigidas</p>':'')+
+    (c&&s.battleLast?'<p class="fine">Encontro RPG · HP '+s.battleLast.hp+'/'+s.battleLast.maxHp+' · Oponente '+s.battleLast.enemyHp+'/'+s.battleLast.enemyMax+(s.battleLast.state==='lost'?' · Encontro encerrado, continue a prática.':'')+'</p>':'')+
+    '<div class="actions">'+actButton('abandon','Abandonar',{value:id})+(s.pauseAllowed&&s.deadlineAt?actButton('pause','Pausar',{value:id}):'')+(pi?(a.confirmed?actButton('next',s.cursor===s.order.length-1?'Concluir':'Próxima questão',{value:id,primary:true}):
       actButton('confirm','Confirmar e corrigir',{value:id,primary:true})):
       actButton('nav','Anterior',{value:JSON.stringify([id,s.cursor-1]),disabled:s.cursor===0})+
       actButton('nav','Próxima',{value:JSON.stringify([id,s.cursor+1]),disabled:s.cursor===s.order.length-1})+
-      actButton('submit','Entregar prova · '+s.order.filter(k=>s.answers[k]?.choice).length+' respondidas de '+s.order.length,{value:id,primary:true}))+'</div></section>'+navigation+'</div>';
+      actButton('submit','Entregar prova · '+s.order.filter(k=>s.answers[k]?.choice).length+' respondidas de '+s.order.length,{value:id,primary:true}))+'</div></section>'+navigation+
+    (released?'<section class="panel"><h2>Correções liberadas</h2>'+released+'</section>':'')+'</div>';
 }
 function activityResult(id){
   const s=data.activities?.sessions?.[id],doc=s&&Activities.documentFor(data,s);

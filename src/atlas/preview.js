@@ -1,5 +1,4 @@
-const previewAtlas = (typeof ATLAS_PREVIEW!=='undefined'&&ATLAS_PREVIEW)||
-  location.hostname==='rota-flashcards-arena-rpg.vercel.app';
+const previewAtlas = typeof ATLAS_PREVIEW!=='undefined'&&ATLAS_PREVIEW;
 
 function testAttemptTime(profile,time=Date.now(),omit=null) {
   const today=Saga.today(profile.atlas,time);
@@ -65,7 +64,7 @@ function atlasTestPanel() {
     '. Os dados reais ficam separados.</p></header><div class="saga-test-grid">'+
     atlasButton('test-day','Avançar 1 dia','','ax-sub')+atlasButton('test-villain','Criar vilão','','ax-sub')+
     atlasButton('test-ki','Encher o Ki','','ax-sub')+atlasButton('test-fusion','Liberar fusões','','ax-sub')+
-    atlasButton('test-layout','Treino com 4 alternativas','','ax-sub')+
+    atlasButton('test-layout','Treino com 4 alternativas','','ax-sub')+atlasButton('test-arena','Arena com Blindado','','ax-sub')+
     atlasButton('test-territory','Criar território','','ax-sub')+atlasButton('test-enemy','Derrubar inimigo','','ax-sub')+atlasButton('test-seals','Ganhar 5 selos','','ax-sub')+'</div>'+
     '<div class="saga-form"><label>Território<select class="field" id="test-territory">'+options(optionsList,'vale')+
     '</select></label><label>Domínio<select class="field" id="test-mastery"><option value="0">0%</option><option value="60">60%</option>'+
@@ -109,6 +108,15 @@ async function atlasTestAction(key) {
       }
     } else if(key==='test-territory'){
       applyDeck(d,validateDeck(testTaxDeck()));
+    } else if(key==='test-arena'){
+      const deck=testTaxDeck();
+      applyDeck(d,validateDeck(deck));
+      Atlas.equip(d.atlas,'rota',0);
+      const id=beginMixed(d,deck.cards.map(card=>({deckId:deck.deckId,card})),{type:'train'});
+      d.active.mode='game';d.active.atlasOrigin=true;
+      const combat=Combat.start(d,d.active,{mode:'duel'});
+      combat.enemy='blindado';combat.objective='Mantenha uma sequência para romper a proteção';
+      return id;
     } else if(key==='test-layout'){
       const deck=testTaxDeck();
       applyDeck(d,validateDeck(deck));

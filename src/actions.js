@@ -7,7 +7,7 @@ function openDialog(name,content,confirmLabel,run,download) {
   if(!dialog.open)dialog.showModal();
 }
 function download(file,json) {
-  const blob=new Blob([JSON.stringify(json,null,2)+'\n'],{type:'application/json'});
+  const blob=new Blob([file.endsWith('.backup.json')?JSON.stringify(json):JSON.stringify(json,null,2)+'\n'],{type:'application/json'});
   const url=URL.createObjectURL(blob), a=document.createElement('a');
   a.href=url; a.download=file;
   document.body.append(a); a.click(); a.remove();
@@ -35,14 +35,27 @@ async function restoreBackup(raw) {
   if(testProfile)throw new Error('Saia da simulação para restaurar um backup.');
   const replacement=await readAtlasBackup(raw);
   const expected=data.revision;
+  const decision=restoreEconomyChoice(data,replacement);
+  const balances=a=>a?.rpg?.economy?.balances??{gold:0,fragments:0,medals:0};
+  const describe=a=>{const b=balances(a),s=a?.rpg?.economy;return b.gold+' créditos · '+b.fragments+' fragmentos · '+b.medals+
+    ' medalhas · '+Object.keys(s?.inventory??{}).length+' itens · '+Object.keys(s?.receipts??{}).length+' recibos';};
+  const choice=decision==='choose'?'<fieldset><legend>Escolha o estado econômico completo</legend>'+
+    '<label><input type="radio" name="restore-economy" value="local"> Perfil atual · '+e(describe(data.atlas))+'</label>'+
+    '<label><input type="radio" name="restore-economy" value="incoming"> Backup · '+e(describe(replacement.atlas))+'</label>'+
+    '<p class="fine">A origem ou a relação entre os estados não pôde ser confirmada. Você pode baixar o perfil atual antes de continuar.</p></fieldset>':
+    '<p>Economia preservada: '+e(describe(decision==='local'?data.atlas:replacement.atlas))+'.</p>';
   openDialog('Restaurar backup','<p>'+replacement.decks.length+' baralhos · '+replacement.attempts.length+' avaliações · '+replacement.sessions.length+
     ' sessões concluídas.</p><p>'+replacement.atlas.validDays+' dias válidos no Atlas · '+replacement.atlas.xp+' XP Atlas'+
     (replacement.atlas.legacyUnknown?' · '+replacement.atlas.legacyUnknown+' avaliações antigas sem edição verificável':'')+
-    '.</p><p class="muted">A restauração substitui os dados atuais neste endereço.</p>','Substituir e restaurar',async()=>{
+    '.</p>'+choice+'<p class="muted">A restauração substitui os dados acadêmicos atuais neste endereço.</p>','Restaurar',async()=>{
+    const selected=decision==='choose'?dialog.querySelector('[name="restore-economy"]:checked')?.value:decision;
+    if(!selected)throw Error('Escolha qual estado econômico deseja preservar.');
     await mutate(d=>{
       if(d.revision!==expected)throw new Error('Os dados mudaram desde a prévia. Abra o backup novamente.');
-      replacement.atlas=mergeAtlasRewards(d.atlas,replacement.atlas);
+      const adopt=emptyStudyProfile(d);
+      replacement.atlas=mergeAtlasRewards(d.atlas,replacement.atlas,selected);
       Object.assign(d,replacement);
+      if(adopt){d.backupLineage=replacement.backupLineage;d._adoptBackupLineage=true;}
     });
     filters={period:'30',deck:'',module:''};
     go('inicio');
@@ -53,7 +66,6 @@ async function readFile(file,kind) {
   if(!file)return;
   if(kind!=='backup')return readJsonBatch([file]);
   let value;
-  if(file.size>40*1024*1024)throw new Error('Escolha um JSON com até 40 MiB.');
   try{value=JSON.parse(await file.text());}catch{throw new Error('Arquivo ilegível. Selecione um JSON válido.');}
   if(kind==='backup') return restoreBackup(value);
   if(value?.format===BACKUP)throw new Error('Este arquivo é um backup. Abra Ajustes e dados → Restaurar backup.');
@@ -120,8 +132,6 @@ async function studyAction(key,value) {
         animateAnswer(outcome);
         if(outcome==='hit'||outcome==='miss')play(outcome);
         if(inAtlas)atlasFightEffect(outcome);
-        if(inAtlas&&motionOK()&&outcome==='hit'&&(s.streak+1)%3===0)atlasSpecial();
-        if(inAtlas&&motionOK()&&outcome==='miss'&&data.active.pending.risk)atlasSpecial(true);
       }
       focusNode($('feedback-title'));
     }else if(key==='recall'){
@@ -158,7 +168,7 @@ async function studyAction(key,value) {
           attempt.at=testAttemptTime(d,attempt.at,attempt);
         }
         const receipt=Atlas.apply(d.atlas,d,attempt,s.order[s.pos]);
-        Learning.record(d.atlas,attempt,s.order[s.pos]);
+        Learning.record(d.atlas,attempt,s.order[s.pos],d);
         Economy.rewards(d.atlas,attempt,receipt,s.order[s.pos]);
         const finished=d.sessions.at(-1);
         if(base.done&&finished.combat)Combat.finish(d,finished);
@@ -175,6 +185,10 @@ async function studyAction(key,value) {
             .map(id=>Atlas.cosmetic(Number(id.slice(9))).name)};
       });
       if(location.hash!==studyRoute)return;
+      if(inAtlas&&reward.combat){
+        atlasFightEffect(reward.combat.hit?'hit':'miss');
+        if(motionOK()&&reward.combat.hit&&reward.combat.action==='special')atlasSpecial();
+      }
       const after=sessionSnapshot(data.active);
       const advance=()=>{
         if(location.hash!==studyRoute||after!==sessionSnapshot(data.active))return;
@@ -350,6 +364,7 @@ document.addEventListener('change',event=>{
   if(field.id==='atlas-territory-select')go(atlasMapRoute(field.value));
   if(field.id==='rpg-shop-filter')for(const item of document.querySelectorAll('#rpg-shop-grid [data-rarity]'))item.hidden=!!field.value&&item.dataset.rarity!==field.value;
   if(field.id==='rpg-map-world')actionEvent(()=>rpgAction('map-world',field.value));
+  if(field.id==='rpg-map-deck'){campaignDeckFilter=field.value;render();focusNode($(field.id));}
   if(field.id==='rpg-syllabus-file'&&field.files[0]){
     const file=field.files[0];actionEvent(async()=>{
       const rows=Exams.parseSyllabus(await file.text());$('rpg-syllabus').value=JSON.stringify(rows,null,2);
@@ -424,7 +439,7 @@ try {
   database=await openLocalProfile();
   if(database.type==='choice')database=await choosePortableProfile(database);
   data=await localSnapshot(database);
-  if(data.atlas?.rotaCreditVersion!==1||data.atlas?.sealVersion!==1||data.atlas?.version!==3||data.atlas?.exam&&data.atlas?.rpg?.examMigration!==1||data.atlas?.rpg?.exams&&data.atlas.rpg.exams.academicVersion!==1||!data.atlas?.rpg?.learning?.migrated)await mutate(d=>{
+  if(data.atlas?.rotaCreditVersion!==1||data.atlas?.sealVersion!==1||data.atlas?.version!==3||data.atlas?.exam&&data.atlas?.rpg?.examMigration!==1||data.atlas?.rpg?.exams&&data.atlas.rpg.exams.academicVersion!==1||data.atlas?.rpg?.learning?.migrationVersion!==2)await mutate(d=>{
     Worlds.ensure(d.atlas);
     Economy.state(d.atlas);
     Learning.migrate(d.atlas,d);

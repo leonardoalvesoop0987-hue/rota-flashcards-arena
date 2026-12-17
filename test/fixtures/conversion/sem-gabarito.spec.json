@@ -1,0 +1,44 @@
+{
+  "activityType": "simulado",
+  "scope": {
+    "coverage": "all_disciplines"
+  },
+  "disciplines": [
+    {
+      "id": "mat",
+      "name": "Matemática",
+      "topics": [
+        {
+          "id": "soma",
+          "name": "Soma"
+        }
+      ]
+    },
+    {
+      "id": "port",
+      "name": "Português",
+      "topics": [
+        {
+          "id": "verbo",
+          "name": "Verbos"
+        }
+      ]
+    }
+  ],
+  "activityId": "sem-gabarito",
+  "title": "Amostra sem-gabarito",
+  "questions": {
+    "1": {
+      "disciplineId": "mat",
+      "topicIds": [
+        "soma"
+      ]
+    },
+    "2": {
+      "disciplineId": "port",
+      "topicIds": [
+        "verbo"
+      ]
+    }
+  }
+}

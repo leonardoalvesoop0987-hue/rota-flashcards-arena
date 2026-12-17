@@ -3,19 +3,72 @@ function atlasChecksum(value) {
   return crypto.subtle.digest('SHA-256',bytes).then(hash=>
     [...new Uint8Array(hash)].map(x=>x.toString(16).padStart(2,'0')).join(''));
 }
+// A linhagem acompanha cada gravação. Ausência de metadados significa origem desconhecida.
+function validBackupLineage(v){
+  const uuid=s=>typeof s==='string'&&/^[a-f0-9-]{36}$/.test(s);
+  return !!v&&v.version===1&&uuid(v.origin)&&uuid(v.snapshot)&&Array.isArray(v.ancestors)&&
+    v.ancestors.length<=256&&v.ancestors.every(uuid)&&new Set(v.ancestors).size===v.ancestors.length&&!v.ancestors.includes(v.snapshot);
+}
+function advanceProfileLineage(data,previous){
+  const adopt=data._adoptBackupLineage===true;
+  delete data._adoptBackupLineage;
+  const base=adopt&&validBackupLineage(data.backupLineage)?data.backupLineage:
+    validBackupLineage(previous)?previous:validBackupLineage(data.backupLineage)?data.backupLineage:null;
+  data.backupLineage={version:1,origin:base?.origin??crypto.randomUUID(),snapshot:crypto.randomUUID(),
+    ancestors:base?[...base.ancestors,base.snapshot].slice(-256):[]};
+}
+function emptyStudyProfile(p){
+  const a=p.atlas,r=a?.rpg,e=r?.economy;
+  return !p.decks.length&&!p.sessions.length&&!p.attempts.length&&!p.active&&
+    !Object.keys(p.activities?.documents??{}).length&&!Object.keys(a?.ledger??{}).length&&
+    !Object.keys(a?.claimed??{}).length&&!Object.keys(e?.receipts??{}).length&&
+    !Object.keys(e?.inventory??{}).length&&!Object.values(e?.balances??{}).some(Boolean)&&
+    !(p.xp||a?.xp||a?.validDays||r?.base?.level||Object.keys(r?.exams?.byId??{}).length);
+}
+function restoreEconomyChoice(current,incoming){
+  if(emptyStudyProfile(current))return 'incoming';
+  const a=current.backupLineage,b=incoming.backupLineage;
+  if(!validBackupLineage(a)||!validBackupLineage(b)||a.origin!==b.origin)return 'choose';
+  if(a.snapshot===b.snapshot||a.ancestors.includes(b.snapshot))return 'local';
+  if(b.ancestors.includes(a.snapshot))return 'incoming';
+  return 'choose';
+}
+function preserveEconomicState(previous,next,choice){
+  const chosen=choice==='local'?previous:next,other=choice==='local'?next:previous;
+  const r=Worlds.ensure(next),source=chosen.rpg??{};
+  for(const key of ['economy','base','prestige']){
+    if(source[key]===undefined)delete r[key];else r[key]=structuredClone(source[key]);
+  }
+  next.xp=chosen.xp;next.peakXp=chosen.peakXp??chosen.xp;
+  // Chaves de replay são bloqueios técnicos e não representam compras aplicadas.
+  const economy=Economy.state(next);
+  economy.replay={...economy.replay};
+  for(const key of [...Object.keys(other.rpg?.economy?.receipts??{}),...Object.keys(other.rpg?.economy?.replay??{})])
+    if(!economy.receipts[key])economy.replay[key]=true;
+  next.replayLedger={...next.replayLedger};
+  for(const key of [...Object.keys(other.ledger??{}),...Object.keys(other.replayLedger??{})])
+    if(!next.ledger[key])next.replayLedger[key]=true;
+  next.replayClaims={...next.replayClaims};
+  for(const key of [...Object.keys(other.claimed??{}),...Object.keys(other.replayClaims??{})])
+    if(!next.claimed[key])next.replayClaims[key]=true;
+  return next;
+}
 async function makeAtlasBackup(profile) {
   const {atlas,...original}=profile;
   const payload={...makeBackup(original),schemaVersion:3,algorithmVersion:1,atlas};
   return {...payload,checksum:await atlasChecksum(payload)};
 }
 async function readAtlasBackup(raw) {
+  const lineage=raw?.data?.backupLineage;
+  Atlas.check(lineage===undefined||validBackupLineage(lineage),'A origem do backup é inválida.');
+  const attach=data=>lineage?{...data,backupLineage:structuredClone(lineage)}:data;
   if(raw?.schemaVersion===1){
     const replacement=validateBackup(raw);
     const atlas=Atlas.legacyState(replacement);
     Worlds.ensure(atlas);
     Exams.migrate(atlas,replacement);
     Learning.migrate(atlas,replacement);
-    return {...replacement,atlas,activities:undefined};
+    return attach({...replacement,atlas,activities:undefined});
   }
   Atlas.check([2,3].includes(raw?.schemaVersion)&&raw.algorithmVersion===1,'Formato de backup incompatível.');
   const {checksum,...payload}=raw;
@@ -97,58 +150,31 @@ async function readAtlasBackup(raw) {
   Worlds.ensure(a);
   Exams.migrate(a,replacement);
   Atlas.check(Worlds.validate(a)&&Economy.validate(a)&&Exams.validate(a),'As preferências ou os dados de jogo são inválidos.');
+  for(const ledger of [a.replayLedger,a.replayClaims,a.rpg?.economy?.replay])
+    Atlas.check(ledger===undefined||object(ledger)&&Object.values(ledger).every(v=>v===true),'Bloqueio de repetição inválido.');
+  const validMerit=m=>object(m)&&['cards','recalls','reviews'].every(k=>object(m[k])&&Object.values(m[k]).every(v=>v===true));
+  Atlas.check(a.merit===undefined||validMerit(a.merit)&&object(a.merit.actors)&&
+    Object.entries(a.merit.actors).every(([id,m])=>Atlas.roster.some(h=>h.id===id)&&validMerit(m)),'Mérito do Atlas inválido.');
+  const topics=a.rpg?.campaign?.topics;
+  Atlas.check(topics===undefined||object(topics)&&Object.entries(topics).every(([key,t])=>{
+    let parts;try{parts=JSON.parse(key);}catch{return false;}
+    return Array.isArray(parts)&&parts.length===3&&parts.every(x=>typeof x==='string')&&object(t)&&
+      typeof t.everMastered==='boolean'&&typeof t.lost==='boolean'&&Array.isArray(t.history)&&
+      t.history.every(h=>object(h)&&['mastered','review','reconquered'].includes(h.type)&&stamp(h.at));
+  }),'Histórico de campanha inválido.');
+  const history=a.rpg?.combat?.history;
+  Atlas.check(history===undefined||Array.isArray(history)&&history.every(h=>object(h)&&typeof h.id==='string'&&
+    Combat.modes.includes(h.mode)&&['won','lost','completed','paused','awaitingAnswer'].includes(h.state)&&
+    nat(h.phase)&&stamp(h.at)),'Histórico de encontros inválido.');
   if(replacement.active?.combat)Atlas.check(Combat.validate(replacement.active.combat),'O encontro em andamento é inválido.');
   Activities.validateStore(raw.data.activities);
+  for(const row of Object.values(raw.data.activities?.documents??{}))
+    for(const revision of Object.values(row.revisions))await decodeActivityImages(revision.document);
   const restored={...replacement,atlas:a,activities:raw.data.activities};
   Atlas.check(Learning.validate(a,restored),'Evidência acadêmica inválida.');
   Learning.migrate(a,restored);
-  return restored;
+  return attach(restored);
 }
-function mergeAtlasRewards(previous,next) {
-  // O saldo, os itens e os recibos locais formam uma unidade. Um snapshot antigo
-  // não pode desfazer uma compra nem devolver um consumível já usado.
-  const localEconomy=previous.rpg?.economy;
-  const incomingEconomy=next.rpg?.economy;
-  if(localEconomy&&Object.keys(localEconomy.receipts).length){
-    next.rpg??={};
-    next.rpg.economy=structuredClone(localEconomy);
-    for(const [id,receipt] of Object.entries(incomingEconomy?.receipts??{}))
-      if(!Object.hasOwn(next.rpg.economy.receipts,id))next.rpg.economy.receipts[id]=structuredClone(receipt);
-    if(previous.rpg.base)next.rpg.base=structuredClone(previous.rpg.base);
-    if(previous.rpg.prestige)next.rpg.prestige=structuredClone(previous.rpg.prestige);
-    next.xp=previous.xp;
-  }
-  next.ledger={...next.ledger,...previous.ledger};
-  next.dayMax=Math.max(next.dayMax,previous.dayMax);
-  for(const key of ['distinct','revised','recovered'])next[key]={...next[key],...previous[key]};
-  for(const [day,used] of Object.entries(previous.used)){
-    const target=next.used[day]??={xp:{},answered:{},form:{}};
-    const before=Object.keys(target.xp).some(k=>!used.xp[k]),after=Object.keys(used.xp).some(k=>!target.xp[k]);
-    for(const k of ['xp','answered','form'])target[k]={...target[k],...used[k]};
-    const old=previous.daily[day],current=next.daily[day];
-    if(old){
-      const d=next.daily[day]??={...old};
-      if(current)for(const k of ['answers','hits','positive','xp'])d[k]=Math.max(d[k],old[k]);
-      d.answers=Math.max(d.answers,Object.keys(target.answered).length);
-      if(before&&after){d.xp=300;d.positive=40;}
-    }
-  }
-  for(const [id,reward] of Object.entries(previous.claimed)){
-    if(!Object.hasOwn(next.claimed,id))next.claimed[id]=reward;
-    else if(reward.opened)next.claimed[id].opened??=reward.opened;
-  }
-  next.form=Math.max(next.form,previous.form);
-  if(previous.fusions)next.fusions={...previous.fusions,...next.fusions};
-  next.peakXp=Math.max(next.peakXp??next.xp,previous.peakXp??previous.xp);
-  for(const hero of Atlas.roster.slice(1)){
-    const form=[1,2,3].filter(n=>next.claimed['form:'+hero.id+':'+n]).at(-1);
-    if(!form)continue;
-    next.characterProgress??={};
-    const item=next.characterProgress[hero.id]??={hits:0,form:0,selected:null};
-    item.form=Math.max(item.form,form);
-    item.hits=Math.max(item.hits,Atlas.thresholds[item.form]);
-  }
-  if(previous.cosmetics)next.cosmetics={...previous.cosmetics,...next.cosmetics};
-  Atlas.settleChests(next);
-  return next;
+function mergeAtlasRewards(previous,next,choice='local'){
+  return preserveEconomicState(previous,next,choice);
 }

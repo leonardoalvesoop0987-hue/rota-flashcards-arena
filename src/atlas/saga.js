@@ -80,7 +80,7 @@ const Saga = (() => {
       const deckId=row.deck.deckId;
       for(const card of row.deck.cards){
         const {rewardKey,edition}=Atlas.identity(card);
-        const mem=profile.atlas.memory[deckId+'/'+card.id];
+        const mem=Atlas.memoryFor(profile.atlas,deckId,card);
         const mastered=mem?.edition===edition&&mem.good>=(card.correct===null?3:2)&&
           (strict?day<=mem.due:day-mem.due<8);
         cards.set(rewardKey,!!mastered||cards.get(rewardKey)===true);

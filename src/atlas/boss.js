@@ -88,7 +88,7 @@ const ValeBoss = (() => {
     const event={id:'boss:'+key+':'+cursor,sessionId:key,deckId:item.deckId,cardId:item.card.id,
       outcome:recall?'recall':outcome,recalled:recall?choice:null,difficulty:0,at};
     const receipt=Atlas.apply(a,data,event,item.card,{boss:true});
-    Learning.record(a,event,item.card);return receipt;
+    Learning.record(a,event,item.card,data);return receipt;
   }
   function reveal(a,key,cursor){
     const run=live(a);

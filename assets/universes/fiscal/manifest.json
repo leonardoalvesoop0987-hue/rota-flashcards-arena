@@ -1171,63 +1171,234 @@
     },
     {
       "path": "enemies/enemy-1-guard.webp",
-      "sha256": "2c73c8c4fdadc8329ca81e8608286038fe5e4fdcef253e53a75f429311bc6e22",
-      "bytes": 86980,
+      "sha256": "5849fe28b6f3b5992f796b46ea591875d5a2bf9f21d6ef6258a044c52128203b",
+      "bytes": 67898,
       "width": 512,
       "height": 512,
       "anchor": [
         0.5,
         0.98
       ],
-      "origin": "GPT image generation: fiscal-enemy-1"
+      "origin": "GPT image generation: fiscal-enemy-1",
+      "source": {
+        "path": "sources/fiscal-enemy-1.webp",
+        "polygon": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            724
+          ],
+          [
+            420,
+            724
+          ],
+          [
+            420,
+            500
+          ],
+          [
+            390,
+            350
+          ],
+          [
+            390,
+            0
+          ]
+        ],
+        "bounds": [
+          30,
+          118,
+          398,
+          635
+        ],
+        "size": [
+          2172,
+          724
+        ]
+      }
     },
     {
       "path": "enemies/enemy-1-attack.webp",
-      "sha256": "9416dcf7c7ec7f1c59e20c77e5ada5e158107aa8693937f583d790b09cae0adb",
-      "bytes": 98320,
+      "sha256": "7fc9730ab6fc0f7819e76593c54304c574568ca94470bfbac29857e7d73f7d07",
+      "bytes": 103154,
       "width": 512,
       "height": 512,
       "anchor": [
         0.5,
         0.98
       ],
-      "origin": "GPT image generation: fiscal-enemy-1"
+      "origin": "GPT image generation: fiscal-enemy-1",
+      "source": {
+        "path": "sources/fiscal-enemy-1.webp",
+        "polygon": [
+          [
+            390,
+            0
+          ],
+          [
+            390,
+            350
+          ],
+          [
+            420,
+            500
+          ],
+          [
+            420,
+            724
+          ],
+          [
+            970,
+            724
+          ],
+          [
+            970,
+            0
+          ]
+        ],
+        "bounds": [
+          393,
+          136,
+          942,
+          637
+        ],
+        "size": [
+          2172,
+          724
+        ]
+      }
     },
     {
       "path": "enemies/enemy-1-hit.webp",
-      "sha256": "427207881a95ebc5febb48ed69ea99004c38bb49a49e15d14a1224184ceaa54f",
-      "bytes": 94886,
+      "sha256": "bc0a0c1cbe7f9dae3b757b04a276550b8e4f2e564fdb1838a8326b00be76488f",
+      "bytes": 67384,
       "width": 512,
       "height": 512,
       "anchor": [
         0.5,
         0.98
       ],
-      "origin": "GPT image generation: fiscal-enemy-1"
+      "origin": "GPT image generation: fiscal-enemy-1",
+      "source": {
+        "path": "sources/fiscal-enemy-1.webp",
+        "polygon": [
+          [
+            970,
+            0
+          ],
+          [
+            970,
+            724
+          ],
+          [
+            1330,
+            724
+          ],
+          [
+            1330,
+            0
+          ]
+        ],
+        "bounds": [
+          993,
+          114,
+          1325,
+          637
+        ],
+        "size": [
+          2172,
+          724
+        ]
+      }
     },
     {
       "path": "enemies/enemy-1-laugh.webp",
-      "sha256": "ec66086de1820d2fcfb4d7ee8811af2125a149440a079a553659295add72ff5f",
-      "bytes": 68508,
+      "sha256": "94a95554335436337a1bb407bc114a4e22cedcf6baf2f218f5abdb7c2aeaa5f3",
+      "bytes": 49762,
       "width": 512,
       "height": 512,
       "anchor": [
         0.5,
         0.98
       ],
-      "origin": "GPT image generation: fiscal-enemy-1"
+      "origin": "GPT image generation: fiscal-enemy-1",
+      "source": {
+        "path": "sources/fiscal-enemy-1.webp",
+        "polygon": [
+          [
+            1330,
+            0
+          ],
+          [
+            1330,
+            724
+          ],
+          [
+            1710,
+            724
+          ],
+          [
+            1710,
+            0
+          ]
+        ],
+        "bounds": [
+          1388,
+          154,
+          1700,
+          635
+        ],
+        "size": [
+          2172,
+          724
+        ]
+      }
     },
     {
       "path": "enemies/enemy-1-fall.webp",
-      "sha256": "77c2b520554dcb2753fc17f3a38ce2222b0ebe3cf4df015a86996efb544372c6",
-      "bytes": 49496,
+      "sha256": "617335249e32c8ca0c4823ecef91cbf198466903c52080bc05e68d539f1019cc",
+      "bytes": 40738,
       "width": 512,
       "height": 512,
       "anchor": [
         0.5,
         0.98
       ],
-      "origin": "GPT image generation: fiscal-enemy-1"
+      "origin": "GPT image generation: fiscal-enemy-1",
+      "source": {
+        "path": "sources/fiscal-enemy-1.webp",
+        "polygon": [
+          [
+            1710,
+            0
+          ],
+          [
+            1710,
+            724
+          ],
+          [
+            2172,
+            724
+          ],
+          [
+            2172,
+            0
+          ]
+        ],
+        "bounds": [
+          1809,
+          318,
+          2148,
+          641
+        ],
+        "size": [
+          2172,
+          724
+        ]
+      }
     },
     {
       "path": "sources/fiscal-enemy-2.webp",
@@ -1240,63 +1411,234 @@
     },
     {
       "path": "enemies/enemy-2-guard.webp",
-      "sha256": "fc86be918ac75c6f2603bd6bf66515c99846e66bd084bc539da159c6435b3d63",
-      "bytes": 64270,
+      "sha256": "563d635b3abab4be8c2c728f372eda7bf49861a3898734d97ff7574660a53278",
+      "bytes": 35424,
       "width": 512,
       "height": 512,
       "anchor": [
         0.5,
         0.98
       ],
-      "origin": "GPT image generation: fiscal-enemy-2"
+      "origin": "GPT image generation: fiscal-enemy-2",
+      "source": {
+        "path": "sources/fiscal-enemy-2.webp",
+        "polygon": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            724
+          ],
+          [
+            300,
+            724
+          ],
+          [
+            300,
+            0
+          ]
+        ],
+        "bounds": [
+          22,
+          29,
+          262,
+          663
+        ],
+        "size": [
+          2172,
+          724
+        ]
+      }
     },
     {
       "path": "enemies/enemy-2-attack.webp",
-      "sha256": "febb51e5336686f66937fd85c18ab2bffb394d32f719858adda564a3f8ae2560",
-      "bytes": 64134,
+      "sha256": "be07dc7cbf0ae5c04d871736d5a12c3e1f41f574ecf8be1bc22ad54145e22ceb",
+      "bytes": 63496,
       "width": 512,
       "height": 512,
       "anchor": [
         0.5,
         0.98
       ],
-      "origin": "GPT image generation: fiscal-enemy-2"
+      "origin": "GPT image generation: fiscal-enemy-2",
+      "source": {
+        "path": "sources/fiscal-enemy-2.webp",
+        "polygon": [
+          [
+            300,
+            0
+          ],
+          [
+            300,
+            724
+          ],
+          [
+            795,
+            724
+          ],
+          [
+            795,
+            470
+          ],
+          [
+            730,
+            330
+          ],
+          [
+            730,
+            0
+          ]
+        ],
+        "bounds": [
+          329,
+          70,
+          767,
+          658
+        ],
+        "size": [
+          2172,
+          724
+        ]
+      }
     },
     {
       "path": "enemies/enemy-2-hit.webp",
-      "sha256": "6ba9dc664662743bb85d70e524e78f60b3f4b6ce12fe327d6156ae54587914c8",
-      "bytes": 79874,
+      "sha256": "271c40ade47cba1a30491cbbe4ce5895ae5cfbd220a280e693580c1bb527914c",
+      "bytes": 72074,
       "width": 512,
       "height": 512,
       "anchor": [
         0.5,
         0.98
       ],
-      "origin": "GPT image generation: fiscal-enemy-2"
+      "origin": "GPT image generation: fiscal-enemy-2",
+      "source": {
+        "path": "sources/fiscal-enemy-2.webp",
+        "polygon": [
+          [
+            730,
+            0
+          ],
+          [
+            730,
+            330
+          ],
+          [
+            795,
+            470
+          ],
+          [
+            795,
+            724
+          ],
+          [
+            1320,
+            724
+          ],
+          [
+            1320,
+            0
+          ]
+        ],
+        "bounds": [
+          742,
+          123,
+          1312,
+          658
+        ],
+        "size": [
+          2172,
+          724
+        ]
+      }
     },
     {
       "path": "enemies/enemy-2-laugh.webp",
-      "sha256": "2b285f353d7acdd8c9427f66ca2a4002901c28f7ad25130c985fdd763f086978",
-      "bytes": 67078,
+      "sha256": "b6d324634561e697f2173f54cdaf94e9aecc980dd6deda2b1ca694d7e81f0aaf",
+      "bytes": 51772,
       "width": 512,
       "height": 512,
       "anchor": [
         0.5,
         0.98
       ],
-      "origin": "GPT image generation: fiscal-enemy-2"
+      "origin": "GPT image generation: fiscal-enemy-2",
+      "source": {
+        "path": "sources/fiscal-enemy-2.webp",
+        "polygon": [
+          [
+            1320,
+            0
+          ],
+          [
+            1320,
+            724
+          ],
+          [
+            1715,
+            724
+          ],
+          [
+            1715,
+            0
+          ]
+        ],
+        "bounds": [
+          1355,
+          96,
+          1684,
+          661
+        ],
+        "size": [
+          2172,
+          724
+        ]
+      }
     },
     {
       "path": "enemies/enemy-2-fall.webp",
-      "sha256": "edcc70114f3b0a390a1cf4af7aa06a0cecad99e6f9614b7ce70704c04b0b8608",
-      "bytes": 48800,
+      "sha256": "0037473ed4c88477e7c4087fd2071688034297bb2690702699ae915950b168af",
+      "bytes": 33704,
       "width": 512,
       "height": 512,
       "anchor": [
         0.5,
         0.98
       ],
-      "origin": "GPT image generation: fiscal-enemy-2"
+      "origin": "GPT image generation: fiscal-enemy-2",
+      "source": {
+        "path": "sources/fiscal-enemy-2.webp",
+        "polygon": [
+          [
+            1715,
+            0
+          ],
+          [
+            1715,
+            724
+          ],
+          [
+            2172,
+            724
+          ],
+          [
+            2172,
+            0
+          ]
+        ],
+        "bounds": [
+          1736,
+          346,
+          2151,
+          660
+        ],
+        "size": [
+          2172,
+          724
+        ]
+      }
     },
     {
       "path": "sources/fiscal-enemy-3.webp",
@@ -1378,63 +1720,218 @@
     },
     {
       "path": "enemies/enemy-4-guard.webp",
-      "sha256": "23e8a00e8df82126388544887d10223a73475aef35ef318496785d99b3bf7552",
-      "bytes": 103684,
+      "sha256": "df71b7798ddba34d5120b2bbad09628105d9ca96a7bf6da0c30ecf39305ae916",
+      "bytes": 76200,
       "width": 512,
       "height": 512,
       "anchor": [
         0.5,
         0.98
       ],
-      "origin": "GPT image generation: fiscal-enemy-4"
+      "origin": "GPT image generation: fiscal-enemy-4",
+      "source": {
+        "path": "sources/fiscal-enemy-4.webp",
+        "polygon": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            724
+          ],
+          [
+            375,
+            724
+          ],
+          [
+            375,
+            0
+          ]
+        ],
+        "bounds": [
+          16,
+          124,
+          376,
+          625
+        ],
+        "size": [
+          2172,
+          724
+        ]
+      }
     },
     {
       "path": "enemies/enemy-4-attack.webp",
-      "sha256": "9f850063ef910067f7482b82647c1aa5bb3d488b57b1c13c743687f0861b88a4",
-      "bytes": 110494,
+      "sha256": "4fb59d43cd303e30bb2d8565831534150f4fac30984b76ab05d43979af14d44f",
+      "bytes": 113218,
       "width": 512,
       "height": 512,
       "anchor": [
         0.5,
         0.98
       ],
-      "origin": "GPT image generation: fiscal-enemy-4"
+      "origin": "GPT image generation: fiscal-enemy-4",
+      "source": {
+        "path": "sources/fiscal-enemy-4.webp",
+        "polygon": [
+          [
+            375,
+            0
+          ],
+          [
+            375,
+            724
+          ],
+          [
+            920,
+            724
+          ],
+          [
+            920,
+            0
+          ]
+        ],
+        "bounds": [
+          375,
+          156,
+          897,
+          624
+        ],
+        "size": [
+          2172,
+          724
+        ]
+      }
     },
     {
       "path": "enemies/enemy-4-hit.webp",
-      "sha256": "6a0f35cc235677a1569aa264af72c55a05b8b149c063caa382952186e5419bd4",
-      "bytes": 114324,
+      "sha256": "43b4a293d14937c88d3cddf5789327cdb327168f4b416cdc9504271c0114b7b8",
+      "bytes": 89950,
       "width": 512,
       "height": 512,
       "anchor": [
         0.5,
         0.98
       ],
-      "origin": "GPT image generation: fiscal-enemy-4"
+      "origin": "GPT image generation: fiscal-enemy-4",
+      "source": {
+        "path": "sources/fiscal-enemy-4.webp",
+        "polygon": [
+          [
+            920,
+            0
+          ],
+          [
+            920,
+            724
+          ],
+          [
+            1340,
+            724
+          ],
+          [
+            1340,
+            0
+          ]
+        ],
+        "bounds": [
+          933,
+          112,
+          1305,
+          630
+        ],
+        "size": [
+          2172,
+          724
+        ]
+      }
     },
     {
       "path": "enemies/enemy-4-laugh.webp",
-      "sha256": "fa5c548af5e6fd6f9228a8c97b9b82a5cd334b5736ed04332d675f86f06b4650",
-      "bytes": 111544,
+      "sha256": "dd7919835efa033d9d24ed836a6662a19b7dae71538ce0ef0b18bb65ee63eed3",
+      "bytes": 88396,
       "width": 512,
       "height": 512,
       "anchor": [
         0.5,
         0.98
       ],
-      "origin": "GPT image generation: fiscal-enemy-4"
+      "origin": "GPT image generation: fiscal-enemy-4",
+      "source": {
+        "path": "sources/fiscal-enemy-4.webp",
+        "polygon": [
+          [
+            1340,
+            0
+          ],
+          [
+            1340,
+            724
+          ],
+          [
+            1780,
+            724
+          ],
+          [
+            1780,
+            0
+          ]
+        ],
+        "bounds": [
+          1391,
+          81,
+          1732,
+          629
+        ],
+        "size": [
+          2172,
+          724
+        ]
+      }
     },
     {
       "path": "enemies/enemy-4-fall.webp",
-      "sha256": "99238533137599bf7beca4118757206fd9aba2fdcdc0aaa8d6fb757f5cf5853d",
-      "bytes": 69280,
+      "sha256": "ba0303c64355f891100cebafdad463f3d87f0215fe0ce1d5e7f5f20fc2e0b06d",
+      "bytes": 58962,
       "width": 512,
       "height": 512,
       "anchor": [
         0.5,
         0.98
       ],
-      "origin": "GPT image generation: fiscal-enemy-4"
+      "origin": "GPT image generation: fiscal-enemy-4",
+      "source": {
+        "path": "sources/fiscal-enemy-4.webp",
+        "polygon": [
+          [
+            1780,
+            0
+          ],
+          [
+            1780,
+            724
+          ],
+          [
+            2172,
+            724
+          ],
+          [
+            2172,
+            0
+          ]
+        ],
+        "bounds": [
+          1803,
+          270,
+          2146,
+          626
+        ],
+        "size": [
+          2172,
+          724
+        ]
+      }
     },
     {
       "path": "sources/fiscal-enemy-5.webp",
@@ -1447,63 +1944,218 @@
     },
     {
       "path": "enemies/enemy-5-guard.webp",
-      "sha256": "e465d63ad548702ec945ea8e2f4733493fe556113ccc0dce05f63c80faf71aa2",
-      "bytes": 75754,
+      "sha256": "3e3051527ba45b1d0f4956bdfa4a1c6f600285c15190a7602cf4397e67746dd3",
+      "bytes": 61866,
       "width": 512,
       "height": 512,
       "anchor": [
         0.5,
         0.98
       ],
-      "origin": "GPT image generation: fiscal-enemy-5"
+      "origin": "GPT image generation: fiscal-enemy-5",
+      "source": {
+        "path": "sources/fiscal-enemy-5.webp",
+        "polygon": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            732
+          ],
+          [
+            335,
+            732
+          ],
+          [
+            335,
+            0
+          ]
+        ],
+        "bounds": [
+          11,
+          64,
+          336,
+          668
+        ],
+        "size": [
+          2146,
+          732
+        ]
+      }
     },
     {
       "path": "enemies/enemy-5-attack.webp",
-      "sha256": "555ae543be688093e6b240e14429bfc4595165cc24d201dd8ed997c9574c87cb",
-      "bytes": 94434,
+      "sha256": "757889983dcaa411d80aae4e29662a89dec88de0e115c4fc61c9c2e098523697",
+      "bytes": 96924,
       "width": 512,
       "height": 512,
       "anchor": [
         0.5,
         0.98
       ],
-      "origin": "GPT image generation: fiscal-enemy-5"
+      "origin": "GPT image generation: fiscal-enemy-5",
+      "source": {
+        "path": "sources/fiscal-enemy-5.webp",
+        "polygon": [
+          [
+            335,
+            0
+          ],
+          [
+            335,
+            732
+          ],
+          [
+            905,
+            732
+          ],
+          [
+            905,
+            0
+          ]
+        ],
+        "bounds": [
+          335,
+          115,
+          874,
+          667
+        ],
+        "size": [
+          2146,
+          732
+        ]
+      }
     },
     {
       "path": "enemies/enemy-5-hit.webp",
-      "sha256": "f1d68e40e611edc6d5f329ec24151b2c7b5e85413b2b70ea4ca379abff319eb0",
-      "bytes": 86424,
+      "sha256": "b7d16d6d998b106edcce729123b15cb362c1adfe30f9b91bfd9cdd7bffd74d1a",
+      "bytes": 64794,
       "width": 512,
       "height": 512,
       "anchor": [
         0.5,
         0.98
       ],
-      "origin": "GPT image generation: fiscal-enemy-5"
+      "origin": "GPT image generation: fiscal-enemy-5",
+      "source": {
+        "path": "sources/fiscal-enemy-5.webp",
+        "polygon": [
+          [
+            905,
+            0
+          ],
+          [
+            905,
+            732
+          ],
+          [
+            1285,
+            732
+          ],
+          [
+            1285,
+            0
+          ]
+        ],
+        "bounds": [
+          934,
+          111,
+          1240,
+          669
+        ],
+        "size": [
+          2146,
+          732
+        ]
+      }
     },
     {
       "path": "enemies/enemy-5-laugh.webp",
-      "sha256": "7cbbf3f8e6c829b2247e01ae2f24c0d869fe27b52e6d7333c4f8a197fd81eb0f",
-      "bytes": 76560,
+      "sha256": "a86b481dc5a658429716b5f918ec788837013bda40073bf5bfe711b3593e3087",
+      "bytes": 72208,
       "width": 512,
       "height": 512,
       "anchor": [
         0.5,
         0.98
       ],
-      "origin": "GPT image generation: fiscal-enemy-5"
+      "origin": "GPT image generation: fiscal-enemy-5",
+      "source": {
+        "path": "sources/fiscal-enemy-5.webp",
+        "polygon": [
+          [
+            1285,
+            0
+          ],
+          [
+            1285,
+            732
+          ],
+          [
+            1700,
+            732
+          ],
+          [
+            1700,
+            0
+          ]
+        ],
+        "bounds": [
+          1336,
+          90,
+          1678,
+          669
+        ],
+        "size": [
+          2146,
+          732
+        ]
+      }
     },
     {
       "path": "enemies/enemy-5-fall.webp",
-      "sha256": "ad1ce49a4b628302fed3322ebcc399c451681549ee8a4034ee57772bacd4ea46",
-      "bytes": 55936,
+      "sha256": "370c1cb48bf897d435c5d1e1c4314a2ac6635e1be1c6b3e1c738144ab9f85152",
+      "bytes": 41020,
       "width": 512,
       "height": 512,
       "anchor": [
         0.5,
         0.98
       ],
-      "origin": "GPT image generation: fiscal-enemy-5"
+      "origin": "GPT image generation: fiscal-enemy-5",
+      "source": {
+        "path": "sources/fiscal-enemy-5.webp",
+        "polygon": [
+          [
+            1700,
+            0
+          ],
+          [
+            1700,
+            732
+          ],
+          [
+            2146,
+            732
+          ],
+          [
+            2146,
+            0
+          ]
+        ],
+        "bounds": [
+          1740,
+          349,
+          2135,
+          667
+        ],
+        "size": [
+          2146,
+          732
+        ]
+      }
     },
     {
       "path": "sources/fiscal-enemy-6.webp",
@@ -1516,63 +2168,234 @@
     },
     {
       "path": "enemies/enemy-6-guard.webp",
-      "sha256": "4b1d0a7eb13db4645c9342166e477e7445aeee1e326af6605d542faab617b326",
-      "bytes": 93796,
+      "sha256": "92c7703ee661845e88c79905e85387f00209c74e7be672647ffca7220bd855f6",
+      "bytes": 63158,
       "width": 512,
       "height": 512,
       "anchor": [
         0.5,
         0.98
       ],
-      "origin": "GPT image generation: fiscal-enemy-6"
+      "origin": "GPT image generation: fiscal-enemy-6",
+      "source": {
+        "path": "sources/fiscal-enemy-6.webp",
+        "polygon": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            724
+          ],
+          [
+            380,
+            724
+          ],
+          [
+            380,
+            500
+          ],
+          [
+            310,
+            300
+          ],
+          [
+            310,
+            0
+          ]
+        ],
+        "bounds": [
+          16,
+          124,
+          353,
+          636
+        ],
+        "size": [
+          2172,
+          724
+        ]
+      }
     },
     {
       "path": "enemies/enemy-6-attack.webp",
-      "sha256": "2388ba06d85d74a5774bfc0c7fd7bd57fbf38a333744d9b749f7fbfcc045c7db",
-      "bytes": 104006,
+      "sha256": "94b21f6af6a835e1e4a224a0ae9b8be83020ee40c01f40b1dc8c1ceacde353ae",
+      "bytes": 96746,
       "width": 512,
       "height": 512,
       "anchor": [
         0.5,
         0.98
       ],
-      "origin": "GPT image generation: fiscal-enemy-6"
+      "origin": "GPT image generation: fiscal-enemy-6",
+      "source": {
+        "path": "sources/fiscal-enemy-6.webp",
+        "polygon": [
+          [
+            310,
+            0
+          ],
+          [
+            310,
+            300
+          ],
+          [
+            380,
+            500
+          ],
+          [
+            380,
+            724
+          ],
+          [
+            880,
+            724
+          ],
+          [
+            880,
+            0
+          ]
+        ],
+        "bounds": [
+          311,
+          153,
+          869,
+          631
+        ],
+        "size": [
+          2172,
+          724
+        ]
+      }
     },
     {
       "path": "enemies/enemy-6-hit.webp",
-      "sha256": "3e6adab418541e23ea18a0eb4662ba95192a4c00a0cef5fa7e53d2de62ef0118",
-      "bytes": 94360,
+      "sha256": "14fbabaebdb110cf393ef2b42af2bc99a80ff392419b3da3aa778db8734d0b5d",
+      "bytes": 80534,
       "width": 512,
       "height": 512,
       "anchor": [
         0.5,
         0.98
       ],
-      "origin": "GPT image generation: fiscal-enemy-6"
+      "origin": "GPT image generation: fiscal-enemy-6",
+      "source": {
+        "path": "sources/fiscal-enemy-6.webp",
+        "polygon": [
+          [
+            880,
+            0
+          ],
+          [
+            880,
+            724
+          ],
+          [
+            1250,
+            724
+          ],
+          [
+            1250,
+            0
+          ]
+        ],
+        "bounds": [
+          897,
+          116,
+          1247,
+          636
+        ],
+        "size": [
+          2172,
+          724
+        ]
+      }
     },
     {
       "path": "enemies/enemy-6-laugh.webp",
-      "sha256": "f71b2f2162ccfb55069f44de95fd80dd75053abcfcdd4be4f6425b2e41852bd0",
-      "bytes": 70602,
+      "sha256": "e73919d6675a9e7f38f4c218467de306aee87eebb2faca16b0cbcbdb551ef4a6",
+      "bytes": 49632,
       "width": 512,
       "height": 512,
       "anchor": [
         0.5,
         0.98
       ],
-      "origin": "GPT image generation: fiscal-enemy-6"
+      "origin": "GPT image generation: fiscal-enemy-6",
+      "source": {
+        "path": "sources/fiscal-enemy-6.webp",
+        "polygon": [
+          [
+            1250,
+            0
+          ],
+          [
+            1250,
+            724
+          ],
+          [
+            1640,
+            724
+          ],
+          [
+            1640,
+            0
+          ]
+        ],
+        "bounds": [
+          1305,
+          210,
+          1624,
+          635
+        ],
+        "size": [
+          2172,
+          724
+        ]
+      }
     },
     {
       "path": "enemies/enemy-6-fall.webp",
-      "sha256": "42cd3756a889e611dcb7f240a49cd754df8bd5cd6fe5a806a6bed3ab2cd87466",
-      "bytes": 33528,
+      "sha256": "cd9e9de8e6479ccf2f1bca68f579d496634120ebab278fbfcc8439f32bc3653b",
+      "bytes": 30890,
       "width": 512,
       "height": 512,
       "anchor": [
         0.5,
         0.98
       ],
-      "origin": "GPT image generation: fiscal-enemy-6"
+      "origin": "GPT image generation: fiscal-enemy-6",
+      "source": {
+        "path": "sources/fiscal-enemy-6.webp",
+        "polygon": [
+          [
+            1640,
+            0
+          ],
+          [
+            1640,
+            724
+          ],
+          [
+            2172,
+            724
+          ],
+          [
+            2172,
+            0
+          ]
+        ],
+        "bounds": [
+          1653,
+          464,
+          2163,
+          629
+        ],
+        "size": [
+          2172,
+          724
+        ]
+      }
     },
     {
       "path": "sources/fiscal-boss.webp",

@@ -1,0 +1,21 @@
+{
+  "source": "sem-gabarito.pdf",
+  "pages": [
+    {
+      "page": 1,
+      "method": "text",
+      "text": "1. Qual é o resultado de 3 + 4?\nA. 5\nB. 6\nC. 7\nD. 8\n2. Qual palavra indica uma ação?\nA. Correr\nB. Mesa\nC. Casa\nD. Livro",
+      "confidence": null
+    }
+  ],
+  "issues": [
+    {
+      "code": "answer-missing",
+      "message": "Questão 1: gabarito sem confirmação."
+    },
+    {
+      "code": "answer-missing",
+      "message": "Questão 2: gabarito sem confirmação."
+    }
+  ]
+}

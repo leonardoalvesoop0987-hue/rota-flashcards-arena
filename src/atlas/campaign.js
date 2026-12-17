@@ -1,4 +1,5 @@
 const Campaign=(()=>{
+  const topicKey=(deckId,module,topic)=>JSON.stringify([deckId,module,topic]);
   function tree(profile){
     const exams=profile.atlas.rpg?.exams,exam=exams?.byId[exams.activeId]??null;
     return {world:exam?.id??'geral',territories:profile.decks.filter(r=>!r.archived&&(!exam||exam.deckIds.includes(r.deck.deckId))).map(row=>{
@@ -14,10 +15,20 @@ const Campaign=(()=>{
     const row=profile.decks.find(r=>r.deck.deckId===deckId&&!r.archived);
     const cards=row?.deck.cards.filter(c=>c.module===module&&c.topic===topic)??[];
     const memory=profile.atlas.rpg?.learning?.byCard??{},today=Atlas.currentDay(profile.atlas,time);
-    const items=cards.map(c=>memory[deckId+'/'+c.id]).filter((m,i)=>m&&m.edition===Atlas.identity(cards[i]).edition);
+    const items=cards.map(c=>Atlas.memoryFor(profile.atlas,deckId,c)).filter(Boolean);
     const seen=items.length,mastered=items.filter(m=>m.stage>=2&&today-m.due<8).length,due=items.filter(m=>m.due<=today).length;
-    const status=due?(mastered?'Reconquista':'Revisão pendente'):mastered===cards.length&&cards.length?'Dominado':seen?'Em curso':'Novo';
-    return {total:cards.length,seen,mastered,due,status};
+    const history=profile.atlas.rpg?.campaign?.topics?.[topicKey(deckId,module,topic)];
+    const status=due?(history?.everMastered?'Reconquista':'Revisão pendente'):mastered===cards.length&&cards.length?'Dominado':seen?'Em curso':'Novo';
+    return {total:cards.length,seen,mastered,due,status,history:history?.history??[]};
+  }
+  function observe(profile,deckId,card,time){
+    const r=Worlds.ensure(profile.atlas),campaign=r.campaign??={version:1,events:{}};
+    const topics=campaign.topics??={},key=topicKey(deckId,card.module,card.topic);
+    const entry=topics[key]??={everMastered:false,lost:false,history:[]};
+    const h=heat(profile,deckId,card.module,card.topic,time);
+    if(h.status==='Dominado'&&!entry.everMastered){entry.everMastered=true;entry.history.push({type:'mastered',at:time});}
+    else if(entry.everMastered&&h.status!=='Dominado'&&!entry.lost){entry.lost=true;entry.history.push({type:'review',at:time});}
+    else if(entry.lost&&h.status==='Dominado'){entry.lost=false;entry.history.push({type:'reconquered',at:time});}
   }
   function events(profile,time=Date.now()){
     const day=Atlas.currentDay(profile.atlas,time),list=[];
@@ -49,10 +60,32 @@ const Campaign=(()=>{
     const reviews=new Set(rows.map(r=>lookup.get(r.deckId+'/'+r.cardId)).filter(k=>k&&a.recovered[k])).size;
     const weekly=new Set(profile.attempts.filter(r=>Atlas.day(r.at)>=week*7&&Atlas.day(r.at)<=day&&r.outcome==='hit').map(r=>lookup.get(r.deckId+'/'+r.cardId)).filter(Boolean)).size;
     const goal=Worlds.preferences(a).goalCards;
+    const activities=Object.values(profile.activities?.sessions??{}).filter(s=>s.status==='completed');
+    const starts=[...profile.sessions.map(s=>s.started),...activities.map(s=>s.started)];
+    const completeTypes=new Set(activities.map(s=>s.type));
+    const modules=new Set(rows.filter(r=>r.outcome==='hit'||r.recalled===true).map(r=>{
+      const c=profile.decks.find(d=>d.deck.deckId===r.deckId)?.deck.cards.find(c=>c.id===r.cardId);return c?JSON.stringify([r.deckId,c.module]):null;
+    }).filter(Boolean));
     return [{id:'daily:'+day,title:'Estudo diário',count:Math.min(goal,distinct),goal,
       rewardGoal:20,economicCount:Math.min(20,distinct)},
       {id:'recovery:'+day,title:'Recuperação',count:Math.min(3,reviews),goal:3},
-      {id:'weekly:'+week,title:'Revisão semanal',count:Math.min(10,weekly),goal:10}];
+      {id:'weekly:'+week,title:'Revisão semanal',count:Math.min(10,weekly),goal:10},
+      {id:'diversity:'+day,title:'Diversidade de módulos',count:Math.min(3,modules.size),goal:3},
+      {id:'fusion:'+week,title:'Concluir uma fusão na semana',count:Number(profile.sessions.some(s=>s.type==='fusion'&&Atlas.day(s.ended)>=week*7&&Atlas.day(s.ended)<=day)),goal:1},
+      ...['simulado','mini_simulado','pratica_intercalada'].map(type=>({id:type+':'+week,title:'Concluir '+ActivitiesLabel(type)+' na semana',
+        count:Number(activities.some(s=>s.type===type&&Atlas.day(s.ended)>=week*7&&Atlas.day(s.ended)<=day)),goal:1}))];
+  }
+  const ActivitiesLabel=type=>({simulado:'simulado',mini_simulado:'minissimulado',pratica_intercalada:'prática intercalada'})[type];
+  function timeline(profile){
+    const a=profile.atlas,items=[];
+    for(const [id,r] of Object.entries(a.claimed))items.push({id,title:'Conquista · '+(Atlas.catalog.find(x=>x[0]===id)?.[1]??id),at:r.at});
+    for(const [id,r] of Object.entries(a.rpg?.economy?.receipts??{}))items.push({id,title:r.reason,at:r.at});
+    for(const [key,t] of Object.entries(a.rpg?.campaign?.topics??{}))for(const h of t.history)
+      items.push({id:key+':'+h.at,title:({mastered:'Domínio',review:'Revisão',reconquered:'Reconquista'})[h.type]+' · '+JSON.parse(key)[2],at:h.at});
+    for(const r of a.rpg?.combat?.history??[])items.push({id:r.id,title:'Encontro · '+r.mode+' · '+r.state,at:r.at});
+    for(const exam of Object.values(a.rpg?.exams?.byId??{}))for(const r of exam.history??[])
+      if(r.ended||r.at)items.push({id:r.id??exam.id,title:'Concurso · '+exam.name,at:r.ended??r.at});
+    return items.sort((a,b)=>b.at-a.at);
   }
   function claim(profile,id){
     const event=events(profile).find(x=>x.id===id);
@@ -78,5 +111,5 @@ const Campaign=(()=>{
     if(![5,10,20].includes(minutes))throw Error('Duração inválida.');
     return Learning.queue(profile,{limit:minutes*2});
   }
-  return {tree,heat,events,accept,missions,claim,claimMilestone,contract};
+  return {tree,heat,observe,timeline,events,accept,missions,claim,claimMilestone,contract};
 })();

@@ -32,13 +32,21 @@ window.addEventListener('appinstalled', () => {
 });
 
 if ('serviceWorker' in navigator && window.isSecureContext) {
-  navigator.serviceWorker.register('./sw.js').then(async () => {
+  navigator.serviceWorker.register('./sw.js').then(async registration => {
+    const updateNotice=()=>{
+      if(registration.waiting)status.textContent='Atualização pronta. Seus estudos estão salvos. Feche todas as abas do app para ativá-la.';
+    };
+    updateNotice();
+    registration.addEventListener('updatefound',()=>{
+      const worker=registration.installing;
+      worker?.addEventListener('statechange',updateNotice);
+    });
     await navigator.serviceWorker.ready;
     if (!navigator.serviceWorker.controller) {
       await new Promise(resolve => navigator.serviceWorker.addEventListener('controllerchange', resolve, {once:true}));
     }
     document.documentElement.dataset.offlineReady = 'true';
-    status.textContent = 'Disponível offline neste aparelho.';
+    if(registration.waiting)updateNotice();else status.textContent = 'Disponível offline neste aparelho.';
   }).catch(() => {
     status.textContent = 'Abra o app novamente com internet para preparar o uso offline.';
   });

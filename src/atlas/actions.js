@@ -94,7 +94,7 @@ async function atlasAction(key,value) {
       return;
     }
     case 'review-risk': return startSagaSession(d=>[...(Saga.riskyTopics(d).find(item=>item.key===value)?.items.values()??[])],{type:'review'});
-    case 'hunt': return startSagaSession(Saga.wanted,{type:'hunt'});
+    case 'hunt': return startSagaSession(d=>Saga.wanted(d).filter(v=>!value||Atlas.territoryKey(d.decks.find(r=>r.deck.deckId===v.deckId))===value),{type:'hunt'});
     case 'example':
       await importDeck(JSON.parse($('example-data').textContent), 'territorio/vale-decks');
       return;

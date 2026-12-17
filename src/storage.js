@@ -44,7 +44,9 @@ function change(db,fn) {
         data.atlas=atlasRequest.result??Atlas.legacyState(data);
         Worlds.ensure(data.atlas);
         Exams.migrate(data.atlas,data);
+        const lineage=data.backupLineage;
         result=fn(data);
+        advanceProfileLineage(data,lineage);
         data.revision++;
         const {atlas,...original}=data;
         store.put(original,'data');
@@ -164,7 +166,9 @@ async function localChange(profile, update) {
     const data = value === null ? blank() : JSON.parse(value);
     data.atlas??=Atlas.legacyState(data);
     Worlds.ensure(data.atlas);Exams.migrate(data.atlas,data);
+    const lineage=data.backupLineage;
     const result = update(data);
+    advanceProfileLineage(data,lineage);
     data.revision++;
     profile.storage.setItem(localKey, JSON.stringify(data));
     return {data, result};

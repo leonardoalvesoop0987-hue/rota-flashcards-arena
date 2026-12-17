@@ -31,7 +31,7 @@ for(const pack of ['operacao','fiscal']){
     const b=await readFile(new URL('universes/'+pack+'/'+entry.path,assets));
     const [width,height]=webpSize(b),hash=createHash('sha256').update(b).digest('hex');
     if(b.length!==entry.bytes||hash!==entry.sha256||width!==entry.width||height!==entry.height)throw Error('Arte divergente: '+pack+'/'+entry.path);
-    if(!entry.path.startsWith('sources/'))worldArt[pack][entry.path]={anchor:entry.anchor,origin:entry.origin};
+    if(!entry.path.startsWith('sources/'))worldArt[pack][entry.path]={anchor:entry.anchor,origin:entry.origin,sha256:entry.sha256};
   }
 }
 const inline = "'use strict';\n(async()=>{\nconst ATLAS_PREVIEW="+preview+";\nconst ATLAS_POSES="+JSON.stringify(poses)+";\nconst ATLAS_WORLD_ART="+JSON.stringify(worldArt)+";\n"+modules.join('\n\n')+'\n})();\n';
@@ -45,7 +45,8 @@ await writeFile(new URL('index.html', output), shell
   .replace('<!-- APP -->','<script>\n'+inline+'</script>'));
 
 const atlasFiles = (await readdir(new URL('atlas/',output))).sort().map(name=>'atlas/'+name);
-const paths = [...atlasFiles,'index.html','install.js','manifest.webmanifest',
+const desktopFiles = (await readdir(new URL('desktop/',output)).catch(()=>[])).sort().map(name=>'desktop/'+name);
+const paths = [...atlasFiles,...desktopFiles,'index.html','install.js','manifest.webmanifest',
   ...(await readdir(new URL('icons/',output))).sort().map(name=>'icons/'+name)];
 const hash = createHash('sha256').update(worker);
 async function walk(dir=''){

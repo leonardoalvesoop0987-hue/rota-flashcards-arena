@@ -2,6 +2,8 @@
 
 Em Estudos, escolha Importar JSONs ou arraste arquivos para a área de importação. O leitor reconhece atividades `rota-arena.activity` e baralhos `rota-flashcards.deck` pelo conteúdo. As entradas antigas usam o mesmo fluxo. O limite é 40 MiB por arquivo. A prévia mostra destino, modalidade, quantidade e conflitos. Cada arquivo selecionado é gravado separadamente; uma falha permite tentar novamente. Backups usam Ajustes e dados → Restaurar backup. Os dados ficam no navegador e entram no backup local.
 
+O limite de importação de estudos não se aplica ao backup. Consulte [Operação após a reauditoria](OPERACAO-REAUDITORIA.md) para restauração, conversão de PDFs e Preview.
+
 Arquivos idênticos são ignorados. Conteúdos diferentes com o mesmo ID e revisão bloqueiam essa revisão. Para revisões distintas no lote, a prévia sugere a mais recente. Nenhum arquivo é concatenado. Sessões existentes conservam a edição usada.
 
 ## Formato
@@ -12,6 +14,6 @@ Questões usam alternativas A–D, A–E ou Certo/Errado, com gabarito explícit
 
 ## Sessões
 
-Simulados e minissimulados mostram a correção somente após a entrega ou o fim do prazo. A duração pode ser ajustada antes de iniciar. Práticas permitem ordem original ou intercalada e correção imediata ou por bloco. A dificuldade é uma avaliação pessoal da tentativa. A recuperação usa somente erros, questões em branco e questões difíceis da tentativa escolhida.
+Simulados e minissimulados mostram a correção somente após a entrega ou o fim do prazo. A duração pode ser ajustada antes de iniciar, de 1 a 10.080 minutos. Práticas permitem ordem original ou intercalada e correção imediata ou por bloco. A dificuldade é uma avaliação pessoal da tentativa. A recuperação usa erros, questões em branco e questões difíceis da tentativa escolhida, excluindo as anuladas. Um rascunho pode receber gabarito e classificação pelo editor local, que salva uma revisão nova.
 
 A PWA funciona localmente. O gabarito está no arquivo importado e pode ser inspecionado tecnicamente. A validação estrutural não comprova fidelidade ao PDF de origem. O plugin separado prepara o JSON a partir dos arquivos enviados ao ChatGPT.

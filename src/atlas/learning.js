@@ -14,10 +14,19 @@ const Learning=(()=>{
     const r=Worlds.ensure(a);
     return r.learning??={version:1,byCard:{},receipts:{}};
   }
-  function record(a,event,card){
+  function memory(a,deckId,card){
+    const id=key(deckId,card.id),edition=Atlas.identity(card).edition;
+    const current=a.rpg?.learning?.byCard?.[id];
+    if(current)return current.edition===edition?{...current,good:current.good??current.stage,needed:current.needed??(card.correct===null?3:2)}:null;
+    const old=a.memory?.[id];
+    return old?.edition===edition?old:null;
+  }
+  function record(a,event,card,profile){
     const s=state(a);if(s.receipts[event.id]||!card)return;
+    if(profile&&typeof Campaign!=='undefined')Campaign.observe(profile,event.deckId,card,event.at);
     const id=key(event.deckId,event.cardId),edition=Atlas.identity(card).edition,day=Atlas.currentDay(a,event.at);
-    const old=s.byCard[id],prev=old?.edition===edition?old:null;
+    const old=s.byCard[id],prev=old?.edition===edition?{...old,good:old.good??old.stage}:null;
+    if(prev?.lastAt>event.at){s.receipts[event.id]=true;return;}
     const good=event.outcome==='hit'||event.outcome==='recall'&&event.recalled===true;
     const eligible=!prev||day>=prev.due;
     const stage=good&&event.difficulty<=2?(eligible?Math.min((prev?.stage??0)+1,intervals.length):(prev?.stage??0)):good?(prev?.stage??0):0;
@@ -25,9 +34,15 @@ const Learning=(()=>{
     const dims={...(prev?.dimensions??{})},dim=dimension(card,s.tags?.[id]);
     const evidence=dims[dim]??={days:[],positive:0,negative:0};
     if(good){evidence.positive++;if(!evidence.days.includes(day))evidence.days.push(day);}else evidence.negative++;
-    s.byCard[id]={edition,stage,due,lastDay:day,difficulty:event.difficulty,outcome:event.outcome,
+    const satisfied=good&&event.difficulty<=2;
+    const count=satisfied?(eligible?(prev?.good??0)+1:prev?.good??1):good?(prev?.good??0):0;
+    s.byCard[id]={edition,stage,due,good:count,needed:card.correct===null?3:2,satisfied,lastAt:event.at,lastDay:day,difficulty:event.difficulty,outcome:event.outcome,
       recalled:event.recalled,risk:!!event.risk,dimensions:dims};
     s.receipts[event.id]=true;
+    if(profile){
+      if(typeof Campaign!=='undefined')Campaign.observe(profile,event.deckId,card,event.at);
+      const row=profile.decks.find(r=>r.deck.deckId===event.deckId);Atlas.evaluate(a,profile,event.at,Atlas.territoryKey(row));
+    }
   }
   function recordObjective(profile,session,doc,q,answer,outcome,at){
     const s=state(profile.atlas);
@@ -45,15 +60,26 @@ const Learning=(()=>{
     return true;
   }
   function migrate(a,profile){
-    const s=state(a);if(s.migrated)return;
+    const s=state(a);
     const cards=new Map(profile.decks.map(row=>[row.deck.deckId,new Map(row.deck.cards.map(c=>[c.id,c]))]));
     for(const event of [...profile.attempts].sort((x,y)=>x.at-y.at)){
+      if(s.receipts[event.id]||s.legacyEvidence?.[event.id])continue;
       const card=cards.get(event.deckId)?.get(event.cardId);
       if(card&&profile.decks.find(row=>row.deck.deckId===event.deckId)?.deck.revision===1)record(a,event,card);
       else {
         s.legacyEvidence??={};
         s.legacyEvidence[event.id]={...event,edition:null,reason:'Edição histórica desconhecida'};
       }
+    }
+    if(s.migrationVersion!==2){
+      const latest=new Map();
+      for(const event of [...profile.attempts].sort((x,y)=>x.at-y.at))latest.set(key(event.deckId,event.cardId),event);
+      for(const [id,event] of latest){
+        const legacy=a.memory?.[id],current=s.byCard[id],card=cards.get(event.deckId)?.get(event.cardId);
+        if(!legacy||!card||legacy.edition!==Atlas.identity(card).edition||!current||legacy.lastDay<=current.lastDay)continue;
+        delete s.receipts[event.id];record(a,event,card);
+      }
+      s.migrationVersion=2;
     }
     s.migrated=true;
   }
@@ -70,6 +96,7 @@ const Learning=(()=>{
     if(!object(s)||s.version!==1||!object(s.byCard)||!object(s.receipts)||Object.values(s.receipts).some(v=>v!==true))return false;
     for(const m of Object.values(s.byCard)){
       if(!object(m)||typeof m.edition!=='string'||!nat(m.stage)||m.stage>intervals.length||!nat(m.due)||
+        m.good!==undefined&&!nat(m.good)||m.needed!==undefined&&![2,3].includes(m.needed)||
         !nat(m.lastDay)||!Number.isInteger(m.difficulty)||m.difficulty<0||m.difficulty>4||
         !['hit','miss','skip','recall'].includes(m.outcome)||!object(m.dimensions))return false;
       for(const [dim,v] of Object.entries(m.dimensions))
@@ -117,7 +144,7 @@ const Learning=(()=>{
     out.push(...Object.values(pools).flat().sort((a,b)=>b.score-a.score).slice(0,limit-out.length));
     return out;
   }
-  function rival(profile){
+  function rival(profile,{history=false}={}){
     const groups=new Map(),cards=new Map();
     for(const row of profile.decks.filter(r=>!r.archived))for(const card of row.deck.cards)cards.set(key(row.deck.deckId,card.id),{deckId:row.deck.deckId,card});
     for(const event of [...profile.attempts].sort((a,b)=>a.at-b.at)){
@@ -130,11 +157,19 @@ const Learning=(()=>{
         const label=[item.card.kind,item.card.cognitiveLevel,...(item.card.tags??[])].join(' ').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
         g.gap=event.risk?'Certeza indevida':/prazo|data/.test(label)?'Prazos':/exce[cç]/.test(label)?'Exceções':
           /calcul/.test(label)?'Cálculo':dimension(item.card)==='contrast'?'Diferenciação':dimension(item.card)==='application'?'Aplicação':'Retenção';
-      }else if(event.outcome==='hit'||event.recalled===true)g.days.add(Atlas.day(event.at));
+      }else if(event.outcome==='hit'||event.recalled===true){
+        g.days.add(Atlas.day(event.at));
+        if(g.days.size>=3&&g.errors>=3)g.recoveredAt??=event.at;
+      }
       groups.set(id,g);
     }
-    return [...groups.entries()].filter(([,g])=>g.errors>=3&&g.days.size<3).sort((x,y)=>y[1].errors-x[1].errors||x[0].localeCompare(y[0])).slice(0,3)
-      .map(([id,g])=>({...g,id,seed:Saga.hash(id),remaining:3-g.days.size}));
+    return [...groups.entries()].filter(([,g])=>g.errors>=3&&(history||g.days.size<3)).sort((x,y)=>y[1].errors-x[1].errors||x[0].localeCompare(y[0])).slice(0,history?100:3)
+      .map(([id,g])=>({...g,id,seed:Saga.hash(id),remaining:Math.max(0,3-g.days.size),recovered:g.days.size>=3}));
+  }
+  function confidence(profile){
+    const rows=profile.attempts.filter(r=>r.risk===true&&r.outcome!=='skip');
+    const hits=rows.filter(r=>r.outcome==='hit'||r.recalled===true).length;
+    return {samples:rows.length,hits,misses:rows.length-hits,accuracy:rows.length?Math.round(100*hits/rows.length):null};
   }
   function reviewRecords(profile,deckId){
     const a=profile.atlas,today=Atlas.currentDay(a),memory=a.rpg?.learning?.byCard??{};
@@ -148,5 +183,5 @@ const Learning=(()=>{
       return m&&m.edition===Atlas.identity(card).edition&&(m.due<=today||m.outcome==='miss'||m.outcome==='skip'||m.recalled===false||m.difficulty>=3);
     }).map(([,r])=>r);
   }
-  return {intervals,dimensions,dimension,state,mark,record,recordObjective,validate,migrate,queue,reviewRecords,rival};
+  return {intervals,dimensions,dimension,state,memory,mark,record,recordObjective,validate,migrate,queue,reviewRecords,rival,confidence};
 })();

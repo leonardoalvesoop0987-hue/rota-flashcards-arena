@@ -60,9 +60,11 @@ test('cache inclui o app, abre offline e ignora solicitações fora do escopo', 
   assert(claimed);
   assert.deepEqual(deleted,['rota-flashcards-shell-old']);
   const atlasFiles=await readdir(new URL('atlas/',dist));
+  const desktopFiles=await readdir(new URL('desktop/',dist)).catch(()=>[]);
   assert(atlasFiles.includes('vale.webp') && atlasFiles.includes('balanco.webp'));
-  assert.equal(responses.size,7+atlasFiles.length);
+  assert.equal(responses.size,7+atlasFiles.length+desktopFiles.length);
   for(const name of atlasFiles)assert(responses.has(origin+'/atlas/'+name));
+  for(const name of desktopFiles)assert(responses.has(origin+'/desktop/'+name));
   const navigate=(url,method='GET')=>{
     let answer;
     handlers.get('fetch')({request:{url,mode:'navigate',method},respondWith:r=>{answer=r;}});

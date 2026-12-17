@@ -16,8 +16,9 @@ const Economy=(()=>{
     const r=Worlds.ensure(a);
     return r.economy??={version:1,balances:{gold:0,fragments:0,medals:0},inventory:{},equipped:{},receipts:{}};
   }
+  const seen=(s,id)=>!!(s.receipts[id]||s.replay?.[id]);
   function credit(a,id,amount,reason,at=Date.now()){
-    const s=state(a);if(s.receipts[id])return false;
+    const s=state(a);if(seen(s,id))return false;
     for(const [key,n] of Object.entries(amount)){
       if(!Object.hasOwn(s.balances,key)||!Number.isSafeInteger(n)||s.balances[key]+n<0)throw Error('Saldo inválido.');
     }
@@ -35,15 +36,32 @@ const Economy=(()=>{
     const key=card?Atlas.identity(card).rewardKey:attempt.deckId+'/'+attempt.cardId;
     if(a.recovered[key])credit(a,'recover:'+key,{gold:2,fragments:1},'Recuperação',attempt.at);
   }
+  function questionKey(q){
+    const normalize=s=>s.normalize('NFC').trim().toLocaleLowerCase('pt-BR').replace(/\s+/g,' ');
+    return JSON.stringify([normalize(q.prompt),q.options.map(o=>normalize(o.text)).sort(),
+      normalize(q.options.find(o=>o.key===q.answerKey)?.text??'')]);
+  }
+  function activityComplete(a,session,questions,at){
+    const s=state(a),id='activity-complete:'+session.id;
+    if(seen(s,id))return 0;
+    const day=Atlas.observeClock(a,at),usage=s.activityUsage??={seen:{},days:{}};
+    const daily=usage.days[day]??={xp:0,keys:{}};
+    daily.completionKeys??={};daily.completionGold??=0;
+    const keys=[...new Set(questions.map(questionKey))].filter(key=>!daily.completionKeys[key]);
+    for(const key of keys)daily.completionKeys[key]=true;
+    const gold=Math.min(Math.ceil(keys.length/5),Math.max(0,20-daily.completionGold));
+    daily.completionGold+=gold;
+    credit(a,id,{gold},'Conclusão com estudo');
+    return gold;
+  }
   const activityBalance={firstHit:4,firstMiss:2,repeat:1,dailyXp:80};
   function activityReward(a,session,q,outcome,at){
     const s=state(a),id='activity-q:'+session.id+':'+q.id;
-    if(s.receipts[id])return false;
+    if(seen(s,id))return false;
     const day=Atlas.observeClock(a,at);
     const usage=s.activityUsage??={seen:{},days:{}};
     const daily=usage.days[day]??={xp:0,keys:{}};
-    const key=JSON.stringify([q.prompt.normalize('NFC').trim().toLocaleLowerCase('pt-BR'),
-      q.options.map(o=>o.text.normalize('NFC').trim().toLocaleLowerCase('pt-BR')).sort(),q.answerKey]);
+    const key=questionKey(q);
     const value=outcome==='hit'||outcome==='miss'?
       (daily.keys[key]?0:usage.seen[key]?activityBalance.repeat:outcome==='hit'?activityBalance.firstHit:activityBalance.firstMiss):0;
     const xp=Math.min(value,Math.max(0,activityBalance.dailyXp-daily.xp));
@@ -57,7 +75,7 @@ const Economy=(()=>{
       item.unlock==='exam'&&!!a.exam?.wonAt||item.unlock==='exam'&&Object.values(a.rpg?.exams?.byId??{}).some(e=>e.wonAt);
   }
   function buy(a,id,receipt){
-    const s=state(a);if(s.receipts[receipt])return false;
+    const s=state(a);if(seen(s,receipt))return false;
     const item=[...catalog,...consumables].find(x=>x.id===id);
     if(!item||item.slot&&!unlocked(a,item)||s.balances.gold<item.price)throw Error('Item indisponível ou saldo insuficiente.');
     if(item.slot&&s.inventory[id])throw Error('Este equipamento já está na coleção.');
@@ -72,7 +90,7 @@ const Economy=(()=>{
   }
   function upgrade(a,id,receipt){
     const s=state(a),entry=s.inventory[id],item=catalog.find(x=>x.id===id);
-    if(s.receipts[receipt])return false;
+    if(seen(s,receipt))return false;
     if(!item||!entry||entry.level>=3)throw Error('Melhoria indisponível.');
     const cost=entry.level*3;
     if(s.balances.fragments<cost)throw Error('Fragmentos insuficientes.');
@@ -80,7 +98,7 @@ const Economy=(()=>{
   }
   function consume(a,id,receipt){
     const s=state(a);
-    if(s.receipts[receipt])return false;
+    if(seen(s,receipt))return false;
     if(!consumables.some(i=>i.id===id)||!s.inventory[id]?.quantity)throw Error('Consumível indisponível.');
     if(--s.inventory[id].quantity===0)delete s.inventory[id];
     s.receipts[receipt]={amount:{},reason:'Uso: '+id,at:Date.now()};return true;
@@ -105,12 +123,13 @@ const Economy=(()=>{
     if(!Worlds.pack(a).capabilities.vehicles||!Number.isInteger(index)||index<0||index>5)throw Error('Veículo indisponível.');
     base(a).vehicle=index;
   }
-  function travel(profile,deckId){
+  function travel(profile,deckId,location=null){
     const a=profile.atlas;
-    if(!Worlds.pack(a).capabilities.vehicles||!profile.decks.some(r=>!r.archived&&r.deck.deckId===deckId))
+    const row=profile.decks.find(r=>!r.archived&&r.deck.deckId===deckId);
+    if(!Worlds.pack(a).capabilities.vehicles||!row||location&&!row.deck.cards.some(c=>c.module===location.module&&c.topic===location.topic))
       throw Error('Destino indisponível.');
     const b=base(a);
-    b.lastTrip={deckId,vehicle:b.vehicle,at:Date.now()};
+    b.lastTrip={deckId,vehicle:b.vehicle,at:Date.now(),...(location?{module:location.module,topic:location.topic}:{})};
     return b.lastTrip;
   }
   function prestigeStatus(profile){
@@ -125,7 +144,10 @@ const Economy=(()=>{
     const a=profile.atlas,status=prestigeStatus(profile);
     if(!status.ready)throw Error('Requisitos de prestígio ainda pendentes.');
     const p=a.rpg.prestige;p.rank++;
-    p.history.push({rank:p.rank,at:Date.now()});
+    const title=['Observador','Analista','Referência'][p.rank-1];
+    let cosmetic=1;while(a.claimed['cosmetic:'+cosmetic]||a.replayClaims?.['cosmetic:'+cosmetic])cosmetic++;
+    Atlas.grant(a,'cosmetic:'+cosmetic,Date.now());
+    p.history.push({rank:p.rank,at:Date.now(),title,cosmetic});
     credit(a,'prestige:'+p.rank,{medals:1,fragments:5},'Prestígio');
   }
   function validate(a){
@@ -133,6 +155,7 @@ const Economy=(()=>{
     const time=v=>Number.isSafeInteger(v)&&v>0&&v<=8640000000000000;
     const s=a.rpg?.economy;if(s===undefined)return true;
     if(!object(s)||!['balances','inventory','equipped','receipts'].every(k=>object(s[k])))return false;
+    if(s.replay!==undefined&&(!object(s.replay)||Object.entries(s.replay).some(([k,v])=>!k||k.length>2048||v!==true)))return false;
     const b=a.rpg?.base,p=a.rpg?.prestige;
     if(b&&!(b.version===1&&Number.isInteger(b.level)&&b.level>=0&&b.level<=5&&Number.isInteger(b.vehicle)&&b.vehicle>=0&&b.vehicle<=5&&
       (!b.lastTrip||typeof b.lastTrip.deckId==='string'&&Number.isInteger(b.lastTrip.vehicle)&&b.lastTrip.vehicle>=0&&b.lastTrip.vehicle<=5&&time(b.lastTrip.at))))return false;
@@ -144,5 +167,5 @@ const Economy=(()=>{
         typeof r.reason==='string'&&r.reason.length>0&&time(r.at)&&
         Object.entries(r.amount).every(([k,n])=>['gold','fragments','medals'].includes(k)&&Number.isSafeInteger(n)));
   }
-  return {slots,rarities,catalog,consumables,activityBalance,state,credit,rewards,activityReward,unlocked,buy,equip,upgrade,consume,attributes,base,upgradeBase,vehicle,travel,prestigeStatus,prestige,validate};
+  return {slots,rarities,catalog,consumables,activityBalance,state,credit,rewards,questionKey,activityComplete,activityReward,unlocked,buy,equip,upgrade,consume,attributes,base,upgradeBase,vehicle,travel,prestigeStatus,prestige,validate};
 })();

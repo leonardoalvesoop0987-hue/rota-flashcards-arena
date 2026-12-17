@@ -97,7 +97,7 @@ const Exams=(()=>{
     const index=new Map();
     for(const row of profile.decks.filter(r=>!r.archived&&exam.deckIds.includes(r.deck.deckId))){
       for(const card of row.deck.cards){
-        const m=mem[row.deck.deckId+'/'+card.id],valid=m?.edition===Atlas.identity(card).edition;
+        const m=Atlas.memoryFor(profile.atlas,row.deck.deckId,card),valid=!!m;
         const item={seen:valid,mastered:valid&&m.stage>=2&&today-m.due<8,onTime:valid&&m.due>=today};
         for(const prefix of ['id:'+row.deck.deckId,'subject:'+norm(row.deck.subject||row.deck.title)]){
           const key=JSON.stringify([prefix,norm(card.module),norm(card.topic)]);
@@ -116,11 +116,16 @@ const Exams=(()=>{
             norm(x.subject)===norm(t.subject)&&norm(x.module)===norm(t.module)&&norm(x.topic)===norm(t.topic))));
       });
       const distinct=new Map();
-      for(const e of events)distinct.set(e.activityId+':'+e.questionId,e);
+      for(const e of events){
+        const q=profile.activities.documents[e.activityId]?.revisions[e.revision]?.document.questions.find(q=>q.id===e.questionId);
+        distinct.set(q?Economy.questionKey(q):e.activityId+':'+e.questionId,e);
+      }
       const sample=[...distinct.values()],objectiveRate=sample.length?sample.filter(e=>e.outcome==='hit').length/sample.length:0;
       const recallMastery=matches.length?matches.filter(m=>m.mastered).length/matches.length:0;
       const mastery=Math.max(recallMastery,objectiveRate*Math.min(1,sample.length/3));
-      if(matches.length||sample.length)mapped++;
+      const material=Object.values(profile.activities?.documents??{}).some(row=>!row.archived&&row.links?.some(l=>
+        l.examId===exam.id&&l.revision===row.activeRevision&&l.topics.some(x=>x.examTopicId&&x.examTopicId===t.topicId)));
+      if(matches.length||material||sample.length)mapped++;
       if(matches.some(m=>m.seen)||sample.length)evidence++;
       if(matches.length&&matches.every(m=>m.onTime))retained++;
       totalWeight+=t.weight;credit+=t.weight*mastery;
@@ -168,7 +173,7 @@ const Exams=(()=>{
       const row=profile.decks.find(r=>r.deck.deckId===deckId);const items=[];
       for(const card of row?.deck.cards??[]){
         const identity=Atlas.identity(card);if(cards.has(identity.rewardKey))continue;cards.add(identity.rewardKey);
-        const m=mem[deckId+'/'+card.id],valid=m?.edition===identity.edition;
+        const m=Atlas.memoryFor(profile.atlas,deckId,card),valid=!!m;
         items.push({card,seen:valid,mastered:valid&&m.stage>=2&&today-m.due<8});
       }
       const n=items.length,v=items.filter(i=>i.seen).length,d=items.filter(i=>i.mastered).length,w=exam.weights[deckId]??1;
@@ -211,7 +216,7 @@ const Exams=(()=>{
       reveal(profile,id,pos,answers[pos]);grade(profile,id,pos,2);
       const attempt=profile.attempts.at(-1);
       const receipt=Atlas.apply(profile.atlas,profile,attempt,card);
-      Learning.record(profile.atlas,attempt,card);
+      Learning.record(profile.atlas,attempt,card,profile);
       Economy.rewards(profile.atlas,attempt,receipt,card);
     }
     record(profile,examId,session);return id;

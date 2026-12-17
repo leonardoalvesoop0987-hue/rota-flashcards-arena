@@ -63,12 +63,29 @@ const Atlas = (() => {
   const check=(ok,message)=>{if(!ok)throw new Error(message);};
   const owns=(a,id)=>roster.some(hero=>hero.id===id&&(a.validDays>=hero.days||!!a.claimed['char:'+id]));
   const dayLabel=n=>n+(n===1?' dia de estudo':' dias de estudo');
+  const meritTargets=[0,20,40,70,100,140,180];
+  function meritScore(a,id=null){
+    const m=id?a.merit?.actors?.[id]:a.merit;
+    return Object.keys(m?.cards??{}).length+2*Object.keys(m?.recalls??{}).length+Object.keys(m?.reviews??{}).length;
+  }
+  function recordMerit(a,id,key,day,recall,scheduled,at){
+    const all=a.merit??={cards:{},recalls:{},reviews:{},actors:{}};
+    const actor=all.actors[id]??={cards:{},recalls:{},reviews:{}};
+    for(const m of [all,actor]){
+      m.cards[key]=true;
+      if(recall)m.recalls[key]=true;
+      if(scheduled)m.reviews[JSON.stringify([key,day])]=true;
+    }
+    const score=meritScore(a);
+    for(const [i,hero] of roster.entries())if(score>=meritTargets[i])grant(a,'char:'+hero.id,at);
+  }
   const nextHero=a=>roster.find(hero=>!owns(a,hero.id));
   const heroGoal=a=>{
     const hero=nextHero(a);
     if(!hero)return 'Elenco completo.';
     const n=hero.days-a.validDays;
-    return (n===1?'Falta ':'Faltam ')+dayLabel(n)+' para liberar '+hero.name+'.';
+    return (n===1?'Falta ':'Faltam ')+dayLabel(Math.max(0,n))+' para liberar '+hero.name+'. Mérito '+
+      meritScore(a)+'/'+meritTargets[roster.indexOf(hero)]+'.';
   };
   const actor=a=>a.equippedActor&&owns(a,a.equippedActor)?a.equippedActor:owns(a,'rota')?'rota':null;
   const reached=(a,id)=>id==='rota'?a.form:a.characterProgress?.[id]?.form??0;
@@ -76,14 +93,14 @@ const Atlas = (() => {
   const settingsForm=(a,id=actor(a)??'rota')=>id==='rota'?a.formSelected??a.form:
     a.characterProgress?.[id]?.selected??reached(a,id);
   function grant(a,id,at,seals=0) {
-    if(a.claimed[id])return false;
+    if(a.claimed[id]||a.replayClaims?.[id])return false;
     a.claimed[id]={at,seals};
     return true;
   }
   function claimForms(a,id,at) {
     let current=reached(a,id);
     let unlocked=null;
-    while(current+1<thresholds.length&&actorHits(a,id)>=thresholds[current+1]){
+    while(current+1<thresholds.length&&Math.max(actorHits(a,id),meritScore(a,id))>=thresholds[current+1]){
       unlocked=++current;
       grant(a,'form:'+id+':'+current,at);
     }
@@ -108,12 +125,13 @@ const Atlas = (() => {
     return a.dayMax;
   }
   const currentDay=(a,time=Date.now())=>a.dayMax && day(time)>a.dayMax+2?a.dayMax:Math.max(a.dayMax,day(time));
+  const memoryFor=(a,deckId,card)=>typeof Learning!=='undefined'?Learning.memory(a,deckId,card):a.memory?.[deckId+'/'+card.id];
   function ordered(a,data,key) {
     const results=[];
     for(const row of data.decks.filter(row=>territoryKey(row)===key)){
       for(const card of row.deck.cards){
         const {edition,rewardKey}=identity(card);
-        const mem=a.memory[row.deck.deckId+'/'+card.id];
+        const mem=memoryFor(a,row.deck.deckId,card);
         results.push({deckId:row.deck.deckId,card,rewardKey,mem:mem?.edition===edition?mem:null});
       }
     }
@@ -181,7 +199,7 @@ const Atlas = (() => {
   function creditTerms(a,deckId,card,today,boss=false) {
     const cardKey=deckId+'/'+card.id;
     const {rewardKey,edition}=identity(card);
-    const mem=a.memory[cardKey];
+    const mem=memoryFor(a,deckId,card);
     const prev=mem?.edition===edition?mem:null;
     const eligible=!boss&&!a.used[today]?.xp?.[rewardKey]&&(!prev||today>=prev.due);
     const first=!a.distinct[rewardKey];
@@ -199,6 +217,7 @@ const Atlas = (() => {
   function apply(a,data,r,card,{boss=false,legacy=false}={}) {
     if(Object.hasOwn(a.ledger,r.id))return a.ledger[r.id];
     const today=legacy?day(r.at):observeClock(a,r.at);
+    if(a.replayLedger?.[r.id])return {xp:0,form:null,actor:null,eligible:false,day:today};
     if(legacy)a.dayMax=Math.max(a.dayMax,today);
     const equipped=legacy?null:actor(a);
     const cardKey=r.deckId+'/'+r.cardId;
@@ -214,9 +233,13 @@ const Atlas = (() => {
       }
     }
     let form=null;
-    if(equipped && r.outcome==='hit' && !use.form[rewardKey]){
+    const formEvidence=r.outcome==='hit'||r.outcome==='recall'&&r.recalled===true&&r.difficulty<=2&&card&&
+      creditTerms(a,r.deckId,card,today,boss).eligible;
+    if(equipped && formEvidence && !use.form[rewardKey]){
       use.form[rewardKey]=true;
       daily.hits++;
+      const previous=card?memoryFor(a,r.deckId,card):null;
+      if(!legacy&&card&&!boss)recordMerit(a,equipped,rewardKey,today,r.outcome==='recall',!!previous&&today>=previous.due,r.at);
       if(equipped==='rota')a.hits++;
       else {
         a.characterProgress??={};
@@ -246,7 +269,7 @@ const Atlas = (() => {
         a.revised[rewardKey]=true;
         if(!prev.satisfied && prev.lastDay<today)a.recovered[rewardKey]=true;
       }
-      if(card){
+      if(card&&(legacy||typeof Learning==='undefined')){
         const stage=prev?.stage??0;
         a.memory[cardKey]={edition,due:today+(satisfied?[1,3,7,14,30,60,90][Math.min(stage,6)]:1),
           stage:satisfied?Math.min(stage+1,6):0,good:satisfied?(prev?.good??0)+1:0,
@@ -264,14 +287,19 @@ const Atlas = (() => {
     }
     const receipt={xp,form,actor:equipped,eligible,day:today};
     a.ledger[r.id]=receipt;
-    if(!legacy)evaluate(a,data,r.at,territoryKey(data.decks.find(row=>row.deck.deckId===r.deckId)));
+    if(!legacy){
+      if(card&&typeof Learning!=='undefined')Learning.record(a,r,card,data);
+      else evaluate(a,data,r.at,territoryKey(data.decks.find(row=>row.deck.deckId===r.deckId)));
+    }
     return receipt;
   }
   function evaluate(a,data,at=Date.now(),key=null) {
     const keys=key?[key]:territoryKeys(data);
     const territories=keys.map(key=>({key,...territory(a,data,at,key)}));
     const count=map=>Object.keys(map).length;
-    const knowsCard=Object.values(a.memory).some(m=>m.good>=m.needed && currentDay(a,at)-m.due<8);
+    const knowsCard=data.decks.some(row=>row.deck.cards.some(card=>{
+      const m=memoryFor(a,row.deck.deckId,card);return m&&m.good>=m.needed&&currentDay(a,at)-m.due<8;
+    }));
     const checks=[count(a.distinct)>=1,count(a.distinct)>=10,territories.some(t=>t.size>=8&&t.covered*5>=t.size*3),
       count(a.revised)>=1,count(a.recovered)>=3,a.validDays>=2,knowsCard,territories.some(t=>t.size>=8&&t.dominated),
       Object.values(a.runs).some(r=>r.status==='won')];
@@ -302,12 +330,12 @@ const Atlas = (() => {
   }
   function missing(a) {
     const id=actor(a);
-    const from=reached(a,id)+1,hits=actorHits(a,id);
+    const from=reached(a,id)+1,hits=Math.max(actorHits(a,id),meritScore(a,id));
     const nextCharacter=nextHero(a)?heroGoal(a):'';
     if(from>=thresholds.length)return {main:nextCharacter||'Todas as formas do personagem conquistadas.',side:''};
     const n=thresholds[from]-hits;
-    return {main:(n===1?'Falta 1 acerto':'Faltam '+n+' acertos')+' para '+character(id).names[from]+'.',
-      side:hits+'/'+thresholds[from]+' acertos · '+character(id).name};
+    return {main:(n===1?'Falta 1 ponto':'Faltam '+n+' pontos')+' para '+character(id).names[from]+'.',
+      side:hits+'/'+thresholds[from]+' acertos ou mérito · '+character(id).name};
   }
   const sealCount=a=>Object.values(a.claimed).reduce((sum,item)=>sum+item.seals,0);
   const sealsLeft=a=>5-sealCount(a)%5;
@@ -347,7 +375,9 @@ const Atlas = (() => {
     const explored=closest(t=>[t.size>=8?t.covered:Math.min(t.covered,4),Math.ceil(Math.max(8,t.size)*.6)]);
     const mastered=closest(t=>[Math.min(t.covered,Math.floor(t.mastered*9/8)),Math.ceil(Math.max(8,t.size)*.9)]);
     const count=map=>Object.keys(map).length;
-    const known=Object.values(a.memory).some(m=>m.good>=m.needed&&currentDay(a,at)-m.due<8);
+    const known=data.decks.some(row=>row.deck.cards.some(card=>{
+      const m=memoryFor(a,row.deck.deckId,card);return m&&m.good>=m.needed&&currentDay(a,at)-m.due<8;
+    }));
     const values=[[count(a.distinct),1],[count(a.distinct),10],explored,
       [count(a.revised),1],[count(a.recovered),3],[a.validDays,2],[Number(known),1],
       mastered,
@@ -364,6 +394,6 @@ const Atlas = (() => {
     return result;
   }
   const levelFor=a=>level(Math.max(a.xp,a.peakXp??0));
-  return {thresholds,formNames,catalog,day,currentDay,observeClock,blankAtlas,identity,matches,territory,apply,evaluate,
-    legacyState,settingsForm,actor,missing,grant,level,levelFor,check,roster,character,owns,reached,equip,giveRotaHistory,riskQuote,dailyGoal,dayLabel,heroGoal,actorHits,sealCount,sealsLeft,cosmeticTypes,cosmetic,settleChests,reconcileSeals,equipCosmetic,guardMissing,achievementProgress,territoryKey,territoryKeys};
+  return {thresholds,formNames,catalog,day,currentDay,observeClock,blankAtlas,identity,memoryFor,matches,territory,apply,evaluate,
+    legacyState,settingsForm,actor,missing,grant,level,levelFor,check,roster,character,owns,reached,equip,giveRotaHistory,riskQuote,dailyGoal,dayLabel,heroGoal,actorHits,meritScore,meritTargets,sealCount,sealsLeft,cosmeticTypes,cosmetic,settleChests,reconcileSeals,equipCosmetic,guardMissing,achievementProgress,territoryKey,territoryKeys};
 })();

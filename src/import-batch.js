@@ -27,7 +27,7 @@ const ImportBatch=(()=>{
           row.type=raw.activityType;row.doc=Activities.validate(raw);row.id=row.doc.activityId;
         }else throw Error('Formato desconhecido. Para backups, use Restaurar backup.');
         row.kind=local(profile,row);
-        row.reason=({conflict:'O mesmo ID e revisão já têm conteúdo diferente no perfil.',
+        row.reason=({conflict:'O mesmo ID e revisão já têm conteúdo diferente no perfil. Corrija a revisão ou escolha uma cópia.',
           older:'Uma revisão mais recente já está no perfil.',same:'Conteúdo idêntico ao perfil.'})[row.kind]??'';
         row.selected=['new','update'].includes(row.kind);
       }catch(error){row.kind='invalid';row.reason=error.message;row.selected=false;}
@@ -46,11 +46,13 @@ const ImportBatch=(()=>{
         if(!revisions.has(rev))revisions.set(rev,[]);
         revisions.get(rev).push(row);
       }
-      const newest=Math.max(...revisions.keys());
+      const newest=Math.max(...[...revisions].filter(([,items])=>
+        new Set(items.map(r=>canonical(r.doc))).size===1&&items.some(r=>['new','update','same'].includes(r.kind)))
+        .map(([rev])=>rev));
       for(const [rev,items] of revisions){
         const contents=new Set(items.map(r=>canonical(r.doc)));
         if(contents.size>1){
-          for(const r of items){r.kind='conflict';r.reason='Mesmo ID e revisão com conteúdos diferentes no lote.';r.selected=false;}
+          for(const r of items){r.kind='conflict';r.reason='Mesmo ID e revisão com conteúdos diferentes no lote. Corrija a revisão ou escolha uma cópia.';r.selected=false;}
           continue;
         }
         for(const [i,r] of items.entries()){

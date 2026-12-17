@@ -1,0 +1,24 @@
+{
+  "source": "com-gabarito.pdf",
+  "pages": [
+    {
+      "page": 1,
+      "method": "text",
+      "text": "1. Qual é o resultado de 2 + 3?\nA. 3\nB. 4\nC. 5\nD. 6",
+      "confidence": null
+    },
+    {
+      "page": 2,
+      "method": "ocr",
+      "text": "2. Quantas unidades tem a barra A?\nA. 2\nB. 4\nC. 6\nD.8",
+      "confidence": 0.654422664642334
+    },
+    {
+      "page": 3,
+      "method": "text",
+      "text": "GABARITO\n1: C\n2: B",
+      "confidence": null
+    }
+  ],
+  "issues": []
+}

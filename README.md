@@ -4,6 +4,8 @@ PWA estática para estudar baralhos de flashcards. O app usa IndexedDB no navega
 
 Em **Estudos → Importar JSONs**, selecione ou arraste vários baralhos e atividades juntos. Cada arquivo vira um documento independente. Consulte [Atividades](docs/ATIVIDADES.md) e [Contratos e operação](docs/rpg/CONTRATOS-E-OPERACAO.md).
 
+O guia de [operação após a reauditoria](docs/OPERACAO-REAUDITORIA.md) descreve backups, conversão e Preview. A [matriz de execução](docs/MATRIZ-REAUDITORIA.md) registra testes e pendências por ID.
+
 ## Rodar e publicar
 
 Execute `npm run build` e `npm test`. O build gera `dist/` sem dependências externas. Abra a pasta por um servidor HTTP em localhost para desenvolver. Para instalar em um celular, sirva a pasta por HTTPS. O arquivo `vercel.json` já indica o comando de build e a pasta de saída para a Vercel.

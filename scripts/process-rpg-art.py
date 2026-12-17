@@ -5,6 +5,58 @@ from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageOps
 POSES = ['guard','punch','kick','special','hit','win']
 ENEMY_POSES = ['guard','attack','hit','laugh','fall']
 
+# Boundaries in source pixels, from top to bottom. The second boundary in
+# sheet 2 follows the gap between the shield and the next extended hand.
+FISCAL_ENEMY_BOUNDARIES = {
+    1: [[(0,0),(0,724)], [(390,0),(390,350),(420,500),(420,724)], [(970,0),(970,724)],
+        [(1330,0),(1330,724)], [(1710,0),(1710,724)], [(2172,0),(2172,724)]],
+    2: [[(0,0),(0,724)], [(300,0),(300,724)],
+        [(730,0),(730,330),(795,470),(795,724)],
+        [(1320,0),(1320,724)], [(1715,0),(1715,724)], [(2172,0),(2172,724)]],
+    4: [[(0,0),(0,724)], [(375,0),(375,724)],
+        [(920,0),(920,724)], [(1340,0),(1340,724)],
+        [(1780,0),(1780,724)], [(2172,0),(2172,724)]],
+    5: [[(0,0),(0,732)], [(335,0),(335,732)], [(905,0),(905,732)],
+        [(1285,0),(1285,732)], [(1700,0),(1700,732)], [(2146,0),(2146,732)]],
+    6: [[(0,0),(0,724)], [(310,0),(310,300),(380,500),(380,724)],
+        [(880,0),(880,724)], [(1250,0),(1250,724)], [(1640,0),(1640,724)], [(2172,0),(2172,724)]],
+}
+
+def repair_fiscal_enemies(root):
+    """Rebuild only the affected sheets, retaining the other manifest entries."""
+    manifest_path=root/'manifest.json'
+    manifest=json.loads(manifest_path.read_text(encoding='utf8'))
+    entries={entry['path']:entry for entry in manifest['assets']}
+    for number,boundaries in FISCAL_ENEMY_BOUNDARIES.items():
+        source=f'sources/fiscal-enemy-{number}.webp'
+        im=Image.open(root/source).convert('RGBA')
+        expected=(2146,732) if number==5 else (2172,724)
+        if im.size!=expected:raise ValueError(f'Dimensões inesperadas: {source}')
+        frames=[]
+        for i in range(5):
+            polygon=boundaries[i]+list(reversed(boundaries[i+1]))
+            mask=Image.new('L',im.size)
+            ImageDraw.Draw(mask).polygon(polygon,fill=255)
+            frame=im.copy()
+            from PIL import ImageChops
+            frame.putalpha(ImageChops.multiply(frame.getchannel('A'),mask))
+            box=frame.getchannel('A').point(lambda p:255 if p>32 else 0).getbbox()
+            if not box:raise ValueError(f'Pose vazia: {number}/{i}')
+            frames.append((frame.crop(box),polygon,box))
+        scale=min(475/max(frame.width for frame,_,_ in frames),
+                  488/max(frame.height for frame,_,_ in frames))
+        for pose,(frame,polygon,box) in zip(ENEMY_POSES,frames):
+            frame=frame.resize((round(frame.width*scale),round(frame.height*scale)),Image.Resampling.LANCZOS)
+            out=Image.new('RGBA',(512,512))
+            out.alpha_composite(frame,((512-frame.width)//2,502-frame.height))
+            path=f'enemies/enemy-{number}-{pose}.webp'
+            out.save(root/path,'WEBP',quality=84,method=1)
+            b=(root/path).read_bytes()
+            entries[path].update(sha256=hashlib.sha256(b).hexdigest(),bytes=len(b),
+                width=512,height=512,anchor=[0.5,0.98],
+                source={'path':source,'polygon':polygon,'bounds':list(box),'size':list(im.size)})
+    manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+
 def cell(image, cols, rows, index):
     w,h=image.size
     x,y=index%cols,index//cols
@@ -60,8 +112,13 @@ def form(base, level, police, index):
 
 def main():
     ap=argparse.ArgumentParser()
-    ap.add_argument('inputs');ap.add_argument('output')
+    ap.add_argument('inputs',nargs='?');ap.add_argument('output',nargs='?')
+    ap.add_argument('--repair-fiscal-enemies',type=Path)
     args=ap.parse_args()
+    if args.repair_fiscal_enemies:
+        repair_fiscal_enemies(args.repair_fiscal_enemies)
+        return
+    if not args.inputs or not args.output:ap.error('Informe inputs e output.')
     paths=json.loads(Path(args.inputs).read_text(encoding='utf8'))
     root=Path(args.output)/'assets'/'universes'
     records={'operacao':[],'fiscal':[]}

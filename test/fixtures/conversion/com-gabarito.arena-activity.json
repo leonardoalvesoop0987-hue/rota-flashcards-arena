@@ -1,0 +1,115 @@
+{
+  "format": "rota-arena.activity",
+  "schemaVersion": 1,
+  "activityId": "com-gabarito",
+  "revision": 1,
+  "title": "Amostra com-gabarito",
+  "activityType": "pratica_intercalada",
+  "status": "ready",
+  "scope": {
+    "coverage": "single_discipline"
+  },
+  "source": {
+    "kind": "pdf",
+    "title": "com-gabarito.pdf"
+  },
+  "disciplines": [
+    {
+      "id": "mat",
+      "name": "Matemática",
+      "topics": [
+        {
+          "id": "soma",
+          "name": "Soma"
+        },
+        {
+          "id": "grafico",
+          "name": "Gráficos"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "originalNumber": "1",
+      "prompt": "Qual é o resultado de 2 + 3?",
+      "disciplineId": "mat",
+      "topicIds": [
+        "soma"
+      ],
+      "type": "multiple_choice",
+      "options": [
+        {
+          "key": "A",
+          "text": "3"
+        },
+        {
+          "key": "B",
+          "text": "4"
+        },
+        {
+          "key": "C",
+          "text": "5"
+        },
+        {
+          "key": "D",
+          "text": "6"
+        }
+      ],
+      "answerKey": "C",
+      "source": "com-gabarito.pdf, página 1",
+      "stimulusIds": []
+    },
+    {
+      "id": "q2",
+      "originalNumber": "2",
+      "prompt": "Quantas unidades tem a barra A?",
+      "disciplineId": "mat",
+      "topicIds": [
+        "grafico"
+      ],
+      "type": "multiple_choice",
+      "options": [
+        {
+          "key": "A",
+          "text": "2"
+        },
+        {
+          "key": "B",
+          "text": "4"
+        },
+        {
+          "key": "C",
+          "text": "6"
+        },
+        {
+          "key": "D",
+          "text": "8"
+        }
+      ],
+      "answerKey": "B",
+      "source": "com-gabarito.pdf, página 2",
+      "stimulusIds": [
+        "fig-2"
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "id": "fig-2",
+      "mimeType": "image/png",
+      "alt": "Gráfico de barras A e B, com 4 e 6 unidades.",
+      "dataBase64": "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"
+    }
+  ],
+  "stimuli": [
+    {
+      "id": "fig-2",
+      "kind": "figure",
+      "assetRefs": [
+        "fig-2"
+      ]
+    }
+  ]
+}

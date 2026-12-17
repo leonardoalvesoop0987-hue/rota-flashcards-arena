@@ -128,3 +128,16 @@ No treino, a personagem contracena com um retrato do rival e seu medidor. O palc
 ## Packs Operação Rota e Código Fiscal
 
 As fontes e recortes originais gerados por imagem estão em assets/universes. Os manifestos registram dimensões, origem e hashes; a folha de contato está em docs/rpg/ARTE-CONTATO.webp. O ledger registra as fontes e os recortes. Os estados lógicos combinam recortes e efeitos de apresentação. A aparência policial tem variantes individuais por carreira. Os auditores usam energia corporal, sem lâminas ou armaduras de fantasia.
+
+### Recortes fiscais revisados
+
+As folhas 1, 2, 4, 5 e 6 apresentam limites irregulares. O script registra os
+polígonos em pixels de origem, recorta o alfa dentro de cada pose e usa uma
+escala comum por folha. O manifesto registra o polígono, os limites do alfa,
+as dimensões e a âncora de apoio. O escudo da folha 2 permanece com a pose de
+ataque. A revisão usa os WebPs de origem já presentes no projeto.
+
+Para repetir a geração, execute
+`python scripts/process-rpg-art.py --repair-fiscal-enemies assets/universes/fiscal`.
+As folhas de contato da revisão estão em `docs/evidencias`. Os limites são
+específicos dessas fontes e devem ser revistos quando uma fonte mudar.

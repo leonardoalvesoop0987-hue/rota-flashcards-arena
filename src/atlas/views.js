@@ -1,3 +1,13 @@
+function worldEquipment(equipped,pack){
+  const entries=Object.entries(equipped??{}).filter(([slot,id])=>Economy.catalog.some(i=>i.id===id&&i.slot===slot));
+  if(!entries.length)return '';
+  return '<span class="world-equipment" aria-label="Equipamento equipado">'+entries.map(([slot,id])=>{
+    const i=Economy.catalog.findIndex(x=>x.id===id),item=Economy.catalog[i],path='items/'+Math.floor(i/12)+'-'+i%12+'.webp';
+    const available=pack!=='aurora'&&typeof ATLAS_WORLD_ART!=='undefined'&&ATLAS_WORLD_ART[pack]?.[path];
+    return '<span class="world-slot world-slot-'+slot+'" title="'+e(item.name)+'">'+
+      (available?'<img src="./universes/'+pack+'/'+path+'" alt="'+e(item.name)+'">':'<span>'+e(item.name)+'</span>')+'</span>';
+  }).join('')+'</span>';
+}
 function worldArt(name,pose='guard',kind='map',packId=Worlds.preferences(data.atlas).universeId){
   if(!data?.atlas||!data.atlas.rpg)return null;
   const world=packId;
@@ -14,9 +24,10 @@ function worldArt(name,pose='guard',kind='map',packId=Worlds.preferences(data.at
       if(available(path))return base+path;
     return null;
   }
-  if(name==='vale')return base+'maps/'+(kind==='arena'?'scene-0-arena':'world')+'.webp';
+  const mapPath=path=>available(path)?base+path+'?v='+ATLAS_WORLD_ART[world][path].sha256:null;
+  if(name==='vale')return mapPath('maps/'+(kind==='arena'?'scene-0-arena':'world')+'.webp')??mapPath('maps/world.webp');
   const terrain=name.match(/^terrain-([1-6])$/);
-  if(terrain)return base+'maps/scene-'+(Number(terrain[1])-1)+'-'+kind+'.webp';
+  if(terrain)return mapPath('maps/scene-'+(Number(terrain[1])-1)+'-'+kind+'.webp')??mapPath('maps/world.webp');
   const guardian=name.match(/^guardian-([1-6])$/);
   if(guardian)return base+'enemies/enemy-'+(Number(guardian[1])-1)+'-'+pose+'.webp';
   if(name==='balanco')return base+'enemies/boss-'+pose+'.webp';
@@ -43,7 +54,7 @@ const atlasLink=(route,label,cls='')=>'<a class="ax-button '+cls+'" href="#'+e(a
 function atlasImg(name,cls='',alt=''){
   const fusion=worldFusion(name);
   if(fusion&&Worlds.preferences(data.atlas).universeId!=='aurora'){
-    return '<span class="world-pair '+e(cls)+'" role="img" aria-label="'+e(alt||fusion.name)+'">'+fusion.heroes.map(id=>
+    return '<span class="world-pair '+e(cls)+'" role="img" aria-label="'+e(alt||fusion.name)+'">'+(fusion.displayHeroes??fusion.heroes).map(id=>
       '<img src="'+atlasAsset(id+'-'+(Atlas.reached(data.atlas,id)+1))+'" alt="" draggable="false">').join('')+'</span>';
   }
   return '<img class="'+cls+'" src="'+atlasAsset(name)+'" alt="'+e(alt)+'" draggable="false">';
@@ -88,16 +99,17 @@ const atlasTrailmaps={
   castle:[50,12],guardian:[73,28],mural:[23,38],portal:[74,52],observatory:[22,61],vault:[71,77],lodge:[42,88],
 };
 const atlasPath=[[34,90],[46,76],[38,65],[54,55],[37,43],[56,30],[53,16]];
-function atlasWalker(coverage) {
-  const position=Math.max(0,Math.min(100,coverage))/100*(atlasPath.length-1);
-  const edge=Math.min(Math.floor(position),atlasPath.length-2);
-  const [x,y]=atlasPath[edge];
-  const [nextX,nextY]=atlasPath[edge+1];
+function atlasWalker(coverage,layout=null) {
+  const path=layout?.path??atlasPath;
+  const position=Math.max(0,Math.min(100,coverage))/100*(path.length-1);
+  const edge=Math.min(Math.floor(position),path.length-2);
+  const [x,y]=path[edge];
+  const [nextX,nextY]=path[edge+1];
   const mix=position-edge;
   const before=main.querySelector?.('.ax-walker');
   const fromX=before?.style.getPropertyValue('--walker-x')||x+'%';
   const fromY=before?.style.getPropertyValue('--walker-y')||y+'%';
-  const desktopPath=[[10,55],[23,58],[36,54],[50,52],[63,55],[76,53],[89,51]];
+  const desktopPath=layout?.path??[[10,55],[23,58],[36,54],[50,52],[63,55],[76,53],[89,51]];
   const [dx,dy]=desktopPath[edge], [nx,ny]=desktopPath[edge+1];
   const deskX=dx+(nx-dx)*mix, deskY=dy+(ny-dy)*mix;
   const style='--walker-x:'+(x+(nextX-x)*mix)+'%;--walker-y:'+(y+(nextY-y)*mix)+'%;--from-x:'+fromX+';--from-y:'+fromY+
@@ -111,10 +123,11 @@ function atlasMap(detail=false,requested='vale') {
   const art=Saga.terrain(key);
   const t=Atlas.territory(a,data,Date.now(),key);
   const has=t.size>0;
-  const active=data.active&&Atlas.territoryKey(entry(data.active.deckId))===key;
+  const active=data.active&&(valley||[data.active.deckId,...(data.active.sources??[])].some(id=>Atlas.territoryKey(entry(id))===key));
   const live=ValeBoss.live(a);
   const run=(live?.territory??'vale')===key?live:null;
-  const guard=run?'Retomar desafio':a.claimed['boss:'+key]?'Guardião vencido':t.open?'Guardião disponível':atlasGuardLabel(t);
+  const gate=ValeBoss.obstacle(a,data,Date.now(),key);
+  const guard=run?'Retomar desafio':a.claimed['boss:'+key]?'Guardião vencido':gate.reason||'Desafio disponível';
   const chest=a.claimed['chest:'+key];
   const exam=Saga.examStatus(data);
   const world=Worlds.preferences(a).universeId,modern=world!=='aurora';
@@ -128,7 +141,9 @@ function atlasMap(detail=false,requested='vale') {
   const metrics='<div class="ax-territory-metrics"><div><span>Cobertura</span><b>'+t.coverage+'%</b>'+atlasProgress(t.covered,t.size,'Cobertura')+'</div>'+
     '<div><span>Domínio</span><b>'+t.mastery+'%</b>'+atlasProgress(t.mastered,t.size,'Domínio')+'</div></div>';
   const node=(asset,label,route,note='',locked=false,bar='')=>{
-    const [x,y]=atlasTrailmaps[asset];
+    const layout=Worlds.mapLayouts[world];
+    const index=['castle','guardian','mural','portal','observatory','vault','lodge'].indexOf(asset);
+    const [x,y]=layout?.points[index]??atlasTrailmaps[asset];
     return '<a href="#'+e(route)+'" data-detail-title="'+e(label)+'" data-detail-note="'+e(note||label)+'" class="ax-landmark ax-landmark-'+asset+(locked?' locked':'')+
       '" style="--map-x:'+x+'%;--map-y:'+y+'%">'+(modern?'<span class="world-landmark">'+atlasIcon(({castle:'home',guardian:'star',mural:'face',portal:'loop',observatory:'book',vault:'chest',lodge:'book'})[asset]??'star')+'</span>':atlasImg('landmark-'+asset))+
       '<span><strong>'+e(label)+'</strong>'+(note?'<small>'+e(note)+'</small>':'')+bar+'</span></a>';
@@ -145,15 +160,17 @@ function atlasMap(detail=false,requested='vale') {
     (chest?.opened?'Aberto':chest?'Disponível':'Requer domínio')+'</small></span></a></div>'+
     (active?mainAction:atlasLink(atlasTerritoryRoute(key,'decks'),'Escolher baralho','ax-main')):
     atlasButton('example','Experimentar Contabilidade Pública','','ax-main')+atlasLink('baralhos','Importar baralho','ax-sub'))+'</section>':'';
+  const layout=Worlds.mapLayouts[world];
+  const trailPath=layout?'M'+layout.path.map(p=>p.join(' ')).join(' L'):'M34 90 Q52 81 46 76 T38 65 Q41 58 54 55 Q62 51 37 43 Q33 36 56 30 T53 16';
   const trail='<div class="ax-trail ax-trail-world">'+
-    '<svg class="ax-trail-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M34 90 Q52 81 46 76 T38 65 Q41 58 54 55 Q62 51 37 43 Q33 36 56 30 T53 16"/></svg>'+
+    '<svg class="ax-trail-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="'+trailPath+'"/></svg>'+
     node('castle','Chefão da prova','chefao',exam?examPercent(exam.life)+' de vida':'Cadastrar prova',false,
       exam?atlasProgress(exam.life,100,'Vida do chefão da prova'):'')+
     node('guardian',modern?'Desafio do setor':art.guardian,guardianRoute,guard,!t.open)+
-    node('mural','Procurados','procurados')+node('portal','Fusões','fusoes')+
+    node('mural','Procurados',valley?'procurados':'procurados/'+encodeURIComponent(key))+node('portal',modern?Worlds.pack(a).terms.fusion:'Fusões','fusoes')+
     node('observatory','Revisar',atlasTerritoryRoute(key,'review'),t.due.length?t.due.length+' pendentes':'')+
     node('vault',chestName,atlasTerritoryRoute(key,'chest'),chest?.opened?'Aberto':chest?'Disponível':'Requer domínio',!chest)+
-    node('lodge','Estudos','estudos',countText(t.size))+atlasWalker(t.coverage)+'</div>';
+    node('lodge','Estudos',valley?'estudos':'estudos/'+encodeURIComponent(key),countText(t.size))+atlasWalker(t.coverage,layout)+'</div>';
   const body='<div class="ax-map-lead"><div class="ax-map-tools"><label for="atlas-territory-select" class="sr-only">Selecionar território</label>'+
     '<select id="atlas-territory-select" class="field">'+options(list,key)+'</select>'+atlasGoalRing(a)+'</div><h1>'+e(name)+'</h1>'+
     '<p>'+e(has?(t.dominated?'Território dominado':t.coverage+'% de cobertura · '+t.mastery+'% de domínio'):'Importe um baralho para começar')+'</p></div>'+trail+
@@ -270,16 +287,16 @@ function atlasCharacters(id) {
     return '<a class="ax-hero-choice'+(ready?'':' locked')+'" href="#personagens/'+item.id+'"'+
       (item.id===hero.id?' aria-current="page"':'')+'>'+atlasImg(item.id+'-1')+'<strong>'+e(item.name)+'</strong>'+
       (ready?'<small>'+(Atlas.actor(a)===item.id?'Equipado':'Disponível')+'</small>':
-      '<small>'+atlasIcon('lock')+e(Atlas.dayLabel(item.days))+'</small>')+'</a>';
+      '<small>'+atlasIcon('lock')+e(Atlas.dayLabel(item.days))+' ou mérito '+Atlas.meritScore(a)+'/'+Atlas.meritTargets[Atlas.roster.indexOf(item)]+'</small>')+'</a>';
   }).join('')+'</div>';
   const forms=hero.names.map((name,i)=>{
     const open=owned&&i<=Atlas.reached(a,hero.id);
     const need=i===0?hero.days:Atlas.thresholds[i];
-    const amount=Math.min(i===0?a.validDays:Atlas.actorHits(a,hero.id),need);
+    const amount=Math.min(i===0?a.validDays:Math.max(Atlas.actorHits(a,hero.id),Atlas.meritScore(a,hero.id)),need);
     const unlockedLabel=selected&&i===fig?'Equipada':'Equipar';
     return '<article class="'+(open?'unlocked':'locked')+'"><div class="ax-form-art">'+atlasImg(hero.id+'-'+(i+1),'',open?hero.name+', '+name:'')+
       (open?'':'<span class="ax-form-lock" aria-label="Bloqueada">'+atlasIcon('lock')+'</span>')+'</div><strong>'+e(name)+'</strong><small>'+
-      (open?'Conquistada':amount+'/'+need+(i===0?' dias de estudo':' acertos'))+'</small>'+
+      (open?'Conquistada':amount+'/'+need+(i===0?' dias de estudo':' acertos ou mérito'))+'</small>'+
       (open?atlasButton('equip-hero',unlockedLabel,hero.id+':'+i,'ax-sub'):atlasProgress(amount,need,'Progresso para '+name))+'</article>';
   }).join('');
   return atlasShell(atlasScene('<div class="ax-character-hero'+(owned?'':' locked')+'">'+atlasImg(hero.id+'-'+(fig+1),'',owned?hero.name:'')+
@@ -323,61 +340,153 @@ function atlasLevel(){
 
 const duelPoses=['guard','punch','kick','special','hit','win'];
 const enemyPoses=['guard','attack','hit','laugh','fall'];
+function atlasEnemyName(id,pack){
+  const name=({sentinela:'Sentinela',regenerador:'Regenerador',blindado:'Blindado',ilusionista:'Ilusionista',
+    revivente:'Revivente',guardiao:'Guardião',campeao:'Campeão'})[id]??'Oponente';
+  return pack&&pack!=='aurora'?name+' · '+(Worlds.packs[pack]?.name??''):name;
+}
 const poseList=()=>typeof ATLAS_POSES==='undefined'?[]:ATLAS_POSES;
-function atlasPoseSrc(id,pose) {
-  const pack=page()[0]==='estudo'?data.active?.combat?.universeId:undefined;
-  const world=pack??Worlds.preferences(data.atlas).universeId;
-  const custom=worldArt(id,pose,'map',pack);
-  if(custom)return custom;
-  if(pack&&pack!=='aurora'&&/^(rota|lume|dorso|vertice|guara|bento|nara)-[1-4]$/.test(id))
-    return 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="30" r="17" fill="#777"/><path d="M18 95V77a32 32 0 0 1 64 0v18" fill="#777"/></svg>');
-  if(data.atlas.rpg&&world!=='aurora'){
-    const enemies=['sentinela','regenerador','blindado','ilusionista','revivente','guardiao'];
-    const index=enemies.indexOf(id);
-    if(index>=0){
+const neutralSprite='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><g fill="#858398" stroke="#c4bed0" stroke-width="8"><circle cx="256" cy="139" r="62"/><path d="M151 480v-94l-38 31-27-34 68-115q16-37 63-40h78q47 3 63 40l68 115-27 34-38-31v94h-57l-20-107h-56l-20 107z"/></g></svg>');
+function atlasSpriteContext(){
+  const combat=page()[0]==='estudo'?data.active?.combat:null;
+  return {pack:combat?.universeId??Worlds.preferences(data.atlas).universeId,combat};
+}
+function atlasPoseCandidates(id,pose,context=atlasSpriteContext()){
+  const {pack,combat}=context,hero=id?.match(/^(rota|lume|dorso|vertice|guara|bento|nara)-([1-4])$/);
+  const paths=[];
+  if(pack!=='aurora'){
+    const manifest=typeof ATLAS_WORLD_ART!=='undefined'?ATLAS_WORLD_ART[pack]:null;
+    const add=path=>{if(manifest?.[path])paths.push('./universes/'+pack+'/'+path+'?v='+manifest[path].sha256);};
+    if(hero){
+      const avatar=combat?.universeId===pack&&combat.hero===hero[1]?combat.heroAsset??Worlds.hero(data.atlas,hero[1],pack,combat.variants).asset:
+        combat?.universeId===pack&&combat.ally===hero[1]?combat.allyAsset:
+        Worlds.hero(data.atlas,hero[1],pack,combat?.variants??Worlds.preferences(data.atlas).policeAvatarVariantByCareer).asset;
+      if(avatar){
+        add('heroes/'+avatar+'/form-'+hero[2]+'-'+pose+'.webp');
+        add('heroes/'+avatar+'/form-'+hero[2]+'-guard.webp');
+        add('heroes/'+avatar+'/form-1-guard.webp');
+      }
+    }else{
+      const index=['sentinela','regenerador','blindado','ilusionista','revivente','guardiao','campeao'].indexOf(id);
       const mapped=({punch:'attack',kick:'attack',special:'attack',win:'fall'})[pose]??pose;
-      return id==='guardiao'?'./universes/'+world+'/enemies/boss-'+pose+'.webp':'./universes/'+world+'/enemies/enemy-'+index+'-'+mapped+'.webp';
+      if(index>=0){add('enemies/enemy-'+index+'-'+mapped+'.webp');add('enemies/enemy-'+index+'-guard.webp');}
+      if(id==='balanco'){add('enemies/boss-'+pose+'.webp');add('enemies/boss-guard.webp');}
+      const guardian=id?.match(/^guardian-([1-6])$/);
+      if(guardian){add('enemies/enemy-'+(Number(guardian[1])-1)+'-'+mapped+'.webp');add('enemies/enemy-'+(Number(guardian[1])-1)+'-guard.webp');}
+    }
+  }else{
+    for(const p of [pose,'guard']){
+      const key=id+'-'+p;
+      if(poseList().includes(key))paths.push('./poses/'+key+'.webp');
+    }
+    if(!paths.length&&id==='rota-1')paths.push('./atlas/rota-fight-'+({special:'punch'}[pose]??pose)+'.webp');
+    if(!paths.length&&id==='sentinel')paths.push('./atlas/sentinel-fight-'+pose+'.webp');
+  }
+  return [...new Set(paths)];
+}
+function atlasPoseSrc(id,pose,context){return atlasPoseCandidates(id,pose,context)[0]??null;}
+function atlasSpriteAttrs(id,pose,context=atlasSpriteContext()){
+  const paths=atlasPoseCandidates(id,pose,context);
+  return 'src="'+e(paths[0]??neutralSprite)+'" data-sprite-paths="'+e(JSON.stringify(paths))+
+    '" data-sprite-index="0"'+(!paths.length?' data-sprite-neutral="true" title="Arte indisponível"':'');
+}
+function atlasSpriteFailure(img){
+  if(!img.matches('img[data-sprite-paths]'))return;
+  let paths;try{paths=JSON.parse(img.dataset.spritePaths);}catch{return;}
+  const index=Number(img.dataset.spriteIndex??0)+1;
+  if(index<paths.length){img.dataset.spriteIndex=String(index);img.src=paths[index];return;}
+  if(img.dataset.spriteNeutral)return;
+  img.dataset.spriteNeutral='true';img.title='Arte indisponível';img.src=neutralSprite;
+  const scene=img.closest('.ax-arena');
+  if(scene&&!scene.querySelector('.ax-art-warning')){
+    const note=document.createElement('small');note.className='ax-art-warning';note.textContent='Arte temporariamente indisponível';scene.append(note);
+  }
+}
+document.addEventListener?.('error',event=>{if(event.target instanceof HTMLImageElement)atlasSpriteFailure(event.target);},true);
+function atlasCheckScenes(){
+  const pack=atlasSpriteContext().pack;
+  const fallback=pack==='aurora'?'./atlas/vale.webp':'./universes/'+pack+'/maps/world.webp';
+  for(const el of main.querySelectorAll('[style*="--ax-landscape"],[style*="--ax-studyscape"],[style*="--menu-scene"]')){
+    for(const key of ['--ax-landscape','--ax-desktop-scape','--ax-studyscape','--menu-scene','--menu-desktop']){
+      const value=el.style.getPropertyValue(key),match=value.match(/^url\(["']?(.*?)["']?\)$/);
+      if(!match)continue;
+      const check=new Image();check.src=match[1];
+      check.decode().catch(async()=>{
+        const local=new Image();local.src=fallback;
+        let replacement='linear-gradient(160deg,#283744,#17232b)';
+        try{await local.decode();replacement='url('+fallback+')';}catch{}
+        if(el.isConnected&&el.style.getPropertyValue(key)===value)el.style.setProperty(key,replacement);
+      });
     }
   }
-  const key=id+'-'+pose;
-  if(poseList().includes(key))return './poses/'+key+'.webp';
-  if(id==='rota-1')return atlasAsset('rota-fight-'+({special:'punch'}[pose]??pose));
-  if(id==='sentinel')return atlasAsset('sentinel-fight-'+pose);
-  return null;
+  for(const img of main.querySelectorAll('.ax-arena img[data-sprite-neutral]'))atlasSpriteFailureNote(img);
+}
+function atlasSpriteFailureNote(img){
+  const scene=img.closest('.ax-arena');
+  if(scene&&!scene.querySelector('.ax-art-warning')){
+    const note=document.createElement('small');note.className='ax-art-warning';note.textContent='Arte temporariamente indisponível';scene.append(note);
+  }
+}
+const atlasSpriteTokens=new WeakMap();
+function atlasSetSprite(img,id,pose,context){
+  if(!img)return;
+  const token=(atlasSpriteTokens.get(img)??0)+1;atlasSpriteTokens.set(img,token);
+  const paths=atlasPoseCandidates(id,pose,context);
+  (async()=>{
+    for(const src of paths){
+      const probe=new Image();probe.src=src;
+      try{await probe.decode();if(!probe.naturalWidth)continue;}catch{
+        if(img.complete&&img.naturalWidth)return;
+        continue;
+      }
+      if(!img.isConnected||atlasSpriteTokens.get(img)!==token)return;
+      img.dataset.spritePaths=JSON.stringify(paths);img.dataset.spriteIndex=String(paths.indexOf(src));
+      delete img.dataset.spriteNeutral;img.removeAttribute('title');img.src=src;return;
+    }
+    if(!img.isConnected||atlasSpriteTokens.get(img)!==token)return;
+    if(img.complete&&img.naturalWidth)return;
+    img.dataset.spritePaths='[]';img.dataset.spriteIndex='0';atlasSpriteFailure(img);
+  })();
 }
 function atlasDuelHeroId(fusionId=null) {
-  const fusion=worldFusion(fusionId);
-  if(fusion&&Worlds.preferences(data.atlas).universeId!=='aurora')return fusion.heroes[0]+'-'+(Atlas.reached(data.atlas,fusion.heroes[0])+1);
   const combat=page()[0]==='estudo'?data.active?.combat:null;
-  return fusion?.id??(combat?combat.hero+'-'+(combat.heroForm+1):(Atlas.actor(data.atlas)??'rota')+'-'+(atlasStageForm()+1));
+  if(combat)return combat.hero+'-'+(combat.heroForm+1);
+  const fusion=worldFusion(fusionId);
+  if(fusion&&Worlds.preferences(data.atlas).universeId!=='aurora'){
+    const id=(fusion.displayHeroes??fusion.heroes)[0];return id+'-'+(Atlas.reached(data.atlas,id)+1);
+  }
+  return fusion?.id??(Atlas.actor(data.atlas)??'rota')+'-'+(atlasStageForm()+1);
 }
 function atlasEnemyVisual(id,portrait,pose='guard') {
   const src=atlasPoseSrc(id,pose);
-  if(src)return '<img src="'+src+'" alt="" draggable="false">';
+  if(src||atlasSpriteContext().pack!=='aurora')return '<img '+atlasSpriteAttrs(id,pose)+' alt="" draggable="false">';
   return '<span class="saga-villain" style="--col:'+(portrait%4*100/3)+'%;--row:'+(Math.floor(portrait/4)*50)+'%" aria-hidden="true"></span>';
 }
 function atlasArenaCharacter(fusionId=null,enemy=null) {
-  const equipped=Worlds.pack(data.atlas).capabilities.supernaturalEffects?(data.atlas.cosmetics??{}):{};
+    const combat=page()[0]==='estudo'?data.active?.combat:null,packId=combat?.universeId??Worlds.preferences(data.atlas).universeId;
+    const pack=Worlds.packs[packId],equipped=pack.capabilities.supernaturalEffects?(combat?.cosmetics??data.atlas.cosmetics??{}):{};
   const style=equipped.aura?' style="--energy-bright:hsl('+Atlas.cosmetic(equipped.aura).hue+' 90% 70%)"':'';
   const stance=equipped.pose?' ax-cosmetic-pose':'';
   const heroId=atlasDuelHeroId(fusionId);
-  const heroFallback=atlasAsset(heroId);
-  const hero='<img class="ax-arena-fox ax-fight-hero" data-pose-id="'+heroId+'" data-fallback="'+heroFallback+
-    '" src="'+(atlasPoseSrc(heroId,'guard')??heroFallback)+'" alt="" draggable="false">';
+  const hero='<img class="ax-arena-fox ax-fight-hero" data-pose-id="'+heroId+'" '+
+    atlasSpriteAttrs(heroId,'guard')+' alt="" draggable="false">';
+    const equipment=worldEquipment(combat?.equipment??data.atlas.rpg?.economy?.equipped,packId);
   const fusion=worldFusion(fusionId);
-  const ally=fusion?.heroes[1]??(['team','link'].includes(data.active?.combat?.action)?data.active.combat.ally:null);
+  const ally=(fusion?.displayHeroes??fusion?.heroes)?.[1]??(['team','link'].includes(data.active?.combat?.action)?data.active.combat.ally:null);
   const allyId=ally?ally+'-'+((data.active?.combat?.ally===ally?data.active.combat.allyForm??Atlas.reached(data.atlas,ally):Atlas.reached(data.atlas,ally))+1):null;
-  const partner=allyId?'<img class="ax-fight-support" data-pose-id="'+allyId+'" src="'+(atlasPoseSrc(allyId,'guard')??atlasAsset(allyId))+'" alt="">':'';
-  const foeId=enemy?(enemy.art??(enemy.key&&enemy.portrait!==3?'vilao-'+enemy.portrait:'sentinel')):'';
+  const partner=allyId?'<img class="ax-fight-support" data-pose-id="'+allyId+'" '+atlasSpriteAttrs(allyId,'guard')+' alt="">':'';
+  const foeId=enemy?(enemy.art??(packId!=='aurora'?
+    ['sentinela','regenerador','blindado','ilusionista','revivente','guardiao'][enemy.portrait%6]:
+    enemy.key&&enemy.portrait!==3?'vilao-'+enemy.portrait:'sentinel')):'';
   const opponent=enemy?'<div class="study-enemy'+(enemy.hp===0?' fallen':'')+'" data-rank="'+(enemy.key?enemy.rank:1)+'">'+
     '<div class="study-enemy-art" data-pose-id="'+foeId+'" data-portrait="'+enemy.portrait+'">'+
     atlasEnemyVisual(foeId,enemy.portrait,enemy.hp===0?'fall':'guard')+'</div>'+
     '<div class="study-enemy-hud"><strong title="'+e(enemy.name)+'">'+e(enemy.name)+'</strong><div>'+
     atlasProgress(enemy.hp,enemy.max,'Vida de '+enemy.name)+'<span>'+enemy.hp+'/'+enemy.max+'</span></div></div></div>':'';
   return '<div class="arena-scene ax-arena'+(enemy?' ax-duel-study':'')+stance+'"'+(enemy?'':' aria-hidden="true"')+style+'>'+
-    '<div class="arena-ground"></div>'+(Worlds.pack(data.atlas).capabilities.supernaturalEffects?
+      '<div class="arena-ground"></div>'+(pack.capabilities.supernaturalEffects?
       '<div class="arena-aura"><div class="arena-glow"></div><div class="arena-flames">'+'<i></i>'.repeat(7)+'</div>'+
-      '<div class="arena-sparks">'+'<i></i>'.repeat(12)+'</div></div>':'')+'<div class="arena-character">'+hero+partner+
-    '</div>'+opponent+(Worlds.pack(data.atlas).capabilities.supernaturalEffects?'<div class="arena-shock"></div><div class="arena-burst"></div>':'')+'</div>';
+        '<div class="arena-sparks">'+'<i></i>'.repeat(12)+'</div></div>':'')+'<div class="arena-character">'+hero+partner+equipment+
+      '</div>'+opponent+(pack.capabilities.supernaturalEffects?'<div class="arena-shock"></div><div class="arena-burst"></div>':'')+'</div>';
 }
 

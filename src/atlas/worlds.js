@@ -1,9 +1,15 @@
 const Worlds=(()=>{
+  const mapLayouts={
+    fiscal:{points:[[72,19],[81,47],[62,62],[48,45],[29,63],[73,85],[23,84]],
+      path:[[36,88],[39,76],[52,65],[48,45],[59,34],[72,19]]},
+    operacao:{points:[[49,32],[80,38],[83,70],[55,60],[24,45],[47,86],[17,72]],
+      path:[[31,79],[33,65],[45,58],[55,60],[80,38],[49,32]]}
+  };
   const classes=['rota','lume','dorso','vertice','guara','bento','nara'];
   const police=[
     ['pf','Polícia Federal'],['prf','Polícia Rodoviária Federal'],['pp','Polícia Penal'],['pm','Polícia Militar'],['pc','Polícia Civil']
   ].map(([id,name])=>({id,name,art:id}));
-  const fiscal=[{id:'fiscal-1',name:'Paulo Nunes',art:'fiscal-1'},{id:'fiscal-2',name:'Maya Prado',art:'fiscal-2'},{id:'fiscal-3',name:'Augusto Reis',art:'fiscal-3'}];
+  const fiscal=[{id:'fiscal-1',name:'Cifra · Paulo Nunes',art:'fiscal-1'},{id:'fiscal-2',name:'Prisma · Maya Prado',art:'fiscal-2'},{id:'fiscal-3',name:'Nexo · Augusto Reis',art:'fiscal-3'}];
   const packs={
     aurora:{name:'Atlas da Aurora',terms:{world:'Reino',territory:'Território',fight:'Duelo',form:'Transformação',energy:'Ki',fusion:'Fusão'},
       capabilities:{supernaturalEffects:true,wardrobe:true,avatarVariants:false,vehicles:false,baseUpgrades:false},
@@ -28,11 +34,15 @@ const Worlds=(()=>{
   }
   const preferences=a=>ensure(a).preferences;
   const pack=a=>packs[preferences(a).universeId]??packs.aurora;
-  function hero(a,id){
-    const w=pack(a),i=classes.indexOf(id);
+  function hero(a,id,packId=preferences(a).universeId,variants=preferences(a).policeAvatarVariantByCareer){
+    const w=packs[packId]??pack(a),i=classes.indexOf(id);
     const avatar=w.avatars.find(h=>h.id===w.mapping[i])??w.avatars[0];
-    const variant=w.capabilities.avatarVariants?preferences(a).policeAvatarVariantByCareer[avatar.id]:'';
+    const variant=w.capabilities.avatarVariants?variants[avatar.id]:'';
     return {...avatar,canonical:classes[i]??classes[0],variant,asset:avatar.art+(variant?'-'+variant:'')};
+  }
+  function fusionPair(a,id,original){
+    if(preferences(a).universeId!=='fiscal')return original;
+    return ({rotara:['rota','lume'],beijaruja:['rota','vertice'],capitatu:['lume','dorso']})[id]??original;
   }
   function select(a,{universeId,experience,career,variant,goalCards}){
     const r=ensure(a),p=r.preferences;
@@ -60,5 +70,5 @@ const Worlds=(()=>{
       Object.hasOwn(packs,p?.universeId)&&experiences.includes(p.experience)&&Number.isInteger(p.goalCards)&&p.goalCards>=5&&p.goalCards<=100&&
       typeof p.animations==='boolean'&&typeof p.sound==='boolean'&&police.every(h=>['m','f'].includes(p.policeAvatarVariantByCareer?.[h.id]));
   }
-  return {classes,packs,careers,experiences,ensure,preferences,pack,hero,select,validate};
+  return {classes,packs,careers,experiences,ensure,preferences,pack,hero,fusionPair,select,validate,mapLayouts};
 })();

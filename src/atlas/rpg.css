@@ -24,17 +24,6 @@ body[data-universe="operacao"] .ax-arena .arena-character{filter:none}
 .ax-fight-support{position:absolute;left:-24%;bottom:0;width:65%;height:78%;object-fit:contain;object-position:bottom}
 body[data-universe="operacao"] .ax-shell{--ax-accent:#e5b956}
 body[data-universe="fiscal"] .ax-shell{--ax-accent:#71d4ca}
-body:not([data-universe="aurora"]) .ax-map-world .ax-trail-world{
-  position:absolute;inset:auto 2% 8%;width:auto;height:auto;min-height:0;
-  display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:stretch
-}
-body:not([data-universe="aurora"]) .ax-map-world .ax-landmark{
-  position:static;transform:none;width:auto;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px
-}
-body:not([data-universe="aurora"]) .ax-map-world .ax-landmark>span{
-  width:100%;box-sizing:border-box;overflow-wrap:anywhere;padding:5px 3px
-}
-body:not([data-universe="aurora"]) .ax-map-world .ax-trail-line{display:none}
 body[data-universe="operacao"] .arena-ground{
   background:linear-gradient(180deg,#39434b,#202b32);box-shadow:none;filter:none;animation:none
 }
@@ -42,13 +31,6 @@ body[data-universe="operacao"] .arena-ground::after{opacity:.18;background:none;
 .act-table{max-width:100%;overflow:auto}
 .act-table table{border-collapse:collapse;width:100%}
 .act-table th,.act-table td{border:1px solid var(--line,#646479);padding:.45rem;text-align:left}
-@media(max-width:680px){
-  body:not([data-universe="aurora"]) .ax-map-world .ax-trail-world{
-    grid-template-columns:repeat(4,minmax(0,1fr));bottom:6%
-  }
-  .act-choice{padding:.65rem}
-}
-
 .world-landmark{display:grid;place-items:center;width:2.6rem;height:2.6rem;border:1px solid #e8c278;border-radius:.65rem;background:#252434;color:#ffe2a1;box-shadow:0 3px 10px #0007}
 .world-landmark .ax-icon{width:1.5rem;height:1.5rem}
 
@@ -61,3 +43,78 @@ dialog:has(#rpg-syllabus) #rpg-syllabus-file{max-width:100%}
 
 .rpg-topic{display:grid;gap:.35rem;padding:.7rem 0;border-bottom:1px solid var(--line)}
 .rpg-topic small{color:var(--muted)}
+
+.arena-character .world-equipment{position:absolute;inset:0;pointer-events:none;z-index:2}
+.world-equipment .world-slot{display:inline-grid;align-items:center;justify-items:center}
+.arena-character .world-slot{position:absolute;width:clamp(24px,5vw,48px);aspect-ratio:1}
+.world-slot img{width:100%;height:100%;object-fit:contain;border-radius:8px}
+.arena-character .world-slot-attack{left:8%;top:44%}
+.arena-character .world-slot-protection{right:8%;top:44%}
+.arena-character .world-slot-accessory{left:21%;top:68%}
+.arena-character .world-slot-mobility{right:21%;top:76%}
+.arena-character .world-slot-focus{right:12%;top:16%}
+
+/* Landmarks share the map coordinates in Worlds.mapLayouts. */
+body:is([data-universe="fiscal"],[data-universe="operacao"]) .ax-map-world {
+  display:grid;grid-template-rows:auto auto auto;align-content:start;min-height:0;padding:0 0 12px;
+}
+body:is([data-universe="fiscal"],[data-universe="operacao"]) .ax-map-world .ax-backdrop {
+  background:linear-gradient(160deg,#202033,#151725);
+}
+body:is([data-universe="fiscal"],[data-universe="operacao"]) .ax-map-world .ax-mist {display:none}
+body:is([data-universe="fiscal"],[data-universe="operacao"]) .ax-map-world .ax-trail-world {
+  position:relative;inset:auto;display:block;width:min(100%,1000px);max-width:1000px;height:auto;
+  aspect-ratio:16/9;min-height:0;max-height:none;margin:8px auto;
+  background:linear-gradient(180deg,#19233218,#18233037),var(--ax-landscape) center/100% 100% no-repeat;
+  isolation:isolate;overflow:hidden;
+}
+body:is([data-universe="fiscal"],[data-universe="operacao"]) .ax-map-world .ax-trail-line {display:block}
+body:is([data-universe="fiscal"],[data-universe="operacao"]) .ax-map-world .ax-landmark {
+  position:absolute;left:var(--map-x);top:var(--map-y);transform:translate(-50%,-50%);
+  display:grid;justify-items:center;gap:1px;width:min(24%,125px);min-width:0;
+  min-height:44px;align-content:center;pointer-events:auto;z-index:2;
+}
+body:is([data-universe="fiscal"],[data-universe="operacao"]) .ax-map-world .ax-landmark>span:not(.world-landmark) {
+  width:auto;max-width:100%;padding:3px 5px;box-sizing:border-box;
+}
+body:is([data-universe="fiscal"],[data-universe="operacao"]) .ax-map-world .world-landmark {
+  width:34px;height:34px;padding:3px;border-radius:9px;pointer-events:none;
+}
+body:is([data-universe="fiscal"],[data-universe="operacao"]) .ax-map-world .world-landmark .ax-icon {width:20px;height:20px}
+body:is([data-universe="fiscal"],[data-universe="operacao"]) .ax-map-world .ax-walker {
+  left:var(--walker-x);top:var(--walker-y);bottom:auto;width:clamp(32px,8vw,65px);
+  transform:translate(-50%,-95%);z-index:1;
+}
+body:is([data-universe="fiscal"],[data-universe="operacao"]) .ax-map-world .ax-map-foot {
+  position:relative;inset:auto;display:flex;flex-wrap:wrap;justify-content:center;
+  align-items:center;gap:8px;padding:8px 12px;z-index:1;
+}
+body:is([data-universe="fiscal"],[data-universe="operacao"]) .ax-map-foot .ax-button {
+  min-width:0;min-height:44px;align-self:center;flex:0 1 auto;
+}
+body:is([data-universe="fiscal"],[data-universe="operacao"]) .ax-map-foot small {flex-basis:100%;text-align:center}
+@media(max-width:759px) {
+  body:is([data-universe="fiscal"],[data-universe="operacao"]) .ax-map-world .ax-trail-world {
+    aspect-ratio:1.12;min-height:300px;
+  }
+  body:is([data-universe="fiscal"],[data-universe="operacao"]) .ax-map-layout.ax-open {
+    flex-direction:column;min-height:0;
+  }
+  body:is([data-universe="fiscal"],[data-universe="operacao"]) .ax-open .ax-map-world {
+    min-height:0;padding:0;
+  }
+  body:is([data-universe="fiscal"],[data-universe="operacao"]) .ax-open .ax-territory {
+    position:relative;inset:auto;border-radius:16px;margin:8px;box-shadow:none;
+  }
+}
+.ax-art-warning {position:absolute;top:4px;left:4px;z-index:6;color:#e5d7eb;
+  background:#211b30df;border-radius:5px;padding:2px 5px;white-space:nowrap;font-size:.65rem;pointer-events:none}
+@media(max-height:520px) and (orientation:landscape) and (pointer:coarse) {
+  body:is([data-universe="fiscal"],[data-universe="operacao"]) .ax-map-world .ax-map-lead {padding:5px 10px 0}
+  body:is([data-universe="fiscal"],[data-universe="operacao"]) .ax-map-world .ax-map-lead h1 {font-size:1.45rem;margin:3px 0}
+  body:is([data-universe="fiscal"],[data-universe="operacao"]) .ax-map-world .ax-trail-world {
+    width:min(100%,620px);aspect-ratio:1.55;min-height:0;
+  }
+  body:is([data-universe="fiscal"],[data-universe="operacao"]) .ax-map-world .ax-map-foot {padding:4px 8px}
+  .ax-shell .ax-landmark {scroll-margin-block:70px}
+}

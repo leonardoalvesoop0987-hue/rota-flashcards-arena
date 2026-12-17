@@ -1,0 +1,114 @@
+{
+  "format": "rota-arena.activity",
+  "schemaVersion": 1,
+  "activityId": "sem-gabarito",
+  "revision": 1,
+  "title": "Amostra sem-gabarito",
+  "activityType": "simulado",
+  "status": "draft",
+  "scope": {
+    "coverage": "all_disciplines"
+  },
+  "source": {
+    "kind": "pdf",
+    "title": "sem-gabarito.pdf"
+  },
+  "disciplines": [
+    {
+      "id": "mat",
+      "name": "Matemática",
+      "topics": [
+        {
+          "id": "soma",
+          "name": "Soma"
+        }
+      ]
+    },
+    {
+      "id": "port",
+      "name": "Português",
+      "topics": [
+        {
+          "id": "verbo",
+          "name": "Verbos"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "originalNumber": "1",
+      "prompt": "Qual é o resultado de 3 + 4?",
+      "disciplineId": "mat",
+      "topicIds": [
+        "soma"
+      ],
+      "type": "multiple_choice",
+      "options": [
+        {
+          "key": "A",
+          "text": "5"
+        },
+        {
+          "key": "B",
+          "text": "6"
+        },
+        {
+          "key": "C",
+          "text": "7"
+        },
+        {
+          "key": "D",
+          "text": "8"
+        }
+      ],
+      "answerKey": null,
+      "source": "sem-gabarito.pdf, página 1",
+      "stimulusIds": []
+    },
+    {
+      "id": "q2",
+      "originalNumber": "2",
+      "prompt": "Qual palavra indica uma ação?",
+      "disciplineId": "port",
+      "topicIds": [
+        "verbo"
+      ],
+      "type": "multiple_choice",
+      "options": [
+        {
+          "key": "A",
+          "text": "Correr"
+        },
+        {
+          "key": "B",
+          "text": "Mesa"
+        },
+        {
+          "key": "C",
+          "text": "Casa"
+        },
+        {
+          "key": "D",
+          "text": "Livro"
+        }
+      ],
+      "answerKey": null,
+      "source": "sem-gabarito.pdf, página 1",
+      "stimulusIds": []
+    }
+  ],
+  "assets": [],
+  "stimuli": [],
+  "reviewIssues": [
+    {
+      "code": "answer-missing",
+      "message": "Questão 1: gabarito sem confirmação."
+    },
+    {
+      "code": "answer-missing",
+      "message": "Questão 2: gabarito sem confirmação."
+    }
+  ]
+}

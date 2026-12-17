@@ -1,0 +1,57 @@
+{
+  "activityType": "pratica_intercalada",
+  "scope": {
+    "coverage": "single_discipline"
+  },
+  "disciplines": [
+    {
+      "id": "mat",
+      "name": "Matemática",
+      "topics": [
+        {
+          "id": "soma",
+          "name": "Soma"
+        },
+        {
+          "id": "grafico",
+          "name": "Gráficos"
+        }
+      ]
+    }
+  ],
+  "activityId": "com-gabarito",
+  "title": "Amostra com-gabarito",
+  "questions": {
+    "1": {
+      "disciplineId": "mat",
+      "topicIds": [
+        "soma"
+      ]
+    },
+    "2": {
+      "disciplineId": "mat",
+      "topicIds": [
+        "grafico"
+      ],
+      "stimulusIds": [
+        "fig-2"
+      ]
+    }
+  },
+  "figures": [
+    {
+      "id": "fig-2",
+      "page": 2,
+      "rect": [
+        40,
+        330,
+        560,
+        530
+      ],
+      "alt": "Gráfico de barras A e B, com 4 e 6 unidades."
+    }
+  ],
+  "verifiedOcrPages": [
+    2
+  ]
+}

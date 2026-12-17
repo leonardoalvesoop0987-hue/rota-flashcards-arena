@@ -1,0 +1,20 @@
+{
+  "format": "rota-flashcards.deck",
+  "schemaVersion": 1,
+  "deckId": "matematica-cinco",
+  "revision": 1,
+  "title": "Soma com cinco alternativas",
+  "subject": "Matemática",
+  "source": "Exemplo autoral",
+  "cards": [{
+    "id": "soma-1",
+    "module": "Aritmética",
+    "topic": "Soma",
+    "kind": "conceito",
+    "prompt": "Quanto é 2 + 3?",
+    "answer": "5",
+    "source": "Exemplo autoral",
+    "options": ["1", "2", "3", "4", "5"],
+    "correct": 4
+  }]
+}

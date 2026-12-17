@@ -373,6 +373,14 @@
           "type": "string",
           "pattern": "^[a-z0-9][a-z0-9-]{0,95}$"
         },
+          "dependsOn": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,95}$"
+            }
+          },
         "stimulusIds": {
           "type": "array",
           "items": {
@@ -408,7 +416,8 @@
           "anyOf": [
             {
               "type": "integer",
-              "minimum": 1
+                "minimum": 1,
+                "maximum": 10080
             },
             {
               "type": "null"

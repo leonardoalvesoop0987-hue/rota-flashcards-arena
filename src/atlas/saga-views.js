@@ -1,13 +1,15 @@
-function atlasWanted() {
-  const hunted=Saga.wanted(data);
+function atlasWanted(id='') {
+  const scope=id?atlasDecode(id):'';
+  const hunted=Saga.wanted(data).filter(v=>!scope||Atlas.territoryKey(entry(v.deckId))===scope);
   const cards=hunted.map(v=>'<article class="saga-poster" data-rank="'+v.rank+'"><div class="saga-villain" aria-hidden="true" style="--col:'+
     (v.portrait%4)*100/3+'%;--row:'+Math.floor(v.portrait/4)*50+'%"></div><div class="saga-poster-copy"><p class="ax-caption">NÍVEL '+v.rank+
     '</p><h2>'+e(v.name)+'</h2><p>'+v.errors+' erros · '+v.left+(v.left===1?' dia de acerto faltando':' dias de acerto faltando')+
     '</p></div></article>').join('');
   return atlasShell('<section class="ax-screen saga-screen"><header class="saga-head"><p class="ax-caption">QUADRO DO ATLAS</p><h1>Procurados</h1><p>'+
     (hunted.length?'Acerte o cartão em três dias diferentes para derrubar seu vilão.':'Quando você errar o mesmo cartão objetivo três vezes, ele vai aparecer aqui.')+
-    '</p></header>'+(hunted.length?atlasButton('hunt','Caçar · '+countText(hunted.length),'','ax-main')+
-    '<div class="saga-posters">'+cards+'</div>':atlasLink('baralhos','Estudar cartões','ax-main'))+'</section>','Procurados','atlas','atlas');
+    '</p></header>'+(hunted.length?atlasButton('hunt','Caçar · '+countText(hunted.length),scope,'ax-main')+
+    '<div class="saga-posters">'+cards+'</div>':atlasLink(scope?atlasTerritoryRoute(scope,'decks'):'baralhos','Estudar cartões','ax-main'))+
+    '</section>','Procurados','atlas',scope?atlasMapRoute(scope):'atlas');
 }
 
 function examPercent(value) {
@@ -60,10 +62,12 @@ function atlasEpisode(id) {
 }
 
 function atlasRiskReport() {
-  const topics=Saga.riskyTopics(data);
+  const topics=Saga.riskyTopics(data),confidence=Learning.confidence(data);
   return atlasShell('<section class="ax-screen saga-screen"><header class="saga-head"><p class="ax-caption">ATAQUE ARRISCADO</p>'+
     '<h1>Achei que sabia</h1><p>'+(!topics.length?'Erros em cartões marcados com “Tenho certeza” aparecem aqui.':
       'Revise os assuntos em que a confiança ficou acima do desempenho.')+'</p></header>'+
+    '<p>Acerto com certeza declarada · '+(confidence.samples?confidence.accuracy+'% em '+confidence.samples+' respostas':'sem amostras')+
+      '. As demais respostas ficam sem classificação de confiança.</p>'+
     topics.map(item=>'<article class="ax-row">'+atlasIcon('loop')+'<div><strong>'+e(item.topic)+'</strong><small>'+item.errors+
       (item.errors===1?' erro':' erros')+' com certeza · '+e(countText(item.items.size))+'</small></div>'+
       atlasButton('review-risk','Estudar',item.key,'ax-main')+'</article>').join('')+
@@ -78,7 +82,8 @@ function atlasFusions(id) {
     return atlasShell('<section class="ax-screen saga-screen"><header class="saga-head"><p class="ax-caption">TREINO EM DUPLA</p><h1>Fusões</h1>'+
       '<p>Conquiste dois personagens do mesmo universo e alcance 60% de domínio em dois territórios.</p></header><div class="saga-fusions">'+
       Saga.fusions.map(item=>worldFusion(item.id)).map(item=>'<article>'+atlasImg(item.id,'',item.name)+'<div><h2>'+e(item.name)+'</h2><p>'+
-        e(item.heroes.map(hero=>Atlas.character(hero).name).join(' + '))+'</p>'+
+        e(item.displayHeroes?item.displayHeroes.map(hero=>Worlds.hero(data.atlas,hero).name).join(' + '):
+          item.heroes.map(hero=>Atlas.character(hero).name).join(' + '))+'</p>'+
         atlasLink('fusoes/'+item.id,'Ver fusão','ax-main')+'</div></article>').join('')+'</div></section>','Fusões','atlas','atlas');
   }
   const owned=fusion.heroes.every(hero=>Atlas.owns(data.atlas,hero));

@@ -109,14 +109,16 @@ function study() {
   const inAtlas=page()[2];
   const hasActor=!!Atlas.actor(data.atlas);
   const showFight=inAtlas&&game;
+  const studyPack=s.combat?.universeId??Worlds.preferences(data.atlas).universeId;
   const light=inAtlas&&!game&&Worlds.preferences(data.atlas).experience==='light';
-  const cosmetic=Worlds.pack(data.atlas).capabilities.supernaturalEffects?data.atlas?.cosmetics?.scene:null;
-  const scene=showFight?' style="--ax-studyscape:url('+(worldArt(Saga.terrain(Atlas.territoryKey(row)??'vale').scene,'guard','arena')??atlasAsset(Saga.terrain(Atlas.territoryKey(row)??'vale').scene))+');--ax-desktop-scape:url('+(worldArt(Saga.terrain(Atlas.territoryKey(row)??'vale').scene,'guard','arena')??atlasDesktop(Saga.terrain(Atlas.territoryKey(row)??'vale').scene))+');'+
+  const cosmetic=Worlds.packs[studyPack].capabilities.supernaturalEffects?(s.combat?.cosmetics??data.atlas?.cosmetics)?.scene:null;
+  const studyScene=Saga.terrain(Atlas.territoryKey(row)??'vale').scene;
+  const scene=showFight?' style="--ax-studyscape:url('+(worldArt(studyScene,'guard','arena',studyPack)??'./atlas/'+studyScene+'.webp')+');--ax-desktop-scape:url('+(worldArt(studyScene,'guard','arena',studyPack)??'./desktop/'+studyScene+'.webp')+');'+
     (cosmetic?'--cosmetic-scene:hsl('+Atlas.cosmetic(cosmetic).hue+' 56% 29% / .48)':'')+'"':'';
-  const enemy=showFight?(s.combat?(s.combat.state==='awaitingAnswer'?{name:s.combat.enemy==='guardiao'?'Guardião':s.combat.enemy,art:s.combat.enemy,portrait:0,hp:s.combat.enemyHp,max:s.combat.enemyMax}:null): {...Saga.opponent(data,s,deckId,card),...Saga.fight(data,s,{pending:true,damage:testProfile?s.testDamage??0:0})}):null;
+  const enemy=showFight?(s.combat?(s.combat.state==='awaitingAnswer'?{name:atlasEnemyName(s.combat.enemy,s.combat.universeId),art:s.combat.enemy,portrait:0,hp:s.combat.enemyHp,max:s.combat.enemyMax}:null): {...Saga.opponent(data,s,deckId,card),...Saga.fight(data,s,{pending:true,damage:testProfile?s.testDamage??0:0})}):null;
   const back=s.type==='fusion'?'fusoes':s.type==='hunt'?'procurados':inAtlas&&Atlas.territoryKey(row)?atlasTerritoryRoute(Atlas.territoryKey(row)):'baralho/'+deckId;
   const ki=s.combat?s.combat.energy:s.streak%3||(s.streak>0?3:0);
-  const energyMax=s.combat?6:3,energyLabel=s.combat?Worlds.pack(data.atlas).terms.energy:'Ki';
+  const energyMax=s.combat?6:3,energyLabel=s.combat?Worlds.packs[studyPack].terms.energy:'Ki';
   const compact=!!p || card.prompt.length>164 || card.options.some(option=>option.length>160);
   const message=p?{hit:'Resposta correta',miss:'Resposta incorreta',skip:'Resposta revelada',recall:'Confira sua resposta'}[p.outcome]:'';
   const choices=s.options[s.pos].map((i,n)=>{
@@ -155,9 +157,9 @@ function study() {
     (row.deck.subject?'<p>'+e(row.deck.subject)+'</p>':'')+
     (card.module!==row.deck.subject?'<p>'+e(card.module)+'</p>':'')+
     btn('toggle-mode',game?'Modo normal':'Modo gamificado',{ghost:true})+'</div></details></header>'+
-    (game?'<aside class="arena-stage" data-form="'+(inAtlas?atlasStageForm():form)+'" data-ki="'+ki+'" data-streak="'+s.streak+'" data-outcome="'+e(p?.outcome)+'" aria-label="Mascote e placar">'+
+    (game?'<aside class="arena-stage" data-form="'+(inAtlas?(s.combat?.heroForm??atlasStageForm()):form)+'" data-ki="'+ki+'" data-streak="'+s.streak+'" data-outcome="'+e(p?.outcome)+'" aria-label="Mascote e placar">'+
       (inAtlas?atlasArenaCharacter(s.fusion,enemy):arenaCharacter(form,p?.outcome))+
-      '<div class="arena-score"><div class="arena-scoreline"><strong>'+e(inAtlas?(Saga.fusion(s.fusion)?.name??(hasActor?worldCharacter(Atlas.actor(data.atlas)).name+' · '+worldCharacter(Atlas.actor(data.atlas)).names[atlasStageForm()]:'Rota · Guia')):forms[form].name)+'</strong>'+
+      '<div class="arena-score"><div class="arena-scoreline"><strong>'+e(inAtlas?(Saga.fusion(s.fusion)?.name??(hasActor?worldCharacter(s.combat?.hero??Atlas.actor(data.atlas),studyPack,s.combat?.variants).name+' · '+worldCharacter(s.combat?.hero??Atlas.actor(data.atlas),studyPack,s.combat?.variants).names[s.combat?.heroForm??atlasStageForm()]:'Rota · Guia')):forms[form].name)+'</strong>'+
       '<span class="arena-xp">'+fmt.format(inAtlas?(data.atlas.sessionXp['id:'+s.id]??0):s.xp)+' <small>XP</small></span></div>'+
       '<div class="arena-kiline">'+floorBadge+'<div class="arena-ki" role="meter" aria-label="'+e(energyLabel)+'" aria-valuemin="0" aria-valuemax="'+energyMax+'" aria-valuenow="'+ki+'">'+
       Array.from({length:energyMax},(_,i)=>i+1).map(n=>'<i aria-hidden="true"'+(n<=ki?' class="lit"':'')+'></i>').join('')+'</div><span>'+e(energyLabel)+' '+ki+'/'+energyMax+'</span></div></div></aside>':'')+
@@ -334,6 +336,7 @@ function render(focus=false) {
       atlasButton('clock','Usar data atual','','ax-sub')+'</aside>');
   }
   hydrateFoxes();
+  if(atlasPage)atlasCheckScenes();
   if(fullStudy&&atlasPage){watchStudyScroll();studyDuelIntro();}
   else lastDuelSession=null;
   if(fullStudy&&nextTestBurst===data.active.id){nextTestBurst=null;atlasSpecial();}

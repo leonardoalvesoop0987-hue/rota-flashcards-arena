@@ -1,12 +1,17 @@
 async function rpgAction(key,value){
   switch(key){
+    case 'quick-topic': return rpgAction('topic',$('rpg-quick-topic').value);
+    case 'quick-travel': {
+      const [deckId,module,topic]=JSON.parse($('rpg-quick-topic').value);
+      await mutate(d=>Economy.travel(d,deckId,{module,topic}));render();return;
+    }
     case 'topic': {
       const [deckId,module,topic,kind]=JSON.parse(value);
       return startSagaSession(d=>{
         const row=d.decks.find(r=>r.deck.deckId===deckId&&!r.archived);
         const cards=(row?.deck.cards??[]).filter(c=>c.module===module&&c.topic===topic);
-        const mem=d.atlas.rpg?.learning?.byCard??{},today=Atlas.currentDay(d.atlas);
-        return cards.filter(c=>kind!=='due'||mem[deckId+'/'+c.id]?.due<=today).map(card=>({deckId,card}));
+        const today=Atlas.currentDay(d.atlas);
+        return cards.filter(c=>kind!=='due'||Atlas.memoryFor(d.atlas,deckId,c)?.due<=today).map(card=>({deckId,card}));
       },{type:'review',combatMode:'review'});
     }
     case 'map-world': {
@@ -58,8 +63,11 @@ async function rpgAction(key,value){
       });
       if(action==='download-pack'){
         const info=await send('pack-info');
-        openDialog('Baixar universo offline','<p>'+Math.ceil(info.bytes/1048576)+' MB · '+info.cached+'/'+info.total+' arquivos em cache.</p>',
-          'Baixar',async()=>{await send(action);notify('Cache atualizado.');});return;
+          const storage=await navigator.storage?.estimate?.().catch(()=>null);
+          openDialog('Baixar universo offline','<p>'+Math.ceil(info.bytes/1048576)+' MB · '+info.cached+'/'+info.total+' arquivos em cache.</p>'+
+            (storage?.quota?'<p class="fine">Espaço estimado disponível · '+Math.floor((storage.quota-storage.usage)/1048576)+' MB.</p>':'')+
+            '<p>Feche a janela de progresso para cancelar. Os arquivos válidos ficam disponíveis para retomada.</p>',
+            info.cached?'Retomar download':'Baixar',()=>{setTimeout(()=>actionEvent(()=>downloadWorldPack(registration,pack)),0);});return;
       }
       await send(action);notify('Cache atualizado.');return;
     }
@@ -177,4 +185,23 @@ async function rpgPreference(field){
     else if(id.startsWith('rpg-variant-'))Worlds.select(d.atlas,{variant:{id:id.slice(12),value}});
   });
   render();focusNode($(id));
+}
+async function downloadWorldPack(registration,pack){
+  const channel=new MessageChannel();let finished=false;
+  openDialog('Download do universo','<p id="pack-progress" role="status">Preparando download…</p>'+
+    '<progress id="pack-meter" max="1" value="0"></progress>',null,null);
+  const cancel=()=>{if(!finished)channel.port1.postMessage({action:'cancel'});};
+  dialog.addEventListener('close',cancel,{once:true});
+  await new Promise((resolve,reject)=>{
+    channel.port1.onmessage=event=>{
+      const m=event.data;
+      if(m.error||m.done){finished=true;channel.port1.close();m.error?reject(Error(m.error)):resolve(m);return;}
+      if($('pack-progress'))$('pack-progress').textContent='Baixando '+m.current+' de '+m.total+' arquivos.';
+      if($('pack-meter')){$('pack-meter').max=m.total;$('pack-meter').value=m.current;}
+    };
+    registration.active.postMessage({action:'download-pack',pack},[channel.port2]);
+  }).then(result=>{
+    if(dialog.open)dialog.close();
+    notify(result.cancelled?'Download pausado. Os arquivos válidos foram mantidos.':'Universo disponível offline.');
+  },error=>{if(dialog.open)dialog.close();throw error;});
 }

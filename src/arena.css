@@ -651,3 +651,20 @@ body.study-mode { overflow: hidden; background: #100b23; }
   .arena-session .arena-choice {min-height:44px;padding:5px 9px;}
   .arena-session .arena-stage {align-self:center;}
 }
+
+.arena-session .arena-panel {
+  align-self:start;grid-template-rows:minmax(0,auto) auto;max-height:100%;
+}
+.arena-session .arena-reading {min-width:0;overflow-wrap:anywhere}
+.arena-session .arena-question {margin:0}
+.arena-session .arena-bar:empty {display:none}
+.arena-session .arena-bar {padding-block:7px}
+@media(max-width:759px) {
+  .atlas-mode .arena-session {--stage-height:clamp(130px,25dvh,210px)}
+  .atlas-mode .arena-session[data-compact=true] {--stage-height:clamp(115px,19dvh,160px)}
+  .arena-session .arena-panel {margin-bottom:max(8px,env(safe-area-inset-bottom,0px))}
+  .arena-session .arena-reading {padding:12px 14px 8px}
+}
+@media(max-height:520px) and (orientation:landscape) {
+  .atlas-mode .arena-session {--stage-height:clamp(90px,29dvh,150px)}
+}
