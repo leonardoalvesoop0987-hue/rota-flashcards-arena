@@ -23,6 +23,15 @@ function appRoute(route,inAtlas=page()[2]) {
   if(route==='inicio') return 'atlas';
   return sharedViews.has(route.split('/')[0])?'atlas/'+route:route;
 }
+function resumeAtlasRoute() {
+  const [view,id,inAtlas]=page();
+  if(inAtlas) return;
+  if(view==='estudo'&&data.active?.atlasOrigin) {
+    history.replaceState(history.state,'','#atlas/estudo');
+  } else if(view==='resultado'&&data.sessions.some(session=>session.id===id&&session.atlasOrigin)) {
+    history.replaceState(history.state,'','#atlas/resultado/'+id);
+  }
+}
 function go(route) {
   const target=appRoute(route);
   if(location.hash==='#'+target) render(true);

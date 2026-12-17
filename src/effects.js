@@ -138,7 +138,7 @@ function animateAnswer(outcome) {
   if(!motionOK())return;
   const stage=main.querySelector('.arena-stage');
   const scene=stage?.querySelector('.arena-scene');
-  const fox=scene?.querySelector('.fox, .ax-arena-fox, .ax-arena-book');
+  const fox=scene?.querySelector('.fox, .ax-arena-fox');
   const aura=scene?.querySelector('.arena-aura');
   const feedback=main.querySelector('.arena-feedback');
   const hit=outcome==='hit';
@@ -172,7 +172,7 @@ function animateAnswer(outcome) {
   }
 }
 function animateRecall(recalled) {
-  const fox=main.querySelector('.arena-character .fox, .arena-character .ax-arena-fox, .arena-character .ax-arena-book');
+  const fox=main.querySelector('.arena-character .fox, .arena-character .ax-arena-fox');
   if(fox)fox.dataset.mood=recalled?'hit':'miss';
   runMotion(fox,recalled?[
     {transform:'none'},{transform:'translateY(-13px) rotate(-2deg)',offset:.45},{transform:'none'},

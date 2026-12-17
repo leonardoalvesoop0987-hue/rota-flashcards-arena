@@ -102,7 +102,7 @@ function study() {
   const card=s.order[s.pos], p=s.pending, row=entry(s.deckId);
   const game=s.mode==='game', form=equipped(data), hasChoices=card.options.length>0;
   const inAtlas=page()[2];
-  const atlasForm=Atlas.settingsForm(data.atlas), hasActor=!!Atlas.actor(data.atlas);
+  const hasActor=!!Atlas.actor(data.atlas);
   const back=inAtlas&&Atlas.matches(row)?'territorio/vale':'baralho/'+s.deckId;
   const ki=s.streak%3||(s.streak>0?3:0);
   const compact=!!p || card.prompt.length>164 || card.options.some(option=>option.length>160);
@@ -136,8 +136,8 @@ function study() {
     (card.module!==row.deck.subject?'<p>'+e(card.module)+'</p>':'')+
     btn('toggle-mode',game?'Modo normal':'Modo gamificado',{ghost:true})+'</div></details></header>'+
     (game?'<aside class="arena-stage" data-form="'+form+'" data-ki="'+ki+'" data-streak="'+s.streak+'" data-outcome="'+e(p?.outcome)+'" aria-label="Mascote e placar">'+
-      (inAtlas?atlasArenaCharacter(atlasForm,hasActor):arenaCharacter(form,p?.outcome))+floorBadge+
-      '<div class="arena-score"><div class="arena-scoreline"><strong>'+e(inAtlas?(hasActor?Atlas.formNames[atlasForm]:'Sem personagem equipado'):forms[form].name)+'</strong>'+
+      (inAtlas?atlasArenaCharacter():arenaCharacter(form,p?.outcome))+floorBadge+
+      '<div class="arena-score"><div class="arena-scoreline"><strong>'+e(inAtlas?(hasActor?Atlas.formNames[atlasStageForm()]:'Rota · Guia'):forms[form].name)+'</strong>'+
       '<span class="arena-xp">'+fmt.format(s.xp)+' <small>XP</small></span></div>'+
       '<div class="arena-kiline"><div class="arena-ki" role="meter" aria-label="Ki da sequência" aria-valuemin="0" aria-valuemax="3" aria-valuenow="'+ki+'">'+
       [1,2,3].map(n=>'<i aria-hidden="true"'+(n<=ki?' class="lit"':'')+'></i>').join('')+'</div><span>Ki '+ki+'/3</span></div></div></aside>':'')+
@@ -183,7 +183,7 @@ function results(id) {
     '<div class="arena-result-stats">'+stat(score.hits,'Acertos')+stat(inAtlas?(data.atlas.sessionXp['id:'+id]??0):score.xp,inAtlas?'XP Atlas':'XP')+
     stat(session.best>=3?'×'+session.best:'—','Melhor combo')+stat(pending.length,'Para revisar')+'</div>'+
     '<div class="actions">'+actions+'</div></div>'+
-    '<div class="arena-result-fox" data-form="'+equipped(data)+'">'+(inAtlas?atlasArenaCharacter(Atlas.settingsForm(data.atlas),!!Atlas.actor(data.atlas)):arenaCharacter(equipped(data),'hit'))+'</div></section>'+
+    '<div class="arena-result-fox" data-form="'+equipped(data)+'">'+(inAtlas?atlasArenaCharacter():arenaCharacter(equipped(data),'hit'))+'</div></section>'+
     atlasNext()+'<section class="panel result-overview">'+metrics(score)+'</section>'+rewards+difficultyChart(score)+'</div>';
 }
 
@@ -277,6 +277,7 @@ const atlasSections={
 
 function render(focus=false) {
   if(!data)return;
+  resumeAtlasRoute();
   applyPrefs();
   const [view,id,atlasPage]=page();
   const fullStudy=view==='estudo'&&!!data.active;

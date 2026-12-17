@@ -12,6 +12,7 @@ const example=JSON.parse(html.match(/id="example-data">([\s\S]*?)<\/script>/)[1]
 function createApp(){
   const classes=new Set();
   const location=new URL('https://arena.example/#atlas');
+  const history={state:null,replaceState(_state,_title,hash){location.hash=hash;}};
   const node=()=>({classList:{add(){}},insertAdjacentHTML(){},addEventListener(){}});
   const main={innerHTML:'',firstElementChild:node()};
   const nodes=new Map([['main',main],['no-decks',{}]]);
@@ -28,7 +29,7 @@ function createApp(){
     applyDeck(data,deck);
     data.atlas=Atlas.blankAtlas();
     ({page,appRoute,render,go,data,begin,grade,reveal})
-  `,{deck:example,document,location,matchMedia:()=>({matches:false})});
+  `,{deck:example,document,location,history,matchMedia:()=>({matches:false})});
   const render=hash=>{
     location.hash=hash;api.render();return main.innerHTML;
   };
@@ -63,7 +64,9 @@ test('uma sessão existente mantém o Atlas no treino e no resultado ao usar as 
   const id=api.begin(api.data,example.deckId,{cardIds:[card.id]});
   assert.equal(api.data.active.atlasOrigin,undefined);
   const study=render('#atlas/estudo');
-  assert.match(study,/ax-arena-book/);
+  assert.match(study,/class="ax-arena-fox" src=".\/atlas\/rota-1.webp"/);
+  assert.match(study,/Rota · Guia/);
+  assert.equal(api.data.atlas.validDays,0);
   assert.match(study,/href="#territorio\/vale" aria-label="Voltar"/);
   assert(classes.has('atlas-mode')&&classes.has('study-mode'));
   api.reveal(api.data,id,0,card.correct);
@@ -87,4 +90,20 @@ test('restauração e imports resolvem o destino no contexto da rota',()=>{
   render('#ajustes');
   assert.equal(api.appRoute('inicio'),'inicio');
   assert.equal(api.appRoute('baralho/deck'),'baralho/deck');
+});
+
+test('endereços antigos retomam as sessões do Atlas com Rota visível desde o primeiro cartão',()=>{
+  const {api,render,location}=createApp();
+  const card=example.cards.find(c=>c.correct!==null);
+  const id=api.begin(api.data,example.deckId,{cardIds:[card.id]});
+  api.data.active.atlasOrigin=true;
+  const study=render('#estudo');
+  assert.equal(location.hash,'#atlas/estudo');
+  assert.match(study,/Rota · Guia/);
+  assert.doesNotMatch(study,/Sem personagem equipado/);
+  api.reveal(api.data,id,0,card.correct);
+  api.grade(api.data,id,0,0);
+  assert.match(render('#resultado/'+id),/class="ax-shell"/);
+  assert.equal(location.hash,'#atlas/resultado/'+id);
+  assert(!api.data.atlas.claimed['char:rota']);
 });

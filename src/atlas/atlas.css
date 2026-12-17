@@ -170,8 +170,6 @@
 .ax-form-grid .ax-button {width:100%;font-size:.75rem;}
 .ax-clock {z-index:8;display:flex;align-items:center;gap:10px;padding:7px 12px;color:var(--ax-text);background:#37274d;font-size:.8rem;}
 .ax-arena-fox {width:96%;height:95%;object-fit:contain;filter:drop-shadow(0 5px 6px #0f081f);animation:ax-float 3s ease-in-out infinite;}
-.ax-arena-book {display:grid;place-items:center;width:100%;height:100%;color:#ffdc94;}
-.ax-arena-book .ax-icon {width:46%;height:46%;filter:drop-shadow(0 0 16px #b98dde);}
 .ax-power {position:relative;isolation:isolate;min-height:min(77dvh,525px);min-width:min(88vw,460px);display:grid;place-items:center;align-content:center;gap:16px;overflow:hidden;
   background:radial-gradient(ellipse at 48% 41%,#655089,#221536 56%,#140d24);color:#fff3dc;padding:22px;}
 .ax-power-image {width:min(75%,278px);height:min(37dvh,285px);object-fit:contain;filter:drop-shadow(0 9px 8px #1b0e29);}
