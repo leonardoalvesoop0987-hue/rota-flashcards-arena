@@ -8,6 +8,8 @@
 .rpg-screen .ax-console-panel{display:flex;flex-direction:column;gap:.7rem;align-items:flex-start}
 .rpg-screen .field,.rpg-settings .field{max-width:100%}
 .rpg-screen label{display:grid;gap:.35rem;width:100%}
+.arena-reading .rpg-combat-note{margin:0 0 .7rem;max-width:none}
+.ax-duel-study .study-enemy-hud{top:auto;bottom:-9%;right:0}
 .rpg-combat-note{margin:.35rem auto;padding:.55rem 1rem;max-width:60rem;border:1px solid #776b90;border-radius:.65rem;background:#201b32;color:#f2edf9}
 .rpg-combat-note summary{cursor:pointer;font-weight:700}
 .rpg-weight{width:5rem}
