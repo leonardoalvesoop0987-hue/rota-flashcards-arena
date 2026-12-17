@@ -164,7 +164,7 @@ function atlasTerritory(id) {
   }).join('');
   return atlasShell('<div class="ax-screen"><h1>'+(reviewing?'Revisão':'Baralhos')+'</h1><p>'+e(name)+'</p>'+
     (list||'<p>'+(reviewing?'A fila está em dia.':'O território ainda está sem baralhos.')+'</p>')+
-    (reviewing?'':atlasButton('import','Importar baralho',atlasTerritoryRoute(key,'decks'),'ax-sub'))+'</div>',name,'atlas',home);
+    (reviewing?'':atlasButton('import','Importar baralho',atlasTerritoryRoute(key,'decks'),'ax-sub')+atlasLink('baralhos','Todos os baralhos','ax-sub'))+'</div>',name,'atlas',home);
 }
 function atlasNext() {
   const {main,side}=Atlas.missing(data.atlas);

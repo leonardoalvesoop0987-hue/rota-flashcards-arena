@@ -22,12 +22,12 @@ async function importDeck(raw,origin='') {
   const old=entry(deck.deckId);
   const delta=compareDeck(old?.deck,deck);
   const message='<p><strong>'+e(deck.title)+'</strong> · '+e(countText(deck.cards.length))+' · revisão '+deck.revision+'</p>';
-  if(delta.kind==='same')return openDialog('Baralho já importado',message);
+  if(delta.kind==='same')return openDialog('Baralho já importado',message+'<p>Abra o baralho salvo para estudar.</p>','Abrir baralho',()=>go('baralho/'+deck.deckId));
   if(delta.kind==='conflict')return openDialog('Conflito de revisão',message+'<p class="muted">A revisão local é '+old.deck.revision+'. Use uma revisão mais recente com o mesmo ID para atualizar.</p>');
   const summary=delta.kind==='update'?'<p class="muted">'+delta.added+' adicionados · '+delta.changed+' alterados · '+delta.removed+' removidos. O histórico fica associado aos IDs existentes.</p>':'';
   openDialog(delta.kind==='update'?'Atualizar baralho':'Importar baralho',message+summary,delta.kind==='update'?'Aplicar atualização':'Importar',async()=>{
     await mutate(d=>applyDeck(d,deck));
-    go(origin||'baralho/'+deck.deckId);
+    go('baralho/'+deck.deckId);
     notify('Baralho salvo.');
   });
 }
@@ -92,7 +92,7 @@ function sessionSnapshot(s) {
 async function studyAction(key,value) {
   const s=data.active;
   const [view,,inAtlas]=page();
-  if(!s||studyWriting||busy||powerDialog.open||view!=='estudo')return;
+  if(!s||studyWriting||powerDialog.open||view!=='estudo')return;
   const studyRoute=location.hash;
   if((key==='grade'||key==='recall')&&!s.pending || key==='choose'&&s.pending)return;
   if(key==='grade'&&s.pending.outcome==='recall'&&s.pending.recalled===null){

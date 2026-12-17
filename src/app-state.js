@@ -13,6 +13,7 @@ let atlasImportOrigin='';
 let nextFusionIntro=null,nextTestBurst=null;
 let testProfile=false;
 let studyWriting=false, refreshPending=false;
+let writeQueue=Promise.resolve(), pendingWrites=0;
 let query='',archived=false,filters={period:'30',deck:'',module:''};
 function page(hash=location.hash) {
   const [name='',value='',id='']=hash.slice(1).split('/');
@@ -65,12 +66,12 @@ function notify(message) {
   node.textContent=message;
   noticeTimer=setTimeout(()=>{node.hidden=true;},4700);
 }
-async function mutate(update) {
-  if (busy) throw new Error('Aguarde a gravação atual.');
+function mutate(update) {
+  pendingWrites++;
   busy=true;
   const status=$('save-status');
   if(status)status.hidden=false;
-  try {
+  const operation=writeQueue.then(async()=>{
     if(testProfile){
       const draft=structuredClone(data);
       const result=update(draft);
@@ -82,11 +83,15 @@ async function mutate(update) {
     data=response.data;
     channel?.postMessage({revision:data.revision});
     return response.result;
-  } finally {
-    busy=false;
-    if(status)status.hidden=true;
-    if(!studyWriting&&refreshPending)queueMicrotask(refreshProfile);
-  }
+  });
+  // Uma falha não interrompe as gravações seguintes.
+  writeQueue=operation.catch(()=>{});
+  return operation.finally(()=>{
+    pendingWrites--;
+    busy=pendingWrites>0;
+    if(status)status.hidden=!busy;
+    if(!busy&&!studyWriting&&refreshPending)queueMicrotask(refreshProfile);
+  });
 }
 async function refreshProfile() {
   if(!database||testProfile)return;
