@@ -111,3 +111,19 @@ test('relógio do laboratório respeita a mudança de data em Fortaleza',()=>{
   d.attempts.push({atlasDay:civil+1,at:first});
   assert.equal(api.testAttemptTime(d,late),first+1);
 });
+
+test('vida do inimigo conta 70% da sessão, acertos e recordações confirmadas',()=>{
+  const {d,card}=profile();
+  const session={id:'duelo',order:Array(30).fill(card),pending:null};
+  assert.equal(api.Saga.fight(d,session).hp,21);
+  for(let i=0;i<19;i++)d.attempts.push({sessionId:session.id,outcome:'hit'});
+  d.attempts.push({sessionId:session.id,outcome:'recall',recalled:true});
+  d.attempts.push({sessionId:session.id,outcome:'recall',recalled:false});
+  d.attempts.push({sessionId:'outro',outcome:'hit'});
+  assert.equal(api.Saga.fight(d,session).hp,1);
+  session.pending={outcome:'skip'};
+  assert.equal(api.Saga.fight(d,session,{pending:true}).hp,1);
+  session.pending={outcome:'hit'};
+  assert.equal(api.Saga.fight(d,session,{pending:true}).hp,0);
+  assert.equal(api.Saga.fight(d,{id:session.id,pos:30}).errors.length,1);
+});

@@ -134,4 +134,6 @@ Decisões de compatibilidade: conservar as formas clássicas conquistadas, conta
 
 Estado inicial registrado: mapa atual visto no Preview em 390×844 e treino atual em 390×750. Os prints fornecidos confirmam a quarta alternativa cortada, a partição dos atalhos no mapa e a falta de contraste no bloqueio. A sessão já aberta no navegador estava em recordação durante a captura de base. Blocos 1, 2 e 3 pendentes na abertura desta etapa.
 
-- Bloco 1 implementado. Inclui treino isolado com Direito Tributário, 12 cartões, quatro alternativas, uma pergunta de quatro linhas e uma pergunta longa. Testes Node cobrem migração histórica idempotente, primeira forma aos 10 acertos e estimativa da aposta. Verificação visual e publicação fazem parte do aceite do bloco.
+- Bloco 1 implementado. Inclui treino isolado com Direito Tributário, 12 cartões, quatro alternativas, uma pergunta de quatro linhas e uma pergunta longa. Testes Node cobrem migração histórica idempotente, primeira forma aos 10 acertos e estimativa da aposta. No Preview, a quarta alternativa termina em y=701 e a avaliação em y=735 na janela de 390×750. A Rota apareceu em Chama Dourada ao chegar ao cartão 11. Publicado em `9990997`.
+
+- Bloco 2 implementado. O adversário usa as tentativas já salvas na sessão, sem estado adicional no backup. A galeria guarda o cosmético pelo marco de selos. A suíte cobre dano, recordação, derrota e restauração de recompensa. Os selos de conquistas existentes continuam contribuindo.

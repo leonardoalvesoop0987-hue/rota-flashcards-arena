@@ -103,6 +103,10 @@ function study() {
   const game=s.mode==='game', form=equipped(data), hasChoices=card.options.length>0;
   const inAtlas=page()[2];
   const hasActor=!!Atlas.actor(data.atlas);
+  const showFight=inAtlas&&game;
+  const cosmetic=data.atlas?.cosmetics?.scene;
+  const scene=showFight&&cosmetic?' style="--cosmetic-scene:hsl('+Atlas.cosmetic(cosmetic).hue+' 56% 29% / .48)"':'';
+  const enemy=showFight?{...Saga.opponent(data,s,deckId,card),...Saga.fight(data,s,{pending:true,damage:testProfile?s.testDamage??0:0})}:null;
   const back=s.type==='fusion'?'fusoes':s.type==='hunt'?'procurados':inAtlas&&Atlas.matches(row)?'territorio/vale':'baralho/'+deckId;
   const ki=s.streak%3||(s.streak>0?3:0);
   const compact=!!p || card.prompt.length>164 || card.options.some(option=>option.length>160);
@@ -134,7 +138,7 @@ function study() {
   const reveal=!p?btn('choose',hasChoices?'Revelar sem responder':'Revelar resposta',{value:'null',primary:!hasChoices,ghost:hasChoices}):'';
   const floorBadge=s.streak>=3?'<span class="arena-combo">Combo ×'+s.streak+'</span>':'';
 
-  return '<div class="arena-session'+(game?'':' arena-plain')+'" data-compact="'+compact+'" data-answered="'+!!p+'"><header class="arena-top">'+
+  return '<div class="arena-session'+(game?'':' arena-plain')+'" data-compact="'+compact+'" data-answered="'+!!p+'"'+scene+'><header class="arena-top">'+
     '<a class="arena-icon arena-back" href="#'+e(appRoute(back))+'" aria-label="Voltar"><i aria-hidden="true"></i></a>'+
     meter(s.pos+1,s.order.length,'Posição na sessão')+
     '<span class="arena-count" aria-label="Cartão '+(s.pos+1)+' de '+s.order.length+'">'+(s.pos+1)+'/'+s.order.length+'</span>'+
@@ -144,7 +148,7 @@ function study() {
     (card.module!==row.deck.subject?'<p>'+e(card.module)+'</p>':'')+
     btn('toggle-mode',game?'Modo normal':'Modo gamificado',{ghost:true})+'</div></details></header>'+
     (game?'<aside class="arena-stage" data-form="'+(inAtlas?atlasStageForm():form)+'" data-ki="'+ki+'" data-streak="'+s.streak+'" data-outcome="'+e(p?.outcome)+'" aria-label="Mascote e placar">'+
-      (inAtlas?atlasArenaCharacter(s.fusion):arenaCharacter(form,p?.outcome))+floorBadge+
+      (inAtlas?atlasArenaCharacter(s.fusion,enemy):arenaCharacter(form,p?.outcome))+floorBadge+
       '<div class="arena-score"><div class="arena-scoreline"><strong>'+e(inAtlas?(Saga.fusion(s.fusion)?.name??(hasActor?Atlas.character(Atlas.actor(data.atlas)).name+' · '+Atlas.character(Atlas.actor(data.atlas)).names[atlasStageForm()]:'Rota · Guia')):forms[form].name)+'</strong>'+
       '<span class="arena-xp">'+fmt.format(inAtlas?(data.atlas.sessionXp['id:'+s.id]??0):s.xp)+' <small>XP</small></span></div>'+
       '<div class="arena-kiline"><div class="arena-ki" role="meter" aria-label="Ki da sequência" aria-valuemin="0" aria-valuemax="3" aria-valuenow="'+ki+'">'+
@@ -177,7 +181,9 @@ function results(id) {
   const here=new Set(rows.map(r=>r.deckId+'/'+r.cardId));
   const pending=reviewQueue(data).filter(r=>here.has(r.deckId+'/'+r.cardId));
   const {unlocked,recovered,combos}=sessionAchievements(data,id);
-  const actions=(row.archived?'': (pending.length?btn('result-review','Revisar '+countText(pending.length),{value:id,primary:true}):'')+
+  const fight=inAtlas?Saga.fight(data,session,{damage:testProfile?session.testDamage??0:0}):null;
+  const fightLabel=fight?(fight.hp===0?'Inimigo derrotado.':'O inimigo fugiu com '+fight.hp+'/'+fight.max+' de vida.'):'';
+  const actions=(fight?.hp&&fight.errors.length?btn('fight-review','Revisar os erros',{value:id,primary:true}):'')+(row.archived?'': (pending.length?btn('result-review','Revisar '+countText(pending.length),{value:id,primary:true}):'')+
     btn('repeat','Repetir treino',{value:id,primary:!pending.length}))+(inAtlas&&Atlas.matches(row)?link('territorio/vale','Voltar ao território'):link('baralho/'+session.deckId,'Voltar ao baralho'));
   const rewards=(!inAtlas&&unlocked.length)||combos||recovered.length?'<section class="panel result-achievements"><div class="panel-heading"><h2>Conquistas da sessão</h2></div>'+
     '<ul class="reward-list">'+(inAtlas?'':unlocked.map(i=>'<li class="unlock-row">'+art(i)+'<div><strong>'+e(forms[i].name)+'</strong><p class="fine">Forma conquistada nesta sessão</p></div></li>').join(''))+
@@ -190,6 +196,7 @@ function results(id) {
   return '<div class="stack"><section class="arena-result"><div class="arena-result-copy">'+
     '<p class="arena-kind">'+e(title(row))+'</p><h1>Sessão concluída</h1>'+
     '<p class="arena-result-count">'+e(countText(score.count,'cartão avaliado','cartões avaliados'))+'</p>'+
+    (fightLabel?'<p class="study-fight-result">'+fightLabel+'</p>':'')+
     '<div class="arena-result-stats">'+stat(score.hits,'Acertos')+stat(inAtlas?(data.atlas.sessionXp['id:'+id]??0):score.xp,inAtlas?'XP Atlas':'XP')+
     stat(session.best>=3?'×'+session.best:'—','Melhor combo')+stat(pending.length,'Para revisar')+'</div>'+
     '<div class="actions">'+actions+'</div></div>'+

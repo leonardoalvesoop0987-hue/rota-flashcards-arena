@@ -237,7 +237,12 @@ function atlasSpecial(counter=false) {
   burst.append(label);
   scene.append(burst);
   announce(label.textContent);
-  if(!counter)play('combo');
+  if(!counter){
+    play('combo');
+    const target=scene.querySelector('.study-enemy-art');
+    if(target&&motionOK())runMotion(target,[{transform:'none'},{transform:'translateX(12%) rotate(7deg)',offset:.45},
+      {transform:'none'}],{duration:625,easing:'ease-out'});
+  }
   if(motionOK())runMotion(burst,[{opacity:.25,transform:'scale(.75)'},{opacity:1,transform:'scale(1)',offset:.2},{opacity:1,offset:.68},{opacity:0,transform:'scale(1.08)'}],
     {duration:760,easing:'ease-out'});
   setTimeout(()=>burst.remove(),780);
@@ -267,4 +272,25 @@ function atlasMoment(message) {
   atlasMomentTimer=setTimeout(()=>node.remove(),780);
   runMotion(node,[{opacity:.35,transform:'translate(-50%,-6px)'},{opacity:1,transform:'translate(-50%,0)'}],
     {duration:260,easing:'ease-out'});
+}
+
+function atlasFightEffect(kind) {
+  const scene=main.querySelector('.ax-duel-study');
+  if(!scene)return;
+  const foe=scene.querySelector('.study-enemy-art');
+  const actor=scene.querySelector('.arena-character');
+  const impact=document.createElement('span');
+  impact.className='study-impact';
+  impact.dataset.kind=kind;
+  impact.textContent={hit:'−1 vida',miss:'Contra-ataque',skip:'Vai desistir?'}[kind];
+  scene.append(impact);
+  if(motionOK()){
+    const attacker=kind==='hit'?actor:foe;
+    const direction=kind==='hit'?1:-1;
+    runMotion(attacker,[{transform:'none'},{transform:'translateX('+direction*(kind==='skip'?5:22)+'%) scale(1.08)',offset:.36},{transform:'none'}],
+      {duration:kind==='skip'?420:530,easing:'ease-out'});
+    runMotion(impact,[{opacity:1,transform:'none'},{opacity:1,offset:.55},{opacity:.2,transform:'translateY(-12px)'}],
+      {duration:640,easing:'ease-out'});
+  }
+  setTimeout(()=>impact.remove(),670);
 }

@@ -65,7 +65,8 @@ function atlasTestPanel() {
     '. Os dados reais ficam separados.</p></header><div class="saga-test-grid">'+
     atlasButton('test-day','Avançar 1 dia','','ax-sub')+atlasButton('test-villain','Criar vilão','','ax-sub')+
     atlasButton('test-ki','Encher o Ki','','ax-sub')+atlasButton('test-fusion','Liberar fusões','','ax-sub')+
-    atlasButton('test-layout','Treino com 4 alternativas','','ax-sub')+'</div>'+
+    atlasButton('test-layout','Treino com 4 alternativas','','ax-sub')+
+    atlasButton('test-enemy','Derrubar inimigo','','ax-sub')+atlasButton('test-seals','Ganhar 5 selos','','ax-sub')+'</div>'+
     '<div class="saga-form"><label>Território<select class="field" id="test-territory">'+options(optionsList,'vale')+
     '</select></label><label>Domínio<select class="field" id="test-mastery"><option value="0">0%</option><option value="60">60%</option>'+
     '<option value="100">100%</option></select></label>'+atlasButton('test-mastery','Definir domínio do território','','ax-main')+'</div>'+
@@ -110,6 +111,18 @@ async function atlasTestAction(key) {
       const deck=testTaxDeck();
       applyDeck(d,validateDeck(deck));
       return beginMixed(d,deck.cards.map(card=>({deckId:deck.deckId,card})),{type:'train'});
+    } else if(key==='test-seals'){
+      let date=Saga.today(d.atlas);
+      for(let granted=0;granted<5;date++)if(Atlas.grant(d.atlas,'day:'+date,Date.now(),1))granted++;
+      Atlas.settleChests(d.atlas);
+    } else if(key==='test-enemy'){
+      if(!d.active){
+        const deck=d.decks.find(row=>row.deck.deckId==='atlas-demo-vale').deck;
+        const cards=deck.cards.slice(0,5);
+        beginMixed(d,cards.map(card=>({deckId:deck.deckId,card})),{type:'train'});
+      }
+      d.active.testDamage=Saga.fight(d,d.active).max;
+      return d.active.id;
     } else if(key==='test-ki'){
       const deck=d.decks.find(row=>row.deck.deckId==='atlas-demo-vale').deck;
       const cards=deck.cards.filter(card=>card.correct!==null).slice(0,5);
@@ -135,5 +148,6 @@ async function atlasTestAction(key) {
     go('atlas/estudo');
   }else if(key==='test-villain')go('procurados');
   else if(key==='test-fusion')go('fusoes');
+  else if(key==='test-seals')go('personagens/rota');
   else {render();notify(key==='test-day'?'Avançou um dia no teste.':'Domínio simulado atualizado.');}
 }

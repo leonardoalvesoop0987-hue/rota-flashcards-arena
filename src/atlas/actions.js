@@ -147,6 +147,12 @@ async function atlasAction(key,value) {
       if(!deckId){notify('Nenhum cartão ativo disponível para revisão.');return;}
       return startStudy(deckId,{type:'review',cardIds:pool.filter(r=>r.deckId===deckId).map(r=>r.cardId)});
     }
+    case 'equip-cosmetic': {
+      const [type,index]=value.split(':');
+      await mutate(d=>Atlas.equipCosmetic(d.atlas,type,Number(index)));
+      render();
+      return;
+    }
     case 'equip-hero': {
       const [id,form]=value.split(':');
       await mutate(d=>Atlas.equip(d.atlas,id,Number(form)));

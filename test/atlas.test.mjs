@@ -174,3 +174,35 @@ test('estimativa do ataque corresponde à regra e ao piso do saldo',()=>{
   assert.equal(actual.xp,quote.miss);
   assert.equal(Atlas.riskQuote(a,'vale-teste',card(0),time).eligible,false);
 });
+
+test('um selo por dia, baú a cada cinco selos e cosmético único após restaurar',async()=>{
+  const {d,deck}=entries(Array.from({length:20},(_,i)=>card(i)));
+  d.atlas=Atlas.blankAtlas();
+  d.atlas.migrated=true;
+  for(let n=0;n<5;n++){
+    for(const [i,c] of deck.cards.entries()){
+      const id=n+'-'+i;
+      const r={id,deckId:deck.deckId,cardId:c.id,at:time+n*tick,outcome:'miss',difficulty:3,sessionId:'train'};
+      Atlas.apply(d.atlas,d,r,c);
+      Atlas.apply(d.atlas,d,r,c);
+    }
+  }
+  assert.equal(d.atlas.validDays,5);
+  assert.equal(Object.keys(d.atlas.claimed).filter(id=>id.startsWith('day:')).length,5);
+  assert.equal(Atlas.sealCount(d.atlas),11);
+  assert.equal(Atlas.sealsLeft(d.atlas),4);
+  const first=d.atlas.claimed['cosmetic:1'];
+  Atlas.equipCosmetic(d.atlas,'aura',1);
+  const restored=await readAtlasBackup(await makeAtlasBackup(d));
+  Atlas.reconcileSeals(restored.atlas);
+  assert.equal(restored.atlas.cosmetics.aura,1);
+  assert.equal(restored.atlas.claimed['cosmetic:1'].at,first.at);
+  const isolated=Atlas.blankAtlas();
+  for(let n=1;n<=10;n++){
+    Atlas.grant(isolated,'day:'+n,time,1);
+    Atlas.settleChests(isolated,time);
+    assert.equal(Object.keys(isolated.claimed).filter(id=>id.startsWith('cosmetic:')).length,Math.floor(n/5));
+  }
+  assert.equal(isolated.claimed['cosmetic:2'].at,time);
+  assert.equal(Atlas.cosmetic(2).type,'pose');
+});

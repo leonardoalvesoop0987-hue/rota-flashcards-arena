@@ -116,6 +116,7 @@ async function studyAction(key,value) {
       if(s.mode==='game'){
         animateAnswer(outcome);
         if(outcome==='hit'||outcome==='miss')play(outcome);
+        if(inAtlas&&outcome!=='recall')atlasFightEffect(outcome);
         if(inAtlas&&outcome==='hit'&&(s.streak+1)%3===0)atlasSpecial();
         if(inAtlas&&outcome==='miss'&&data.active.pending.risk)atlasSpecial(true);
       }
@@ -125,7 +126,11 @@ async function studyAction(key,value) {
       if(location.hash!==studyRoute)return;
       render();
       focusNode(main.querySelector('[aria-pressed="true"][data-act="recall"]'));
-      if(s.mode==='game')animateRecall(data.active.pending.recalled);
+      if(s.mode==='game'){
+        const remembered=data.active.pending.recalled;
+        animateRecall(remembered);
+        if(inAtlas)atlasFightEffect(remembered?'hit':'miss');
+      }
     }else if(key==='toggle-risk'){
       if(!inAtlas||s.pending||s.order[s.pos].correct===null)return;
       await work(d=>{d.active.sure=!d.active.sure;});
@@ -142,6 +147,7 @@ async function studyAction(key,value) {
         const base=grade(d,s.id,s.pos,Number(value));
         const beforeLevel=Atlas.levelFor(d.atlas);
         const validDays=d.atlas.validDays;
+        const claimed=new Set(Object.keys(d.atlas.claimed));
         const attempt=d.attempts.at(-1);
         if(testProfile){
           attempt.atlasDay=Saga.today(d.atlas,attempt.at);
@@ -151,7 +157,10 @@ async function studyAction(key,value) {
         if(Saga.finishExam(d))d.atlas.exam.victorySession=base.id;
         Saga.unlockFusions(d);
         return {...base,atlas:receipt,atlasLevel:Atlas.levelFor(d.atlas)>beforeLevel,
-          dayValidated:d.atlas.validDays>validDays};
+          dayValidated:d.atlas.validDays>validDays,
+          achievements:Atlas.catalog.filter(([id])=>!claimed.has(id)&&d.atlas.claimed[id]).map(([,name])=>name),
+          chests:Object.keys(d.atlas.claimed).filter(id=>id.startsWith('cosmetic:')&&!claimed.has(id))
+            .map(id=>Atlas.cosmetic(Number(id.slice(9))).name)};
       });
       if(location.hash!==studyRoute)return;
       const after=sessionSnapshot(data.active);
@@ -171,8 +180,12 @@ async function studyAction(key,value) {
         showPower(reward.form,{earned:true,previous,onClose:advance});
       }else {
         advance();
-        if(inAtlas&&reward.dayValidated)atlasMoment('Dia validado · '+Atlas.heroGoal(data.atlas));
-        else if(inAtlas&&reward.atlas.form!==null)atlasMoment(Atlas.character(reward.atlas.actor).names[reward.atlas.form]+' conquistada.');
+        const moments=[];
+        if(reward.dayValidated)moments.push('Dia validado · '+Atlas.heroGoal(data.atlas));
+        if(reward.atlas.form!==null)moments.push(Atlas.character(reward.atlas.actor).names[reward.atlas.form]+' conquistada.');
+        if(reward.achievements.length)moments.push('Conquista · '+reward.achievements.join(', '));
+        if(reward.chests.length)moments.push('Baú aberto · '+reward.chests.join(', '));
+        if(inAtlas&&moments.length)atlasMoment(moments.join(' · '));
         else if(reward.atlasLevel)notify('Atlas · Nível '+Atlas.levelFor(data.atlas));
         if(s.mode==='game'&&reward.form!==null)play('power-'+reward.form);
         else if(s.mode==='game'&&reward.done)play('finish');
@@ -219,6 +232,11 @@ async function handle(key,value) {
       const current=entry(id).deck.cards.filter(c=>c.topic===topic);
       const matching=current.filter(c=>set.has(c.id));
       await startStudy(id,{cardIds:(matching.length?matching:current).map(c=>c.id)});
+      break;
+    }
+    case 'fight-review': {
+      const session=data.sessions.find(s=>s.id===value);
+      if(session)await startSagaSession(d=>sagaStudyItems(d,Saga.fight(d,session).errors),{type:'review'});
       break;
     }
     case 'result-review': {
@@ -371,7 +389,10 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshPro
 try {
   database=await openLocalProfile();
   data=await localSnapshot(database);
-  if(data.atlas?.rotaCreditVersion!==1)await mutate(d=>Atlas.giveRotaHistory(d.atlas,d));
+  if(data.atlas?.rotaCreditVersion!==1||data.atlas?.sealVersion!==1)await mutate(d=>{
+    Atlas.giveRotaHistory(d.atlas,d);
+    Atlas.reconcileSeals(d.atlas);
+  });
   render();
 } catch(error) {
   main.innerHTML=header('Armazenamento indisponível','Abra este arquivo em um navegador com armazenamento local habilitado para acessar a biblioteca.')+

@@ -31,7 +31,7 @@ async function readAtlasBackup(raw) {
   Atlas.check(a.form<4&&(a.formSelected===null||Number.isInteger(a.formSelected)&&a.formSelected>=0&&a.formSelected<=a.form),
     'A forma equipada é inválida.');
   for(const [id,reward] of Object.entries(a.claimed)){
-    Atlas.check(/^(char:(rota|lume|dorso|vertice|guara|bento|nara)|form:(rota|lume|dorso|vertice|guara|bento|nara):[1-3]|chest:vale|boss:vale|[ERCDBS][0-9]{2})$/.test(id)&&
+    Atlas.check(/^(char:(rota|lume|dorso|vertice|guara|bento|nara)|form:(rota|lume|dorso|vertice|guara|bento|nara):[1-3]|chest:vale|boss:vale|day:[0-9]+|cosmetic:[1-9][0-9]*|[ERCDBS][0-9]{2})$/.test(id)&&
       object(reward)&&Number.isSafeInteger(reward.at)&&reward.at>0&&Number.isInteger(reward.seals)&&reward.seals>=0&&reward.seals<=3,
       'O backup tem uma recompensa inválida.');
   }
@@ -54,7 +54,11 @@ async function readAtlasBackup(raw) {
   Atlas.check(a.fusions===undefined||object(a.fusions)&&Object.entries(a.fusions).every(([id,at])=>
     Saga.fusion(id)&&Number.isSafeInteger(at)&&at>0),'O histórico de fusões é inválido.');
   Atlas.check(!a.exam||Saga.validateExam(a.exam),'O cadastro da prova é inválido.');
+  Atlas.check(a.cosmetics===undefined||object(a.cosmetics)&&Object.entries(a.cosmetics).every(([type,index])=>
+    Atlas.cosmeticTypes.includes(type)&&Number.isSafeInteger(index)&&index>=0&&
+    (!index||a.claimed['cosmetic:'+index]&&Atlas.cosmetic(index).type===type)),'O cosmético equipado é inválido.');
   Atlas.giveRotaHistory(a,replacement);
+  Atlas.reconcileSeals(a);
   return {...replacement,atlas:a};
 }
 function mergeAtlasRewards(previous,next) {
@@ -72,5 +76,7 @@ function mergeAtlasRewards(previous,next) {
     item.form=Math.max(item.form,form);
     item.hits=Math.max(item.hits,Atlas.thresholds[item.form]);
   }
+  if(previous.cosmetics)next.cosmetics={...previous.cosmetics,...next.cosmetics};
+  Atlas.settleChests(next);
   return next;
 }

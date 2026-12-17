@@ -115,8 +115,10 @@ const Atlas = (() => {
     const unique=new Map();
     const pool=new Map();
     const due=new Map();
+    const objectives=new Set();
     for(const item of ordered(a,data)){
       const {mem,rewardKey,card}=item;
+      if(card.correct!==null)objectives.add(rewardKey);
       const flags=unique.get(rewardKey)??{seen:false,mastered:false};
       if(mem){
         flags.seen=true;
@@ -135,7 +137,7 @@ const Atlas = (() => {
     return {size,covered,mastered,coverage:size?Math.round(covered*100/size):0,mastery:size?Math.round(mastered*100/size):0,
       open:size>0 && covered*5>=size*3 && pool.size>=8,
       dominated:size>0 && covered*10>=size*9 && mastered*5>=size*4,
-      pool:[...pool.values()],due:[...due.values()]};
+      objectives:objectives.size,pool:[...pool.values()],due:[...due.values()]};
   }
   function giveRotaHistory(a,profile) {
     if(a.rotaCreditVersion===1)return;
@@ -198,6 +200,7 @@ const Atlas = (() => {
       use.answered[rewardKey]=true;
       if(++daily.answers===20){
         a.validDays++;
+        grant(a,'day:'+today,r.at,1);
         for(const hero of roster)if(a.validDays>=hero.days)grant(a,'char:'+hero.id,r.at);
       }
     }
@@ -264,6 +267,7 @@ const Atlas = (() => {
       Object.values(a.runs).some(r=>r.status==='won')];
     checks.forEach((ready,i)=>{if(ready)grant(a,catalog[i][0],at,catalog[i][2]);});
     if(t.dominated)grant(a,'chest:vale',at);
+    settleChests(a,at);
   }
   function legacyState(data) {
     const a=blankAtlas();
@@ -283,6 +287,7 @@ const Atlas = (() => {
     a.migrated=true;
     if(ordered.length)evaluate(a,data,ordered.at(-1).at);
     giveRotaHistory(a,data);
+    reconcileSeals(a);
     return a;
   }
   function missing(a) {
@@ -294,6 +299,53 @@ const Atlas = (() => {
     return {main:(n===1?'Falta 1 acerto':'Faltam '+n+' acertos')+' para '+character(id).names[from]+'.',
       side:hits+'/'+thresholds[from]+' acertos · '+character(id).name};
   }
+  const sealCount=a=>Object.values(a.claimed).reduce((sum,item)=>sum+item.seals,0);
+  const sealsLeft=a=>5-sealCount(a)%5;
+  const cosmeticTypes=['aura','pose','scene'];
+  const cosmeticNames=['Aura Boreal','Pose de Investida','Cenário do Crepúsculo'];
+  function cosmetic(index) {
+    const slot=(index-1)%3, edition=Math.ceil(index/3);
+    return {index,type:cosmeticTypes[slot],name:cosmeticNames[slot]+(edition>1?' '+edition:''),
+      hue:(165+39*(index-1))%360};
+  }
+  function settleChests(a,at=Date.now()) {
+    const total=Math.floor(sealCount(a)/5);
+    for(let i=1;i<=total;i++)grant(a,'cosmetic:'+i,at);
+  }
+  function reconcileSeals(a,at=Date.now()) {
+    if(a.sealVersion!==1){
+      for(const [date,log] of Object.entries(a.daily)){
+        if(log.answers>=20)grant(a,'day:'+date,at,1);
+      }
+      a.sealVersion=1;
+    }
+    settleChests(a,at);
+  }
+  function equipCosmetic(a,type,index) {
+    check(cosmeticTypes.includes(type)&&(index===0||
+      Number.isSafeInteger(index)&&index>0&&a.claimed['cosmetic:'+index]&&cosmetic(index).type===type),
+      'Cosmético ainda bloqueado.');
+    a.cosmetics??={};
+    a.cosmetics[type]=index;
+  }
+  function guardMissing(t) {
+    return Math.max(0,Math.ceil(t.size*.6)-t.covered,8-t.pool.length);
+  }
+  function achievementProgress(a,data,at=Date.now()) {
+    const t=territory(a,data,at);
+    const count=map=>Object.keys(map).length;
+    const covered=Math.min(t.covered,Math.floor(t.size/8*t.covered));
+    const known=Object.values(a.memory).some(m=>m.good>=m.needed&&currentDay(a,at)-m.due<8);
+    const values=[[count(a.distinct),1],[count(a.distinct),10],[covered,Math.ceil(Math.max(8,t.size)*.6)],
+      [count(a.revised),1],[count(a.recovered),3],[a.validDays,2],[Number(known),1],
+      [Math.min(t.covered,Math.floor(t.mastered*9/8)),Math.ceil(Math.max(8,t.size)*.9)],
+      [0,1],[0,1]];
+    return catalog.map(([id,name,seals,rule],i)=>{
+      const done=!!a.claimed[id];
+      const [count,goal]=values[i];
+      return {id,name,seals,rule,done,total:goal,current:done?goal:Math.min(count,goal)};
+    }).sort((x,y)=>Number(x.done)-Number(y.done)||y.current/y.total-x.current/x.total);
+  }
   function level(xp) {
     let result=1;
     for(let n=2;n<=50 && Math.round(14*(n-1)*(n-1)+36*(n-1))<=xp;n++)result=n;
@@ -301,5 +353,5 @@ const Atlas = (() => {
   }
   const levelFor=a=>level(Math.max(a.xp,a.peakXp??0));
   return {thresholds,formNames,catalog,day,currentDay,observeClock,blankAtlas,identity,matches,territory,apply,evaluate,
-    legacyState,settingsForm,actor,missing,grant,level,levelFor,check,roster,character,owns,reached,equip,giveRotaHistory,riskQuote,dailyGoal,dayLabel,heroGoal,actorHits};
+    legacyState,settingsForm,actor,missing,grant,level,levelFor,check,roster,character,owns,reached,equip,giveRotaHistory,riskQuote,dailyGoal,dayLabel,heroGoal,actorHits,sealCount,sealsLeft,cosmeticTypes,cosmetic,settleChests,reconcileSeals,equipCosmetic,guardMissing,achievementProgress};
 })();

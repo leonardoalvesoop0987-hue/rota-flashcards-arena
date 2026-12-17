@@ -4,10 +4,26 @@ const Saga = (() => {
     for(const char of value)n=Math.imul(n^char.codePointAt(0),16777619);
     return n>>>0;
   }
-  function wanted(profile,withDefeated=false) {
+  function fight(profile,session,{pending=false,damage=0}={}) {
+    const max=Math.ceil((session.order?.length??session.pos)*.7);
+    let hits=damage;
+    const errors=[];
+    for(const attempt of profile.attempts){
+      if(attempt.sessionId!==session.id)continue;
+      if(attempt.outcome==='hit'||attempt.recalled===true)hits++;
+      else errors.push(attempt);
+    }
+    if(pending&&(session.pending?.outcome==='hit'||session.pending?.recalled===true))hits++;
+    return {max,hp:Math.max(0,max-hits),errors};
+  }
+  function opponent(profile,session,deckId,card) {
+    const threat=wanted(profile,false,deckId+'/'+card.id)[0];
+    return threat??{name:'Sentinela',portrait:hash(session.id)%12,rank:1};
+  }
+  function wanted(profile,withDefeated=false,only=null) {
     const atlas=profile.atlas;
     const runs=Object.values(atlas.runs).flatMap(run=>run.responses);
-    const events=[...profile.attempts,...runs].sort((a,b)=>a.at-b.at);
+    const events=[...profile.attempts,...runs].filter(event=>!only||event.deckId+'/'+event.cardId===only).sort((a,b)=>a.at-b.at);
     const records=new Map();
     for(const event of events){
       if(event.outcome!=='hit'&&event.outcome!=='miss')continue;
@@ -164,5 +180,5 @@ const Saga = (() => {
     Atlas.check(first.length===10&&second.length===10,'A fusão precisa de dez cartões diferentes de cada território.');
     return first.flatMap((item,i)=>[item,second[i]]);
   }
-  return {hash,wanted,riskyTopics,episode,fusions,fusion,fusionTerritories,qualifies,unlockFusions,fusionCards,today,territories,mastery,ordinal,validateExam,examStatus,saveExam,finishExam};
+  return {hash,fight,opponent,wanted,riskyTopics,episode,fusions,fusion,fusionTerritories,qualifies,unlockFusions,fusionCards,today,territories,mastery,ordinal,validateExam,examStatus,saveExam,finishExam};
 })();

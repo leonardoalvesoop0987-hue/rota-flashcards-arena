@@ -36,6 +36,15 @@ function atlasGoalRing(a) {
   return '<div class="ax-daily-goal'+(goal===20?' complete':'')+'"><span class="ax-daily-ring" style="--goal:'+goal*5+'%" aria-hidden="true"></span>'+
     '<span>Hoje: <b>'+goal+'/20</b></span></div>';
 }
+function atlasGuardLabel(t) {
+  if(!t.size)return 'Importe um baralho';
+  if(t.objectives<8)return 'Faltam '+countText(8-t.objectives,'cartão objetivo','cartões objetivos')+' no território';
+  return 'Abre em '+countText(Atlas.guardMissing(t));
+}
+const atlasSealHint=a=>{
+  const left=Atlas.sealsLeft(a);
+  return (left===1?'Falta 1 selo':'Faltam '+left+' selos');
+};
 function atlasMap(detail=false) {
   const a=data.atlas;
   const t=Atlas.territory(a,data);
@@ -43,7 +52,7 @@ function atlasMap(detail=false) {
   const active=data.active&&data.decks.some(r=>r.deck.deckId===data.active.deckId&&Atlas.matches(r));
   const run=ValeBoss.live(a);
   const boss=ValeBoss.obstacle(a,data);
-  const key=run?'Retomar desafio':a.claimed['boss:vale']?'Guardião vencido':t.open?'Guardião disponível':'Guardião bloqueado';
+  const key=run?'Retomar desafio':a.claimed['boss:vale']?'Guardião vencido':t.open?'Guardião disponível':atlasGuardLabel(t);
   const chest=a.claimed['chest:vale'];
   const metrics='<div class="ax-territory-metrics"><div><span>Cobertura</span><b>'+t.coverage+'%</b>'+atlasProgress(t.covered,t.size,'Cobertura')+'</div>'+
     '<div><span>Domínio</span><b>'+t.mastery+'%</b>'+atlasProgress(t.mastered,t.size,'Domínio')+'</div></div>';
@@ -98,7 +107,7 @@ function atlasTerritory(id){
 function atlasNext() {
   const {main,side}=Atlas.missing(data.atlas);
   return '<aside class="ax-next">'+atlasIcon('star')+'<div><h2>Próximo desbloqueio</h2><b>'+e(main)+'</b>'+
-    (side?'<small>'+e(side)+'</small>':'')+'</div>'+atlasLink('personagens/rota','Ver Rota','ax-sub')+'</aside>';
+    (side?'<small>'+e(side)+'</small>':'')+'<small>'+atlasSealHint(data.atlas)+' para o próximo baú.</small></div>'+atlasLink('personagens/rota','Ver Rota','ax-sub')+'</aside>';
 }
 function atlasBossView(id){
   const a=data.atlas;
@@ -159,19 +168,31 @@ function atlasCharacters(id) {
   return atlasShell(atlasScene('<div class="ax-character-hero">'+atlasImg(hero.id+'-'+(fig+1),'',hero.name)+
     '<div><span class="ax-caption">ELENCO DO ATLAS</span><h1>'+e(hero.name)+'</h1><p>'+e(hero.attack)+'</p></div></div>','ax-profile')+
     '<section class="ax-screen">'+roster+'<h2>Formas</h2><div class="ax-form-grid">'+forms+'</div>'+
-    atlasLink('colecao','Formas da Arena','ax-sub')+'</section>','Personagens','personagens/rota','atlas');
+    atlasCosmetics(a)+atlasLink('colecao','Formas da Arena','ax-sub')+'</section>','Personagens','personagens/rota','atlas');
+}
+function atlasCosmetics(a) {
+  const earned=Object.keys(a.claimed).filter(id=>id.startsWith('cosmetic:')).map(id=>Atlas.cosmetic(Number(id.slice(9))));
+  const types={aura:'Aura',pose:'Pose',scene:'Cenário'};
+  const items=earned.map(item=>{
+    const on=a.cosmetics?.[item.type]===item.index;
+    return '<article class="ax-cosmetic" style="--accent:hsl('+item.hue+' 82% 64%)">'+atlasIcon(item.type==='scene'?'map':item.type==='pose'?'face':'star')+
+      '<div><strong>'+e(item.name)+'</strong><small>'+types[item.type]+' · '+item.index*5+' selos</small></div>'+
+      atlasButton('equip-cosmetic',on?'Remover':'Equipar',item.type+':'+(on?0:item.index),'ax-sub')+'</article>';
+  }).join('');
+  return '<section class="ax-cosmetics"><h2>Galeria de selos</h2><p>'+Atlas.sealCount(a)+' selos acumulados · '+atlasSealHint(a)+
+    ' para o próximo baú.</p>'+(items||'<p>O primeiro baú libera a Aura Boreal com 5 selos.</p>')+'</section>';
 }
 function atlasAchievements(){
   const a=data.atlas;
-  const seals=Object.values(a.claimed).reduce((n,r)=>n+r.seals,0);
-  const revealed=Atlas.catalog.filter(([id])=>a.claimed[id]).length;
-  const rows=Atlas.catalog.map(([id,name,seals,rule])=>{
-    const won=a.claimed[id];
-    return '<article class="ax-row'+(won?' earned':'')+'"><img width="42" height="42" src="./atlas/ach-'+id.toLowerCase()+'.svg" alt=""><div><strong>'+
-      e(!won&&id==='S01'?'Conquista secreta':name)+'</strong><small>'+e(won?'Conquistada':rule)+'</small></div><span class="ax-reward">'+seals+
-      (seals===1?' Selo':' Selos')+'</span></article>';
-  }).join('');
-  return atlasShell('<section class="ax-screen"><p class="ax-caption">'+revealed+'/10 CONQUISTAS · '+seals+' SELOS</p><h1>Conquistas do Vale</h1>'+
+  const seals=Atlas.sealCount(a);
+  const progress=Atlas.achievementProgress(a,data);
+  const revealed=progress.filter(row=>row.done).length;
+  const rows=progress.map(({id,name,seals,rule,done,current,total})=>
+    '<article class="ax-row'+(done?' earned':'')+'"><img width="42" height="42" src="./atlas/ach-'+id.toLowerCase()+'.svg" alt=""><div><strong>'+
+    e(!done&&id==='S01'?'Conquista secreta':name)+'</strong><small>'+e(done?'Conquistada':rule)+'</small>'+
+    atlasProgress(current,total,name)+ '</div><span class="ax-reward">'+current+'/'+total+'<small>'+seals+
+    (seals===1?' selo':' selos')+'</small></span></article>').join('');
+  return atlasShell('<section class="ax-screen"><p class="ax-caption">'+revealed+'/'+progress.length+' CONQUISTAS · '+seals+' SELOS</p><h1>Conquistas do Atlas</h1>'+
     '<div class="ax-rewards">'+rows+'</div></section>','Conquistas','conquistas','atlas');
 }
 function atlasLevel(){
@@ -182,10 +203,16 @@ function atlasLevel(){
     atlasLink('atlas','Voltar ao mapa','ax-main')+'</div>','ax-small-scene'),'Progresso','atlas','atlas');
 }
 
-function atlasArenaCharacter(fusionId=null){
-  return '<div class="arena-scene ax-arena" aria-hidden="true"><div class="arena-ground"></div><div class="arena-aura">'+
-    '<div class="arena-glow"></div><div class="arena-flames">'+'<i></i>'.repeat(7)+'</div>'+
-    '<div class="arena-sparks">'+'<i></i>'.repeat(12)+'</div></div><div class="arena-character">'+
-    atlasFighter('ax-arena-fox','',fusionId)+
-    '</div><div class="arena-shock"></div><div class="arena-burst"></div></div>';
+function atlasArenaCharacter(fusionId=null,enemy=null) {
+  const equipped=data.atlas.cosmetics??{};
+  const style=equipped.aura?' style="--energy-bright:hsl('+Atlas.cosmetic(equipped.aura).hue+' 90% 70%)"':'';
+  const stance=equipped.pose?' ax-cosmetic-pose':'';
+  const opponent=enemy?'<div class="study-enemy'+(enemy.hp===0?' fallen':'')+'"><div class="study-enemy-art saga-villain" data-rank="'+enemy.rank+
+    '" style="--col:'+enemy.portrait%4*100/3+'%;--row:'+Math.floor(enemy.portrait/4)*50+'%"></div>'+
+    '<div class="study-enemy-hud"><strong title="'+e(enemy.name)+'">'+e(enemy.name)+'</strong><div>'+
+    atlasProgress(enemy.hp,enemy.max,'Vida de '+enemy.name)+'<span>'+enemy.hp+'/'+enemy.max+'</span></div></div></div>':'';
+  return '<div class="arena-scene ax-arena'+(enemy?' ax-duel-study':'')+stance+'"'+(enemy?'':' aria-hidden="true"')+style+'>'+
+    '<div class="arena-ground"></div><div class="arena-aura"><div class="arena-glow"></div><div class="arena-flames">'+'<i></i>'.repeat(7)+'</div>'+
+    '<div class="arena-sparks">'+'<i></i>'.repeat(12)+'</div></div><div class="arena-character">'+atlasFighter('ax-arena-fox','',fusionId)+
+    '</div>'+opponent+'<div class="arena-shock"></div><div class="arena-burst"></div></div>';
 }
