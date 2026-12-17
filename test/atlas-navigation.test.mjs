@@ -4,7 +4,7 @@ import test from 'node:test';
 import {runInNewContext} from 'node:vm';
 
 const source=new URL('../src/',import.meta.url);
-const files=['model.js','atlas/rules.js','atlas/worlds.js','atlas/learning.js','atlas/combat.js','atlas/economy.js','atlas/exams.js','atlas/campaign.js','atlas/rpg-views.js','atlas/boss.js','atlas/saga.js','app-state.js','effects.js','atlas/views.js','atlas/menus.js','atlas/saga-views.js','atlas/preview.js','views.js'];
+const files=['model.js','atlas/rules.js','atlas/worlds.js','atlas/learning.js','atlas/combat.js','atlas/economy.js','atlas/exams.js','atlas/campaign.js','atlas/rpg-views.js','atlas/boss.js','atlas/saga.js','app-state.js','effects.js','atlas/views.js','atlas/menus.js','atlas/saga-views.js','atlas/preview.js','activities.js','activity-views.js','views.js'];
 const code=await Promise.all(files.map(name=>readFile(new URL(name,source),'utf8')));
 const html=await readFile(new URL('shell.html',source),'utf8');
 const example=JSON.parse(html.match(/id="example-data">([\s\S]*?)<\/script>/)[1]);
@@ -47,7 +47,7 @@ test('biblioteca, detalhes, estatísticas, ajustes e coleção mantêm a navega�
   assert.match(library,/class="ax-shell"/);
   assert.match(library,/href="#atlas\/baralho\//);
   assert.match(library,/href="#atlas\/estatisticas"/);
-  assert.match(library,/href="#atlas\/baralhos" aria-current="page"/);
+  assert.match(library,/href="#estudos" aria-current="page"/);
   const deckId=example.deckId;
   assert.match(render('#atlas/baralho/'+deckId),/href="#atlas\/baralhos"/);
   assert.match(render('#atlas/estatisticas'),/class="ax-shell"/);

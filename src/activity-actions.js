@@ -36,9 +36,31 @@ async function readActivityFiles(files){
     try{
       if(file.size>40*1024*1024)throw Error('Arquivo maior que 40 MiB.');
       rows.push({name:file.name,document:JSON.parse(await file.text())});
-    }catch(error){rows.push({name:file.name,document:null});}
+    }catch(error){rows.push({name:file.name,document:null,error:'Arquivo ilegível ou acima do limite.'});}
   }
-  if(rows.length)return previewActivities(rows);
+  if(!rows.length)return;
+  if(rows.length===1&&rows[0].document?.format==='rota-flashcards.deck')return importDeck(rows[0].document);
+  if(!rows.some(r=>r.document?.format==='rota-flashcards.deck'))return previewActivities(rows);
+  const checked=rows.map(r=>{
+    try{
+      if(r.document?.format==='rota-flashcards.deck'){
+        const deck=validateDeck(r.document),old=entry(deck.deckId),kind=compareDeck(old?.deck,deck).kind;
+        return {...r,document:deck,kind,deck:true};
+      }
+      return {...r,kind:Activities.preview(data,r.document)};
+    }catch(error){return {...r,kind:'invalid',error:error.message};}
+  });
+  const valid=checked.filter(r=>['new','update','same'].includes(r.kind));
+  openDialog('Importar arquivos','<ul>'+checked.map(r=>'<li>'+e(r.name)+' · '+e(({new:'Novo',update:'Atualização',same:'Já importado',conflict:'Conflito',older:'Revisão antiga',invalid:'Inválido'})[r.kind])+
+    (r.error?' · '+e(r.error):'')+'</li>').join('')+'</ul>',valid.length?'Salvar arquivos':null,valid.length?async()=>{
+      const result=await mutate(d=>{
+        let saved=0;const errors=[];
+        for(const r of valid)try{if(r.deck?applyDeck(d,r.document):Activities.importDoc(d,r.document))saved++;}
+        catch(error){errors.push(r.name+': '+error.message);}
+        return {saved,errors};
+      });
+      go('estudos');notify(result.saved+' arquivos salvos'+(result.errors.length?' · '+result.errors.join(' / '):'')+'.');
+    }:null);
 }
 function activityForm(){
   const form=main.querySelector('[data-activity-answer]');
