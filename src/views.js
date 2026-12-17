@@ -127,7 +127,7 @@ function study() {
   const gradeControls=canGrade?'<div class="arena-grade" role="group" aria-labelledby="arena-grade-title">'+
     '<p id="arena-grade-title">Dificuldade <span>· Toque para '+(s.pos+1===s.order.length?'concluir':'avançar')+'</span></p>'+
     '<div class="arena-grade-options">'+labels.map((label,i)=>'<button type="button" class="button" data-act="grade" data-value="'+i+
-      '" aria-keyshortcuts="'+(i+1)+'">'+e(label)+'</button>').join('')+'</div></div>':'';
+      '" data-key="'+(i+1)+'" aria-keyshortcuts="'+(i+1)+'">'+e(label)+'</button>').join('')+'</div></div>':'';
   const risk=inAtlas&&hasChoices&&!p?Atlas.riskQuote(data.atlas,deckId,card):null;
   const riskButton=risk?'<button class="button saga-risk-button" type="button" data-act="toggle-risk" aria-describedby="risk-estimate" aria-pressed="'+
     !!s.sure+'">Tenho certeza</button>':'';
