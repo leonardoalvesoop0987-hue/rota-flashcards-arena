@@ -187,7 +187,7 @@ Estado inicial registrado: mapa atual visto no Preview em 390×844 e treino atua
 - [x] vilao-0
 - [x] vilao-1
 - [x] vilao-2
-- [ ] vilao-4
+- [x] vilao-4
 - [ ] vilao-5
 - [ ] vilao-6
 - [ ] vilao-7
