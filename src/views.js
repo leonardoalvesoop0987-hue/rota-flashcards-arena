@@ -271,7 +271,7 @@ function settings() {
     '<div class="row"><span>Som</span>'+btn('sound',p.sound?'Desligar':'Ligar')+'</div>'+
     '<div class="row"><label for="volume">Volume dos efeitos</label><div class="power-volume"><input id="volume" type="range" min="0" max="100" value="'+effectVolume+'">'+
     '<output id="volume-label" for="volume">'+effectVolume+'%</output></div></div>'+
-    '<div class="row"><span>Animações</span>'+btn('motion',reduce.matches?'Reduzidas pelo sistema':p.motion?'Desligar':'Ligar',{disabled:reduce.matches})+'</div></section>'+
+    '<div class="row"><span>Animações</span>'+btn('motion',p.motion?'Desligar':'Ligar')+'</div></section>'+
     '<section class="panel"><div class="panel-heading"><h2>Backup e restauração</h2></div><p class="muted">Baralhos e progresso ficam no perfil deste navegador. O backup é a forma de levar seus dados para outro dispositivo.</p>'+
     '<p class="fine" style="margin-top:7px">'+countText(data.decks.length,'baralho','baralhos')+' · '+data.attempts.length+' avaliações'+(data.active?' · 1 sessão em andamento':'')+'</p>'+
     '<div class="actions" style="margin-top:10px">'+btn('backup','Exportar backup',{primary:true})+btn('restore','Restaurar backup')+'</div></section></div>';

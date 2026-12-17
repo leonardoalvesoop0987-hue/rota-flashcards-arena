@@ -80,7 +80,7 @@ async function startStudy(deckId,details={}) {
     'Iniciar treino',start);
 }
 function flashInGallery(i) {
-  if(!data.prefs.motion||reduce.matches)return;
+  if(!data.prefs.motion)return;
   const body=document.querySelector('.forms-grid .fox[data-form="'+i+'"] .pose-'+i+' .motion-body');
   body?.animate?.([{transform:'scale(.85)',opacity:.48},{transform:'scale(1.12)',opacity:1},{transform:'scale(1)'}],
     {duration:590,easing:'ease-out'});
@@ -376,12 +376,7 @@ window.addEventListener('hashchange',()=>{
   render(true);
 });
 systemTheme.addEventListener?.('change',()=>{if(data)applyPrefs();});
-reduce.addEventListener?.('change',()=>{
-  if(!data)return;
-  applyPrefs();
-  if(reduce.matches&&powerDialog.open)powerDialog.close();
-  if(page()[0]==='ajustes')render();
-});
+
 channel?.addEventListener('message',event=>{
   if(event.data?.revision>data?.revision)refreshProfile();
 });

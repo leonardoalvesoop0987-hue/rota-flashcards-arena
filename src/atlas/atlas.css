@@ -223,9 +223,7 @@
   .ax-map-fox {left:62%;}
   .ax-next {flex-wrap:wrap;}
 }
-@media(prefers-reduced-motion:reduce) {
-  .ax-shell *,.ax-power *,.ax-arena-fox {animation:none!important;transition:none!important;}
-}
+
 html[data-motion=off] .ax-shell *,html[data-motion=off] .ax-power *,html[data-motion=off] .ax-arena-fox {animation:none!important;transition:none!important;}
 
 /* Shared library and settings controls keep the Atlas palette, including dialogs. */
@@ -482,4 +480,4 @@ html[data-motion=off] .saga-special::before {display:none;}
   .ax-open .ax-map-world {padding-bottom:306px;min-height:780px;}
   .ax-open .ax-map-world .ax-trail-world {height:455px;min-height:455px;}
 }
-@media(prefers-reduced-motion:reduce){.ax-walker {animation:none!important;}}
+html[data-motion=off] .ax-walker {animation:none!important;}

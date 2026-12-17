@@ -3,7 +3,7 @@ const main=$('main'),dialog=$('dialog');
 const e=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const fmt=new Intl.NumberFormat('pt-BR');
 const date=new Intl.DateTimeFormat('pt-BR',{dateStyle:'short'});
-const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+
 const systemTheme=matchMedia('(prefers-color-scheme: light)');
 const channel=typeof BroadcastChannel==='function'?new BroadcastChannel('rota-flashcards-data'):null;
 const sharedViews=new Set(['baralhos','baralho','estudo','resultado','estatisticas','colecao','ajustes']);

@@ -65,7 +65,7 @@ function play(effect) {
     }
   }catch{ /* Os efeitos visuais continuam ativos. */ }
 }
-function motionOK(){return !!data?.prefs.motion&&!reduce.matches;}
+function motionOK(){return !!data?.prefs.motion;}
 function runMotion(node,frames,options){
   if(!motionOK()||typeof node?.animate!=='function')return null;
   return node.animate(frames,options);
