@@ -239,9 +239,7 @@ function atlasSpecial(counter=false) {
   announce(label.textContent);
   if(!counter){
     play('combo');
-    const target=scene.querySelector('.study-enemy-art');
-    if(target&&motionOK())runMotion(target,[{transform:'none'},{transform:'translateX(12%) rotate(7deg)',offset:.45},
-      {transform:'none'}],{duration:625,easing:'ease-out'});
+
   }
   if(motionOK())runMotion(burst,[{opacity:.25,transform:'scale(.75)'},{opacity:1,transform:'scale(1)',offset:.2},{opacity:1,offset:.68},{opacity:0,transform:'scale(1.08)'}],
     {duration:760,easing:'ease-out'});
@@ -274,28 +272,59 @@ function atlasMoment(message) {
     {duration:260,easing:'ease-out'});
 }
 
+let lastDuelSession=null;
+function studyDuelIntro() {
+  const scene=main.querySelector('.ax-duel-study');
+  if(!scene){lastDuelSession=null;return;}
+  if(lastDuelSession===data.active?.id)return;
+  lastDuelSession=data.active?.id;
+  if(!motionOK())return;
+  runMotion(scene.querySelector('.arena-character'),[{transform:'translateX(-90%)',opacity:0},{transform:'none',opacity:1}],{duration:600,easing:'ease-out'});
+  runMotion(scene.querySelector('.study-enemy-art'),[{transform:'translateX(90%)',opacity:0},{transform:'none',opacity:1}],{duration:600,easing:'ease-out'});
+  duelLabel(scene,'VS',650);
+}
+function duelLabel(scene,text,duration,kind='') {
+  const label=document.createElement('span');
+  label.className='study-impact '+kind;
+  label.textContent=text;
+  scene.append(label);
+  setTimeout(()=>label.remove(),duration);
+}
 function atlasFightEffect(kind) {
   const scene=main.querySelector('.ax-duel-study');
-  if(!scene)return;
-  const hp=Number(scene.querySelector('.study-enemy progress').value);
-  if(!hp){
-    const fight=Saga.fight(data,data.active,{damage:testProfile?data.active.testDamage??0:0});
-    if(!fight.hp)return;
+  if(!scene||!motionOK())return;
+  const actor=scene.querySelector('.arena-character'), hero=scene.querySelector('.ax-fight-hero');
+  const foe=scene.querySelector('.study-enemy-art'), hp=Number(scene.querySelector('.study-enemy progress').value);
+  const base=hero?.classList.contains('ax-fight-hero')&&hero.getAttribute('src').includes('rota-fight-');
+  const heroSrc=hero?.getAttribute('src');
+  const pose=(node,src)=>{if(node&&src)node.setAttribute('src',src);};
+  const heroPose=name=>{if(base)pose(hero,atlasAsset('rota-fight-'+name));};
+  const foePose=name=>pose(foe,atlasAsset('sentinel-fight-'+name));
+  const later=(ms,fn)=>setTimeout(()=>{if(scene.isConnected)fn();},ms);
+  if(kind==='skip'||kind==='recall'){
+    foePose('laugh');duelLabel(scene,'Ha!',500);
+    later(500,()=>foePose(hp?'guard':'fall'));return;
   }
-  const foe=scene.querySelector('.study-enemy-art');
-  const actor=scene.querySelector('.arena-character');
-  const impact=document.createElement('span');
-  impact.className='study-impact';
-  impact.dataset.kind=kind;
-  impact.textContent={hit:hp?'−1 vida':'Nocaute',miss:'Contra-ataque',skip:'Vai desistir?'}[kind];
-  scene.append(impact);
-  if(motionOK()){
-    const attacker=kind==='hit'?actor:foe;
-    const direction=kind==='hit'?1:-1;
-    runMotion(attacker,[{transform:'none'},{transform:'translateX('+direction*(kind==='skip'?5:22)+'%) scale(1.08)',offset:.36},{transform:'none'}],
-      {duration:kind==='skip'?420:530,easing:'ease-out'});
-    runMotion(impact,[{opacity:1,transform:'none'},{opacity:1,offset:.55},{opacity:.2,transform:'translateY(-12px)'}],
-      {duration:640,easing:'ease-out'});
-  }
-  setTimeout(()=>impact.remove(),670);
+  const hit=kind==='hit', critical=hit&&!!data.active?.pending?.risk;
+  const strike=hit?actor:foe, victim=hit?foe:actor;
+  if(hit)heroPose((data.active.streak+1)%3===2?'kick':'punch');
+  else foePose('attack');
+  const dir=hit?1:-1;
+  runMotion(strike,[{transform:'none'},{transform:'translateX('+(-dir*9)+'%)',offset:.133},
+    {transform:'translateX('+(dir*35)+'%)',offset:.32},{transform:'translateX('+(dir*35)+'%)',offset:.413},
+    {transform:'none'}],{duration:750,easing:'linear'});
+  later(240,()=>{
+    if(hit)foePose('hit');else heroPose('hit');
+    duelLabel(scene,critical?'CRÍTICO':hit?'✦ −1':'✦',450,critical?'critical':'');
+    scene.classList.add('duel-flash');
+    runMotion(scene,[{transform:'translateX(0)'},{transform:'translateX(-'+(critical?9:4)+'px)'},{transform:'translateX(4px)'},{transform:'none'}],{duration:220});
+    runMotion(victim,[{transform:'none',filter:hit?'none':'sepia(1) saturate(6)'},{transform:'translateX('+(dir*16)+'%) rotate('+(dir*9)+'deg)',offset:.4},{transform:'none'}],{duration:440,easing:'ease-out'});
+  });
+  later(310,()=>scene.classList.remove('duel-flash'));
+  later(750,()=>{
+    if(base)pose(hero,heroSrc);
+    if(!hp){foePose('fall');heroPose('win');duelLabel(scene,'K.O.',900);
+      later(900,()=>{if(base)pose(hero,heroSrc);});}
+    else foePose('guard');
+  });
 }

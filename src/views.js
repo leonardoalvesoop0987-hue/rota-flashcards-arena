@@ -317,7 +317,8 @@ function render(focus=false) {
       atlasButton('clock','Usar data atual','','ax-sub')+'</aside>');
   }
   hydrateFoxes();
-  if(fullStudy&&atlasPage)watchStudyScroll();
+  if(fullStudy&&atlasPage){watchStudyScroll();studyDuelIntro();}
+  else lastDuelSession=null;
   if(fullStudy&&nextTestBurst===data.active.id){nextTestBurst=null;atlasSpecial();}
   if(fullStudy&&nextFusionIntro===data.active.id){
     nextFusionIntro=null;

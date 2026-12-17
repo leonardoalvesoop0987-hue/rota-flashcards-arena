@@ -116,9 +116,9 @@ async function studyAction(key,value) {
       if(s.mode==='game'){
         animateAnswer(outcome);
         if(outcome==='hit'||outcome==='miss')play(outcome);
-        if(inAtlas&&outcome!=='recall')atlasFightEffect(outcome);
-        if(inAtlas&&outcome==='hit'&&(s.streak+1)%3===0)atlasSpecial();
-        if(inAtlas&&outcome==='miss'&&data.active.pending.risk)atlasSpecial(true);
+        if(inAtlas)atlasFightEffect(outcome);
+        if(inAtlas&&motionOK()&&outcome==='hit'&&(s.streak+1)%3===0)atlasSpecial();
+        if(inAtlas&&motionOK()&&outcome==='miss'&&data.active.pending.risk)atlasSpecial(true);
       }
       focusNode($('feedback-title'));
     }else if(key==='recall'){

@@ -282,12 +282,14 @@ function atlasArenaCharacter(fusionId=null,enemy=null) {
   const equipped=data.atlas.cosmetics??{};
   const style=equipped.aura?' style="--energy-bright:hsl('+Atlas.cosmetic(equipped.aura).hue+' 90% 70%)"':'';
   const stance=equipped.pose?' ax-cosmetic-pose':'';
-  const opponent=enemy?'<div class="study-enemy'+(enemy.hp===0?' fallen':'')+'"><div class="study-enemy-art saga-villain" data-rank="'+enemy.rank+
-    '" style="--col:'+enemy.portrait%4*100/3+'%;--row:'+Math.floor(enemy.portrait/4)*50+'%"></div>'+
+  const base=!fusionId&&(Atlas.actor(data.atlas)??'rota')==='rota'&&atlasStageForm()===0;
+  const hero=base?atlasImg('rota-fight-guard','ax-arena-fox ax-fight-hero'):atlasFighter('ax-arena-fox ax-fight-hero','',fusionId);
+  const opponent=enemy?'<div class="study-enemy'+(enemy.hp===0?' fallen':'')+'">'+
+    atlasImg(enemy.hp===0?'sentinel-fight-fall':'sentinel-fight-guard','study-enemy-art')+
     '<div class="study-enemy-hud"><strong title="'+e(enemy.name)+'">'+e(enemy.name)+'</strong><div>'+
     atlasProgress(enemy.hp,enemy.max,'Vida de '+enemy.name)+'<span>'+enemy.hp+'/'+enemy.max+'</span></div></div></div>':'';
   return '<div class="arena-scene ax-arena'+(enemy?' ax-duel-study':'')+stance+'"'+(enemy?'':' aria-hidden="true"')+style+'>'+
     '<div class="arena-ground"></div><div class="arena-aura"><div class="arena-glow"></div><div class="arena-flames">'+'<i></i>'.repeat(7)+'</div>'+
-    '<div class="arena-sparks">'+'<i></i>'.repeat(12)+'</div></div><div class="arena-character">'+atlasFighter('ax-arena-fox','',fusionId)+
+    '<div class="arena-sparks">'+'<i></i>'.repeat(12)+'</div></div><div class="arena-character">'+hero+
     '</div>'+opponent+'<div class="arena-shock"></div><div class="arena-burst"></div></div>';
 }
