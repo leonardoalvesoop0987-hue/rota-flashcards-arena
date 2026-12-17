@@ -62,11 +62,12 @@ async function startStudy(deckId,details={}) {
   const row=entry(deckId);
   if(!row || row.archived)throw new Error('Escolha um baralho ativo.');
   const prior=sessionSnapshot(data.active);
+  const inAtlas=page()[2];
   const start=async()=>{
     await mutate(d=>{
       if(sessionSnapshot(d.active)!==prior)throw new Error('A sessão mudou em outra aba. Abra este treino novamente.');
       const id=begin(d,deckId,{...details,mode:'game',mix:d.prefs.shuffle===true});
-      d.active.atlasOrigin=Atlas.matches(row);
+      d.active.atlasOrigin=inAtlas;
       return id;
     });
     go('estudo');
@@ -88,7 +89,9 @@ function sessionSnapshot(s) {
 
 async function studyAction(key,value) {
   const s=data.active;
-  if(!s||studyWriting||busy||powerDialog.open||page()[0]!=='estudo')return;
+  const [view,,inAtlas]=page();
+  if(!s||studyWriting||busy||powerDialog.open||view!=='estudo')return;
+  const studyRoute=location.hash;
   if((key==='grade'||key==='recall')&&!s.pending || key==='choose'&&s.pending)return;
   if(key==='grade'&&s.pending.outcome==='recall'&&s.pending.recalled===null){
     focusNode(main.querySelector('[data-act="recall"]'));
@@ -106,7 +109,7 @@ async function studyAction(key,value) {
   try {
     if(key==='choose'){
       await work(d=>reveal(d,s.id,s.pos,value==='null'?null:Number(value)));
-      if(page()[0]!=='estudo')return;
+      if(location.hash!==studyRoute)return;
       render();
       const outcome=data.active.pending.outcome;
       if(s.mode==='game'){
@@ -116,13 +119,13 @@ async function studyAction(key,value) {
       focusNode($('feedback-title'));
     }else if(key==='recall'){
       await work(d=>recall(d,s.id,s.pos,value==='true'));
-      if(page()[0]!=='estudo')return;
+      if(location.hash!==studyRoute)return;
       render();
       focusNode(main.querySelector('[aria-pressed="true"][data-act="recall"]'));
       if(s.mode==='game')animateRecall(data.active.pending.recalled);
     }else if(key==='toggle-mode'){
       await work(d=>{d.active.mode=s.mode==='game'?'normal':'game';});
-      if(page()[0]!=='estudo')return;
+      if(location.hash!==studyRoute)return;
       render();
       focusNode(main.querySelector('.arena-menu summary'));
     }else {
@@ -134,10 +137,10 @@ async function studyAction(key,value) {
         return {...base,atlas:receipt,atlasLevel:Atlas.level(d.atlas.xp)>beforeLevel,
           atlasUnlocked:!owned&&Atlas.actor(d.atlas)};
       });
-      if(page()[0]!=='estudo')return;
+      if(location.hash!==studyRoute)return;
       const after=sessionSnapshot(data.active);
       const advance=()=>{
-        if(page()[0]!=='estudo'||after!==sessionSnapshot(data.active))return;
+        if(location.hash!==studyRoute||after!==sessionSnapshot(data.active))return;
         if(reward.done)go('resultado/'+reward.id);
         else {
           render();
@@ -147,9 +150,9 @@ async function studyAction(key,value) {
         if(s.mode==='game'&&reward.xp)announce((reward.xp===15?'Combo. ':'')+'Mais '+reward.xp+' XP.');
         if(reward.form!==null&&!motionOK())announce(forms[reward.form].name+' conquistada. '+reward.xp+' XP.');
       };
-      if(reward.atlas.form!==null&&s.mode==='game'&&motionOK()){
+      if(inAtlas&&reward.atlas.form!==null&&s.mode==='game'&&motionOK()){
         showAtlasPower(reward.atlas.form,{earned:true,previous:atlasPrevious,onClose:advance});
-      }else if(reward.form!==null&&s.mode==='game'&&motionOK()&&!s.atlasOrigin){
+      }else if(reward.form!==null&&s.mode==='game'&&motionOK()&&!inAtlas){
         showPower(reward.form,{earned:true,previous,onClose:advance});
       }else {
         advance();

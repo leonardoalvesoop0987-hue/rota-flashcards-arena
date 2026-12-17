@@ -59,14 +59,14 @@ function deckCards() {
   const term=query.trim().toLocaleLowerCase('pt-BR');
   return list.map(row=>{
     const deck=row.deck, total=deck.cards.length, seen=cardsStudied(row), match=(title(row)+' '+deck.subject+' '+deck.cards.map(c=>c.module).join(' ')).toLocaleLowerCase('pt-BR');
-    return '<article class="panel deck-card" data-search="'+e(match)+'"'+(term&&!match.includes(term)?' hidden':'')+'><h2><a href="#baralho/'+e(deck.deckId)+'">'+e(title(row))+'</a></h2>'+
+    return '<article class="panel deck-card" data-search="'+e(match)+'"'+(term&&!match.includes(term)?' hidden':'')+'><h2><a href="#'+e(appRoute('baralho/'+deck.deckId))+'">'+e(title(row))+'</a></h2>'+
       '<p class="fine">'+e(countText(total))+' · '+new Set(deck.cards.map(c=>c.module)).size+' módulos</p>'+meter(seen,total,'Cartões estudados')+
       '<p class="fine">'+seen+' de '+total+' estudados</p><div class="actions">'+
       (row.archived?btn('archive','Reativar',{value:deck.deckId}):btn('start','Estudar',{value:deck.deckId,primary:true}))+link('baralho/'+deck.deckId,'Detalhes')+'</div></article>';
   }).join('');
 }
 function library() {
-  return header('Baralhos','Organize seus materiais e escolha o que estudar.',btn('import','Importar',{primary:true}))+ 
+  return header('Baralhos','Organize seus materiais e escolha o que estudar.',btn('import','Importar',{primary:true})+(page()[2]?link('estatisticas','Estatísticas'):''))+
     '<div class="stack"><div id="drop" class="drop"><strong>Importe um arquivo de baralho</strong><p class="fine">Selecione ou arraste um arquivo .flashcards.json.</p>'+
     '<div class="actions">'+btn('import','Escolher arquivo')+btn('example','Experimentar baralho de exemplo')+'</div></div>'+
     '<div class="searchbar"><input class="field" type="search" id="search" aria-label="Buscar na biblioteca" placeholder="Buscar baralho ou módulo" value="'+e(query)+'">'+
@@ -101,7 +101,9 @@ function study() {
 
   const card=s.order[s.pos], p=s.pending, row=entry(s.deckId);
   const game=s.mode==='game', form=equipped(data), hasChoices=card.options.length>0;
+  const inAtlas=page()[2];
   const atlasForm=Atlas.settingsForm(data.atlas), hasActor=!!Atlas.actor(data.atlas);
+  const back=inAtlas&&Atlas.matches(row)?'territorio/vale':'baralho/'+s.deckId;
   const ki=s.streak%3||(s.streak>0?3:0);
   const compact=!!p || card.prompt.length>164 || card.options.some(option=>option.length>160);
   const message=p?{hit:'Resposta correta',miss:'Resposta incorreta',skip:'Resposta revelada',recall:'Confira sua resposta'}[p.outcome]:'';
@@ -125,7 +127,7 @@ function study() {
   const floorBadge=s.streak>=3?'<span class="arena-combo">Combo ×'+s.streak+'</span>':'';
 
   return '<div class="arena-session'+(game?'':' arena-plain')+'" data-compact="'+compact+'"><header class="arena-top">'+
-    '<a class="arena-icon arena-back" href="#'+(s.atlasOrigin?'territorio/vale':'baralho/'+e(s.deckId))+'" aria-label="Voltar"><i aria-hidden="true"></i></a>'+
+    '<a class="arena-icon arena-back" href="#'+e(appRoute(back))+'" aria-label="Voltar"><i aria-hidden="true"></i></a>'+
     meter(s.pos+1,s.order.length,'Posição na sessão')+
     '<span class="arena-count" aria-label="Cartão '+(s.pos+1)+' de '+s.order.length+'">'+(s.pos+1)+'/'+s.order.length+'</span>'+
     '<details class="arena-menu"><summary class="arena-icon" aria-label="Opções da sessão"><span aria-hidden="true">⋯</span></summary>'+
@@ -134,8 +136,8 @@ function study() {
     (card.module!==row.deck.subject?'<p>'+e(card.module)+'</p>':'')+
     btn('toggle-mode',game?'Modo normal':'Modo gamificado',{ghost:true})+'</div></details></header>'+
     (game?'<aside class="arena-stage" data-form="'+form+'" data-ki="'+ki+'" data-streak="'+s.streak+'" data-outcome="'+e(p?.outcome)+'" aria-label="Mascote e placar">'+
-      (s.atlasOrigin?atlasArenaCharacter(atlasForm,hasActor):arenaCharacter(form,p?.outcome))+floorBadge+
-      '<div class="arena-score"><div class="arena-scoreline"><strong>'+e(s.atlasOrigin?(hasActor?Atlas.formNames[atlasForm]:'Sem personagem equipado'):forms[form].name)+'</strong>'+
+      (inAtlas?atlasArenaCharacter(atlasForm,hasActor):arenaCharacter(form,p?.outcome))+floorBadge+
+      '<div class="arena-score"><div class="arena-scoreline"><strong>'+e(inAtlas?(hasActor?Atlas.formNames[atlasForm]:'Sem personagem equipado'):forms[form].name)+'</strong>'+
       '<span class="arena-xp">'+fmt.format(s.xp)+' <small>XP</small></span></div>'+
       '<div class="arena-kiline"><div class="arena-ki" role="meter" aria-label="Ki da sequência" aria-valuemin="0" aria-valuemax="3" aria-valuenow="'+ki+'">'+
       [1,2,3].map(n=>'<i aria-hidden="true"'+(n<=ki?' class="lit"':'')+'></i>').join('')+'</div><span>Ki '+ki+'/3</span></div></div></aside>':'')+
@@ -161,14 +163,14 @@ function results(id) {
   const session=data.sessions.find(s=>s.id===id);
   if(!session)return header('Sessão não encontrada','',link('inicio','Voltar ao início'));
   const rows=data.attempts.filter(r=>r.sessionId===id);
-  const score=summarize(rows), row=entry(session.deckId);
+  const score=summarize(rows), row=entry(session.deckId), inAtlas=page()[2];
   const here=new Set(rows.map(r=>r.cardId));
   const pending=reviewQueue(data,session.deckId).filter(r=>here.has(r.cardId));
   const {unlocked,recovered,combos}=sessionAchievements(data,id);
   const actions=(row.archived?'': (pending.length?btn('result-review','Revisar '+countText(pending.length),{value:id,primary:true}):'')+
-    btn('repeat','Repetir treino',{value:id,primary:!pending.length}))+(session.atlasOrigin?link('territorio/vale','Voltar ao território'):link('baralho/'+session.deckId,'Voltar ao baralho'));
-  const rewards=unlocked.length||combos||recovered.length?'<section class="panel result-achievements"><div class="panel-heading"><h2>Conquistas da sessão</h2></div>'+
-    '<ul class="reward-list">'+unlocked.map(i=>'<li class="unlock-row">'+art(i)+'<div><strong>'+e(forms[i].name)+'</strong><p class="fine">Forma conquistada nesta sessão</p></div></li>').join('')+
+    btn('repeat','Repetir treino',{value:id,primary:!pending.length}))+(inAtlas&&Atlas.matches(row)?link('territorio/vale','Voltar ao território'):link('baralho/'+session.deckId,'Voltar ao baralho'));
+  const rewards=(!inAtlas&&unlocked.length)||combos||recovered.length?'<section class="panel result-achievements"><div class="panel-heading"><h2>Conquistas da sessão</h2></div>'+
+    '<ul class="reward-list">'+(inAtlas?'':unlocked.map(i=>'<li class="unlock-row">'+art(i)+'<div><strong>'+e(forms[i].name)+'</strong><p class="fine">Forma conquistada nesta sessão</p></div></li>').join(''))+
     (combos?'<li><strong>'+combos+' '+(combos===1?'combo':'combos')+' de acertos</strong><p class="fine">'+combos*5+' XP de bônus incluídos no total da sessão.</p></li>':'')+
     (recovered.length?'<li><details><summary>'+e(countText(recovered.length))+' '+(recovered.length===1?'recuperado':'recuperados')+'</summary><ul>'+
       recovered.map(r=>{
@@ -178,10 +180,10 @@ function results(id) {
   return '<div class="stack"><section class="arena-result"><div class="arena-result-copy">'+
     '<p class="arena-kind">'+e(title(row))+'</p><h1>Sessão concluída</h1>'+
     '<p class="arena-result-count">'+e(countText(score.count,'cartão avaliado','cartões avaliados'))+'</p>'+
-    '<div class="arena-result-stats">'+stat(score.hits,'Acertos')+stat(session.atlasOrigin?(data.atlas.sessionXp['id:'+id]??0):score.xp,session.atlasOrigin?'XP Atlas':'XP')+
+    '<div class="arena-result-stats">'+stat(score.hits,'Acertos')+stat(inAtlas?(data.atlas.sessionXp['id:'+id]??0):score.xp,inAtlas?'XP Atlas':'XP')+
     stat(session.best>=3?'×'+session.best:'—','Melhor combo')+stat(pending.length,'Para revisar')+'</div>'+
     '<div class="actions">'+actions+'</div></div>'+
-    '<div class="arena-result-fox" data-form="'+equipped(data)+'">'+(session.atlasOrigin?atlasArenaCharacter(Atlas.settingsForm(data.atlas),!!Atlas.actor(data.atlas)):arenaCharacter(equipped(data),'hit'))+'</div></section>'+
+    '<div class="arena-result-fox" data-form="'+equipped(data)+'">'+(inAtlas?atlasArenaCharacter(Atlas.settingsForm(data.atlas),!!Atlas.actor(data.atlas)):arenaCharacter(equipped(data),'hit'))+'</div></section>'+
     atlasNext()+'<section class="panel result-overview">'+metrics(score)+'</section>'+rewards+difficultyChart(score)+'</div>';
 }
 
@@ -220,7 +222,7 @@ function statistics() {
         return '<div class="row"><div class="label"><strong>'+e(name)+'</strong><span class="fine">'+e(title(row))+' · '+item.score.count+' cartões · '+item.trouble+' com dificuldade</span></div>'+
           (canStudy?btn('topic','Estudar',{value:item.key}):'')+'</div>';
       }).join('')+'</section><section class="panel"><div class="panel-heading"><h2>Histórico de sessões</h2></div>'+
-        (history.length?history.map(s=>'<div class="row"><a class="label" href="#resultado/'+e(s.id)+'">'+e(title(entry(s.deckId)))+
+        (history.length?history.map(s=>'<div class="row"><a class="label" href="#'+e(appRoute('resultado/'+s.id))+'">'+e(title(entry(s.deckId)))+
           '<span class="fine">'+e(s.module||'Sessão completa')+' · '+date.format(s.ended)+'</span></a><mark>'+s.xp+' XP</mark></div>').join(''):
           '<p class="fine">Há avaliações no período. As sessões ainda estão em andamento.</p>')+'</section>')+'</div>';
 }
@@ -243,7 +245,7 @@ function settings() {
     '<div class="stack"><section class="panel"><div class="panel-heading"><h2>Experiência de estudo</h2></div>'+
     '<div class="row"><label for="pref-shuffle">Ordem dos cartões</label><select class="field" id="pref-shuffle">'+
     options([['deck','Do baralho'],['shuffle','Embaralhada']],p.shuffle===true?'shuffle':'deck')+'</select></div>'+
-    '<div class="row"><label for="pref-theme">Tema</label><select class="field" id="pref-theme">'+options([['system','Sistema'],['light','Claro'],['dark','Escuro']],p.theme)+'</select></div>'+
+    '<div class="row"><label for="pref-theme">'+(page()[2]?'Tema da Arena':'Tema')+'</label><select class="field" id="pref-theme">'+options([['system','Sistema'],['light','Claro'],['dark','Escuro']],p.theme)+'</select></div>'+
     '<div class="row"><span>Tamanho do texto</span><div class="actions">'+btn('font','Diminuir',{value:-2,disabled:p.font===17})+
       '<span class="fine">'+p.font+' px</span>'+btn('font','Aumentar',{value:2,disabled:p.font===34})+'</div></div>'+
     '<div class="row"><span>Som</span>'+btn('sound',p.sound?'Desligar':'Ligar')+'</div>'+
@@ -263,21 +265,33 @@ function applySearch() {
   }
   if($('no-decks')) $('no-decks').hidden=visible>0;
 }
+const atlasSections={
+  baralhos:['Biblioteca','baralhos','atlas'],
+  baralho:['Baralho','baralhos','baralhos'],
+  estatisticas:['Estatísticas','baralhos','baralhos'],
+  colecao:['Formas da Arena','personagens/rota','personagens/rota'],
+  ajustes:['Ajustes e dados','ajustes','atlas'],
+  resultado:['Resultado','baralhos','baralhos'],
+  estudo:['Treino','baralhos','atlas'],
+};
+
 function render(focus=false) {
   if(!data)return;
   applyPrefs();
-  const [view,id]=page();
-  const atlasPage=['atlas','territorio','desafio','personagens','conquistas','nivel'].includes(view);
+  const [view,id,atlasPage]=page();
+  const fullStudy=view==='estudo'&&!!data.active;
   document.body.classList.toggle('atlas-mode',atlasPage);
-  document.body.classList.toggle('study-mode',view==='estudo'&&!!data.active);
+  document.body.classList.toggle('study-mode',fullStudy);
   document.body.classList.toggle('result-mode',view==='resultado'&&data.sessions.some(session=>session.id===id));
   document.querySelectorAll('[data-nav]').forEach(a=>{
     const selected=a.dataset.nav===view||(view==='baralho'&&a.dataset.nav==='baralhos');
     if(selected)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
   });
-  main.innerHTML=({inicio:home,baralhos:library,baralho:detail,estudo:study,resultado:results,
+  const content=({inicio:home,baralhos:library,baralho:detail,estudo:study,resultado:results,
     estatisticas:statistics,colecao:collection,ajustes:settings,atlas:()=>atlasMap(),territorio:atlasTerritory,desafio:atlasBossView,personagens:atlasCharacters,conquistas:atlasAchievements,nivel:atlasLevel})[view](id);
-  if(atlasPage&&data.atlas.pendingClock>data.atlas.dayMax){
+  const section=atlasPage&&!fullStudy&&atlasSections[view];
+  main.innerHTML=section?atlasShell('<section class="ax-screen ax-shared">'+content+'</section>',...section):content;
+  if(atlasPage&&!fullStudy&&data.atlas.pendingClock>data.atlas.dayMax){
     main.firstElementChild.insertAdjacentHTML('afterbegin','<aside class="ax-clock">A data do aparelho avançou. Seu progresso continua na data anterior. '+
       atlasButton('clock','Usar data atual','','ax-sub')+'</aside>');
   }

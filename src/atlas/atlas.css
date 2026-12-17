@@ -229,3 +229,48 @@
   .ax-shell *,.ax-power *,.ax-arena-fox {animation:none!important;transition:none!important;}
 }
 html[data-motion=off] .ax-shell *,html[data-motion=off] .ax-power *,html[data-motion=off] .ax-arena-fox {animation:none!important;transition:none!important;}
+
+/* Shared library and settings controls keep the Atlas palette, including dialogs. */
+.atlas-mode {
+  color-scheme:dark;
+  --bg:#141023;
+  --panel:#211831;
+  --raised:#342443;
+  --ink:#fff5df;
+  --muted:#cbbfdc;
+  --line:#564264;
+  --brand:#ffcf7b;
+  --accent:#d49455;
+  --accent-hover:#e8a966;
+  --amber:#ffcf7b;
+  --good:#82e9d3;
+  --good-bg:#1b3e38;
+  --bad:#ff9fb4;
+  --bad-bg:#49273a;
+  --focus:#82e9d3;
+  --shadow:0 14px 36px #10091c6b;
+}
+.ax-shared {width:min(100%,1000px);}
+.ax-shared .page-head {margin:0;}
+.ax-shared .page-head p {margin-top:7px;}
+.ax-shared .panel,.ax-shared .drop {
+  background:linear-gradient(145deg,#2c1e3e,#211831);
+  border-color:#60496e;
+}
+.ax-shared .button,.atlas-mode .dialog-body .button {
+  background:#38274c;
+  border-color:#68547a;
+  color:var(--ink);
+}
+.ax-shared .button.primary,.atlas-mode .dialog-body .button.primary {
+  background:linear-gradient(180deg,#ffdf9b,#df9e54);
+  border-color:#f9cf89;
+  color:#302132;
+  box-shadow:0 3px 0 #8c4e33;
+}
+.ax-shared .field {background:#1a1328;border-color:#68547a;color:var(--ink);}
+.ax-shared .deck-card h2 a:hover,.ax-shared .row a:hover {color:var(--ax-gold);}
+.atlas-mode .arena-session::before {
+  background:linear-gradient(180deg,#120a2560,#1a0d3b38 31%,#100b23e8 74%,#100b23),
+    url('./atlas/vale.webp') center 51% / cover no-repeat;
+}

@@ -14,14 +14,14 @@ const atlasGlyphs={
 };
 const atlasIcon=name=>'<svg class="ax-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="'+atlasGlyphs[name]+'"/></svg>';
 const atlasButton=(key,label,value='',cls='')=>'<button type="button" class="ax-button '+cls+'" data-act="atlas-'+key+'" data-value="'+e(value)+'">'+e(label)+'</button>';
-const atlasLink=(route,label,cls='')=>'<a class="ax-button '+cls+'" href="#'+e(route)+'">'+e(label)+'</a>';
+const atlasLink=(route,label,cls='')=>'<a class="ax-button '+cls+'" href="#'+e(appRoute(route,true))+'">'+e(label)+'</a>';
 const atlasImg=(name,cls='',alt='')=>'<img class="'+cls+'" src="'+atlasAsset(name)+'" alt="'+e(alt)+'" draggable="false">';
 const rotaImg=(stage,cls='',alt='')=>atlasImg('rota-'+(stage+1),cls,alt);
 const atlasProgress=(x,n,label)=>'<progress class="ax-progress" max="'+Math.max(n,1)+'" value="'+x+'" aria-label="'+e(label)+'"></progress>';
 const atlasNav=active=>'<nav class="ax-nav" aria-label="Atlas">'+
   [['atlas','Mapa','map'],['baralhos','Baralhos','book'],['personagens/rota','Rota','face'],['conquistas','Conquistas','star'],['ajustes','Ajustes','gear']]
-  .map(([url,label,glyph])=>'<a href="#'+url+'"'+(active===url?' aria-current="page"':'')+'>'+atlasIcon(glyph)+'<span>'+label+'</span></a>').join('')+'</nav>';
-const atlasTop=(name,back='inicio')=>'<header class="ax-top"><a class="ax-icon-link" href="#'+back+'" aria-label="Voltar">'+atlasIcon('arrow')+'</a>'+
+  .map(([url,label,glyph])=>'<a href="#'+appRoute(url,true)+'"'+(active===url?' aria-current="page"':'')+'>'+atlasIcon(glyph)+'<span>'+label+'</span></a>').join('')+'</nav>';
+const atlasTop=(name,back='inicio')=>'<header class="ax-top"><a class="ax-icon-link" href="#'+(back==='inicio'?back:appRoute(back,true))+'" aria-label="'+(back==='inicio'?'Sair do Atlas':'Voltar')+'">'+atlasIcon('arrow')+'</a>'+
   '<div><span class="ax-caption">ATLAS DA AURORA</span><strong>'+e(name)+'</strong></div>'+
   '<a class="ax-level" href="#nivel" aria-label="Nível '+Atlas.level(data.atlas.xp)+'">'+atlasIcon('star')+'<b>'+Atlas.level(data.atlas.xp)+'</b></a></header>';
 const atlasShell=(inside,name,active='atlas',back='inicio')=>'<div class="ax-shell">'+atlasTop(name,back)+inside+atlasNav(active)+'</div>';
@@ -58,7 +58,7 @@ function atlasMap(detail=false) {
     rotaImg(Atlas.settingsForm(a),'ax-map-fox')+'</div>'+
     (detail?'': '<div class="ax-map-foot">'+(active?atlasLink('estudo','Continuar treino','ax-main'):atlasLink('territorio/vale','Entrar no Vale','ax-main'))+
     '<small>'+((t.size>0?t.coverage+'% de cobertura': 'Primeiro território')+(boss.reason?'': ' · Desafio aberto'))+'</small></div>'),'ax-map');
-  return atlasShell('<div class="ax-map-layout'+(detail?' ax-open':'')+'">'+map+panel+'</div>','Mapa');
+  return atlasShell('<div class="ax-map-layout'+(detail?' ax-open':'')+'">'+map+panel+'</div>','Mapa','atlas',detail?'atlas':'inicio');
 }
 function atlasTerritory(id){
   if(!['vale-decks','vale-review','vale-chest'].includes(id))return atlasMap(true);
@@ -146,7 +146,7 @@ function atlasCharacters(){
   return atlasShell(atlasScene('<div class="ax-character-hero">'+rotaImg(fig,'','Rota')+'<div><span class="ax-caption">GUERREIROS</span>'+
     '<h1>Rota</h1><p>Raposa protagonista</p></div></div>','ax-profile')+atlasNext()+
     '<section class="ax-screen"><h2>Formas</h2><div class="ax-form-grid">'+forms+'</div>'+
-    atlasLink('colecao','Coleção da Arena','ax-sub')+'</section>','Personagens','personagens/rota','atlas');
+    atlasLink('colecao','Formas da Arena','ax-sub')+'</section>','Personagens','personagens/rota','atlas');
 }
 function atlasAchievements(){
   const a=data.atlas;

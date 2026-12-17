@@ -6,16 +6,28 @@ const date=new Intl.DateTimeFormat('pt-BR',{dateStyle:'short'});
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const systemTheme=matchMedia('(prefers-color-scheme: light)');
 const channel=typeof BroadcastChannel==='function'?new BroadcastChannel('rota-flashcards-data'):null;
-const views=new Set(['inicio','baralhos','baralho','estudo','resultado','estatisticas','colecao','ajustes','atlas','territorio','desafio','personagens','conquistas','nivel']);
+const sharedViews=new Set(['baralhos','baralho','estudo','resultado','estatisticas','colecao','ajustes']);
+const atlasViews=new Set(['atlas','territorio','desafio','personagens','conquistas','nivel']);
 let database,data,busy=false,noticeTimer,modalAction,modalDownload, audio, master;
 let atlasImportOrigin='';
 let studyWriting=false, refreshPending=false;
 let query='',archived=false,filters={period:'30',deck:'',module:''};
-const page=()=>{
-  const [name='',value='']=location.hash.slice(1).split('/');
-  return [views.has(name)?name:'inicio',value];
-};
-const go=(route)=>{if(location.hash==='#'+route)render(true);else location.hash=route;};
+function page(hash=location.hash) {
+  const [name='',value='',id='']=hash.slice(1).split('/');
+  if(name==='atlas'&&value) return sharedViews.has(value)?[value,id,true]:['atlas','',true];
+  if(atlasViews.has(name)) return [name,value,true];
+  return [sharedViews.has(name)?name:'inicio',value,false];
+}
+function appRoute(route,inAtlas=page()[2]) {
+  if(!inAtlas) return route;
+  if(route==='inicio') return 'atlas';
+  return sharedViews.has(route.split('/')[0])?'atlas/'+route:route;
+}
+function go(route) {
+  const target=appRoute(route);
+  if(location.hash==='#'+target) render(true);
+  else location.hash=target;
+}
 const entry=id=>data.decks.find(row=>row.deck.deckId===id);
 const title=row=>row.alias||row.deck.title;
 const kept=()=>data.decks.filter(row=>!row.archived);
@@ -25,7 +37,7 @@ const countText=(count,word='cartão',plural='cartões')=>fmt.format(count)+' '+
 const percent=value=>value===null?'—':value+'%';
 const options=(values,selected)=>values.map(([id,label])=>'<option value="'+e(id)+'"'+(id===selected?' selected':'')+'>'+e(label)+'</option>').join('');
 const btn=(id,label,{value='',primary=false,ghost=false,disabled=false,type='button'}={})=>'<button class="button'+(primary?' primary':'')+(ghost?' ghost':'')+'" type="'+type+'" data-act="'+e(id)+'" data-value="'+e(value)+'"'+(disabled?' disabled':'')+'>'+e(label)+'</button>';
-const link=(route,label,primary=false)=>'<a class="button'+(primary?' primary':'')+'" href="#'+e(route)+'">'+e(label)+'</a>';
+const link=(route,label,primary=false)=>'<a class="button'+(primary?' primary':'')+'" href="#'+e(appRoute(route))+'">'+e(label)+'</a>';
 const header=(name,note='',actions='')=>'<div class="page-head"><div><h1>'+e(name)+'</h1>'+(note?'<p>'+e(note)+'</p>':'')+'</div>'+(actions?'<div class="actions">'+actions+'</div>':'')+'</div>';
 const meter=(value,max,label)=>'<progress class="progress" value="'+value+'" max="'+Math.max(1,max)+'" aria-label="'+e(label)+'"></progress>';
 const stat=(value,label)=>'<div class="number"><b>'+e(value)+'</b><span>'+e(label)+'</span></div>';
@@ -85,8 +97,9 @@ function applyPrefs() {
   const p=data.prefs;
   const theme=p.theme==='system'?(systemTheme.matches?'light':'dark'):p.theme;
   document.documentElement.dataset.theme=theme;
-  const studying=page()[0]==='estudo'&&data.active;
-  document.querySelector('meta[name="theme-color"]').content=studying?'#100b23':theme==='light'?'#f3f4f9':'#090d1d';
+  const [view,,inAtlas]=page();
+  const studying=view==='estudo'&&data.active;
+  document.querySelector('meta[name="theme-color"]').content=studying?'#100b23':inAtlas?'#1a1428':theme==='light'?'#f3f4f9':'#090d1d';
   document.documentElement.style.setProperty('--study-font',p.font+'px');
   document.documentElement.dataset.motion=motionOK()?'on':'off';
 }
