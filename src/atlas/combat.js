@@ -6,6 +6,10 @@ const Combat=(()=>{
     guara:{name:'Ofensivo',passive:'Críticos mais fortes.'},bento:{name:'Defensor',passive:'Recuperação ampliada.'},nara:{name:'Suporte',passive:'Proteção compartilhada.'}
   };
   const actions={basic:'Básica',special:'Especial',defend:'Defesa',recover:'Recuperação',form:'Forma',team:'Dupla',link:'Sequência em dupla'};
+  const opponents=['sentinela','regenerador','blindado','ilusionista','revivente','guardiao'];
+  const goals={sentinela:'Responda para avançar',regenerador:'Evite erros que recuperam a vida rival',
+    blindado:'Mantenha uma sequência para romper a proteção',ilusionista:'Alterne tópicos para ampliar o impacto',
+    revivente:'Reserve turnos para a segunda etapa',guardiao:'Esgote a vida do guardião'};
   const rules={
     duel:{waves:false,scale:0},campaign:{waves:true,scale:1},survival:{waves:true,scale:0},
     tower:{waves:true,scale:2},rematch:{waves:false,scale:1},duo:{waves:false,scale:0},
@@ -62,10 +66,13 @@ const Combat=(()=>{
       const cards=session.order,options=session.options,sources=session.sources;
       session.order=order.map(i=>cards[i]);session.options=order.map(i=>options[i]);if(sources)session.sources=order.map(i=>sources[i]);
     }
-    return session.combat={version:1,mode,seed:String(seed),hero,heroForm:Atlas.reached(a,hero),ally:profile.atlas.rpg?.team?.ally??null,swapWindow:false,
+    const ally=profile.atlas.rpg?.team?.ally??null;
+    return session.combat={version:1,rulesVersion:2,mode,seed:String(seed),hero,heroForm:Atlas.reached(a,hero),
+      universeId:Worlds.preferences(a).universeId,heroAsset:Worlds.hero(a,hero).asset,
+      ally,allyForm:ally?Atlas.reached(a,ally):null,allyAsset:ally?Worlds.hero(a,ally).asset:null,swapWindow:false,
       equipment:structuredClone(profile.atlas.rpg?.economy?.equipped??{}),stats,state:'awaitingAnswer',phase:1,turn:0,
       maxHp,hp:maxHp,enemyMax:maxEnemy,enemyHp:maxEnemy,waveSize,energy:Math.min(6,2+Math.floor(stats.focus/3)),shield:0,combo:0,action:'basic',receipts:{},
-      enemy,shieldHits:0,regens:0,revived:false};
+      enemy,objective:goals[enemy],shieldHits:0,regens:0,revived:false};
   }
   function choose(session,action){
     const c=session.combat;
@@ -79,7 +86,7 @@ const Combat=(()=>{
     const c=session.combat;
     if(!c||session.pending||c.state!=='awaitingAnswer'||!c.swapWindow)throw Error('Troca disponível entre fases.');
     if(!Atlas.owns(profile.atlas,ally)||Worlds.hero(profile.atlas,ally).id===Worlds.hero(profile.atlas,c.hero).id)throw Error('Suporte inválido.');
-    c.ally=ally;c.swapWindow=false;c.action='basic';
+    c.ally=ally;c.allyForm=Atlas.reached(profile.atlas,ally);c.allyAsset=Worlds.hero(profile.atlas,ally).asset;c.swapWindow=false;c.action='basic';
   }
   function pause(session){
     const c=session.combat;if(!c||session.pending||!['awaitingAnswer','paused'].includes(c.state))throw Error('Encontro indisponível.');
@@ -149,6 +156,11 @@ const Combat=(()=>{
         c.revived=true;c.enemyHp=Math.max(1,Math.ceil(c.enemyMax*.35));
       }else if(c.turn<session.order.length&&rules[c.mode].waves){
         c.phase++;c.enemyHp=c.enemyMax=Math.max(1,Math.min(10,Math.ceil((session.order.length-c.turn>c.waveSize?c.waveSize:session.order.length-c.turn)*.65)+(c.mode==='tower'?Math.floor(c.phase/3)*2:rules[c.mode].scale)));
+        if(c.rulesVersion===2){
+          const choices=opponents.filter(x=>x!==c.enemy);
+          c.enemy=choices[Saga.hash(c.seed+':'+c.phase)%choices.length];
+          c.objective=goals[c.enemy];c.shieldHits=0;c.regens=0;c.revived=false;
+        }
         c.swapWindow=true;
         c.hp=Math.min(c.maxHp,c.hp+1);
       }else c.state='won';
@@ -158,7 +170,7 @@ const Combat=(()=>{
     return c.receipts[id]={hit,damage,action,state:c.state,phase:c.phase};
   }
   function validate(c){
-    return !!c&&c.version===1&&modes.includes(c.mode)&&Object.hasOwn(classes,c.hero)&&
+    return !!c&&c.version===1&&(c.rulesVersion===undefined||c.rulesVersion===2&&opponents.includes(c.enemy)&&c.objective===goals[c.enemy])&&modes.includes(c.mode)&&Object.hasOwn(classes,c.hero)&&
       ['awaitingAnswer','won','lost','completed','paused'].includes(c.state)&&
       [c.hp,c.maxHp,c.enemyHp,c.enemyMax,c.energy,c.turn,c.phase].every(n=>Number.isSafeInteger(n)&&n>=0)&&
       c.hp<=c.maxHp&&c.enemyHp<=c.enemyMax&&c.energy<=6&&Object.hasOwn(actions,c.action)&&!!c.receipts;

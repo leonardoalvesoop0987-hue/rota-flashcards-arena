@@ -24,8 +24,10 @@ const ValeBoss = (() => {
   function obstacle(a,data,time=Date.now(),key='vale') {
     const t=Atlas.territory(a,data,time,key);
     const prev=last(a,key);
-    if(t.objectives<8)return {reason:'Faltam '+(8-t.objectives)+' '+(t.objectives===7?'cartão objetivo':'cartões objetivos')+' no território.',t};
-    if(!t.open)return {reason:'Alcance 60% de cobertura e avalie 8 cartões objetivos.',t};
+    if(t.coverage<60)return {reason:'Alcance 60% de cobertura do território.',t};
+    const needed=Math.min(8,Math.max(3,t.size));
+    if(t.pool.length<needed)return {reason:'Faltam '+(needed-t.pool.length)+' cartões avaliados no território.',t};
+    if(!t.open)return {reason:'Alcance 60% de cobertura do território.',t};
     if(!prev || prev.status==='won' || Atlas.currentDay(a,time)>prev.day)return {reason:'',t};
     const errors=prev.responses.filter(r=>r.outcome!=='hit');
     const active=new Map(t.pool.map(r=>[r.rewardKey,r]));
@@ -57,17 +59,18 @@ const ValeBoss = (() => {
       groups.get(module).push(item);
     }
     const chosen=[];
-    while(chosen.length<Q){
+    const count=Math.min(Q,t.pool.length);
+    while(chosen.length<count){
       const round=[...groups].filter(([,items])=>items.length).sort((x,y)=>order(x[1][0],y[1][0])||x[0].localeCompare(y[0]));
       for(const [,items] of round){
         chosen.push(items.shift());
-        if(chosen.length===Q)break;
+        if(chosen.length===count)break;
       }
     }
     const questions=chosen.map(({deckId,card,rewardKey})=>({deckId,card,rewardKey,
       options:shuffle(card.options.map((_,i)=>i),random)}));
-    a.runs[key]={id:key,territory,questions,started:now,day:Atlas.observeClock(a,now),cursor:0,responses:[],
-      hearts:HEARTS,hp:HP,actor:Atlas.actor(a),status:'in-progress'};
+    a.runs[key]={version:2,id:key,territory,questions,started:now,day:Atlas.observeClock(a,now),cursor:0,responses:[],
+      hearts:HEARTS,hp:Math.ceil(count*.7),maxHp:Math.ceil(count*.7),actor:Atlas.actor(a),status:'in-progress'};
     a.activeRun=key;
     return key;
   }
@@ -75,21 +78,30 @@ const ValeBoss = (() => {
     const run=live(a);
     Atlas.check(run?.id===key && run.cursor===cursor && run.responses.length===cursor,'Esta pergunta de chefe já foi registrada.');
     const item=run.questions[cursor];
-    Atlas.check(choice===null||item.options.includes(choice),'Alternativa inválida.');
-    const outcome=choice===null?'skip':choice===item.card.correct?'hit':'miss';
+    const recall=item.card.correct===null;
+    Atlas.check(recall?run.revealed===cursor&&typeof choice==='boolean':choice===null||item.options.includes(choice),'Alternativa inválida.');
+    const outcome=recall?(choice?'hit':'miss'):choice===null?'skip':choice===item.card.correct?'hit':'miss';
     if(outcome==='hit')run.hp=Math.max(0,run.hp-1);
     else run.hearts--;
     const at=Date.now();
     run.responses.push({choice,outcome,at,cardId:item.card.id,deckId:item.deckId,rewardKey:item.rewardKey});
-    return Atlas.apply(a,data,{id:'boss:'+key+':'+cursor,sessionId:key,deckId:item.deckId,cardId:item.card.id,
-      outcome,recalled:null,difficulty:0,at},item.card,{boss:true});
+    const event={id:'boss:'+key+':'+cursor,sessionId:key,deckId:item.deckId,cardId:item.card.id,
+      outcome:recall?'recall':outcome,recalled:recall?choice:null,difficulty:0,at};
+    const receipt=Atlas.apply(a,data,event,item.card,{boss:true});
+    Learning.record(a,event,item.card);return receipt;
+  }
+  function reveal(a,key,cursor){
+    const run=live(a);
+    Atlas.check(run?.id===key&&run.cursor===cursor&&!run.responses[cursor]&&run.questions[cursor].card.correct===null,'Recordação indisponível.');
+    run.revealed=cursor;
   }
   function step(a,data,key,cursor,abandon=false){
     const run=live(a);
     Atlas.check(run?.id===key && run.cursor===cursor,'O desafio mudou em outra aba.');
     if(!abandon)Atlas.check(run.responses.length===cursor+1,'Responda antes de avançar.');
-    if(!abandon && run.hearts>0 && cursor+1<Q){
+    if(!abandon && run.hearts>0 && cursor+1<run.questions.length){
       run.cursor++;
+      delete run.revealed;
       return 'in-progress';
     }
     const at=Date.now();
@@ -102,5 +114,5 @@ const ValeBoss = (() => {
     Atlas.evaluate(a,data,at,territory);
     return run.status;
   }
-  return {Q,HP,HEARTS,live,last,obstacle,beginRun,respond,step};
+  return {Q,HP,HEARTS,live,last,obstacle,beginRun,respond,reveal,step};
 })();

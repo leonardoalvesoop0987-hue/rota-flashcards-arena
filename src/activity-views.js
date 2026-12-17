@@ -28,8 +28,8 @@ function activityLibrary(){
     return '<section class="act-area" data-act-area><h3>'+e(({simulado:'Simulados',mini_simulado:'Minissimulados',pratica_intercalada:'Práticas intercaladas'})[type])+'</h3>'+
       '<div class="act-grid">'+cards+'</div><p class="fine" data-act-area-empty'+(cards?' hidden':'')+'>Nenhuma atividade nesta área.</p></section>';
   }).join('');
-  return header('Estudos','Seus baralhos e atividades de questões.',actButton('import','Importar atividade',{primary:true})+link('baralhos','Baralhos de flashcards'))+
-    '<div class="ax-menu-content act-layout"><input id="activity-file" type="file" accept=".json,application/json" multiple hidden>'+
+  return header('Estudos','Seus baralhos e atividades de questões.',actButton('import','Importar JSONs',{primary:true})+link('baralhos','Baralhos de flashcards'))+
+    '<div class="ax-menu-content act-layout"><div id="batch-drop" class="drop"><strong>Arraste arquivos JSON para cá</strong><p class="fine">Práticas, provas e flashcards podem entrar no mesmo lote.</p>'+actButton('import','Selecionar arquivos')+'</div>'+
     (active?'<section class="panel"><h2>Sessão em andamento</h2><div class="actions">'+actButton('resume','Retomar atividade',{value:active,primary:true})+'</div></section>':'')+
     '<section class="panel"><h2>Flashcards</h2><p class="fine">'+kept().length+' baralhos ativos</p><div class="actions">'+link('baralhos','Abrir biblioteca')+btn('import','Importar baralho')+'</div></section>'+
     '<section><h2>Atividades de questões</h2><div class="act-filters"><label>Buscar<input class="field" id="act-search" type="search" placeholder="Título ou disciplina"></label>'+
@@ -50,7 +50,9 @@ function activityDetail(id){
     '<p class="fine">'+d.disciplines.map(x=>e(x.name)).join(' · ')+'</p>'+
     (d.rules?.durationMinutes?'<p>Tempo previsto: '+d.rules.durationMinutes+' minutos</p>':'')+
     '<p>Pontuação por questão: '+e(String(d.rules?.correctPoints??1))+' por acerto, '+e(String(d.rules?.incorrectPoints??0))+' por erro e '+e(String(d.rules?.blankPoints??0))+' em branco. Pesos por disciplina são aplicados.</p>'+
-    (!pi?'<label class="filter">Tempo limite em minutos, vazio para sem limite<input id="act-duration" class="field" type="number" min="1" max="10080" value="'+e(d.rules?.durationMinutes??'')+'"></label>':'')+
+    (!pi?'<label class="filter">Tempo limite em minutos, vazio para sem limite<input id="act-duration" class="field" type="number" min="1" max="10080" value="'+e(d.rules?.durationMinutes??'')+'"></label>'+
+      '<label><input id="act-pause-allowed" type="checkbox"> Permitir pausa do cronômetro</label>'+
+      '<label class="filter">Nota mínima de referência (%)<input id="act-minimum" class="field" type="number" min="0" max="100" value="'+e(d.rules?.minimumPercent??'')+'"></label>':'')+
     (d.status==='draft'?'<p class="notice">Rascunho com pendências. Revise no arquivo de origem antes de iniciar.</p>':'')+
     (pi?'<label class="filter">Ordem<select id="act-order" class="field">'+options([['original','Original'],['interleaved','Intercalada por tópico']],'original')+'</select></label>'+
       '<label class="filter">Correção<select id="act-feedback" class="field">'+options([['immediate','Imediata'],['block','Ao fim do bloco']],'immediate')+'</select></label>'+
@@ -64,15 +66,18 @@ function activityDetail(id){
     '<section class="panel"><h2>Histórico</h2>'+(history||'<p class="fine">Nenhuma tentativa concluída.</p>')+'</section></div>';
 }
 function activityStimulus(doc,q){
-  const image=id=>{const a=doc.assets?.find(x=>x.id===id);return a?'<figure><img class="act-image" src="data:'+e(a.mimeType)+';base64,'+e(a.dataBase64)+'" alt="'+e(a.alt)+'"></figure>':'';};
+  const image=id=>{const a=doc.assets?.find(x=>x.id===id);return a?'<figure><details class="act-figure"><summary><img class="act-image" src="data:'+e(a.mimeType)+';base64,'+e(a.dataBase64)+'" alt="'+e(a.alt)+'"><span>Ampliar imagem</span></summary><img class="act-image-large" src="data:'+e(a.mimeType)+';base64,'+e(a.dataBase64)+'" alt="'+e(a.alt)+'"></details></figure>':'';};
+  const table=t=>t?'<div class="act-table"><table><thead><tr>'+t.headers.map(h=>'<th scope="col">'+e(h)+'</th>').join('')+
+    '</tr></thead><tbody>'+t.rows.map(r=>'<tr>'+r.map(c=>'<td>'+e(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':'';
   return (q.stimulusIds??[]).map(id=>{const s=doc.stimuli.find(x=>x.id===id);return s?'<div class="act-stimulus">'+
-    (s.text?'<p class="act-text">'+e(s.text)+'</p>':'')+(s.assetRefs??[]).map(image).join('')+'</div>':'';}).join('')+
+    (s.text?'<p class="act-text">'+e(s.text)+'</p>':'')+table(s.table)+(s.assetRefs??[]).map(image).join('')+'</div>':'';}).join('')+
     (q.assetRefs??[]).map(image).join('');
 }
 function activitySession(id){
   const s=data.activities?.sessions?.[id],doc=s&&Activities.documentFor(data,s);
   if(!s||!doc)return header('Sessão indisponível','',link('estudos','Voltar aos estudos'));
   if(s.status==='completed')return activityResult(id);
+  if(s.pausedAt)return header('Sessão pausada','O cronômetro está pausado.',actButton('pause','Retomar',{value:id,primary:true}));
   const q=doc.questions.find(x=>x.id===s.order[s.cursor]),a=s.answers[q.id]??{},c=s.corrections[q.id];
   const pi=s.type==='pratica_intercalada'||s.origin==='recovery',disc=doc.disciplines.find(x=>x.id===q.disciplineId);
   const choices=q.options.map(o=>'<label class="act-choice"><input type="radio" name="act-choice" value="'+e(o.key)+'"'+
@@ -83,7 +88,9 @@ function activitySession(id){
     '<p>Gabarito: '+e(q.voided?'Questão anulada':q.answerKey)+'</p>'+(q.explanation?'<p class="act-text">'+e(q.explanation)+'</p>':'')+
     (q.source?'<p class="fine">'+e(typeof q.source==='string'?q.source:JSON.stringify(q.source))+'</p>':'')+'</div>':
     a.confirmed?'<p class="fine">Resposta registrada. A correção será exibida ao final do bloco.</p>':'';
-  return header(s.origin==='recovery'?'Treino de recuperação':activityName(activityRow(s.activityId)),'Questão '+(s.cursor+1)+' de '+s.order.length,link('atividade/'+s.activityId,'Voltar à atividade'))+
+  return '<header class="act-session-head"><div><p class="ax-caption">Questão '+(s.cursor+1)+' de '+s.order.length+'</p><h1>'+e(s.origin==='recovery'?'Treino de recuperação':activityName(activityRow(s.activityId)))+'</h1></div>'+
+    '<div class="actions">'+link('atividade/'+s.activityId,'Voltar à atividade')+
+    btn('font','Texto menor',{value:-2,disabled:data.prefs.font===17})+btn('font','Texto maior',{value:2,disabled:data.prefs.font===34})+'</div></header>'+
     '<div class="ax-menu-content act-layout"><section class="panel"><p class="fine">'+e(disc?.name??'')+' · '+e(q.originalNumber)+'</p>'+
     (s.deadlineAt?'<p data-act-clock="'+s.deadlineAt+'" role="timer">Tempo restante</p>':'')+meter(s.cursor+1,s.order.length,'Questão atual')+
     activityStimulus(doc,q)+'<h2 class="act-text">'+e(q.prompt)+'</h2>'+
@@ -92,11 +99,12 @@ function activitySession(id){
     '<label class="filter">Dificuldade percebida<select id="act-difficulty" class="field"'+(a.confirmed?' disabled':'')+'>'+
     options([['','Sem avaliação'],['0','Muito fácil'],['1','Fácil'],['2','Mediano'],['3','Difícil'],['4','Muito difícil']],a.difficulty==null?'':String(a.difficulty))+'</select></label>'+
     '<label><input type="checkbox" id="act-flag"'+(a.flag?' checked':'')+(a.confirmed?' disabled':'')+'> Marcar para revisar</label></div>'+
-    correction+(c&&s.battleLast?'<p class="fine">Encontro RPG · HP '+s.battleLast.hp+'/'+s.battleLast.maxHp+' · Oponente '+s.battleLast.enemyHp+'/'+s.battleLast.enemyMax+(s.battleLast.state==='lost'?' · Encontro encerrado, continue a prática.':'')+'</p>':'')+'<div class="actions">'+(pi?(a.confirmed?actButton('next',s.cursor===s.order.length-1?'Concluir':'Próxima questão',{value:id,primary:true}):
+    correction+(c&&s.battleLast?'<p class="fine">Encontro RPG · HP '+s.battleLast.hp+'/'+s.battleLast.maxHp+' · Oponente '+s.battleLast.enemyHp+'/'+s.battleLast.enemyMax+(s.battleLast.state==='lost'?' · Encontro encerrado, continue a prática.':'')+'</p>':'')+
+    '<div class="actions">'+(s.pauseAllowed&&s.deadlineAt?actButton('pause','Pausar',{value:id}):'')+(pi?(a.confirmed?actButton('next',s.cursor===s.order.length-1?'Concluir':'Próxima questão',{value:id,primary:true}):
       actButton('confirm','Confirmar e corrigir',{value:id,primary:true})):
       actButton('nav','Anterior',{value:JSON.stringify([id,s.cursor-1]),disabled:s.cursor===0})+
       actButton('nav','Próxima',{value:JSON.stringify([id,s.cursor+1]),disabled:s.cursor===s.order.length-1})+
-      actButton('submit','Entregar prova',{value:id,primary:true}))+'</div></section>'+navigation+'</div>';
+      actButton('submit','Entregar prova · '+s.order.filter(k=>s.answers[k]?.choice).length+' respondidas de '+s.order.length,{value:id,primary:true}))+'</div></section>'+navigation+'</div>';
 }
 function activityResult(id){
   const s=data.activities?.sessions?.[id],doc=s&&Activities.documentFor(data,s);
@@ -112,7 +120,10 @@ function activityResult(id){
   const breakdown=doc.disciplines.filter(d=>t.byDiscipline[d.id]).map(d=>'<p>'+e(d.name)+' · '+e(String(t.byDiscipline[d.id].points))+' pontos</p>').join('');
   return header(s.origin==='recovery'?'Resultado da recuperação':'Resultado da atividade',doc.title,link('atividade/'+s.activityId,'Voltar à atividade'))+
     '<div class="ax-menu-content act-layout"><section class="panel"><h2>'+e(String(t.points))+' / '+e(String(t.max))+' pontos</h2>'+
-    '<p>Acertos: '+t.hit+' · Erros: '+t.miss+' · Em branco: '+t.skip+' · Anuladas: '+t.void+'</p>'+breakdown+
+    '<p>'+t.hit+' acertos · '+t.miss+' erros · '+t.skip+' em branco · '+t.void+' anuladas</p>'+
+    '<p>Acerto bruto: '+e(t.rawPercent==null?'Indisponível':t.rawPercent.toFixed(1)+'%')+' · Pontos: '+e(t.pointsPercent==null?'Indisponível':t.pointsPercent.toFixed(1)+'%')+'</p>'+
+    '<p>Duração: '+Math.round((t.durationMs??0)/1000)+' segundos</p>'+
+    (t.minimumPercent!=null?'<p>Referência: '+e(t.minimumPercent)+'%</p>':'')+breakdown+
     '<div class="actions">'+actButton('recover','Revisar erros e questões difíceis',{value:id,primary:true})+'</div></section>'+
     '<h2>Correção das questões</h2>'+details+'</div>';
 }

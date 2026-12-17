@@ -41,7 +41,7 @@ test('cache inclui o app, abre offline e ignora solicitações fora do escopo', 
         responses.set(request.url,new Response(path));
       }
     },
-    match:async request=>responses.get(typeof request==='string'?request:request.url),
+    match:async request=>responses.get(typeof request==='string'?request:request.url)?.clone(),
   };
   let offline = false;
   runInNewContext(await read('sw.js'),{
@@ -68,7 +68,7 @@ test('cache inclui o app, abre offline e ignora solicitações fora do escopo', 
     handlers.get('fetch')({request:{url,mode:'navigate',method},respondWith:r=>{answer=r;}});
     return answer;
   };
-  assert.equal(await (await navigate(origin+'/')).text(),'online');
+  assert.equal(await (await navigate(origin+'/')).text(),'/index.html');
   offline=true;
   assert.equal(await (await navigate(origin+'/?from=home')).text(),'/index.html');
   assert.equal(navigate('https://other.example/'),undefined);

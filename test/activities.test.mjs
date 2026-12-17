@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {runInNewContext,Script} from 'node:vm';
 import {webcrypto} from 'node:crypto';
-const modules=['model.js','atlas/rules.js','atlas/worlds.js','atlas/learning.js','atlas/combat.js','atlas/economy.js','atlas/exams.js','atlas/campaign.js','atlas/boss.js','atlas/saga.js','atlas/backup.js','activities.js'];
+const modules=['model.js','atlas/rules.js','atlas/worlds.js','atlas/learning.js','atlas/combat.js','atlas/economy.js','atlas/exams.js','atlas/campaign.js','atlas/boss.js','atlas/saga.js','atlas/backup.js','activities-images.js','activities.js','import-batch.js'];
 const code=(await Promise.all(modules.map(p=>readFile(new URL('../src/'+p,import.meta.url),'utf8')))).join('\n');
-const api=runInNewContext(code+'\n({Activities,Atlas,Worlds,Learning,Economy,blank,makeAtlasBackup,readAtlasBackup})',{crypto:webcrypto,TextEncoder,structuredClone,Date,atob});
+const api=runInNewContext(code+'\n({Activities,Atlas,Worlds,Learning,Economy,ImportBatch,blank,makeAtlasBackup,readAtlasBackup,mergeAtlasRewards})',{crypto:webcrypto,TextEncoder,structuredClone,Date,atob});
 const {Activities:A}=api;
 const fixture=async name=>JSON.parse(await readFile(new URL('./fixtures/activities/'+name+'-exemplo.arena-activity.json',import.meta.url),'utf8'));
 function profile(){
@@ -73,4 +73,56 @@ test('prática usa turnos RPG e restaura o histórico corrigido',async()=>{
   const restored=await api.readAtlasBackup(await api.makeAtlasBackup(p));
   assert.equal(restored.activities.sessions[id].summary.hit,1);
   assert.equal(A.validateStore(restored.activities),true);
+});
+
+test('restauração rejeita recibo incompleto e conserva compra e consumo locais',async()=>{
+  const p=profile(),a=p.atlas;
+  api.Economy.credit(a,'seed',{gold:100},'Crédito');
+  const old=structuredClone(a);
+  api.Economy.buy(a,'restore','purchase');api.Economy.consume(a,'restore','consume');
+  const merged=api.mergeAtlasRewards(a,old);
+  assert.equal(merged.rpg.economy.balances.gold,80);
+  assert.equal(merged.rpg.economy.inventory.restore,undefined);
+  assert(merged.rpg.economy.receipts.purchase&&merged.rpg.economy.receipts.consume);
+  p.atlas.rpg.economy.receipts.purchase={reason:'Inválido',at:Date.now()};
+  const broken=await api.makeAtlasBackup(p);
+  await assert.rejects(()=>api.readAtlasBackup(broken),/economia|jogo/i);
+});
+
+test('prova pausada preserva prazo e evidência objetiva separada da memória',async()=>{
+  const p=profile(),d=await fixture('mini');A.importDoc(p,d);
+  const id=A.start(p,d.activityId,{durationMinutes:5,pauseAllowed:true}),s=p.activities.sessions[id],deadline=s.deadlineAt;
+  A.answer(p,id,'q1',{choice:'B',difficulty:4});A.pause(p,id);
+  assert.throws(()=>A.answer(p,id,'q2',{choice:'A'}));A.pause(p,id);
+  assert(s.deadlineAt>=deadline);A.submit(p,id);
+  assert(Object.keys(p.atlas.rpg.learning.objective.events).length>0);
+  assert.equal(Object.keys(p.atlas.rpg.learning.byCard).length,0);
+  await api.readAtlasBackup(await api.makeAtlasBackup(p));
+});
+
+test('lote misto identifica conflitos, revisões e grava documentos independentes',async()=>{
+  const p=profile(),pi=await fixture('pi'),next=structuredClone(pi);next.revision=2;
+  const clash=structuredClone(pi);clash.title+=' diferente';
+  const deck={format:'rota-flashcards.deck',schemaVersion:1,deckId:'deck-lote',revision:1,title:'Deck',subject:'Matemática',source:'Autoral',
+    cards:[{id:'c1',module:'M',topic:'T',kind:'conceito',prompt:'Pergunta',answer:'Resposta',source:'Autoral',options:[],correct:null}]};
+  const rows=api.ImportBatch.prepare(p,[pi,clash,next,structuredClone(next),deck,{format:'outro'}].map((document,i)=>({name:'arquivo'+i,document})));
+  assert.deepEqual(Array.from(rows,r=>r.kind),['conflict','conflict','new','duplicate','new','invalid']);
+  assert.equal(api.ImportBatch.save(p,rows[2]),'saved');
+  assert.equal(api.ImportBatch.save(p,rows[4]),'saved');
+  assert.equal(api.ImportBatch.save(p,rows[2]),'ignored');
+  assert.equal(p.decks.length,1);assert.equal(Object.keys(p.activities.documents).length,1);
+});
+
+test('lote sintético de 21 práticas preserva 270 questões',async()=>{
+  const p=profile(),base=await fixture('pi');
+  const files=Array.from({length:21},(_,i)=>{
+    const d=structuredClone(base);d.activityId='pratica-'+i;
+    d.questions=Array.from({length:i<18?13:12},(_,j)=>({...structuredClone(base.questions[j%2]),id:'q'+j,originalNumber:String(j+1)}));
+    return {name:i+'.json',document:d};
+  });
+  const rows=api.ImportBatch.prepare(p,files);
+  for(const r of rows)assert.equal(api.ImportBatch.save(p,r),'saved');
+  const docs=Object.values(p.activities.documents);
+  assert.equal(docs.length,21);
+  assert.equal(docs.reduce((n,r)=>n+r.revisions[1].document.questions.length,0),270);
 });

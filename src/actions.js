@@ -51,11 +51,11 @@ async function restoreBackup(raw) {
 }
 async function readFile(file,kind) {
   if(!file)return;
+  if(kind!=='backup')return readJsonBatch([file]);
   let value;
   if(file.size>40*1024*1024)throw new Error('Escolha um JSON com até 40 MiB.');
   try{value=JSON.parse(await file.text());}catch{throw new Error('Arquivo ilegível. Selecione um JSON válido.');}
   if(kind==='backup') return restoreBackup(value);
-  if(value?.format==='rota-arena.activity')return previewActivities([{name:file.name,document:value}]);
   if(value?.format===BACKUP)throw new Error('Este arquivo é um backup. Abra Ajustes e dados → Restaurar backup.');
   const origin=atlasImportOrigin;
   atlasImportOrigin='';
@@ -160,10 +160,11 @@ async function studyAction(key,value) {
         const receipt=Atlas.apply(d.atlas,d,attempt,s.order[s.pos]);
         Learning.record(d.atlas,attempt,s.order[s.pos]);
         Economy.rewards(d.atlas,attempt,receipt,s.order[s.pos]);
-        if(base.done&&s.combat)Combat.finish(d,s);
+        const finished=d.sessions.at(-1);
+        if(base.done&&finished.combat)Combat.finish(d,finished);
         if(base.done&&s.examId){
-          if(s.type==='exam-boss')Exams.finishBoss(d,s.examId,s);
-          else Exams.record(d,s.examId,s);
+          if(finished.type==='exam-boss')Exams.finishBoss(d,finished.examId,finished);
+          else Exams.record(d,finished.examId,finished);
         }
         if(Saga.finishExam(d))d.atlas.exam.victorySession=base.id;
         Saga.unlockFusions(d);
@@ -355,8 +356,8 @@ document.addEventListener('change',event=>{
     });
   }
   if(field.id==='deck-file'||field.id==='backup-file'){
-    const file=field.files[0];field.value='';
-    actionEvent(()=>readFile(file,field.id==='backup-file'?'backup':'deck'));
+    const files=[...field.files];field.value='';
+    actionEvent(()=>field.id==='backup-file'?readFile(files[0],'backup'):readJsonBatch(files));
   }
   if(field.id.startsWith('stats-')){
     const filter=field.id.slice(6);filters[filter]=field.value;
@@ -380,11 +381,11 @@ document.addEventListener('input',event=>{
   if(event.target.id==='volume'&&$('volume-label'))$('volume-label').textContent=event.target.value+'%';
 });
 for(const type of ['dragover','dragleave','drop'])main.addEventListener(type,event=>{
-  const drop=event.target.closest('#drop');
+  const drop=event.target.closest('#drop,#batch-drop');
   if(type==='drop' && event.dataTransfer?.files?.length)event.preventDefault();
   if(!drop)return;
   event.preventDefault();drop.dataset.over=type==='dragover';
-  if(type==='drop')actionEvent(()=>readFile(event.dataTransfer.files[0],'deck'));
+  if(type==='drop')actionEvent(()=>readJsonBatch([...event.dataTransfer.files]));
 });
 document.addEventListener('keydown',event=>{
   if(dialog.open||powerDialog.open||page()[0]!=='estudo'||!data?.active||event.repeat||event.ctrlKey||event.metaKey||event.altKey)return;
@@ -421,8 +422,9 @@ window.addEventListener('storage',event=>{if(event.key===localKey)refreshProfile
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshProfile();});
 try {
   database=await openLocalProfile();
+  if(database.type==='choice')database=await choosePortableProfile(database);
   data=await localSnapshot(database);
-  if(data.atlas?.rotaCreditVersion!==1||data.atlas?.sealVersion!==1||data.atlas?.version!==3||data.atlas?.exam&&data.atlas?.rpg?.examMigration!==1||!data.atlas?.rpg?.learning?.migrated)await mutate(d=>{
+  if(data.atlas?.rotaCreditVersion!==1||data.atlas?.sealVersion!==1||data.atlas?.version!==3||data.atlas?.exam&&data.atlas?.rpg?.examMigration!==1||data.atlas?.rpg?.exams&&data.atlas.rpg.exams.academicVersion!==1||!data.atlas?.rpg?.learning?.migrated)await mutate(d=>{
     Worlds.ensure(d.atlas);
     Economy.state(d.atlas);
     Learning.migrate(d.atlas,d);
@@ -431,6 +433,7 @@ try {
   });
   render();
 } catch(error) {
-  main.innerHTML=header('Armazenamento indisponível','Abra este arquivo em um navegador com armazenamento local habilitado para acessar a biblioteca.')+
-    '<p class="notice">'+e(error?.message||'Não foi possível abrir o banco local.')+'</p>';
+  main.innerHTML=header('Armazenamento indisponível','Seus dados locais foram preservados.')+
+    '<p class="notice">'+e(storageErrorMessage(error))+'</p><button class="button" id="storage-retry">Tentar novamente</button>';
+  $('storage-retry').onclick=()=>location.reload();
 }

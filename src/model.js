@@ -26,7 +26,7 @@ function validateDeck(input) {
       check(obj(answer) && Array.isArray(answer.headers) && answer.headers.length && answer.headers.every(str) &&
         Array.isArray(answer.rows) && answer.rows.length && answer.rows.every(row=>Array.isArray(row) && row.length===answer.headers.length && row.every(strOrEmpty)) &&
         (answer.intro===undefined || strOrEmpty(answer.intro)) && (answer.extra===undefined || strOrEmpty(answer.extra)),where+': tabela inválida.');
-      answer={headers:answer.headers,rows:answer.rows,...(answer.intro ? {intro:answer.intro}:{}),...(answer.extra ? {extra:answer.extra}:{})};
+      answer={...answer,headers:answer.headers,rows:answer.rows};
     }
     const options=card.options;
     check(Array.isArray(options) && (options.length===0 && card.correct===null ||
@@ -39,9 +39,9 @@ function validateDeck(input) {
     for(const key of ['tags','examRefs']){
       if(card[key]!==undefined){check(Array.isArray(card[key])&&card[key].every(str),where+': lista de metadados inválida.');metadata[key]=[...card[key]];}
     }
-    return {id:card.id,module:card.module,topic:card.topic,kind:card.kind,prompt:card.prompt,answer,source:card.source,options,correct:card.correct,...metadata};
+    return {...card,id:card.id,module:card.module,topic:card.topic,kind:card.kind,prompt:card.prompt,answer,source:card.source,options,correct:card.correct,...metadata};
   });
-  return {format:DECK,schemaVersion:1,deckId:input.deckId,revision:input.revision,title:input.title,
+  return {...input,format:DECK,schemaVersion:1,deckId:input.deckId,revision:input.revision,title:input.title,
     subject:input.subject,source:input.source,cards};
 }
 
@@ -116,7 +116,17 @@ function validateBackup(input) {
   check(Array.isArray(d.decks) && Array.isArray(d.sessions) && Array.isArray(d.attempts) && obj(d.prefs),'O backup está incompleto.');
   const decks=d.decks.map(entry=>{
     check(obj(entry) && validTime(entry.added) && typeof entry.archived==='boolean' && (entry.alias===null || str(entry.alias)),'Há um baralho inválido no backup.');
-    return {deck:validateDeck(entry.deck),archived:entry.archived,alias:entry.alias,added:entry.added};
+    const deck=validateDeck(entry.deck),revisions={};
+    if(entry.revisions!==undefined){
+      check(obj(entry.revisions),'Edições do baralho inválidas.');
+      for(const [rev,old] of Object.entries(entry.revisions)){
+        const checked=validateDeck(old);
+        check(checked.deckId===deck.deckId&&String(checked.revision)===rev&&checked.revision<=deck.revision,'Edição histórica inválida.');
+        revisions[rev]=checked;
+      }
+    }
+    return {deck,archived:entry.archived,alias:entry.alias,added:entry.added,
+      ...(entry.revisions!==undefined?{revisions}:{})};
   });
   const deckIds=new Set(decks.map(e=>e.deck.deckId));
   check(deckIds.size===decks.length,'O backup contém baralhos duplicados.');
@@ -134,7 +144,11 @@ function makeBackup(data) {
   return {format:BACKUP,schemaVersion:1,exportedAt:Date.now(),data};
 }
 
-function sameDeck(a,b) {return JSON.stringify(a)===JSON.stringify(b);}
+function sameDeck(a,b) {
+  const stable=v=>Array.isArray(v)?v.map(stable):v&&typeof v==='object'?
+    Object.fromEntries(Object.keys(v).sort().map(k=>[k,stable(v[k])])):v;
+  return JSON.stringify(stable(a))===JSON.stringify(stable(b));
+}
 function compareDeck(old,next) {
   if (!old) return {kind:'new',added:next.cards.length,changed:0,removed:0};
   const before=new Map(old.cards.map(c=>[c.id,c]));
@@ -149,7 +163,11 @@ function applyDeck(data,deck) {
   const status=compareDeck(entry?.deck,deck);
   if (status.kind==='conflict') throw new Error('Este arquivo conflita com uma revisão local. Exporte uma revisão mais recente com o mesmo ID.');
   if (status.kind==='same') return false;
-  if (entry) entry.deck=deck;
+  if (entry) {
+    entry.revisions??={};
+    entry.revisions[entry.deck.revision]=JSON.parse(JSON.stringify(entry.deck));
+    entry.deck=deck;
+  }
   else data.decks.push({deck,archived:false,alias:null,added:Date.now()});
   return true;
 }

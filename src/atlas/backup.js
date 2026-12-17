@@ -21,7 +21,7 @@ async function readAtlasBackup(raw) {
   const {checksum,...payload}=raw;
   Atlas.check(checksum===await atlasChecksum(payload),'O conteúdo do backup foi alterado ou está incompleto.');
   const replacement=validateBackup({...payload,schemaVersion:1});
-  const a=raw.atlas;
+  const a=JSON.parse(JSON.stringify(raw.atlas));
   const fallback=Atlas.blankAtlas();
   const object=v=>!!v && typeof v==='object' && !Array.isArray(v);
   Atlas.check(object(a)&&Object.keys(fallback).every(k=>Object.hasOwn(a,k))&&[2,3].includes(a.version)&&a.migrated===true,
@@ -32,6 +32,26 @@ async function readAtlasBackup(raw) {
   for(const k of ['dayMax','pendingClock','form','hits','xp','validDays','legacyUnknown']){
     Atlas.check(Number.isSafeInteger(a[k])&&a[k]>=0,'O progresso do Atlas é inválido.');
   }
+  const nat=v=>Number.isSafeInteger(v)&&v>=0;
+  const stamp=v=>Number.isSafeInteger(v)&&v>0&&v<=8640000000000000;
+  for(const [id,r] of Object.entries(a.ledger)){
+    Atlas.check(id.length>0&&object(r)&&Number.isSafeInteger(r.xp)&&typeof r.eligible==='boolean'&&nat(r.day)&&
+      (r.form===null||Number.isInteger(r.form)&&r.form>=1&&r.form<=3)&&
+      (r.actor===null||Atlas.roster.some(h=>h.id===r.actor)),'Recibo do Atlas inválido.');
+  }
+  for(const [day,d] of Object.entries(a.daily)){
+    Atlas.check(/^\d+$/.test(day)&&object(d)&&['answers','hits','positive','xp'].every(k=>nat(d[k]))&&
+      d.positive<=40&&d.xp<=300,'Registro diário inválido.');
+  }
+  for(const [day,u] of Object.entries(a.used)){
+    Atlas.check(/^\d+$/.test(day)&&object(u)&&['xp','answered','form'].every(k=>object(u[k])&&
+      Object.values(u[k]).every(v=>v===true)),'Registro de elegibilidade inválido.');
+  }
+  for(const m of Object.values(a.memory)){
+    Atlas.check(object(m)&&typeof m.edition==='string'&&nat(m.due)&&nat(m.lastDay)&&nat(m.stage)&&m.stage<=6&&
+      nat(m.good)&&typeof m.satisfied==='boolean'&&[2,3].includes(m.needed)&&
+      Number.isInteger(m.difficulty)&&m.difficulty>=0&&m.difficulty<=5,'Memória do Atlas inválida.');
+  }
   Atlas.check(a.form<4&&(a.formSelected===null||Number.isInteger(a.formSelected)&&a.formSelected>=0&&a.formSelected<=a.form),
     'A forma equipada é inválida.');
   for(const [id,reward] of Object.entries(a.claimed)){
@@ -41,16 +61,26 @@ async function readAtlasBackup(raw) {
   }
   for(const [id,run] of Object.entries(a.runs)){
     Atlas.check(object(run)&&run.id===id&&['in-progress','won','lost','abandoned'].includes(run.status)&&
-      Array.isArray(run.questions)&&run.questions.length===8&&Array.isArray(run.responses)&&run.responses.length<=8&&
-      Number.isInteger(run.cursor)&&run.cursor>=0&&run.cursor<8&&Number.isInteger(run.hp)&&run.hp>=0&&run.hp<=6&&
+      Array.isArray(run.questions)&&(run.version===undefined?run.questions.length===8:run.questions.length>0&&run.questions.length<=100)&&
+      Array.isArray(run.responses)&&run.responses.length<=run.questions.length&&
+      Number.isInteger(run.cursor)&&run.cursor>=0&&run.cursor<run.questions.length&&Number.isInteger(run.hp)&&run.hp>=0&&
+      (run.version===undefined?run.hp<=6:run.version===2&&Number.isInteger(run.maxHp)&&run.maxHp===Math.ceil(run.questions.length*.7)&&run.hp<=run.maxHp)&&
       Number.isInteger(run.hearts)&&run.hearts>=0&&run.hearts<=3&&
-      (run.territory===undefined||/^(vale|subject:.+)$/.test(run.territory)),'O backup tem um desafio inválido.');
+      stamp(run.started)&&(run.territory===undefined||/^(vale|subject:.+)$/.test(run.territory)),'O backup tem um desafio inválido.');
     for(const item of run.questions){
       const row=replacement.decks.find(r=>r.deck.deckId===item?.deckId);
-      Atlas.check(row&&item.card&&Number.isInteger(item.card.correct),'O desafio contém um cartão inválido.');
+      Atlas.check(row&&item.card&&(Number.isInteger(item.card.correct)||run.version===2&&item.card.correct===null),'O desafio contém um cartão inválido.');
       validateDeck({...row.deck,cards:[item.card]});
       Atlas.check(Array.isArray(item.options)&&item.options.length===item.card.options.length&&new Set(item.options).size===item.options.length&&
         item.options.every(i=>Number.isInteger(i)&&i>=0&&i<item.options.length),'O desafio contém opções inválidas.');
+    }
+    Atlas.check(run.responses.length===run.cursor||run.responses.length===run.cursor+1,
+      'As respostas do desafio não correspondem ao cursor.');
+    for(const [i,r] of run.responses.entries()){
+      const item=run.questions[i];
+      Atlas.check(object(r)&&stamp(r.at)&&r.deckId===item.deckId&&r.cardId===item.card.id&&
+        ['hit','miss','skip'].includes(r.outcome)&&(item.card.correct===null&&run.version===2?
+          typeof r.choice==='boolean':r.choice===null||item.options.includes(r.choice)),'Resposta do desafio inválida.');
     }
   }
   Atlas.check(a.activeRun===null||typeof a.activeRun==='string'&&a.runs[a.activeRun]?.status==='in-progress',
@@ -68,11 +98,41 @@ async function readAtlasBackup(raw) {
   Exams.migrate(a,replacement);
   Atlas.check(Worlds.validate(a)&&Economy.validate(a)&&Exams.validate(a),'As preferências ou os dados de jogo são inválidos.');
   if(replacement.active?.combat)Atlas.check(Combat.validate(replacement.active.combat),'O encontro em andamento é inválido.');
-  Learning.migrate(a,replacement);
   Activities.validateStore(raw.data.activities);
-  return {...replacement,atlas:a,activities:raw.data.activities};
+  const restored={...replacement,atlas:a,activities:raw.data.activities};
+  Atlas.check(Learning.validate(a,restored),'Evidência acadêmica inválida.');
+  Learning.migrate(a,restored);
+  return restored;
 }
 function mergeAtlasRewards(previous,next) {
+  // O saldo, os itens e os recibos locais formam uma unidade. Um snapshot antigo
+  // não pode desfazer uma compra nem devolver um consumível já usado.
+  const localEconomy=previous.rpg?.economy;
+  const incomingEconomy=next.rpg?.economy;
+  if(localEconomy&&Object.keys(localEconomy.receipts).length){
+    next.rpg??={};
+    next.rpg.economy=structuredClone(localEconomy);
+    for(const [id,receipt] of Object.entries(incomingEconomy?.receipts??{}))
+      if(!Object.hasOwn(next.rpg.economy.receipts,id))next.rpg.economy.receipts[id]=structuredClone(receipt);
+    if(previous.rpg.base)next.rpg.base=structuredClone(previous.rpg.base);
+    if(previous.rpg.prestige)next.rpg.prestige=structuredClone(previous.rpg.prestige);
+    next.xp=previous.xp;
+  }
+  next.ledger={...next.ledger,...previous.ledger};
+  next.dayMax=Math.max(next.dayMax,previous.dayMax);
+  for(const key of ['distinct','revised','recovered'])next[key]={...next[key],...previous[key]};
+  for(const [day,used] of Object.entries(previous.used)){
+    const target=next.used[day]??={xp:{},answered:{},form:{}};
+    const before=Object.keys(target.xp).some(k=>!used.xp[k]),after=Object.keys(used.xp).some(k=>!target.xp[k]);
+    for(const k of ['xp','answered','form'])target[k]={...target[k],...used[k]};
+    const old=previous.daily[day],current=next.daily[day];
+    if(old){
+      const d=next.daily[day]??={...old};
+      if(current)for(const k of ['answers','hits','positive','xp'])d[k]=Math.max(d[k],old[k]);
+      d.answers=Math.max(d.answers,Object.keys(target.answered).length);
+      if(before&&after){d.xp=300;d.positive=40;}
+    }
+  }
   for(const [id,reward] of Object.entries(previous.claimed)){
     if(!Object.hasOwn(next.claimed,id))next.claimed[id]=reward;
     else if(reward.opened)next.claimed[id].opened??=reward.opened;

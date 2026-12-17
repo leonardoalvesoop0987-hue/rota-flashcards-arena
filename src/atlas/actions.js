@@ -25,8 +25,7 @@ function startSagaSession(pick,details) {
       Atlas.check(sessionSnapshot(d.active)===prior,'A sessão mudou em outra aba.');
       const id=beginMixed(d,pick(d),details);
       d.active.atlasOrigin=true;
-      const explicit=['duel','campaign','survival','tower','rematch','duo','tournament','exam-boss','fusion','hunt'].includes(details.type);
-      d.active.mode=explicit||Worlds.preferences(d.atlas).experience==='full'?'game':'normal';
+      d.active.mode=Worlds.preferences(d.atlas).experience==='full'?'game':'normal';
       if(details.examId)d.active.examId=details.examId;
       if(details.penalty!==undefined)d.active.penalty=details.penalty;
       if(details.blind){d.active.examBlind={answers:[],ready:false};d.active.mode='normal';}
@@ -122,9 +121,13 @@ async function atlasAction(key,value) {
       go('desafio/'+id);
       return;
     }
+    case 'boss-reveal': {
+      await mutate(d=>ValeBoss.reveal(d.atlas,run.id,run.cursor));render();return;
+    }
     case 'boss-answer': {
       if(!run || run.responses[run.cursor])return;
-      const receipt=await mutate(d=>ValeBoss.respond(d.atlas,d,run.id,run.cursor,value==='null'?null:Number(value)));
+      const choice=value==='null'?null:value==='true'||value==='false'?value==='true':Number(value);
+      const receipt=await mutate(d=>ValeBoss.respond(d.atlas,d,run.id,run.cursor,choice));
       render();
       const response=ValeBoss.live(data.atlas).responses[run.cursor];
       play(response.outcome==='hit'?'hit':'miss');

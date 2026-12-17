@@ -132,7 +132,7 @@ const Atlas = (() => {
       if(mem){
         flags.seen=true;
         flags.mastered ||= now-mem.due<8 && mem.good>=(card.correct===null?3:2);
-        if(card.correct!==null && !pool.has(rewardKey))pool.set(rewardKey,item);
+        if(!pool.has(rewardKey))pool.set(rewardKey,item);
         if(mem.due<=now && (!due.has(rewardKey)||due.get(rewardKey).mem.due>mem.due))due.set(rewardKey,item);
       }
       unique.set(rewardKey,flags);
@@ -144,7 +144,7 @@ const Atlas = (() => {
     }
     const size=unique.size;
     return {size,covered,mastered,coverage:size?Math.round(covered*100/size):0,mastery:size?Math.round(mastered*100/size):0,
-      open:size>0 && covered*5>=size*3 && pool.size>=8,
+      open:size>0 && covered*5>=size*3 && pool.size>=Math.min(8,Math.max(3,size)),
       dominated:size>0 && covered*10>=size*9 && mastered*5>=size*4,
       objectives:objectives.size,pool:[...pool.values()],due:[...due.values()]};
   }
@@ -339,7 +339,7 @@ const Atlas = (() => {
     a.cosmetics[type]=index;
   }
   function guardMissing(t) {
-    return Math.max(0,Math.ceil(t.size*.6)-t.covered,8-t.pool.length);
+    return Math.max(0,Math.ceil(t.size*.6)-t.covered,Math.min(8,Math.max(3,t.size))-t.pool.length);
   }
   function achievementProgress(a,data,at=Date.now()) {
     const territories=territoryKeys(data).map(key=>territory(a,data,at,key));

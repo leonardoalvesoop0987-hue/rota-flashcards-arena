@@ -1,4 +1,6 @@
 /dist/
+/artifacts/
 /node_modules/
 /.vercel/
 .DS_Store
+.vercel

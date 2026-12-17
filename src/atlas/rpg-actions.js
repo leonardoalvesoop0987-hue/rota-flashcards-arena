@@ -67,6 +67,8 @@ async function rpgAction(key,value){
       await mutate(d=>Economy.upgradeBase(d.atlas));render();return;
     case 'vehicle':
       await mutate(d=>Economy.vehicle(d.atlas,Number(value)));render();return;
+    case 'travel':
+      await mutate(d=>Economy.travel(d,value));go('rpg-campaign');render();return;
     case 'prestige':
       openDialog('Confirmar prestígio','<p>Seu progresso e sua coleção serão preservados.</p>','Confirmar',async()=>{
         await mutate(d=>Economy.prestige(d));render();notify('Prestígio registrado.');

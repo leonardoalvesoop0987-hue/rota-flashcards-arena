@@ -43,12 +43,14 @@ const Campaign=(()=>{
   function missions(profile,time=Date.now()){
     const a=profile.atlas,day=Atlas.currentDay(a,time),week=Math.floor(day/7);
     const rows=profile.attempts.filter(r=>Atlas.day(r.at)===day);
-    const distinct=new Set(rows.filter(r=>r.outcome!=='skip').map(r=>r.deckId+'/'+r.cardId)).size;
+    // O registro diário usa a identidade canônica no momento da resposta.
+    const distinct=Object.keys(a.used[day]?.answered??{}).length;
     const lookup=new Map(profile.decks.flatMap(row=>row.deck.cards.map(c=>[row.deck.deckId+'/'+c.id,Atlas.identity(c).rewardKey])));
     const reviews=new Set(rows.map(r=>lookup.get(r.deckId+'/'+r.cardId)).filter(k=>k&&a.recovered[k])).size;
     const weekly=new Set(profile.attempts.filter(r=>Atlas.day(r.at)>=week*7&&Atlas.day(r.at)<=day&&r.outcome==='hit').map(r=>lookup.get(r.deckId+'/'+r.cardId)).filter(Boolean)).size;
     const goal=Worlds.preferences(a).goalCards;
-    return [{id:'daily:'+day,title:'Estudo diário',count:Math.min(goal,distinct),goal},
+    return [{id:'daily:'+day,title:'Estudo diário',count:Math.min(goal,distinct),goal,
+      rewardGoal:20,economicCount:Math.min(20,distinct)},
       {id:'recovery:'+day,title:'Recuperação',count:Math.min(3,reviews),goal:3},
       {id:'weekly:'+week,title:'Revisão semanal',count:Math.min(10,weekly),goal:10}];
   }
@@ -60,11 +62,21 @@ const Campaign=(()=>{
     }
     const m=missions(profile).find(x=>x.id===id);
     if(!m||m.count<m.goal)throw Error('Missão ainda incompleta.');
+    if(id.startsWith('daily:')){
+      if(m.economicCount<20)throw Error('O prêmio principal exige 20 unidades diferentes.');
+      return Economy.credit(profile.atlas,id,{gold:20},'Meta diária');
+    }
     return Economy.credit(profile.atlas,'mission:'+id,{gold:20},m.title);
+  }
+  function claimMilestone(profile,threshold,time=Date.now()){
+    const a=profile.atlas,day=Atlas.currentDay(a,time);
+    if(![5,10,15].includes(threshold)||Object.keys(a.used[day]?.answered??{}).length<threshold)
+      throw Error('Etapa diária ainda incompleta.');
+    return Economy.credit(a,'daily-part:'+day+':'+threshold,{gold:5},'Etapa diária');
   }
   function contract(profile,minutes){
     if(![5,10,20].includes(minutes))throw Error('Duração inválida.');
     return Learning.queue(profile,{limit:minutes*2});
   }
-  return {tree,heat,events,accept,missions,claim,contract};
+  return {tree,heat,events,accept,missions,claim,claimMilestone,contract};
 })();

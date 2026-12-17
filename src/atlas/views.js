@@ -1,10 +1,19 @@
-function worldArt(name,pose='guard',kind='map'){
+function worldArt(name,pose='guard',kind='map',packId=Worlds.preferences(data.atlas).universeId){
   if(!data?.atlas||!data.atlas.rpg)return null;
-  const world=Worlds.preferences(data.atlas).universeId;
+  const world=packId;
   if(world==='aurora')return null;
   const base='./universes/'+world+'/';
   const hero=name.match(/^(rota|lume|dorso|vertice|guara|bento|nara)-([1-4])$/);
-  if(hero)return base+'heroes/'+Worlds.hero(data.atlas,hero[1]).asset+'/form-'+hero[2]+'-'+pose+'.webp';
+  const available=path=>typeof ATLAS_WORLD_ART!=='undefined'&&!!ATLAS_WORLD_ART[world]?.[path];
+  if(hero){
+    const combat=page()[0]==='estudo'?data.active?.combat:null;
+    const asset=combat?.universeId===world&&combat.hero===hero[1]?combat.heroAsset:
+      combat?.universeId===world&&combat.ally===hero[1]?combat.allyAsset:Worlds.hero(data.atlas,hero[1]).asset;
+    for(const path of ['heroes/'+asset+'/form-'+hero[2]+'-'+pose+'.webp',
+      'heroes/'+asset+'/form-'+hero[2]+'-guard.webp','heroes/'+asset+'/form-1-guard.webp'])
+      if(available(path))return base+path;
+    return null;
+  }
   if(name==='vale')return base+'maps/'+(kind==='arena'?'scene-0-arena':'world')+'.webp';
   const terrain=name.match(/^terrain-([1-6])$/);
   if(terrain)return base+'maps/scene-'+(Number(terrain[1])-1)+'-'+kind+'.webp';
@@ -220,19 +229,21 @@ function atlasBossView(id){
   const response=run.responses[run.cursor];
   const result=response?'<div class="ax-feedback '+(response.outcome==='hit'?'right':'wrong')+'"><strong>'+
     (response.outcome==='hit'?'Resposta correta':'Resposta incorreta')+'</strong><div class="answer">'+answer(item.card)+'</div><small>'+e(item.card.source)+'</small></div>':'';
-  const buttons=item.options.map((option,i)=>{
+  const recall=item.card.correct===null;
+  const buttons=recall?(run.revealed===run.cursor&&!response?'<div class="answer">'+answer(item.card)+'</div>'+
+    atlasButton('boss-answer','Lembrei','true','ax-sub')+atlasButton('boss-answer','Precisei ver','false','ax-sub'):''):item.options.map((option,i)=>{
     const status=response?(option===item.card.correct?' right':option===response.choice?' wrong':''):'';
     return '<button class="ax-option'+status+'" type="button" data-act="atlas-boss-answer" data-value="'+option+'"'+(response?' disabled':'')+
       '><i>'+(i+1)+'</i><span>'+e(item.card.options[option])+(status?'<small>'+(status===' right'?'Correta':'Incorreta')+'</small>':'')+'</span></button>';
   }).join('');
   return atlasShell('<div class="ax-duel">'+atlasScene('<div class="ax-duel-hud"><div><b>Corações</b><span aria-label="'+run.hearts+' de 3">'+
-    '♥'.repeat(run.hearts)+'<i>'+'♥'.repeat(3-run.hearts)+'</i></span></div><div><b>'+e(art.guardian)+'</b>'+atlasProgress(run.hp,6,'Vida do guardião')+
-    '<small>'+run.hp+'/6</small></div></div><div class="ax-combatants '+(response?(response.outcome==='hit'?'ax-strike':'ax-stagger'):'')+'">'+
+    '♥'.repeat(run.hearts)+'<i>'+'♥'.repeat(3-run.hearts)+'</i></span></div><div><b>'+e(art.guardian)+'</b>'+atlasProgress(run.hp,run.maxHp??6,'Vida do guardião')+
+    '<small>'+run.hp+'/'+(run.maxHp??6)+'</small></div></div><div class="ax-combatants '+(response?(response.outcome==='hit'?'ax-strike':'ax-stagger'):'')+'">'+
     atlasFighter('ax-duel-rota',Atlas.character(Atlas.actor(a)).name)+atlasImg(art.art,'ax-guardian',art.guardian)+
     '</div>','ax-duel-stage',art.scene)+'<article class="ax-duel-card" aria-labelledby="ax-prompt"><div class="ax-duel-reading"><span class="ax-caption">PERGUNTA '+
-    (run.cursor+1)+' / 8</span><h1 id="ax-prompt" tabindex="-1">'+e(item.card.prompt)+'</h1><div class="ax-options">'+buttons+'</div>'+result+'</div>'+
-    '<footer>'+(response?atlasButton('boss-next',run.hearts===0||run.cursor+1===8?'Ver resultado':'Próxima','','ax-main'):
-      atlasButton('boss-answer','Revelar sem responder','null','ax-sub'))+atlasButton('boss-abandon','Abandonar','','ax-sub')+'</footer></article></div>',
+    (run.cursor+1)+' / '+run.questions.length+'</span><h1 id="ax-prompt" tabindex="-1">'+e(item.card.prompt)+'</h1><div class="ax-options">'+buttons+'</div>'+result+'</div>'+
+    '<footer>'+(response?atlasButton('boss-next',run.hearts===0||run.cursor+1===run.questions.length?'Ver resultado':'Próxima','','ax-main'):
+      recall?(run.revealed===run.cursor?'':atlasButton('boss-reveal','Revelar resposta','','ax-sub')):atlasButton('boss-answer','Revelar sem responder','null','ax-sub'))+atlasButton('boss-abandon','Abandonar','','ax-sub')+'</footer></article></div>',
     'Desafio','atlas',home);
 }
 function atlasBossResult(run){
@@ -314,15 +325,18 @@ const duelPoses=['guard','punch','kick','special','hit','win'];
 const enemyPoses=['guard','attack','hit','laugh','fall'];
 const poseList=()=>typeof ATLAS_POSES==='undefined'?[]:ATLAS_POSES;
 function atlasPoseSrc(id,pose) {
-  const custom=worldArt(id,pose);
+  const pack=page()[0]==='estudo'?data.active?.combat?.universeId:undefined;
+  const world=pack??Worlds.preferences(data.atlas).universeId;
+  const custom=worldArt(id,pose,'map',pack);
   if(custom)return custom;
-  if(data.atlas.rpg&&Worlds.preferences(data.atlas).universeId!=='aurora'){
+  if(pack&&pack!=='aurora'&&/^(rota|lume|dorso|vertice|guara|bento|nara)-[1-4]$/.test(id))
+    return 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="30" r="17" fill="#777"/><path d="M18 95V77a32 32 0 0 1 64 0v18" fill="#777"/></svg>');
+  if(data.atlas.rpg&&world!=='aurora'){
     const enemies=['sentinela','regenerador','blindado','ilusionista','revivente','guardiao'];
     const index=enemies.indexOf(id);
     if(index>=0){
-      const pack=Worlds.preferences(data.atlas).universeId;
       const mapped=({punch:'attack',kick:'attack',special:'attack',win:'fall'})[pose]??pose;
-      return id==='guardiao'?'./universes/'+pack+'/enemies/boss-'+pose+'.webp':'./universes/'+pack+'/enemies/enemy-'+index+'-'+mapped+'.webp';
+      return id==='guardiao'?'./universes/'+world+'/enemies/boss-'+pose+'.webp':'./universes/'+world+'/enemies/enemy-'+index+'-'+mapped+'.webp';
     }
   }
   const key=id+'-'+pose;
@@ -334,7 +348,8 @@ function atlasPoseSrc(id,pose) {
 function atlasDuelHeroId(fusionId=null) {
   const fusion=worldFusion(fusionId);
   if(fusion&&Worlds.preferences(data.atlas).universeId!=='aurora')return fusion.heroes[0]+'-'+(Atlas.reached(data.atlas,fusion.heroes[0])+1);
-  return fusion?.id??(Atlas.actor(data.atlas)??'rota')+'-'+(atlasStageForm()+1);
+  const combat=page()[0]==='estudo'?data.active?.combat:null;
+  return fusion?.id??(combat?combat.hero+'-'+(combat.heroForm+1):(Atlas.actor(data.atlas)??'rota')+'-'+(atlasStageForm()+1));
 }
 function atlasEnemyVisual(id,portrait,pose='guard') {
   const src=atlasPoseSrc(id,pose);
@@ -351,7 +366,7 @@ function atlasArenaCharacter(fusionId=null,enemy=null) {
     '" src="'+(atlasPoseSrc(heroId,'guard')??heroFallback)+'" alt="" draggable="false">';
   const fusion=worldFusion(fusionId);
   const ally=fusion?.heroes[1]??(['team','link'].includes(data.active?.combat?.action)?data.active.combat.ally:null);
-  const allyId=ally?ally+'-'+(Atlas.reached(data.atlas,ally)+1):null;
+  const allyId=ally?ally+'-'+((data.active?.combat?.ally===ally?data.active.combat.allyForm??Atlas.reached(data.atlas,ally):Atlas.reached(data.atlas,ally))+1):null;
   const partner=allyId?'<img class="ax-fight-support" data-pose-id="'+allyId+'" src="'+(atlasPoseSrc(allyId,'guard')??atlasAsset(allyId))+'" alt="">':'';
   const foeId=enemy?(enemy.art??(enemy.key&&enemy.portrait!==3?'vilao-'+enemy.portrait:'sentinel')):'';
   const opponent=enemy?'<div class="study-enemy'+(enemy.hp===0?' fallen':'')+'" data-rank="'+(enemy.key?enemy.rank:1)+'">'+
@@ -360,8 +375,9 @@ function atlasArenaCharacter(fusionId=null,enemy=null) {
     '<div class="study-enemy-hud"><strong title="'+e(enemy.name)+'">'+e(enemy.name)+'</strong><div>'+
     atlasProgress(enemy.hp,enemy.max,'Vida de '+enemy.name)+'<span>'+enemy.hp+'/'+enemy.max+'</span></div></div></div>':'';
   return '<div class="arena-scene ax-arena'+(enemy?' ax-duel-study':'')+stance+'"'+(enemy?'':' aria-hidden="true"')+style+'>'+
-    '<div class="arena-ground"></div><div class="arena-aura"><div class="arena-glow"></div><div class="arena-flames">'+'<i></i>'.repeat(7)+'</div>'+
-    '<div class="arena-sparks">'+'<i></i>'.repeat(12)+'</div></div><div class="arena-character">'+hero+partner+
-    '</div>'+opponent+'<div class="arena-shock"></div><div class="arena-burst"></div></div>';
+    '<div class="arena-ground"></div>'+(Worlds.pack(data.atlas).capabilities.supernaturalEffects?
+      '<div class="arena-aura"><div class="arena-glow"></div><div class="arena-flames">'+'<i></i>'.repeat(7)+'</div>'+
+      '<div class="arena-sparks">'+'<i></i>'.repeat(12)+'</div></div>':'')+'<div class="arena-character">'+hero+partner+
+    '</div>'+opponent+(Worlds.pack(data.atlas).capabilities.supernaturalEffects?'<div class="arena-shock"></div><div class="arena-burst"></div>':'')+'</div>';
 }
 

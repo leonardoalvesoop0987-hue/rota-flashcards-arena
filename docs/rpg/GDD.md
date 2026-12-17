@@ -476,3 +476,9 @@ Campanhas, torre, sobrevivência, revanche e torneio registram resultados por mo
 O mapa oferece eventos opcionais, contratos de 5, 10 ou 20 minutos estimados e revisão por tópico. O prestígio exige forma máxima e evidência de retenção, preservando a coleção. Base e garagem compartilham o progresso entre os universos que oferecem esses recursos.
 
 Os concursos aceitam pontos por acerto, erro e branco, corte e tempo informativo. A nota do simulado permanece separada dos pontos de combate. O desafio de prontidão exige evidência acadêmica e vitória no encontro.
+
+## Regras após a auditoria
+
+O estudo convencional, leve e completo compartilha o histórico acadêmico. A meta pessoal controla o indicador diário. Os créditos usam a identidade canônica do conteúdo e o prêmio principal exige 20 unidades distintas. Questões objetivas registram reconhecimento e mantêm a nota independente da equipe e dos itens.
+
+Encontros novos guardam herói, suporte, universo e equipamento na abertura. As fases podem trocar o adversário e sua regra. O encontro legado continua legível. A política de recibos, restauração e limites de XP está em [Contratos e operação](CONTRATOS-E-OPERACAO.md).

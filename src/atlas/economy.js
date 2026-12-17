@@ -25,11 +25,32 @@ const Economy=(()=>{
     s.receipts[id]={amount,reason,at};return true;
   }
   function rewards(a,attempt,receipt,card){
-    if(!receipt?.eligible)return;
+    if(!receipt)return;
     const day=receipt.day;
+    const count=Object.keys(a.used[day]?.answered??{}).length;
+    for(const threshold of [5,10,15])if(count>=threshold)
+      credit(a,'daily-part:'+day+':'+threshold,{gold:5},'Etapa diária',attempt.at);
     if(a.daily[day]?.answers>=20)credit(a,'daily:'+day,{gold:20},'Meta diária',attempt.at);
+    if(!receipt.eligible)return;
     const key=card?Atlas.identity(card).rewardKey:attempt.deckId+'/'+attempt.cardId;
     if(a.recovered[key])credit(a,'recover:'+key,{gold:2,fragments:1},'Recuperação',attempt.at);
+  }
+  const activityBalance={firstHit:4,firstMiss:2,repeat:1,dailyXp:80};
+  function activityReward(a,session,q,outcome,at){
+    const s=state(a),id='activity-q:'+session.id+':'+q.id;
+    if(s.receipts[id])return false;
+    const day=Atlas.observeClock(a,at);
+    const usage=s.activityUsage??={seen:{},days:{}};
+    const daily=usage.days[day]??={xp:0,keys:{}};
+    const key=JSON.stringify([q.prompt.normalize('NFC').trim().toLocaleLowerCase('pt-BR'),
+      q.options.map(o=>o.text.normalize('NFC').trim().toLocaleLowerCase('pt-BR')).sort(),q.answerKey]);
+    const value=outcome==='hit'||outcome==='miss'?
+      (daily.keys[key]?0:usage.seen[key]?activityBalance.repeat:outcome==='hit'?activityBalance.firstHit:activityBalance.firstMiss):0;
+    const xp=Math.min(value,Math.max(0,activityBalance.dailyXp-daily.xp));
+    if(outcome==='hit'||outcome==='miss'){daily.keys[key]=true;usage.seen[key]=true;}
+    daily.xp+=xp;a.xp+=xp;a.peakXp=Math.max(a.peakXp??0,a.xp);
+    s.receipts[id]={amount:{},reason:'Questão de atividade',at,xp};
+    return xp;
   }
   function unlocked(a,item){
     return !item.unlock||item.unlock==='guardian'&&Object.keys(a.claimed).some(k=>k.startsWith('boss:'))||
@@ -84,6 +105,14 @@ const Economy=(()=>{
     if(!Worlds.pack(a).capabilities.vehicles||!Number.isInteger(index)||index<0||index>5)throw Error('Veículo indisponível.');
     base(a).vehicle=index;
   }
+  function travel(profile,deckId){
+    const a=profile.atlas;
+    if(!Worlds.pack(a).capabilities.vehicles||!profile.decks.some(r=>!r.archived&&r.deck.deckId===deckId))
+      throw Error('Destino indisponível.');
+    const b=base(a);
+    b.lastTrip={deckId,vehicle:b.vehicle,at:Date.now()};
+    return b.lastTrip;
+  }
   function prestigeStatus(profile){
     const a=profile.atlas,p=Worlds.ensure(a).prestige??={version:1,rank:0,history:[]};
     const memory=Object.values(a.rpg?.learning?.byCard??{});
@@ -100,13 +129,20 @@ const Economy=(()=>{
     credit(a,'prestige:'+p.rank,{medals:1,fragments:5},'Prestígio');
   }
   function validate(a){
-    const s=a.rpg?.economy;if(!s)return true;
+    const object=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
+    const time=v=>Number.isSafeInteger(v)&&v>0&&v<=8640000000000000;
+    const s=a.rpg?.economy;if(s===undefined)return true;
+    if(!object(s)||!['balances','inventory','equipped','receipts'].every(k=>object(s[k])))return false;
     const b=a.rpg?.base,p=a.rpg?.prestige;
-    if(b&&!(b.version===1&&Number.isInteger(b.level)&&b.level>=0&&b.level<=5&&Number.isInteger(b.vehicle)&&b.vehicle>=0&&b.vehicle<=5))return false;
+    if(b&&!(b.version===1&&Number.isInteger(b.level)&&b.level>=0&&b.level<=5&&Number.isInteger(b.vehicle)&&b.vehicle>=0&&b.vehicle<=5&&
+      (!b.lastTrip||typeof b.lastTrip.deckId==='string'&&Number.isInteger(b.lastTrip.vehicle)&&b.lastTrip.vehicle>=0&&b.lastTrip.vehicle<=5&&time(b.lastTrip.at))))return false;
     if(p&&!(p.version===1&&Number.isInteger(p.rank)&&p.rank>=0&&p.rank<=3&&Array.isArray(p.history)))return false;
-    return s.version===1&&['gold','fragments','medals'].every(k=>Number.isSafeInteger(s.balances?.[k])&&s.balances[k]>=0)&&
+    return s.version===1&&Object.keys(s.balances).length===3&&['gold','fragments','medals'].every(k=>Number.isSafeInteger(s.balances?.[k])&&s.balances[k]>=0)&&
       Object.entries(s.inventory??{}).every(([id,v])=>[...catalog,...consumables].some(i=>i.id===id)&&Number.isInteger(v.level)&&v.level>=1&&v.level<=3&&Number.isInteger(v.quantity)&&v.quantity>0)&&
-      Object.entries(s.equipped??{}).every(([slot,id])=>catalog.some(i=>i.id===id&&i.slot===slot)&&!!s.inventory[id])&&!!s.receipts;
+      Object.entries(s.equipped).every(([slot,id])=>catalog.some(i=>i.id===id&&i.slot===slot)&&!!s.inventory[id])&&
+      Object.entries(s.receipts).every(([id,r])=>id.length>0&&id.length<=2048&&object(r)&&object(r.amount)&&
+        typeof r.reason==='string'&&r.reason.length>0&&time(r.at)&&
+        Object.entries(r.amount).every(([k,n])=>['gold','fragments','medals'].includes(k)&&Number.isSafeInteger(n)));
   }
-  return {slots,rarities,catalog,consumables,state,credit,rewards,unlocked,buy,equip,upgrade,consume,attributes,base,upgradeBase,vehicle,prestigeStatus,prestige,validate};
+  return {slots,rarities,catalog,consumables,activityBalance,state,credit,rewards,activityReward,unlocked,buy,equip,upgrade,consume,attributes,base,upgradeBase,vehicle,travel,prestigeStatus,prestige,validate};
 })();

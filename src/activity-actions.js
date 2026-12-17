@@ -8,71 +8,22 @@ function activityFilter(){
   for(const area of document.querySelectorAll('[data-act-area]'))area.querySelector('[data-act-area-empty]').hidden=!!area.querySelector('[data-act-card]:not([hidden])');
   if($('act-empty'))$('act-empty').hidden=count>0;
 }
-async function previewActivities(files){
-  const rows=files.map(({name,document:d})=>{
-    try{return {name,document:d,kind:Activities.preview(data,d)};}
-    catch(error){return {name,kind:'invalid',error:error.message};}
-  });
-  const allowed=rows.filter(r=>['new','update','same'].includes(r.kind));
-  const labels={new:'Nova',update:'Nova revisão',same:'Já importada',conflict:'Conflito de revisão',older:'Revisão antiga',invalid:'Inválida'};
-  const content='<p>Confira os arquivos antes de salvar.</p><ul>'+rows.map(r=>'<li><strong>'+e(r.name)+'</strong> · '+e(labels[r.kind])+
-    (r.error?' · '+e(r.error):'')+'</li>').join('')+'</ul>';
-  openDialog('Importar atividades',content,allowed.length?'Salvar atividades':null,allowed.length?async()=>{
-    const result=await mutate(d=>{
-      let added=0,skipped=0;const errors=[];
-      for(const r of allowed){
-        try{if(Activities.importDoc(d,r.document))added++;else skipped++;}
-        catch(error){errors.push(r.name+': '+error.message);}
-      }
-      return {added,skipped,errors};
-    });
-    go('estudos');notify(result.added+' atividades salvas'+(result.skipped?' · '+result.skipped+' já existentes':'')+
-      (result.errors.length?' · '+result.errors.join(' / '):'')+'.');
-  }:null);
-}
-async function readActivityFiles(files){
-  const rows=[];
-  for(const file of files){
-    try{
-      if(file.size>40*1024*1024)throw Error('Arquivo maior que 40 MiB.');
-      rows.push({name:file.name,document:JSON.parse(await file.text())});
-    }catch(error){rows.push({name:file.name,document:null,error:'Arquivo ilegível ou acima do limite.'});}
-  }
-  if(!rows.length)return;
-  if(rows.length===1&&rows[0].document?.format==='rota-flashcards.deck')return importDeck(rows[0].document);
-  if(!rows.some(r=>r.document?.format==='rota-flashcards.deck'))return previewActivities(rows);
-  const checked=rows.map(r=>{
-    try{
-      if(r.document?.format==='rota-flashcards.deck'){
-        const deck=validateDeck(r.document),old=entry(deck.deckId),kind=compareDeck(old?.deck,deck).kind;
-        return {...r,document:deck,kind,deck:true};
-      }
-      return {...r,kind:Activities.preview(data,r.document)};
-    }catch(error){return {...r,kind:'invalid',error:error.message};}
-  });
-  const valid=checked.filter(r=>['new','update','same'].includes(r.kind));
-  openDialog('Importar arquivos','<ul>'+checked.map(r=>'<li>'+e(r.name)+' · '+e(({new:'Novo',update:'Atualização',same:'Já importado',conflict:'Conflito',older:'Revisão antiga',invalid:'Inválido'})[r.kind])+
-    (r.error?' · '+e(r.error):'')+'</li>').join('')+'</ul>',valid.length?'Salvar arquivos':null,valid.length?async()=>{
-      const result=await mutate(d=>{
-        let saved=0;const errors=[];
-        for(const r of valid)try{if(r.deck?applyDeck(d,r.document):Activities.importDoc(d,r.document))saved++;}
-        catch(error){errors.push(r.name+': '+error.message);}
-        return {saved,errors};
-      });
-      go('estudos');notify(result.saved+' arquivos salvos'+(result.errors.length?' · '+result.errors.join(' / '):'')+'.');
-    }:null);
-}
 function activityForm(){
   const form=main.querySelector('[data-activity-answer]');
   if(!form)return null;
   const id=form.dataset.session,qid=form.dataset.question,choice=form.querySelector('[name="act-choice"]:checked')?.value??'';
   const difficulty=form.querySelector('#act-difficulty')?.value??'';
-  return {id,qid,answer:{choice:choice||null,difficulty:difficulty===''?null:Number(difficulty),flag:!!form.querySelector('#act-flag')?.checked}};
+  return {id,qid,previous:JSON.stringify(data.activities?.sessions?.[id]?.answers[qid]??null),
+    answer:{choice:choice||null,difficulty:difficulty===''?null:Number(difficulty),flag:!!form.querySelector('#act-flag')?.checked}};
 }
 function saveActivityForm(d,form){
   if(!form)return;
   const s=d.activities?.sessions?.[form.id];
-  if(s?.status==='in_progress'&&!s.answers[form.qid]?.confirmed)Activities.answer(d,form.id,form.qid,form.answer);
+  if(s?.status!=='in_progress'||s.answers[form.qid]?.confirmed)return;
+  const old=s.answers[form.qid];
+  if(old&&['choice','difficulty','flag'].every(k=>old[k]===form.answer[k]))return;
+  if(JSON.stringify(old??null)!==form.previous)throw Error('Esta resposta mudou em outra aba. Reabra a questão.');
+  Activities.answer(d,form.id,form.qid,form.answer);
 }
 function activityLinkFields(id){
   const exam=data.atlas.rpg?.exams?.byId?.[$('act-link-exam')?.value],doc=activityDoc(activityRow(id)),host=$('act-link-fields');
@@ -85,7 +36,7 @@ function activityLinkFields(id){
   }).join('');
 }
 async function activityAction(key,value){
-  if(key==='import'){$('activity-file')?.click();return;}
+  if(key==='import'){$('deck-file')?.click();return;}
   if(key==='resume'){go('atividade-sessao/'+value);return;}
   if(key==='export'){const d=activityDoc(activityRow(value));if(d)download(value+'.activity.json',d);return;}
   if(key==='link'){
@@ -112,12 +63,16 @@ async function activityAction(key,value){
   }
   if(key==='start'||key==='recover'){
     const prev=key==='recover'?data.activities?.sessions?.[value]:null,id=prev?.activityId??value;
+    const current=data.activities?.sessions?.[data.activities?.activeId];
+    if(current?.status==='in_progress'&&current.deadlineAt&&!current.pausedAt&&Date.now()>=current.deadlineAt)
+      await mutate(d=>Activities.submit(d,current.id));
     const active=data.activities?.activeId;
     if(active){openDialog('Sessão em andamento','<p>Retome a sessão atual para continuar.</p>','Retomar',()=>go('atividade-sessao/'+active));return;}
     const duration=$('act-duration');
     if(duration&&!duration.reportValidity())return;
     const settings={interleaved:$('act-order')?.value==='interleaved',feedback:$('act-feedback')?.value??'immediate',recoveryFrom:prev?.id??null,
-      blockSize:Number($('act-block')?.value??5),durationMinutes:duration?(duration.value===''?null:Number(duration.value)):undefined};
+      blockSize:Number($('act-block')?.value??5),durationMinutes:duration?(duration.value===''?null:Number(duration.value)):undefined,
+      pauseAllowed:!!$('act-pause-allowed')?.checked,minimumPercent:$('act-minimum')?.value?Number($('act-minimum').value):undefined};
     openDialog(key==='recover'?'Revisar questões':'Iniciar atividade','<p>'+e(activityName(activityRow(id)))+'</p>'+
       '<p>As respostas serão salvas neste navegador.</p>','Iniciar',async()=>{
         const session=await mutate(d=>Activities.start(d,id,settings));go('atividade-sessao/'+session);
@@ -126,6 +81,11 @@ async function activityAction(key,value){
   if(key==='nav'){
     const [id,index]=JSON.parse(value),form=activityForm();
     await mutate(d=>{saveActivityForm(d,form);Activities.navigate(d,id,index);});render();return;
+  }
+  if(key==='pause'){
+    const form=activityForm();
+    await mutate(d=>{if(!d.activities.sessions[value].pausedAt)saveActivityForm(d,form);Activities.pause(d,value);});
+    render();return;
   }
   if(key==='confirm'){
     const form=activityForm();
@@ -136,8 +96,9 @@ async function activityAction(key,value){
     if(result)go('atividade-resultado/'+value);else render();return;
   }
   if(key==='submit'){
-    const form=activityForm();
-    openDialog('Entregar prova','<p>Após a entrega, suas respostas serão corrigidas. Questões sem resposta serão consideradas em branco.</p>',
+    const form=activityForm(),s=data.activities?.sessions?.[value];
+    const answered=s?.order.filter(q=>s.answers[q]?.choice!=null||form?.qid===q&&form.answer.choice!=null).length??0;
+    openDialog('Entregar prova','<p>Após a entrega, suas respostas serão corrigidas.</p><p>'+answered+' respondidas · '+((s?.order.length??0)-answered)+' em branco.</p>',
       'Entregar',async()=>{
         await mutate(d=>{saveActivityForm(d,form);Activities.submit(d,value);});go('atividade-resultado/'+value);
       });return;
@@ -146,9 +107,6 @@ async function activityAction(key,value){
 document.addEventListener('change',event=>{
   const field=event.target;
   if(field.id==='act-link-exam')activityLinkFields(field.dataset.activity);
-  if(field.id==='activity-file'){
-    const files=[...field.files];field.value='';actionEvent(()=>readActivityFiles(files));return;
-  }
   if(['act-type','act-status','act-discipline','act-exam'].includes(field.id))activityFilter();
   if(field.closest('[data-activity-answer]')){
     const form=activityForm();actionEvent(()=>mutate(d=>saveActivityForm(d,form)));
@@ -157,6 +115,8 @@ document.addEventListener('change',event=>{
 document.addEventListener('input',event=>{if(event.target.id==='act-search')activityFilter();});
 function updateActivityClock(){
   const node=main.querySelector('[data-act-clock]');if(!node)return;
+  const s=data.activities?.sessions?.[page()[1]];
+  if(s?.pausedAt){node.textContent='Tempo pausado';return;}
   const ms=Math.max(0,Number(node.dataset.actClock)-Date.now()),sec=Math.ceil(ms/1000);
   node.textContent='Tempo restante '+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');
   if(!ms&&!activityExpiring){

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "rota-arena-json",
+  "version": "1.1.0",
+  "description": "Cria e converte estudos JSON para a Rota Arena.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Rota Arena JSON",
+        "shortDescription": "Estudos para a Rota Arena",
+        "longDescription": "Crie simulados, minissimulados, práticas intercaladas e flashcards. Converta documentos com gabarito.",
+        "category": "Education & Research",
+        "capabilities": ["Interactive"],
+        "defaultPrompt": ["Crie uma prática intercalada para a Rota Arena.", "Converta meu PDF de questões e gabarito."]
+      }
+    }
+  }
+}

@@ -1,6 +1,19 @@
 const Exams=(()=>{
   function state(a){return Worlds.ensure(a).exams??={version:1,byId:{},activeId:null};}
   function migrate(a,profile){
+    const existing=a.rpg?.exams;
+    if(existing&&existing.academicVersion!==1){
+      for(const exam of Object.values(existing.byId)){
+        const subjects=new Map(),modules=new Map();
+        for(const t of exam.syllabus??[]){
+          const sk=norm(t.subject),mk=sk+'|'+norm(t.module);
+          t.subjectId??=subjects.get(sk)??crypto.randomUUID();subjects.set(sk,t.subjectId);
+          t.moduleId??=modules.get(mk)??crypto.randomUUID();modules.set(mk,t.moduleId);
+          t.topicId??=crypto.randomUUID();
+        }
+      }
+      existing.academicVersion=1;
+    }
     const legacy=a.exam;
     if(!legacy||a.rpg?.examMigration===1)return;
     const st=state(a),keys=new Set(legacy.territories??[]);
@@ -67,13 +80,20 @@ const Exams=(()=>{
       if(!subject||!module||!topic||![subject,module,topic].every(x=>x.length<=200)||!Number.isFinite(weight)||weight<=0||weight>100)throw Error('Confira disciplina, módulo, tópico e peso.');
       const key=[subject,module,topic].map(norm).join('|');
       if(seen.has(key))throw Error('Há tópicos duplicados no edital.');seen.add(key);
-      return {subject,module,topic,weight,deckId};
+      const ids={};
+      for(const k of ['subjectId','moduleId','topicId'])if(v[k.toLowerCase()]!==undefined){
+        const id=v[k.toLowerCase()];
+        if(typeof id!=='string'||!/^[a-z0-9][a-z0-9-]{0,95}$/.test(id))throw Error('ID acadêmico inválido.');
+        ids[k]=id;
+      }
+      return {subject,module,topic,weight,deckId,...ids};
     });
   }
   function syllabusStatus(profile,exam,time){
     if(!Array.isArray(exam.syllabus)||!exam.syllabus.length)return null;
     const mem=profile.atlas.rpg?.learning?.byCard??{},today=Atlas.currentDay(profile.atlas,time);
     let totalWeight=0,credit=0,mapped=0,retained=0,evidence=0;
+    const objective=Object.values(profile.atlas.rpg?.learning?.objective?.events??{});
     const index=new Map();
     for(const row of profile.decks.filter(r=>!r.archived&&exam.deckIds.includes(r.deck.deckId))){
       for(const card of row.deck.cards){
@@ -88,12 +108,24 @@ const Exams=(()=>{
     const topics=exam.syllabus.map(t=>{
       const key=JSON.stringify([t.deckId?'id:'+t.deckId:'subject:'+norm(t.subject),norm(t.module),norm(t.topic)]);
       const matches=index.get(key)??[];
-      const mastery=matches.length?matches.filter(m=>m.mastered).length/matches.length:0;
-      if(matches.length)mapped++;
-      if(matches.some(m=>m.seen))evidence++;
+      const events=objective.filter(e=>{
+        if(!['hit','miss','skip'].includes(e.outcome))return false;
+        const row=profile.activities?.documents?.[e.activityId];
+        return row?.links?.some(l=>l.examId===exam.id&&l.revision===e.revision&&l.topics?.some(x=>
+          e.topicIds.includes(x.topicId)&&(x.examTopicId&&t.topicId?x.examTopicId===t.topicId:
+            norm(x.subject)===norm(t.subject)&&norm(x.module)===norm(t.module)&&norm(x.topic)===norm(t.topic))));
+      });
+      const distinct=new Map();
+      for(const e of events)distinct.set(e.activityId+':'+e.questionId,e);
+      const sample=[...distinct.values()],objectiveRate=sample.length?sample.filter(e=>e.outcome==='hit').length/sample.length:0;
+      const recallMastery=matches.length?matches.filter(m=>m.mastered).length/matches.length:0;
+      const mastery=Math.max(recallMastery,objectiveRate*Math.min(1,sample.length/3));
+      if(matches.length||sample.length)mapped++;
+      if(matches.some(m=>m.seen)||sample.length)evidence++;
       if(matches.length&&matches.every(m=>m.onTime))retained++;
       totalWeight+=t.weight;credit+=t.weight*mastery;
-      return {...t,matched:matches.length,mastery};
+      return {...t,matched:matches.length+sample.length,mastery,objectiveSample:sample.length,objectiveRate:sample.length?objectiveRate:null,
+        recallMastery:matches.length?recallMastery:null};
     });
     return {topics,mapped,total:topics.length,coverage:Math.round(100*mapped/topics.length),readiness:totalWeight?Math.round(100*credit/totalWeight):null,
       retention:evidence?Math.round(100*retained/evidence):null};
@@ -102,15 +134,28 @@ const Exams=(()=>{
     const s=state(a),name=String(exam.name??'').trim().slice(0,120);
     if(!name||!dateOK(exam.date))throw Error('Informe nome e data válidos.');
     const deckIds=[...new Set(exam.deckIds??[])].filter(id=>profile.decks.some(d=>!d.archived&&d.deck.deckId===id));
-    if(!deckIds.length)throw Error('Associe ao menos um baralho ativo.');
+    const syllabus=exam.syllabus===undefined?(s.byId[exam.id]?.syllabus??suggest(profile,deckIds)):parseSyllabus(JSON.stringify(exam.syllabus));
+    if(!deckIds.length&&!syllabus.length)throw Error('Cadastre tópicos ou associe um baralho.');
     const weights={};
     for(const id of deckIds){const n=Number(exam.weights?.[id]??1);if(!Number.isFinite(n)||n<=0||n>100)throw Error('Peso inválido.');weights[id]=n;}
     const id=exam.id??crypto.randomUUID();
     if(exam.id&&!s.byId[id])throw Error('Concurso não encontrado.');
     const old=s.byId[id];
     const rules=scoring(exam.scoring??old?.scoring??{},exam.penalty??old?.penalty??0);
+    const previous=old?.syllabus??[],subjects=new Map(),modules=new Map();
+    for(const t of syllabus){
+      const prior=previous.find(p=>t.topicId?p.topicId===t.topicId:
+        norm(p.subject)===norm(t.subject)&&norm(p.module)===norm(t.module)&&norm(p.topic)===norm(t.topic));
+      const subjectKey=norm(t.subject),moduleKey=subjectKey+'|'+norm(t.module);
+      t.subjectId??=prior?.subjectId??subjects.get(subjectKey)??crypto.randomUUID();
+      subjects.set(subjectKey,t.subjectId);
+      t.moduleId??=prior?.moduleId??modules.get(moduleKey)??crypto.randomUUID();
+      modules.set(moduleKey,t.moduleId);
+      t.topicId??=prior?.topicId??crypto.randomUUID();
+    }
+    if(new Set(syllabus.map(t=>t.topicId)).size!==syllabus.length)throw Error('IDs de tópico repetidos.');
     s.byId[id]={id,name,date:exam.date,board:String(exam.board??'').trim().slice(0,100),position:String(exam.position??'').trim().slice(0,120),archived:old?.archived??false,deckIds,weights,
-      scoring:rules,syllabus:exam.syllabus===undefined?(old?.syllabus??suggest(profile,deckIds)):parseSyllabus(JSON.stringify(exam.syllabus)),penalty:exam.penalty??old?.penalty??0,history:old?.history??[],wonAt:old?.wonAt??null};
+      scoring:rules,syllabus,penalty:exam.penalty??old?.penalty??0,history:old?.history??[],wonAt:old?.wonAt??null};
     if(!Number.isFinite(s.byId[id].penalty)||s.byId[id].penalty<0||s.byId[id].penalty>5)throw Error('Penalidade inválida.');
     s.activeId??=id;return id;
   }
@@ -228,7 +273,7 @@ const Exams=(()=>{
   function validate(a){
     const s=a.rpg?.exams;if(!s)return true;
     return s.version===1&&!!s.byId&&Object.entries(s.byId).every(([id,e])=>e.id===id&&typeof e.name==='string'&&dateOK(e.date)&&
-      (!e.scoring||(()=>{try{scoring(e.scoring);return true;}catch{return false;}})())&&(e.penalty===undefined||Number.isFinite(e.penalty)&&e.penalty>=0&&e.penalty<=5)&&Array.isArray(e.deckIds)&&e.deckIds.length>0&&e.deckIds.every(d=>Number.isFinite(e.weights?.[d])&&e.weights[d]>0&&e.weights[d]<=100)&&Array.isArray(e.history)&&(e.syllabus===undefined||!Array.isArray(e.syllabus)||(()=>{try{parseSyllabus(JSON.stringify(e.syllabus));return true;}catch{return false;}})()));
+      (!e.scoring||(()=>{try{scoring(e.scoring);return true;}catch{return false;}})())&&(e.penalty===undefined||Number.isFinite(e.penalty)&&e.penalty>=0&&e.penalty<=5)&&Array.isArray(e.deckIds)&&(e.deckIds.length>0||Array.isArray(e.syllabus)&&e.syllabus.length>0)&&e.deckIds.every(d=>Number.isFinite(e.weights?.[d])&&e.weights[d]>0&&e.weights[d]<=100)&&Array.isArray(e.history)&&(e.syllabus===undefined||Array.isArray(e.syllabus)&&(()=>{try{parseSyllabus(JSON.stringify(e.syllabus));return true;}catch{return false;}})()));
   }
   return {state,migrate,templates,scoring,ordinal:v=>Saga.ordinal(v),topicWeight,finishBoss,save,status,score,record,validate,dateOK,answer,back,validateBlind,submit,suggest,parseSyllabus,questions};
 })();

@@ -29,12 +29,31 @@ const Learning=(()=>{
       recalled:event.recalled,risk:!!event.risk,dimensions:dims};
     s.receipts[event.id]=true;
   }
+  function recordObjective(profile,session,doc,q,answer,outcome,at){
+    const s=state(profile.atlas);
+    s.objective??={version:1,events:{}};
+    const id=session.id+':'+q.id;
+    if(s.objective.events[id])return false;
+    const links=profile.activities.documents[doc.activityId].links??[];
+    const mappings=links.filter(l=>l.revision===doc.revision).map(l=>({
+      examId:l.examId,topics:(l.topics??[]).filter(t=>q.topicIds.includes(t.topicId))
+    }));
+    s.objective.events[id]={id,activityId:doc.activityId,revision:doc.revision,questionId:q.id,
+      sessionId:session.id,disciplineId:q.disciplineId,topicIds:[...q.topicIds],outcome,
+      difficulty:answer?.difficulty??null,at,dimension:'recognition',origin:session.origin,
+      mappings};
+    return true;
+  }
   function migrate(a,profile){
     const s=state(a);if(s.migrated)return;
     const cards=new Map(profile.decks.map(row=>[row.deck.deckId,new Map(row.deck.cards.map(c=>[c.id,c]))]));
     for(const event of [...profile.attempts].sort((x,y)=>x.at-y.at)){
       const card=cards.get(event.deckId)?.get(event.cardId);
       if(card&&profile.decks.find(row=>row.deck.deckId===event.deckId)?.deck.revision===1)record(a,event,card);
+      else {
+        s.legacyEvidence??={};
+        s.legacyEvidence[event.id]={...event,edition:null,reason:'Edição histórica desconhecida'};
+      }
     }
     s.migrated=true;
   }
@@ -42,6 +61,32 @@ const Learning=(()=>{
     if(dim&&!dimensions.includes(dim))throw Error('Dimensão inválida.');
     const s=state(a);s.tags??={};const id=key(deckId,cardId);
     if(dim)s.tags[id]=dim;else delete s.tags[id];
+  }
+  function validate(a,profile){
+    const s=a.rpg?.learning;if(s===undefined)return true;
+    const object=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
+    const nat=v=>Number.isSafeInteger(v)&&v>=0;
+    const time=v=>Number.isSafeInteger(v)&&v>0&&v<=8640000000000000;
+    if(!object(s)||s.version!==1||!object(s.byCard)||!object(s.receipts)||Object.values(s.receipts).some(v=>v!==true))return false;
+    for(const m of Object.values(s.byCard)){
+      if(!object(m)||typeof m.edition!=='string'||!nat(m.stage)||m.stage>intervals.length||!nat(m.due)||
+        !nat(m.lastDay)||!Number.isInteger(m.difficulty)||m.difficulty<0||m.difficulty>4||
+        !['hit','miss','skip','recall'].includes(m.outcome)||!object(m.dimensions))return false;
+      for(const [dim,v] of Object.entries(m.dimensions))
+        if(!dimensions.includes(dim)||!object(v)||!nat(v.positive)||!nat(v.negative)||!Array.isArray(v.days)||!v.days.every(nat))return false;
+    }
+    if(s.objective!==undefined){
+      if(!object(s.objective)||s.objective.version!==1||!object(s.objective.events))return false;
+      for(const [id,e] of Object.entries(s.objective.events)){
+        const doc=profile.activities?.documents?.[e?.activityId]?.revisions?.[e?.revision]?.document;
+        const q=doc?.questions.find(x=>x.id===e?.questionId);
+        if(!object(e)||e.id!==id||!q||!time(e.at)||e.dimension!=='recognition'||
+          !['hit','miss','skip','void'].includes(e.outcome)||!Array.isArray(e.topicIds)||
+          !e.topicIds.every(t=>q.topicIds.includes(t))||!Array.isArray(e.mappings)||
+          !(e.difficulty===null||Number.isInteger(e.difficulty)&&e.difficulty>=0&&e.difficulty<=4))return false;
+      }
+    }
+    return true;
   }
   function queue(profile,{preset='mixed',limit=20,time=Date.now(),weights={},examDays=null}={}){
     const a=profile.atlas,s=a.rpg?.learning??{byCard:{}},today=Atlas.currentDay(a,time);
@@ -103,5 +148,5 @@ const Learning=(()=>{
       return m&&m.edition===Atlas.identity(card).edition&&(m.due<=today||m.outcome==='miss'||m.outcome==='skip'||m.recalled===false||m.difficulty>=3);
     }).map(([,r])=>r);
   }
-  return {intervals,dimensions,dimension,state,mark,record,migrate,queue,reviewRecords,rival};
+  return {intervals,dimensions,dimension,state,mark,record,recordObjective,validate,migrate,queue,reviewRecords,rival};
 })();

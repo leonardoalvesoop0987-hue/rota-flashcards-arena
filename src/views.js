@@ -109,6 +109,7 @@ function study() {
   const inAtlas=page()[2];
   const hasActor=!!Atlas.actor(data.atlas);
   const showFight=inAtlas&&game;
+  const light=inAtlas&&!game&&Worlds.preferences(data.atlas).experience==='light';
   const cosmetic=Worlds.pack(data.atlas).capabilities.supernaturalEffects?data.atlas?.cosmetics?.scene:null;
   const scene=showFight?' style="--ax-studyscape:url('+(worldArt(Saga.terrain(Atlas.territoryKey(row)??'vale').scene,'guard','arena')??atlasAsset(Saga.terrain(Atlas.territoryKey(row)??'vale').scene))+');--ax-desktop-scape:url('+(worldArt(Saga.terrain(Atlas.territoryKey(row)??'vale').scene,'guard','arena')??atlasDesktop(Saga.terrain(Atlas.territoryKey(row)??'vale').scene))+');'+
     (cosmetic?'--cosmetic-scene:hsl('+Atlas.cosmetic(cosmetic).hue+' 56% 29% / .48)':'')+'"':'';
@@ -160,7 +161,9 @@ function study() {
       '<span class="arena-xp">'+fmt.format(inAtlas?(data.atlas.sessionXp['id:'+s.id]??0):s.xp)+' <small>XP</small></span></div>'+
       '<div class="arena-kiline">'+floorBadge+'<div class="arena-ki" role="meter" aria-label="'+e(energyLabel)+'" aria-valuemin="0" aria-valuemax="'+energyMax+'" aria-valuenow="'+ki+'">'+
       Array.from({length:energyMax},(_,i)=>i+1).map(n=>'<i aria-hidden="true"'+(n<=ki?' class="lit"':'')+'></i>').join('')+'</div><span>'+e(energyLabel)+' '+ki+'/'+energyMax+'</span></div></div></aside>':'')+
-    '<article class="arena-panel" aria-labelledby="question"><div class="arena-reading">'+(showFight?rpgCombatControls(s):'')+'<div class="arena-question">'+
+    '<article class="arena-panel" aria-labelledby="question"><div class="arena-reading">'+
+    (light?'<p class="arena-instruction">Progresso · '+s.streak+' acertos seguidos</p>':'')+
+    (showFight?rpgCombatControls(s):'')+'<div class="arena-question">'+
     '<div class="arena-question-meta"><p class="arena-kind">'+e(card.kind)+'</p>'+riskButton+'</div>'+
     '<h1 class="question" id="question" tabindex="-1">'+e(card.prompt)+'</h1>'+riskNote+
     (!hasChoices&&!p?'<p class="arena-instruction">Responda de memória antes de revelar.</p>':'')+'</div>'+

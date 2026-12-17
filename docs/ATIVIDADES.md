@@ -1,6 +1,8 @@
 # Atividades de questões
 
-Em Estudos, escolha Importar atividade e selecione um ou mais arquivos JSON. O leitor reconhece atividades `rota-arena.activity` e baralhos `rota-flashcards.deck`. O importador antigo de baralhos também reconhece atividades. Os dados ficam no navegador e entram no backup local.
+Em Estudos, escolha Importar JSONs ou arraste arquivos para a área de importação. O leitor reconhece atividades `rota-arena.activity` e baralhos `rota-flashcards.deck` pelo conteúdo. As entradas antigas usam o mesmo fluxo. O limite é 40 MiB por arquivo. A prévia mostra destino, modalidade, quantidade e conflitos. Cada arquivo selecionado é gravado separadamente; uma falha permite tentar novamente. Backups usam Ajustes e dados → Restaurar backup. Os dados ficam no navegador e entram no backup local.
+
+Arquivos idênticos são ignorados. Conteúdos diferentes com o mesmo ID e revisão bloqueiam essa revisão. Para revisões distintas no lote, a prévia sugere a mais recente. Nenhum arquivo é concatenado. Sessões existentes conservam a edição usada.
 
 ## Formato
 

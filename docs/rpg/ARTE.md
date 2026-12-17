@@ -1,5 +1,7 @@
 # Direção de arte · Atlas da Aurora
 
+Os packs Operação e Fiscal possuem manifestos em `assets/universes/`. O build confere caminho, bytes, SHA-256 e dimensões WebP. As fontes de geração em `sources/` ficam fora do diretório publicado. Consulte o ledger para a origem das imagens.
+
 **Entrega visual.** Sete fichas aprovadas, quatro formas em ação por personagem e onze mockups compostos com o elenco. As telas de galeria completa e desbloqueio da Nara especificam fases posteriores à primeira fatia.
 
 ## 2. Identidade visual

@@ -16,7 +16,10 @@ const Activities=(()=>{
   }
   function depth(v,n=0){
     check(n<=32,'JSON muito profundo.');
-    if(v&&typeof v==='object')for(const x of Object.values(v))depth(x,n+1);
+    if(v&&typeof v==='object')for(const [k,x] of Object.entries(v)){
+      check(!['__proto__','prototype','constructor'].includes(k),'Propriedade inválida no JSON.');
+      depth(x,n+1);
+    }
   }
   function validate(d){
     depth(d);
@@ -41,17 +44,24 @@ const Activities=(()=>{
       check(a.mimeType==='image/png'&&b.startsWith('\x89PNG\r\n\x1a\n')||
         a.mimeType==='image/jpeg'&&b.startsWith('\xff\xd8\xff')||
         a.mimeType==='image/webp'&&b.startsWith('RIFF')&&b.slice(8,12)==='WEBP','MIME da imagem inválido.');
+      activityImageSize(a.mimeType,a.dataBase64);
     }
     const refs=(obj,field,map)=>check(obj[field]===undefined||Array.isArray(obj[field])&&obj[field].every(x=>map.has(x)),'Referência inválida: '+field);
     for(const st of stimuli.values()){
-      check(['text','table','figure','mixed'].includes(st.kind)&&(text(st.text)||st.assetRefs?.length),'Estímulo inválido.');
+      const t=st.table;
+      if(t!==undefined)check(t&&Array.isArray(t.headers)&&t.headers.length&&t.headers.every(text)&&Array.isArray(t.rows)&&
+        t.rows.length&&t.rows.every(r=>Array.isArray(r)&&r.length===t.headers.length&&r.every(x=>typeof x==='string')),'Tabela inválida.');
+      check(['text','table','figure','mixed'].includes(st.kind)&&(text(st.text)||st.assetRefs?.length||t),'Estímulo inválido.');
       refs(st,'assetRefs',assets);
     }
     const qs=indexed(d.questions,'Questões'),used=new Set(),primary=new Set();let scored=0;
     check(qs.size,'Atividade sem questões.');
     for(const [key,q] of qs){
       check(text(q.originalNumber)&&text(q.prompt)&&ds.has(q.disciplineId)&&Array.isArray(q.topicIds)&&q.topicIds.length&&
-        q.topicIds.every(t=>topics.get(t)===q.disciplineId),'Questão ou tópico inválido: '+key);
+        new Set(q.topicIds).size===q.topicIds.length&&q.topicIds.every(t=>topics.get(t)===q.disciplineId),'Questão ou tópico inválido: '+key);
+      check(q.groupId===undefined||id(q.groupId),'Grupo inválido.');
+      check(!/<\s*script\b|javascript\s*:|<[^>]+\bon\w+\s*=/i.test(q.prompt)&&
+        q.options?.every(o=>!/<\s*script\b|javascript\s*:|<[^>]+\bon\w+\s*=/i.test(o.text)),'Conteúdo executável não permitido.');
       check(!['difficulty','level','banca'].some(k=>Object.hasOwn(q,k)),'Dificuldade e banca não pertencem à questão.');
       used.add(q.disciplineId);primary.add(q.topicIds[0]);refs(q,'stimulusIds',stimuli);refs(q,'assetRefs',assets);
       check(Array.isArray(q.options)&&q.options.every(o=>o&&text(o.text))&&new Set(q.options.map(o=>o.text)).size===q.options.length,'Alternativas inválidas: '+key);
@@ -76,6 +86,7 @@ const Activities=(()=>{
       if(d.activityType==='mini_simulado')check(actual.size<full.size,'Mini deve ser subconjunto do edital.');
     }
     const r=d.rules??{};
+    check(r.minimumPercent==null||number(r.minimumPercent)&&r.minimumPercent>=0&&r.minimumPercent<=100,'Nota mínima inválida.');
     check(r.durationMinutes==null||Number.isSafeInteger(r.durationMinutes)&&r.durationMinutes>0,'Duração inválida.');
     for(const [key,def,pos] of [['correctPoints',1,true],['incorrectPoints',0,false],['blankPoints',0,false]]){
       const v=r[key]??def;check(number(v)&&(pos?v>0:v<=0),'Pontuação inválida.');
@@ -117,7 +128,8 @@ const Activities=(()=>{
     const topics=[];
     for(const disc of doc.disciplines)for(const topic of disc.topics){
       const matches=(exam.syllabus??[]).filter(x=>x.subject===mapping[disc.id]&&norm(x.topic)===norm(topic.name));
-      if(matches.length===1)topics.push({topicId:topic.id,subject:matches[0].subject,module:matches[0].module,topic:matches[0].topic});
+      if(matches.length===1)topics.push({topicId:topic.id,examTopicId:matches[0].topicId??null,
+        subject:matches[0].subject,module:matches[0].module,topic:matches[0].topic});
     }
     row.links.push({examId,revision:doc.revision,mapping:structuredClone(mapping),topics,verifiedAt:Date.now()});
   }
@@ -139,7 +151,7 @@ const Activities=(()=>{
     }
     return out;
   }
-  function start(profile,activityId,{interleaved=false,feedback='immediate',blockSize=5,recoveryFrom=null,durationMinutes=undefined}={}){
+  function start(profile,activityId,{interleaved=false,feedback='immediate',blockSize=5,recoveryFrom=null,durationMinutes=undefined,pauseAllowed=false,minimumPercent=undefined}={}){
     const st=state(profile),row=st.documents[activityId];
     check(row&&!row.archived,'Atividade indisponível.');
     const previous=recoveryFrom?st.sessions[recoveryFrom]:null;
@@ -153,14 +165,20 @@ const Activities=(()=>{
       order=order.filter(id=>['miss','skip'].includes(prev.corrections[id]?.outcome)||prev.answers[id]?.difficulty>=3);
       check(order.length,'Sem questões para revisar.');
     }
-    if(st.activeId&&st.sessions[st.activeId]?.status==='in_progress')throw Error('Há uma atividade em andamento. Retome ou encerre a sessão antes de iniciar outra.');
+    if(st.activeId){
+      const active=st.sessions[st.activeId];
+      if(active?.status==='in_progress'&&active.deadlineAt&&!active.pausedAt&&Date.now()>=active.deadlineAt)submit(profile,active.id);
+      else if(active?.status==='in_progress')throw Error('Há uma atividade em andamento. Retome ou encerre a sessão antes de iniciar outra.');
+    }
     const id=crypto.randomUUID(),now=Date.now(),minutes=durationMinutes===undefined?doc.rules?.durationMinutes:durationMinutes;
     check(minutes==null||Number.isSafeInteger(minutes)&&minutes>0&&minutes<=10080,'Duração inválida.');
     const s={id,activityId,revision:doc.revision,type:doc.activityType,status:'in_progress',
       origin:recoveryFrom?'recovery':'full',parentSessionId:recoveryFrom,order, cursor:0,answers:{},corrections:{},
       started:now,deadlineAt:minutes&&doc.activityType!=='pratica_intercalada'&&!recoveryFrom?now+minutes*60000:null,
       feedback:doc.activityType==='pratica_intercalada'&&feedback==='block'?'block':'immediate',blockSize:[2,3,5,10].includes(blockSize)?blockSize:5,
-      rules:structuredClone(doc.rules??{}),released:0};
+      rules:{...structuredClone(doc.rules??{}),...(minimumPercent===undefined?{}:{minimumPercent})},
+      pauseAllowed:!!pauseAllowed,pausedAt:null,pausedMs:0,revisionToken:0,released:0};
+    check(s.rules.minimumPercent==null||number(s.rules.minimumPercent)&&s.rules.minimumPercent>=0&&s.rules.minimumPercent<=100,'Nota mínima inválida.');
     if(s.type==='pratica_intercalada'||s.origin==='recovery')startBattle(profile,s,doc,0);
     st.sessions[id]=s;st.activeId=id;return id;
   }
@@ -170,11 +188,19 @@ const Activities=(()=>{
   }
   function answer(profile,id,qid,{choice=null,difficulty=null,flag=false}={}){
     const s=current(profile,id),doc=documentFor(profile,s),q=doc?.questions.find(x=>x.id===qid);
-    check(!s.deadlineAt||Date.now()<s.deadlineAt,'Tempo encerrado. Entregue a prova.');
+    check(!s.pausedAt&&(!s.deadlineAt||Date.now()<s.deadlineAt),'Sessão pausada ou tempo encerrado.');
     check(q&&s.order.includes(qid)&&!s.answers[qid]?.confirmed,'Questão indisponível.');
     check(choice===null||q.options.some(o=>o.key===choice),'Alternativa inválida.');
     check(difficulty===null||Number.isInteger(difficulty)&&difficulty>=0&&difficulty<=4,'Dificuldade inválida.');
     s.answers[qid]={choice,difficulty,flag:!!flag,updated:Date.now(),confirmed:false};
+    s.revisionToken=(s.revisionToken??0)+1;
+  }
+  function pause(profile,id){
+    const s=current(profile,id),now=Date.now();
+    check(s.pauseAllowed&&s.deadlineAt,'Pausa indisponível.');
+    if(s.pausedAt){const elapsed=Math.max(0,now-s.pausedAt);s.deadlineAt+=elapsed;s.pausedMs=(s.pausedMs??0)+elapsed;s.pausedAt=null;}
+    else {check(now<s.deadlineAt,'Tempo encerrado.');s.pausedAt=now;}
+    s.revisionToken=(s.revisionToken??0)+1;
   }
   function navigate(profile,id,index){
     const s=current(profile,id);
@@ -208,10 +234,9 @@ const Activities=(()=>{
     s.corrections[q.id]={outcome,points:value};
     if(outcome==='void')return;
     if(s.type==='pratica_intercalada'||s.origin==='recovery')battleTurn(profile,s,documentFor(profile,s),q,outcome,a.difficulty);
-    const at=Date.now(),event={id:'activity:'+s.id+':'+q.id,deckId:'activity:'+s.activityId,cardId:q.id,
-      sessionId:s.id,at,outcome,difficulty:5,recalled:null};
-    const receipt=Atlas.apply(profile.atlas,profile,event,null);
-    Economy.rewards(profile.atlas,event,receipt,null);
+    const at=Date.now();
+    Learning.recordObjective(profile,s,documentFor(profile,s),q,a,outcome,at);
+    Economy.activityReward(profile.atlas,s,q,outcome,at);
   }
   function confirmPI(profile,id){
     const s=current(profile,id),doc=documentFor(profile,s),qid=s.order[s.cursor],a=s.answers[qid];
@@ -234,6 +259,7 @@ const Activities=(()=>{
     const st=state(profile),existing=st.sessions[id];
     if(existing?.status==='completed')return existing.id;
     const s=current(profile,id),doc=documentFor(profile,s);
+    check(!s.pausedAt,'Retome a sessão antes de entregar.');
     if(s.type==='pratica_intercalada'||s.origin==='recovery')check(s.order.every(k=>s.answers[k]?.confirmed),'Conclua a prática primeiro.');
     for(const qid of s.order)correct(profile,s,doc.questions.find(q=>q.id===qid));
     s.status='completed';s.ended=Date.now();s.released=s.order.length;
@@ -245,38 +271,62 @@ const Activities=(()=>{
   }
   function stats(profile,s){
     const doc=documentFor(profile,s),byId=new Map(doc.questions.map(q=>[q.id,q]));
-    const totals={hit:0,miss:0,skip:0,void:0,points:0,max:0,byDiscipline:{},byTopic:{}};
+    const totals={hit:0,miss:0,skip:0,void:0,points:0,max:0,byDiscipline:{},byTopic:{},answered:0};
     for(const id of s.order){
       const c=s.corrections[id],q=byId.get(id);if(!c||!q)continue;
       totals[c.outcome]++;totals.points+=c.points;
+      if(c.outcome==='hit'||c.outcome==='miss')totals.answered++;
       const max=c.outcome==='void'?0:(s.rules.correctPoints??1)*(s.rules.disciplineWeights?.[q.disciplineId]??1);
       totals.max+=max;
       for(const [map,keys] of [[totals.byDiscipline,[q.disciplineId]],[totals.byTopic,q.topicIds]])for(const k of keys){
         const x=map[k]??={hit:0,miss:0,skip:0,void:0,points:0};x[c.outcome]++;x.points+=c.points;
       }
     }
+    totals.rawPercent=totals.hit+totals.miss+totals.skip?100*totals.hit/(totals.hit+totals.miss+totals.skip):null;
+    totals.pointsPercent=totals.max?100*totals.points/totals.max:null;
+    totals.durationMs=Math.max(0,(s.ended??Date.now())-s.started-(s.pausedMs??0));
+    totals.minimumPercent=s.rules.minimumPercent??null;
     return totals;
   }
   function validateStore(st){
     if(st===undefined)return true;
-    check(st&&st.version===1&&st.documents&&st.sessions,'Dados de atividades inválidos.');
+    const object=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
+    const time=v=>Number.isSafeInteger(v)&&v>0&&v<=8640000000000000;
+    check(object(st)&&st.version===1&&object(st.documents)&&object(st.sessions),'Dados de atividades inválidos.');
     for(const [key,row] of Object.entries(st.documents)){
-      check(id(key)&&typeof row.archived==='boolean'&&row.revisions&&row.revisions[row.activeRevision],'Documento inválido.');
-      for(const [rev,v] of Object.entries(row.revisions)){validate(v.document);check(v.document.activityId===key&&String(v.document.revision)===rev,'Revisão inválida.');}
+      check(id(key)&&object(row)&&typeof row.archived==='boolean'&&(row.alias==null||text(row.alias))&&
+        object(row.revisions)&&row.revisions[row.activeRevision],'Documento inválido.');
+      for(const [rev,v] of Object.entries(row.revisions)){validate(v.document);check(time(v.imported)&&v.document.activityId===key&&
+        String(v.document.revision)===rev&&v.document.revision<=row.activeRevision,'Revisão inválida.');}
+      if(row.links!==undefined)check(Array.isArray(row.links)&&row.links.every(l=>object(l)&&
+        row.revisions[l.revision]&&typeof l.examId==='string'&&object(l.mapping)&&Array.isArray(l.topics)&&time(l.verifiedAt)),
+        'Vínculo de edital inválido.');
     }
     for(const [key,s] of Object.entries(st.sessions)){
       const doc=documentFor({activities:st},s),known=new Set(doc?.questions.map(q=>q.id));
       check(s.id===key&&doc&&['in_progress','completed'].includes(s.status)&&Array.isArray(s.order)&&s.order.length&&
         new Set(s.order).size===s.order.length&&s.order.every(q=>known.has(q))&&Number.isInteger(s.cursor)&&s.cursor>=0&&s.cursor<s.order.length&&
-        s.answers&&s.corrections&&s.rules&&Number.isFinite(s.started),'Sessão de atividade inválida.');
+        object(s.answers)&&object(s.corrections)&&object(s.rules)&&time(s.started)&&
+        (s.deadlineAt===null||time(s.deadlineAt)&&s.deadlineAt>=s.started)&&
+        (s.status!=='completed'||time(s.ended)&&s.ended>=s.started)&&
+        (s.pausedAt==null||s.pauseAllowed===true&&time(s.pausedAt)),'Sessão de atividade inválida.');
       check(!s.battleSession||Combat.validate(s.battleSession.combat)&&Array.isArray(s.battleSession.order)&&Number.isInteger(s.battleSession.pos)&&s.battleSession.pos>=0&&s.battleSession.pos<s.battleSession.order.length,'Encontro de atividade inválido.');
       for(const [qid,a] of Object.entries(s.answers)){
         const q=doc.questions.find(x=>x.id===qid);
         check(s.order.includes(qid)&&q&&(a.choice===null||q.options.some(o=>o.key===a.choice))&&
-          (a.difficulty===null||Number.isInteger(a.difficulty)&&a.difficulty>=0&&a.difficulty<=4),'Resposta inválida.');
+          (a.difficulty===null||Number.isInteger(a.difficulty)&&a.difficulty>=0&&a.difficulty<=4)&&
+          typeof a.flag==='boolean'&&typeof a.confirmed==='boolean'&&time(a.updated),'Resposta inválida.');
+      }
+      for(const [qid,c] of Object.entries(s.corrections)){
+        const q=doc.questions.find(x=>x.id===qid),a=s.answers[qid];
+        const expected=q?.voided?'void':a?.choice==null?'skip':a.choice===q?.answerKey?'hit':'miss';
+        const weight=s.rules.disciplineWeights?.[q?.disciplineId]??1;
+        const points=expected==='void'?0:weight*(expected==='hit'?(s.rules.correctPoints??1):
+          expected==='miss'?(s.rules.incorrectPoints??0):(s.rules.blankPoints??0));
+        check(s.order.includes(qid)&&q&&object(c)&&c.outcome===expected&&c.points===points,'Correção inválida.');
       }
     }
     check(st.activeId===null||st.sessions[st.activeId]?.status==='in_progress','Sessão ativa inválida.');return true;
   }
-  return {types,labels,normalize:norm,validate,state,preview,importDoc,examSubjects,linkExam,documentFor,interleave,start,current,answer,navigate,confirmPI,nextPI,submit,stats,validateStore};
+  return {types,labels,normalize:norm,validate,state,preview,importDoc,examSubjects,linkExam,documentFor,interleave,start,current,answer,pause,navigate,confirmPI,nextPI,submit,stats,validateStore};
 })();

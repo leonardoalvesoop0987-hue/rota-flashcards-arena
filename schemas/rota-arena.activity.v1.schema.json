@@ -1,0 +1,487 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rota-arena.activity.v1.schema.json",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "rota-arena.activity"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "activityId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,95}$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "activityType": {
+      "enum": [
+        "simulado",
+        "mini_simulado",
+        "pratica_intercalada"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "ready",
+        "draft"
+      ]
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "coverage": {
+          "enum": [
+            "all_disciplines",
+            "subset_disciplines",
+            "single_discipline"
+          ]
+        },
+        "examTitle": {
+          "type": "string",
+          "minLength": 1
+        },
+        "examRef": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expectedDisciplineNames": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "coverage"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "pdf",
+            "authored"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind",
+        "title"
+      ]
+    },
+    "disciplines": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/discipline"
+      },
+      "minItems": 1
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/question"
+      },
+      "minItems": 1
+    },
+    "rules": {
+      "$ref": "#/$defs/rules"
+    },
+    "stimuli": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,95}$"
+          },
+          "kind": {
+            "enum": [
+              "text",
+              "table",
+              "figure",
+              "mixed"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "assetRefs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,95}$"
+            },
+            "minItems": 0
+          },
+          "table": {
+            "$ref": "#/$defs/table"
+          }
+        },
+        "required": [
+          "id",
+          "kind"
+        ]
+      },
+      "minItems": 0
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,95}$"
+          },
+          "mimeType": {
+            "enum": [
+              "image/png",
+              "image/jpeg",
+              "image/webp"
+            ]
+          },
+          "dataBase64": {
+            "type": "string",
+            "contentEncoding": "base64",
+            "maxLength": 11184812
+          },
+          "alt": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sourcePage": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "id",
+          "mimeType",
+          "dataBase64",
+          "alt"
+        ]
+      },
+      "minItems": 0
+    },
+    "reviewIssues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 1
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1
+          },
+          "questionId": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,95}$"
+          },
+          "sourcePage": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ]
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "format",
+    "schemaVersion",
+    "activityId",
+    "revision",
+    "activityType",
+    "title",
+    "status",
+    "scope",
+    "source",
+    "disciplines",
+    "questions"
+  ],
+  "$defs": {
+    "topic": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,95}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ]
+    },
+    "discipline": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,95}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/topic"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "topics"
+      ]
+    },
+    "option": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "enum": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "key",
+        "text"
+      ]
+    },
+    "question": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,95}$"
+        },
+        "originalNumber": {
+          "type": "string",
+          "minLength": 1
+        },
+        "disciplineId": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,95}$"
+        },
+        "topicIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,95}$"
+          },
+          "minItems": 1
+        },
+        "type": {
+          "enum": [
+            "multiple_choice",
+            "true_false"
+          ]
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/option"
+          },
+          "minItems": 2
+        },
+        "answerKey": {
+          "anyOf": [
+            {
+              "enum": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "voided": {
+          "type": "boolean"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "object"
+            }
+          ]
+        },
+        "explanation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "explanationOrigin": {
+          "enum": [
+            "source",
+            "authored",
+            "user"
+          ]
+        },
+        "groupId": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,95}$"
+        },
+        "stimulusIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,95}$"
+          },
+          "minItems": 0
+        },
+        "assetRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,95}$"
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "id",
+        "originalNumber",
+        "disciplineId",
+        "topicIds",
+        "type",
+        "prompt",
+        "options",
+        "answerKey"
+      ]
+    },
+    "rules": {
+      "type": "object",
+      "properties": {
+        "durationMinutes": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "correctPoints": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "incorrectPoints": {
+          "type": "number",
+          "maximum": 0
+        },
+        "blankPoints": {
+          "type": "number",
+          "maximum": 0
+        },
+        "disciplineWeights": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "minimumPercent": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": []
+    },
+    "table": {
+      "type": "object",
+      "properties": {
+        "headers": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "minItems": 1
+        },
+        "intro": {
+          "type": "string"
+        },
+        "extra": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "headers",
+        "rows"
+      ]
+    }
+  }
+}

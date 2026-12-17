@@ -2,6 +2,8 @@
 
 PWA estática para estudar baralhos de flashcards. O app usa IndexedDB no navegador com fallback para localStorage. Baralhos, respostas, XP e histórico permanecem no aparelho. O service worker guarda somente os arquivos do aplicativo. O app não usa Supabase, servidor de dados ou login.
 
+Em **Estudos → Importar JSONs**, selecione ou arraste vários baralhos e atividades juntos. Cada arquivo vira um documento independente. Consulte [Atividades](docs/ATIVIDADES.md) e [Contratos e operação](docs/rpg/CONTRATOS-E-OPERACAO.md).
+
 ## Rodar e publicar
 
 Execute `npm run build` e `npm test`. O build gera `dist/` sem dependências externas. Abra a pasta por um servidor HTTP em localhost para desenvolver. Para instalar em um celular, sirva a pasta por HTTPS. O arquivo `vercel.json` já indica o comando de build e a pasta de saída para a Vercel.

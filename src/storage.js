@@ -9,13 +9,16 @@ function openDatabase(factory=globalThis.indexedDB) {
       if(!request.result.objectStoreNames.contains('profile')) request.result.createObjectStore('profile');
       if(!request.result.objectStoreNames.contains('atlasMeta')) request.result.createObjectStore('atlasMeta');
     };
+    let blocked=false;
     request.onsuccess=()=>{
       const db=request.result;
+      if(blocked){db.close();return;}
       db.onversionchange=()=>db.close();
       resolve(db);
     };
     request.onerror=()=>reject(request.error);
-    request.onblocked=()=>reject(new Error('Feche outras abas do app para acessar seus dados.'));
+    request.onblocked=()=>{blocked=true;const error=new Error('Feche outras abas do app para acessar seus dados.');
+      error.name='StorageBlockedError';reject(error);};
   });
 }
 function snapshot(db) {
@@ -70,6 +73,10 @@ function openFallback() {
   if (storage.getItem(localKey) !== null) {
     const value = JSON.parse(storage.getItem(localKey));
     validateBackup(makeBackup(value));
+    if(value.atlas) {
+      if(!Economy.validate(value.atlas))throw Error('Economia portátil inválida. Preserve o arquivo original para recuperação.');
+      Activities.validateStore(value.activities);
+    }
   }
   return {type:'fallback', storage};
 }
@@ -79,14 +86,14 @@ async function openLocalProfile() {
   try {
     db = await openDatabase();
     const current = await snapshot(db);
-    if (current.revision === 0) {
-      let saved;
-      try { saved = window.localStorage.getItem(localKey); } catch { /* O IndexedDB já está disponível. */ }
-      if (saved !== null && saved !== undefined) {
-        const fallback = openFallback();
-        db.close();
-        return fallback;
-      }
+    let saved,choice;
+    try { saved=window.localStorage.getItem(localKey);choice=window.localStorage.getItem(localKey+'-choice'); }
+    catch { /* O IndexedDB já está disponível. */ }
+    if(saved!=null){
+      if(choice==='indexed')return {type:'indexed',db};
+      const fallback=openFallback();
+      if(choice==='portable'){db.close();return fallback;}
+      return {type:'choice',db,fallback,canTransfer:current.revision===0};
     }
     return {type:'indexed', db};
   } catch (error) {
@@ -94,6 +101,54 @@ async function openLocalProfile() {
     if(!globalThis.indexedDB||['SecurityError','InvalidStateError','NotSupportedError'].includes(error?.name))return openFallback();
     throw error;
   }
+}
+
+async function transferPortable(profile) {
+  let original=await localSnapshot(profile.fallback);
+  if(!original.atlas){
+    const atlas=Atlas.legacyState(original);Worlds.ensure(atlas);Exams.migrate(atlas,original);Learning.migrate(atlas,original);
+    original={...original,atlas};
+  }
+  const checked=await readAtlasBackup(await makeAtlasBackup(original));
+  await change(profile.db,data=>{
+    if(data.revision!==0)throw Error('O perfil de destino mudou em outra aba.');
+    Object.assign(data,checked);
+  });
+  const saved=await snapshot(profile.db);
+  if(saved.revision!==1)throw Error('Não foi possível confirmar a transferência. O original foi preservado.');
+  for(const key of ['decks','sessions','attempts','active','prefs','atlas','activities'])
+    if(await atlasChecksum(saved[key]??null)!==await atlasChecksum(checked[key]??null))
+      throw Error('A transferência divergiu do original. O original foi preservado.');
+  await readAtlasBackup(await makeAtlasBackup(saved));
+  try{profile.fallback.storage.setItem(localKey+'-choice','indexed');}catch{}
+  return {type:'indexed',db:profile.db};
+}
+
+function choosePortableProfile(profile) {
+  return new Promise(resolve=>{
+    main.innerHTML=header('Perfil portátil encontrado','Escolha como abrir seus dados locais.')+
+      '<section class="panel"><p>O original será preservado durante a transferência.</p>'+
+      '<div class="actions"><button class="button" id="portable-open">Abrir portátil</button>'+
+      '<button class="button" id="indexed-open">Abrir IndexedDB</button>'+
+      (profile.canTransfer?'<button class="button primary" id="portable-transfer">Transferir com verificação</button>':'')+'</div>'+
+      '<p id="portable-status" role="status"></p></section>';
+    const remember=value=>{try{profile.fallback.storage.setItem(localKey+'-choice',value);}catch{}};
+    $('portable-open').onclick=()=>{remember('portable');profile.db.close();resolve(profile.fallback);};
+    $('indexed-open').onclick=()=>{remember('indexed');resolve({type:'indexed',db:profile.db});};
+    if(profile.canTransfer)$('portable-transfer').onclick=async()=>{
+      $('portable-open').disabled=$('portable-transfer').disabled=true;
+      $('indexed-open').disabled=true;
+      try{resolve(await transferPortable(profile));}
+      catch(error){$('portable-status').textContent=storageErrorMessage(error)+' O original foi preservado.';
+        $('portable-open').disabled=$('portable-transfer').disabled=$('indexed-open').disabled=false;}
+    };
+  });
+}
+
+function storageErrorMessage(error) {
+  if(error?.name==='QuotaExceededError')return 'O armazenamento está cheio.';
+  if(error?.name==='StorageBlockedError')return 'Outra aba está bloqueando a abertura.';
+  return error?.message||'Falha de leitura ou gravação do armazenamento.';
 }
 
 async function localSnapshot(profile) {
@@ -114,5 +169,6 @@ async function localChange(profile, update) {
     profile.storage.setItem(localKey, JSON.stringify(data));
     return {data, result};
   };
-  return navigator.locks?.request ? navigator.locks.request(lockName, commit) : commit();
+  if(!navigator.locks?.request)throw Error('Este navegador não oferece gravação portátil segura entre abas. Exporte seus dados em um navegador compatível.');
+  return navigator.locks.request(lockName, commit);
 }
