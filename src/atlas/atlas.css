@@ -311,3 +311,8 @@ html[data-motion=off] .ax-shell *,html[data-motion=off] .ax-power *,html[data-mo
 .saga-check {display:flex;gap:8px;align-items:center;min-height:36px;}
 .saga-episode {width:min(calc(100% - 26px),520px);margin:22px auto;justify-items:center;text-align:center;overflow-wrap:anywhere;}
 .saga-episode-actor {width:min(100%,290px);height:clamp(125px,29dvh,240px);object-fit:contain;}
+.saga-episode-lines {margin:0;padding:0;display:grid;gap:6px;width:100%;list-style:none;text-align:left;}
+.saga-episode-lines li {background:#362643;border-left:2px solid #e9b471;padding:7px 9px;border-radius:5px;font-size:.86rem;}
+.saga-episode h1 {line-height:1.08;}
+[data-motion="on"] .saga-episode-actor {animation:saga-enter 720ms ease-out both;}
+@keyframes saga-enter {from {opacity:.42;transform:scale(.9) translateY(10px);}to {opacity:1;transform:none;}}

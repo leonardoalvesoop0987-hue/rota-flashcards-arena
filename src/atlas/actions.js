@@ -88,12 +88,11 @@ async function atlasAction(key,value) {
     }
     case 'boss-answer': {
       if(!run || run.responses[run.cursor])return;
-      const oldForm=Atlas.settingsForm(data.atlas);
       const receipt=await mutate(d=>ValeBoss.respond(d.atlas,d,run.id,run.cursor,value==='null'?null:Number(value)));
       render();
       const response=ValeBoss.live(data.atlas).responses[run.cursor];
       play(response.outcome==='hit'?'hit':'miss');
-      if(receipt.form!==null)showAtlasPower(receipt.form,{previous:oldForm,earned:true});
+      if(receipt.form!==null)announce('Nova forma conquistada.');
       focusNode(main.querySelector('.ax-feedback strong')?.closest('.ax-feedback')??main);
       return;
     }
@@ -101,7 +100,7 @@ async function atlasAction(key,value) {
       if(!run)return;
       const state=await mutate(d=>ValeBoss.step(d.atlas,d,run.id,run.cursor));
       if(state==='in-progress'){render();focusNode($('ax-prompt'));}
-      else {go('desafio/'+run.id);if(state==='won')setTimeout(()=>atlasFanfare('Desafio concluído'),0);}
+      else {go('episodio/'+run.id);if(state==='won')setTimeout(()=>atlasFanfare('Desafio concluído'),0);}
       return;
     }
     case 'boss-abandon':

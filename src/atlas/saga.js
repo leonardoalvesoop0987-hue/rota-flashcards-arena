@@ -104,5 +104,17 @@ const Saga = (() => {
     stats.exam.wonAt=time;
     return true;
   }
-  return {hash,wanted,today,territories,mastery,ordinal,validateExam,examStatus,saveExam,finishExam};
+  function episode(profile,id) {
+    const calls=[];
+    const threat=wanted(profile)[0];
+    if(threat) calls.push(threat.left===1?'Falta 1 dia de acerto para derrubar '+threat.name+'.':
+      'Faltam '+threat.left+' dias de acerto para derrubar '+threat.name+'.');
+    const progress=Atlas.missing(profile.atlas).main;
+    if(!progress.startsWith('Todas'))calls.push(progress);
+    const stats=examStatus(profile);
+    if(stats?.exam.victorySession===id)calls.push('Você zerou a vida do chefão de '+stats.exam.name+'.');
+    else if(stats&&stats.days>=0&&stats.total)calls.push('O chefão de '+stats.exam.name+' está com '+Math.round(stats.life*10)/10+'% de vida.');
+    return calls;
+  }
+  return {hash,wanted,episode,today,territories,mastery,ordinal,validateExam,examStatus,saveExam,finishExam};
 })();

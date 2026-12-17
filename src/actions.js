@@ -99,7 +99,6 @@ async function studyAction(key,value) {
   }
   const expected=sessionSnapshot(s);
   const previous=equipped(data);
-  const atlasPrevious=Atlas.settingsForm(data.atlas);
   const work=(job)=>mutate(d=>{
     if(sessionSnapshot(d.active)!==expected)throw new Error('O treino mudou em outra aba. Esta tela foi atualizada.');
     return job(d);
@@ -134,15 +133,15 @@ async function studyAction(key,value) {
         const beforeLevel=Atlas.level(d.atlas.xp);
         const owned=Atlas.actor(d.atlas);
         const receipt=Atlas.apply(d.atlas,d,d.attempts.at(-1),s.order[s.pos]);
-        const examVictory=Saga.finishExam(d);
-        return {...base,atlas:receipt,examVictory,atlasLevel:Atlas.level(d.atlas.xp)>beforeLevel,
+        if(Saga.finishExam(d))d.atlas.exam.victorySession=base.id;
+        return {...base,atlas:receipt,atlasLevel:Atlas.level(d.atlas.xp)>beforeLevel,
           atlasUnlocked:!owned&&Atlas.actor(d.atlas)};
       });
       if(location.hash!==studyRoute)return;
       const after=sessionSnapshot(data.active);
       const advance=()=>{
         if(location.hash!==studyRoute||after!==sessionSnapshot(data.active))return;
-        if(reward.done)go(inAtlas&&reward.examVictory?'vitoria-prova/'+reward.id:'resultado/'+reward.id);
+        if(reward.done)go(inAtlas?'episodio/'+reward.id:'resultado/'+reward.id);
         else {
           render();
           focusNode($('question'));
@@ -151,14 +150,12 @@ async function studyAction(key,value) {
         if(s.mode==='game'&&reward.xp)announce((reward.xp===15?'Combo. ':'')+'Mais '+reward.xp+' XP.');
         if(reward.form!==null&&!motionOK())announce(forms[reward.form].name+' conquistada. '+reward.xp+' XP.');
       };
-      if(inAtlas&&reward.atlas.form!==null&&s.mode==='game'&&motionOK()){
-        showAtlasPower(reward.atlas.form,{earned:true,previous:atlasPrevious,onClose:advance});
-      }else if(reward.form!==null&&s.mode==='game'&&motionOK()&&!inAtlas){
+      if(reward.form!==null&&s.mode==='game'&&motionOK()&&!inAtlas){
         showPower(reward.form,{earned:true,previous,onClose:advance});
       }else {
         advance();
         if(reward.atlasUnlocked)notify('Rota conquistada. Veja suas formas no Atlas.');
-        else if(reward.atlas.form!==null)notify(Atlas.formNames[reward.atlas.form]+' conquistada.');
+        else if(reward.atlas.form!==null)announce(Atlas.formNames[reward.atlas.form]+' conquistada.');
         else if(reward.atlasLevel)notify('Atlas · Nível '+Atlas.level(data.atlas.xp));
         if(s.mode==='game'&&reward.form!==null)play('power-'+reward.form);
         else if(s.mode==='game'&&reward.done)play('finish');
