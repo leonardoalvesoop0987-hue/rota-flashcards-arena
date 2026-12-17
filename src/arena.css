@@ -630,3 +630,11 @@ body.study-mode { overflow: hidden; background: #100b23; }
   .arena-plain .arena-panel { width: min(100%,760px); margin: 0 auto; }
   .arena-result { --stage-height: 260px; grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); align-items: center; }
 }
+
+
+@media (hover:hover) and (pointer:fine) {
+  .arena-session [data-key]::after {content:attr(data-key);font-size:.7rem;opacity:.75;border:1px solid currentColor;border-radius:4px;padding:2px 4px;margin-left:5px;}
+}
+@media (hover:none), (pointer:coarse) {
+  .arena-choice>b {display:none;}
+}

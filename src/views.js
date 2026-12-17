@@ -122,7 +122,7 @@ function study() {
     '<h2 id="feedback-title" tabindex="-1">'+e(message)+'</h2><div class="answer">'+answer(card)+'</div>'+
     '<p class="arena-source">'+e(card.source)+'</p></section>':'';
   const recallChoices=p?.outcome==='recall'?'<div class="arena-recall" role="group" aria-label="Você lembrou antes de revelar?">'+
-    ['Lembrei','Precisei ver'].map((label,i)=>'<button type="button" class="button" data-act="recall" data-value="'+(i===0)+'" aria-pressed="'+(p.recalled===(i===0))+'">'+label+'</button>').join('')+'</div>':'';
+    ['Lembrei','Precisei ver'].map((label,i)=>'<button type="button" class="button" data-act="recall" data-key="'+(i===0?'L':'P')+'" aria-keyshortcuts="'+(i===0?'L':'P')+'" data-value="'+(i===0)+'" aria-pressed="'+(p.recalled===(i===0))+'">'+label+'</button>').join('')+'</div>':'';
   const canGrade=p&&(p.outcome!=='recall'||p.recalled!==null);
   const gradeControls=canGrade?'<div class="arena-grade" role="group" aria-labelledby="arena-grade-title">'+
     '<p id="arena-grade-title">Dificuldade <span>· Toque para '+(s.pos+1===s.order.length?'concluir':'avançar')+'</span></p>'+
@@ -136,7 +136,7 @@ function study() {
   const alternatives=hasChoices?'<div class="arena-choices" role="group" aria-label="Alternativas">'+choices+'</div>':'';
   const answerChoices=inAtlas&&p&&hasChoices?'<details class="arena-answered-choices"><summary>Ver alternativas</summary>'+
     alternatives+'</details>':alternatives;
-  const reveal=!p?btn('choose',hasChoices?'Revelar sem responder':'Revelar resposta',{value:'null',primary:!hasChoices,ghost:hasChoices}):'';
+  const reveal=!p?btn('choose',hasChoices?'Revelar sem responder':'Revelar resposta',{value:'null',primary:!hasChoices,ghost:hasChoices}).replace('<button','<button'+(!hasChoices?' data-key="Espaço" aria-keyshortcuts="Space"':'')):'';
   const floorBadge=s.streak>=3?'<span class="arena-combo">Combo ×'+s.streak+'</span>':'';
 
   return '<div class="arena-session'+(game?'':' arena-plain')+'" data-compact="'+compact+'" data-answered="'+!!p+'"'+scene+'><header class="arena-top">'+

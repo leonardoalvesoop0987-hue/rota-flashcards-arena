@@ -145,7 +145,7 @@ Estado inicial registrado: mapa atual visto no Preview em 390×844 e treino atua
 ## Retomada
 
 - [x] A. Preferência de animação controlada pelo aplicativo.
-- [ ] B. Atalhos de teclado e indicações nos botões.
+- [x] B. Atalhos de teclado e indicações nos botões.
 - [ ] C. Arena e pergunta lado a lado no desktop.
 - [ ] D. Painel contextual do mapa no desktop.
 - [ ] E. Poses e combate animado em celular e desktop.

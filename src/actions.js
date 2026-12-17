@@ -359,6 +359,12 @@ document.addEventListener('keydown',event=>{
   if(dialog.open||powerDialog.open||page()[0]!=='estudo'||!data?.active||event.repeat||event.ctrlKey||event.metaKey||event.altKey)return;
   if(event.target.closest('input,select,textarea'))return;
   const s=data.active;
+  if(event.key===' '&&event.target.closest('button,a,summary'))return;
+  let shortcut=null;
+  if(event.key===' '&&!s.pending)shortcut=main.querySelector('[data-key="Espaço"]');
+  if(s.pending?.outcome==='recall'&&/^[lp]$/i.test(event.key))
+    shortcut=main.querySelector('[data-key="'+event.key.toUpperCase()+'"]');
+  if(shortcut){event.preventDefault();primeSound();shortcut.click();return;}
   if(s.pending&&/^[1-5]$/.test(event.key)){
     event.preventDefault();
     if(s.pending.outcome==='recall'&&s.pending.recalled===null){focusNode(main.querySelector('[data-act="recall"]'));return;}
