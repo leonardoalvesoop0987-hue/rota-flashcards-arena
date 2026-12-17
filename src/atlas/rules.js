@@ -1,8 +1,8 @@
 const Atlas = (() => {
-  const thresholds = [0,20,100,300];
+  const thresholds = [0,10,100,300];
   const formNames = ['Base','Chama Dourada','Tempestade Dourada','Juba da Aurora'];
   const roster = [
-    ['rota','Rota',1,'Rajada de fogo',['Base','Chama Dourada','Tempestade Dourada','Juba da Aurora']],
+    ['rota','Rota',0,'Rajada de fogo',['Base','Chama Dourada','Tempestade Dourada','Juba da Aurora']],
     ['lume','Lume',2,'Tempestade de penas de metal',['Capuz improvisado','Vigia Mascarada','Operação Noturna','Asa Mecânica']],
     ['dorso','Dorso',4,'Míssil de dorso',['Sucata','Armadura','Propulsores','Mecha']],
     ['vertice','Vértice',7,'Mil golpes num piscar',['Largada','Linha de Luz','Relâmpago','Cometa Vivo']],
@@ -52,7 +52,15 @@ const Atlas = (() => {
       runs:{},activeRun:null,sessionChains:{},sessionXp:{},legacyUnknown:0,migrated:false};
   }
   const check=(ok,message)=>{if(!ok)throw new Error(message);};
-  const owns=(a,id)=>a.validDays>=character(id).days||!!a.claimed['char:'+id];
+  const owns=(a,id)=>roster.some(hero=>hero.id===id&&(a.validDays>=hero.days||!!a.claimed['char:'+id]));
+  const dayLabel=n=>n+(n===1?' dia de estudo':' dias de estudo');
+  const nextHero=a=>roster.find(hero=>!owns(a,hero.id));
+  const heroGoal=a=>{
+    const hero=nextHero(a);
+    if(!hero)return 'Elenco completo.';
+    const n=hero.days-a.validDays;
+    return (n===1?'Falta ':'Faltam ')+dayLabel(n)+' para liberar '+hero.name+'.';
+  };
   const actor=a=>a.equippedActor&&owns(a,a.equippedActor)?a.equippedActor:owns(a,'rota')?'rota':null;
   const reached=(a,id)=>id==='rota'?a.form:a.characterProgress?.[id]?.form??0;
   const actorHits=(a,id)=>id==='rota'?a.hits:a.characterProgress?.[id]?.hits??0;
@@ -129,6 +137,54 @@ const Atlas = (() => {
       dominated:size>0 && covered*10>=size*9 && mastered*5>=size*4,
       pool:[...pool.values()],due:[...due.values()]};
   }
+  function giveRotaHistory(a,profile) {
+    if(a.rotaCreditVersion===1)return;
+    const lookup=new Map(profile.decks.map(row=>[row.deck.deckId,new Map(row.deck.cards.map(card=>[card.id,card]))]));
+    const events=[...profile.attempts,...Object.values(a.runs).flatMap(run=>run.responses.map((event,i)=>({...event,id:'boss:'+run.id+':'+i})))];
+    const dates=new Map();
+    for(const event of events.sort((x,y)=>x.at-y.at)){
+      if(event.outcome!=='hit')continue;
+      const receipt=a.ledger[event.id];
+      const date=receipt?.day??day(event.at);
+      const card=lookup.get(event.deckId)?.get(event.cardId);
+      const rewardKey=card?identity(card).rewardKey:'legacy:'+event.deckId+'/'+event.cardId;
+      if(!dates.has(date))dates.set(date,new Map());
+      const keys=dates.get(date);
+      if(!keys.has(rewardKey)||!keys.get(rewardKey))keys.set(rewardKey,receipt?.actor??null);
+    }
+    let hits=0;
+    for(const [date,keys] of dates){
+      const used=a.used[date]??={xp:{},answered:{},form:{}};
+      for(const [key,who] of keys){
+        if(who&&who!=='rota')continue;
+        hits++;
+        used.form[key]=true;
+      }
+    }
+    a.hits=Math.max(a.hits,hits);
+    const chosen=a.formSelected;
+    claimForms(a,'rota',Date.now());
+    if(chosen!==null)a.formSelected=chosen;
+    a.rotaCreditVersion=1;
+  }
+  function creditTerms(a,deckId,card,today,boss=false) {
+    const cardKey=deckId+'/'+card.id;
+    const {rewardKey,edition}=identity(card);
+    const mem=a.memory[cardKey];
+    const prev=mem?.edition===edition?mem:null;
+    const eligible=!boss&&!a.used[today]?.xp?.[rewardKey]&&(!prev||today>=prev.due);
+    const first=!a.distinct[rewardKey];
+    const daily=a.daily[today];
+    const cap=eligible&&(daily?.positive??0)<40?Math.max(0,300-(daily?.xp??0)):0;
+    return {prev,eligible,first,cap};
+  }
+  function riskQuote(a,deckId,card,time=Date.now()) {
+    const {cap,first}=creditTerms(a,deckId,card,currentDay(a,time));
+    const hit=Math.min(first?10:6,cap);
+    const miss=Math.min(first?2:1,cap);
+    return {hit:2*hit,miss:Math.max(-a.xp,miss-3*hit),eligible:hit>0};
+  }
+  const dailyGoal=(a,time=Date.now())=>Math.min(20,a.daily[currentDay(a,time)]?.answers??0);
   function apply(a,data,r,card,{boss=false,legacy=false}={}) {
     if(Object.hasOwn(a.ledger,r.id))return a.ledger[r.id];
     const today=legacy?day(r.at):observeClock(a,r.at);
@@ -157,16 +213,15 @@ const Atlas = (() => {
       form=claimForms(a,equipped,r.at);
     }
     const satisfied=(r.outcome==='hit'||r.recalled===true)&&r.difficulty<=2;
-    const source=a.memory[cardKey];
-    const prev=source?.edition===edition?source:null;
-    const first=!a.distinct[rewardKey];
-    const eligible=!boss && !use.xp[rewardKey] && (!prev || today>=prev.due);
+    const {prev,first,eligible,cap}=card?creditTerms(a,r.deckId,card,today,boss):{
+      prev:null,first:!a.distinct[rewardKey],eligible:!boss&&!use.xp[rewardKey],
+      cap:daily.positive<40?300-daily.xp:0,
+    };
     let xp=0;
     if(eligible){
       use.xp[rewardKey]=true;
       a.distinct[rewardKey]=true;
       const values={hit:first?10:6,miss:first?2:1,skip:0,recall:r.recalled?(first?5:3):1};
-      const cap=daily.positive<40?300-daily.xp:0;
       const base=Math.min(values[r.outcome],cap);
       const rightCredit=Math.min(values.hit,cap);
       if(base){daily.positive++;daily.xp+=base;}
@@ -227,19 +282,17 @@ const Atlas = (() => {
     }
     a.migrated=true;
     if(ordered.length)evaluate(a,data,ordered.at(-1).at);
+    giveRotaHistory(a,data);
     return a;
   }
   function missing(a) {
-    const today=currentDay(a);
     const id=actor(a);
-    if(!id)return {main:'Faltam '+Math.max(0,20-(a.daily[today]?.answers??0))+' cartões hoje para liberar a Rota.',side:''};
-    const next=roster.find(hero=>!owns(a,hero.id));
     const from=reached(a,id)+1,hits=actorHits(a,id);
-    const nextCharacter=next?'Faltam '+(next.days-a.validDays)+' dias de estudo para '+next.name+'.':'';
+    const nextCharacter=nextHero(a)?heroGoal(a):'';
     if(from>=thresholds.length)return {main:nextCharacter||'Todas as formas do personagem conquistadas.',side:''};
     const n=thresholds[from]-hits;
     return {main:(n===1?'Falta 1 acerto':'Faltam '+n+' acertos')+' para '+character(id).names[from]+'.',
-      side:nextCharacter||hits+' de '+thresholds[from]+' acertos com '+character(id).name};
+      side:hits+'/'+thresholds[from]+' acertos · '+character(id).name};
   }
   function level(xp) {
     let result=1;
@@ -248,5 +301,5 @@ const Atlas = (() => {
   }
   const levelFor=a=>level(Math.max(a.xp,a.peakXp??0));
   return {thresholds,formNames,catalog,day,currentDay,observeClock,blankAtlas,identity,matches,territory,apply,evaluate,
-    legacyState,settingsForm,actor,missing,grant,level,levelFor,check,roster,character,owns,reached,equip};
+    legacyState,settingsForm,actor,missing,grant,level,levelFor,check,roster,character,owns,reached,equip,giveRotaHistory,riskQuote,dailyGoal,dayLabel,heroGoal,actorHits};
 })();

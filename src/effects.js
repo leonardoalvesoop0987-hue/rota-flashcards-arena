@@ -242,3 +242,29 @@ function atlasSpecial(counter=false) {
     {duration:760,easing:'ease-out'});
   setTimeout(()=>burst.remove(),780);
 }
+
+function watchStudyScroll() {
+  const reading=main.querySelector('.arena-reading');
+  const note=main.querySelector('.arena-scroll-note');
+  if(!reading||!note)return;
+  const update=()=>{note.hidden=reading.scrollHeight-reading.clientHeight-reading.scrollTop<6;};
+  reading.addEventListener('scroll',update,{passive:true});
+  reading.parentElement.addEventListener('toggle',update,true);
+  update();
+  if(typeof requestAnimationFrame==='function')requestAnimationFrame(update);
+}
+let atlasMomentTimer;
+function atlasMoment(message) {
+  announce(message);
+  let node=$('atlas-moment');
+  if(!node){
+    node=document.createElement('div');
+    node.id='atlas-moment';
+    document.body.append(node);
+  }
+  node.textContent=message;
+  clearTimeout(atlasMomentTimer);
+  atlasMomentTimer=setTimeout(()=>node.remove(),780);
+  runMotion(node,[{opacity:.35,transform:'translate(-50%,-6px)'},{opacity:1,transform:'translate(-50%,0)'}],
+    {duration:260,easing:'ease-out'});
+}

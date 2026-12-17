@@ -54,6 +54,7 @@ async function readAtlasBackup(raw) {
   Atlas.check(a.fusions===undefined||object(a.fusions)&&Object.entries(a.fusions).every(([id,at])=>
     Saga.fusion(id)&&Number.isSafeInteger(at)&&at>0),'O histórico de fusões é inválido.');
   Atlas.check(!a.exam||Saga.validateExam(a.exam),'O cadastro da prova é inválido.');
+  Atlas.giveRotaHistory(a,replacement);
   return {...replacement,atlas:a};
 }
 function mergeAtlasRewards(previous,next) {

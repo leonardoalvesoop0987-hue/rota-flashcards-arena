@@ -141,7 +141,7 @@ async function studyAction(key,value) {
       const reward=await work(d=>{
         const base=grade(d,s.id,s.pos,Number(value));
         const beforeLevel=Atlas.levelFor(d.atlas);
-        const owned=Atlas.actor(d.atlas);
+        const validDays=d.atlas.validDays;
         const attempt=d.attempts.at(-1);
         if(testProfile){
           attempt.atlasDay=Saga.today(d.atlas,attempt.at);
@@ -151,7 +151,7 @@ async function studyAction(key,value) {
         if(Saga.finishExam(d))d.atlas.exam.victorySession=base.id;
         Saga.unlockFusions(d);
         return {...base,atlas:receipt,atlasLevel:Atlas.levelFor(d.atlas)>beforeLevel,
-          atlasUnlocked:!owned&&Atlas.actor(d.atlas)};
+          dayValidated:d.atlas.validDays>validDays};
       });
       if(location.hash!==studyRoute)return;
       const after=sessionSnapshot(data.active);
@@ -171,8 +171,8 @@ async function studyAction(key,value) {
         showPower(reward.form,{earned:true,previous,onClose:advance});
       }else {
         advance();
-        if(reward.atlasUnlocked)notify('Rota conquistada. Veja suas formas no Atlas.');
-        else if(reward.atlas.form!==null)announce(Atlas.character(reward.atlas.actor).names[reward.atlas.form]+' conquistada.');
+        if(inAtlas&&reward.dayValidated)atlasMoment('Dia validado · '+Atlas.heroGoal(data.atlas));
+        else if(inAtlas&&reward.atlas.form!==null)atlasMoment(Atlas.character(reward.atlas.actor).names[reward.atlas.form]+' conquistada.');
         else if(reward.atlasLevel)notify('Atlas · Nível '+Atlas.levelFor(data.atlas));
         if(s.mode==='game'&&reward.form!==null)play('power-'+reward.form);
         else if(s.mode==='game'&&reward.done)play('finish');
@@ -371,7 +371,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshPro
 try {
   database=await openLocalProfile();
   data=await localSnapshot(database);
-  if(!data.atlas)await mutate(()=>{});
+  if(data.atlas?.rotaCreditVersion!==1)await mutate(d=>Atlas.giveRotaHistory(d.atlas,d));
   render();
 } catch(error) {
   main.innerHTML=header('Armazenamento indisponível','Abra este arquivo em um navegador com armazenamento local habilitado para acessar a biblioteca.')+

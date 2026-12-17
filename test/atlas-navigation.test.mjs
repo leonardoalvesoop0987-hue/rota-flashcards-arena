@@ -24,6 +24,7 @@ function createApp(){
     querySelectorAll:()=>[],
   };
   main.querySelectorAll=()=>[];
+  main.querySelector=()=>null;
   const api=runInNewContext(code.join('\n')+`
     data=blank();
     applyDeck(data,deck);
@@ -65,7 +66,7 @@ test('uma sessão existente mantém o Atlas no treino e no resultado ao usar as 
   assert.equal(api.data.active.atlasOrigin,undefined);
   const study=render('#atlas/estudo');
   assert.match(study,/class="ax-arena-fox" src=".\/atlas\/rota-1.webp"/);
-  assert.match(study,/Rota · Guia/);
+  assert.match(study,/Rota · Base/);
   assert.equal(api.data.atlas.validDays,0);
   assert.match(study,/href="#territorio\/vale" aria-label="Voltar"/);
   assert(classes.has('atlas-mode')&&classes.has('study-mode'));
@@ -99,7 +100,7 @@ test('endereços antigos retomam as sessões do Atlas com Rota visível desde o 
   api.data.active.atlasOrigin=true;
   const study=render('#estudo');
   assert.equal(location.hash,'#atlas/estudo');
-  assert.match(study,/Rota · Guia/);
+  assert.match(study,/Rota · Base/);
   assert.doesNotMatch(study,/Sem personagem equipado/);
   api.reveal(api.data,id,0,card.correct);
   api.grade(api.data,id,0,0);

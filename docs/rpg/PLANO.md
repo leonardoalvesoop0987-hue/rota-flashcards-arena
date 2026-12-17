@@ -113,3 +113,25 @@ Primeiro, conter a arte do personagem no palco e cobrir a sessão antiga. Depois
 Testes cobrem níveis e queda de vilão, escopo e vida do chefão, XP do ataque e disponibilidade da fusão. Executar verificações visuais em 390×844. A build Preview ativa um painel de simulação. A simulação só utiliza uma cópia volátil do perfil e sair dela preserva o IndexedDB. A saída publicável padrão omite o atalho para esse painel.
 
 Deploy direto restrito à branch rpg. O alias fixo muda apenas depois da validação do novo deployment Preview. Conferir o ID inalterado da produção e a referência de main após publicar.
+
+## 15. Sessão, recompensas e territórios por disciplina
+
+Base publicada: branch `rpg` no commit `3fe986a`. Preview fixo `rota-flashcards-arena-rpg.vercel.app`. A produção continua em seu deployment atual. Os arquivos e dados do aluno ficam separados por origem. As mudanças abaixo são realizadas em três blocos, com verificação e publicação de Preview ao fim de cada um.
+
+| Ordem | Tarefa | Arquivos principais | Critério de pronto |
+|---|---|---|---|
+| 1.1 | Ajustar palco e painel de estudo à altura disponível. Compactar ações, reportar rolagem restante e isolar o rodapé de avaliação. | `src/views.js`, `src/atlas/atlas.css` | Em 390×750, quatro alternativas curtas e uma pergunta de quatro linhas ficam visíveis. Questão longa mantém rolagem sinalizada. Após resposta, explicação e cinco dificuldades ficam acessíveis. Repetir em 390×844. |
+| 1.2 | Equipar Rota no início, baixar segunda forma para 10 e migrar crédito. | `src/atlas/rules.js`, `src/atlas/backup.js`, `src/actions.js`, `test/atlas*.test.mjs` | Perfil novo ganha Chama Dourada ao décimo acerto distinto. Migração idempotente inclui acertos da Rota ou sem personagem comprovado e preserva os demais. Backup v1 e v2 legível. |
+| 1.3 | Mostrar o anel diário, aviso de dia válido, plurais e XP da aposta. | `src/atlas/views.js`, `src/views.js`, `src/atlas/rules.js`, `src/effects.js` | Anel usa o dia do Atlas. Aviso informa próximo personagem. XP exibido usa as mesmas regras do crédito real. Busca mantém campo legível. |
+| 2.1 | Mostrar rival, vida e reações no treino. | `src/atlas/saga.js`, `src/atlas/views.js`, `src/views.js`, `src/actions.js`, `src/effects.js` | Vida inicial = teto de 70% da sessão. Respostas reagem sem bloquear. A derrota deixa o treino seguir. O resultado oferece revisão de dificuldades se o inimigo foge. |
+| 2.2 | Creditar selos do dia, caixas a cada cinco selos e equipagem cosmética. | `src/atlas/rules.js`, `src/atlas/backup.js`, `src/atlas/views.js`, `src/atlas/actions.js`, `test/atlas*.test.mjs` | Uma chave por data e por marco. Recarregar ou restaurar conserva conquistas sem duplicar a entrega. Aura, pose e cenário podem ser equipados. |
+| 2.3 | Exibir barras e próximos marcos e ampliar o painel de teste. | `src/atlas/views.js`, `src/atlas/preview.js`, `src/atlas/atlas.css` | Progredindo ou concluída é distinguível. Próxima forma, guardião e caixa mostram a distância. Avisos de novos marcos duram menos de 800 ms e o Preview simula inimigo e selos. |
+| 3.1 | Transformar disciplinas em territórios jogáveis. | `src/atlas/saga.js`, `src/atlas/rules.js`, `src/atlas/boss.js`, `src/atlas/backup.js`, `assets/atlas/` | Importar Direito Tributário identifica disciplina, cenário, guardião, baú e requisitos sem editar código. Mantém links, desafios, conquistas e backups do Vale. |
+| 3.2 | Reconstruir o caminho ilustrado, separar os atalhos e melhorar a galeria bloqueada. | `src/atlas/views.js`, `src/atlas/atlas.css`, `src/views.js`, `src/atlas/preview.js`, `assets/atlas/` | Castelo, mural e portal são destinos na trilha. Certeza fica em Estatísticas e simulação em Ajustes. Seletor troca cenário. Personagem acompanha cobertura. Silhueta, cadeado e progresso mostram bloqueio. |
+| 3.3 | Validar, registrar mudanças e entregar evidências. | `docs/rpg/{GDD,ARTE,PLANO}.md`, manual, testes, capturas e gravação | `npm test`, sessões mobile nos dois tamanhos com baralho externo de quatro alternativas, restauração v1/v2, Preview confirmado e produção e `main` inalteradas. |
+
+Decisões de compatibilidade: conservar as formas clássicas conquistadas, contar apenas um crédito por cartão canônico e dia e manter o equipamento que já foi escolhido. Ausência de disciplina segue a associação antiga. Contabilidade Pública mantém o Vale. Chaves antigas usadas por prova e fusão continuam legíveis. O painel de teste opera sobre a cópia temporária de dados.
+
+Estado inicial registrado: mapa atual visto no Preview em 390×844 e treino atual em 390×750. Os prints fornecidos confirmam a quarta alternativa cortada, a partição dos atalhos no mapa e a falta de contraste no bloqueio. A sessão já aberta no navegador estava em recordação durante a captura de base. Blocos 1, 2 e 3 pendentes na abertura desta etapa.
+
+- Bloco 1 implementado. Inclui treino isolado com Direito Tributário, 12 cartões, quatro alternativas, uma pergunta de quatro linhas e uma pergunta longa. Testes Node cobrem migração histórica idempotente, primeira forma aos 10 acertos e estimativa da aposta. Verificação visual e publicação fazem parte do aceite do bloco.

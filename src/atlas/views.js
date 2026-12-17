@@ -31,6 +31,11 @@ const atlasTop=(name,back='inicio')=>'<header class="ax-top"><a class="ax-icon-l
 const atlasShell=(inside,name,active='atlas',back='inicio')=>'<div class="ax-shell">'+atlasTop(name,back)+inside+atlasNav(active)+'</div>';
 const atlasScene=(content,cls='')=>'<section class="ax-scene '+cls+'"><div class="ax-backdrop" aria-hidden="true"></div><div class="ax-mist" aria-hidden="true"></div>'+content+'</section>';
 
+function atlasGoalRing(a) {
+  const goal=Atlas.dailyGoal(a);
+  return '<div class="ax-daily-goal'+(goal===20?' complete':'')+'"><span class="ax-daily-ring" style="--goal:'+goal*5+'%" aria-hidden="true"></span>'+
+    '<span>Hoje: <b>'+goal+'/20</b></span></div>';
+}
 function atlasMap(detail=false) {
   const a=data.atlas;
   const t=Atlas.territory(a,data);
@@ -53,7 +58,7 @@ function atlasMap(detail=false) {
     '<a href="#territorio/vale-chest">'+atlasIcon(chest?'chest':'lock')+'<span><b>Baú do Vale</b><small>'+(chest?.opened?'Aberto':chest?'Disponível':'Requer domínio')+'</small></span></a></div>'+
     (active?atlasLink('estudo','Continuar treino','ax-main'):atlasLink('territorio/vale-decks','Escolher baralho','ax-main')):
     atlasButton('example','Experimentar Contabilidade Pública','','ax-main')+atlasButton('import','Importar baralho','','ax-sub'))+'</section>':'';
-  const map=atlasScene('<div class="ax-map-lead"><span class="ax-preview">Atlas · Preview</span><h1>Vale da Aurora</h1>'+
+  const map=atlasScene('<div class="ax-map-lead">'+atlasGoalRing(a)+'<h1>Vale da Aurora</h1>'+
     '<p>'+(!has?'Sua primeira trilha espera por um baralho.':t.dominated?'O farol do Vale está aceso.':t.due.length?'Há cartões esperando revisão.':'Explore a trilha da Contabilidade Pública.')+'</p></div>'+
     '<div class="ax-trail">'+node('Balanço de Bronze','boss','ax-node-boss '+(!t.open?'locked':''),run?'desafio/'+run.id:'desafio')+
     node('Baú do Vale',chest?'chest':'lock','ax-node-chest '+(!chest?'locked':''),'territorio/vale-chest')+
@@ -148,7 +153,7 @@ function atlasCharacters(id) {
   const forms=hero.names.map((name,i)=>{
     const open=owned&&i<=Atlas.reached(a,hero.id);
     return '<article>'+atlasImg(hero.id+'-'+(i+1),'',hero.name+', '+name)+'<strong>'+e(name)+'</strong><small>'+
-      (open?'Conquistada':i===0?hero.days+' dias de estudo':Atlas.thresholds[i]+' acertos')+'</small>'+
+      (open?'Conquistada':i===0?Atlas.dayLabel(hero.days):Math.min(Atlas.actorHits(a,hero.id),Atlas.thresholds[i])+'/'+Atlas.thresholds[i]+' acertos')+'</small>'+
       (open?atlasButton('equip-hero',selected&&i===fig?'Equipada':'Equipar',hero.id+':'+i,'ax-sub'):'')+'</article>';
   }).join('');
   return atlasShell(atlasScene('<div class="ax-character-hero">'+atlasImg(hero.id+'-'+(fig+1),'',hero.name)+

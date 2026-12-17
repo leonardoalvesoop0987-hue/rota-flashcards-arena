@@ -123,12 +123,18 @@ function study() {
     '<p id="arena-grade-title">Dificuldade <span>· Toque para '+(s.pos+1===s.order.length?'concluir':'avançar')+'</span></p>'+
     '<div class="arena-grade-options">'+labels.map((label,i)=>'<button type="button" class="button" data-act="grade" data-value="'+i+
       '" aria-keyshortcuts="'+(i+1)+'">'+e(label)+'</button>').join('')+'</div></div>':'';
-  const risk=inAtlas&&hasChoices&&!p?'<div class="saga-risk"><button class="button" type="button" data-act="toggle-risk" aria-pressed="'+
-    !!s.sure+'">Tenho certeza</button><span>2× XP no acerto · perde o XP de 3 acertos no erro elegível</span></div>':'';
+  const risk=inAtlas&&hasChoices&&!p?Atlas.riskQuote(data.atlas,deckId,card):null;
+  const riskButton=risk?'<button class="button saga-risk-button" type="button" data-act="toggle-risk" aria-describedby="risk-estimate" aria-pressed="'+
+    !!s.sure+'">Tenho certeza</button>':'';
+  const riskNote=risk?'<small class="saga-risk-note" id="risk-estimate">'+(risk.eligible?'Acertou: +'+risk.hit+' XP. Errou: '+risk.miss+' XP.':
+    'Este cartão está sem crédito de XP agora.')+'</small>':'';
+  const alternatives=hasChoices?'<div class="arena-choices" role="group" aria-label="Alternativas">'+choices+'</div>':'';
+  const answerChoices=inAtlas&&p&&hasChoices?'<details class="arena-answered-choices"><summary>Ver alternativas</summary>'+
+    alternatives+'</details>':alternatives;
   const reveal=!p?btn('choose',hasChoices?'Revelar sem responder':'Revelar resposta',{value:'null',primary:!hasChoices,ghost:hasChoices}):'';
   const floorBadge=s.streak>=3?'<span class="arena-combo">Combo ×'+s.streak+'</span>':'';
 
-  return '<div class="arena-session'+(game?'':' arena-plain')+'" data-compact="'+compact+'"><header class="arena-top">'+
+  return '<div class="arena-session'+(game?'':' arena-plain')+'" data-compact="'+compact+'" data-answered="'+!!p+'"><header class="arena-top">'+
     '<a class="arena-icon arena-back" href="#'+e(appRoute(back))+'" aria-label="Voltar"><i aria-hidden="true"></i></a>'+
     meter(s.pos+1,s.order.length,'Posição na sessão')+
     '<span class="arena-count" aria-label="Cartão '+(s.pos+1)+' de '+s.order.length+'">'+(s.pos+1)+'/'+s.order.length+'</span>'+
@@ -144,10 +150,12 @@ function study() {
       '<div class="arena-kiline"><div class="arena-ki" role="meter" aria-label="Ki da sequência" aria-valuemin="0" aria-valuemax="3" aria-valuenow="'+ki+'">'+
       [1,2,3].map(n=>'<i aria-hidden="true"'+(n<=ki?' class="lit"':'')+'></i>').join('')+'</div><span>Ki '+ki+'/3</span></div></div></aside>':'')+
     '<article class="arena-panel" aria-labelledby="question"><div class="arena-reading"><div class="arena-question">'+
-    '<p class="arena-kind">'+e(card.kind)+'</p><h1 class="question" id="question" tabindex="-1">'+e(card.prompt)+'</h1>'+
+    '<div class="arena-question-meta"><p class="arena-kind">'+e(card.kind)+'</p>'+riskButton+'</div>'+
+    '<h1 class="question" id="question" tabindex="-1">'+e(card.prompt)+'</h1>'+riskNote+
     (!hasChoices&&!p?'<p class="arena-instruction">Responda de memória antes de revelar.</p>':'')+'</div>'+
-    risk+(hasChoices?'<div class="arena-choices" role="group" aria-label="Alternativas">'+choices+'</div>':'')+
-    (hasChoices?reveal:'')+feedback+'</div><footer class="arena-bar">'+(!hasChoices?reveal:'')+
+    (inAtlas&&p?feedback+answerChoices:answerChoices+(hasChoices?reveal:'')+feedback)+
+    '</div>'+(inAtlas?'<p class="arena-scroll-note" aria-hidden="true" hidden>Role para ver '+(p?'mais da resposta':'mais opções')+' <span>↓</span></p>':'')+
+    '<footer class="arena-bar">'+(!hasChoices?reveal:'')+
     recallChoices+gradeControls+'</footer></article></div>';
 }
 
@@ -299,6 +307,7 @@ function render(focus=false) {
       atlasButton('clock','Usar data atual','','ax-sub')+'</aside>');
   }
   hydrateFoxes();
+  if(fullStudy&&atlasPage)watchStudyScroll();
   if(fullStudy&&nextTestBurst===data.active.id){nextTestBurst=null;atlasSpecial();}
   if(fullStudy&&nextFusionIntro===data.active.id){
     nextFusionIntro=null;

@@ -20,6 +20,22 @@ function demoDecks(profile) {
       correct:0,answer:'Substantivo. A palavra dá nome a algo.',source:'Simulação do Atlas'}))};
   for(const deck of [testVale,portuguese])applyDeck(profile,validateDeck(deck));
 }
+function testTaxDeck() {
+  const prompts=[
+    'Em um exercício de Direito Tributário, a ficha associa a obrigação ao evento previsto em lei que a faz nascer. Qual é o nome desse evento?',
+    'Imagine um quadro de estudo de Direito Tributário com três linhas. A primeira registra o pagamento, a segunda registra uma suspensão e a última registra o parcelamento. Depois de reler todas as linhas do quadro e comparar suas finalidades, marque a alternativa que repete a palavra escrita na primeira linha do quadro sem acrescentar nenhuma classificação jurídica.',
+    ...Array.from({length:10},(_,i)=>'No cartão '+(i+3)+' da amostra de Direito Tributário, qual opção repete o termo em destaque: crédito tributário?')
+  ];
+  return {format:'rota-flashcards.deck',schemaVersion:1,revision:1,deckId:'atlas-demo-tributario',
+    title:'Direito Tributário · laboratório',subject:'Direito Tributário',source:'Material sintético para testar o Atlas',
+    cards:prompts.map((prompt,i)=>{
+      const options=i===0?['Fato gerador','Isenção','Parcelamento','Imunidade']:
+        i===1?['Pagamento','Suspensão','Parcelamento','Compensação']:
+        ['Crédito tributário','Taxa judiciária','Imposto de renda','Receita patrimonial'];
+      return {id:'q-'+i,kind:'Associação',module:'Amostra de teste',topic:'Obrigação e crédito tributário',
+        prompt,options,correct:0,answer:'Gabarito da amostra de teste: '+options[0]+'.',source:'Material sintético'};
+    })};
+}
 function fillTestMastery(profile,key,percentage) {
   const target=Saga.territories(profile).find(t=>t.key===key);
   Atlas.check(target,'Selecione um território de teste.');
@@ -48,7 +64,8 @@ function atlasTestPanel() {
     '<h1>Painel de teste</h1><p>Dia simulado '+e(new Date(Saga.today(data.atlas)*86400000).toISOString().slice(0,10))+
     '. Os dados reais ficam separados.</p></header><div class="saga-test-grid">'+
     atlasButton('test-day','Avançar 1 dia','','ax-sub')+atlasButton('test-villain','Criar vilão','','ax-sub')+
-    atlasButton('test-ki','Encher o Ki','','ax-sub')+atlasButton('test-fusion','Liberar fusões','','ax-sub')+'</div>'+
+    atlasButton('test-ki','Encher o Ki','','ax-sub')+atlasButton('test-fusion','Liberar fusões','','ax-sub')+
+    atlasButton('test-layout','Treino com 4 alternativas','','ax-sub')+'</div>'+
     '<div class="saga-form"><label>Território<select class="field" id="test-territory">'+options(optionsList,'vale')+
     '</select></label><label>Domínio<select class="field" id="test-mastery"><option value="0">0%</option><option value="60">60%</option>'+
     '<option value="100">100%</option></select></label>'+atlasButton('test-mastery','Definir domínio do território','','ax-main')+'</div>'+
@@ -89,6 +106,10 @@ async function atlasTestAction(key) {
         d.attempts.push({id,deckId:deck.deckId,cardId:card.id,topic:card.topic,module:card.module,
           at:testAttemptTime(d),atlasDay:day,sessionId:id,outcome:'miss',recalled:null,difficulty:3,xp:0});
       }
+    } else if(key==='test-layout'){
+      const deck=testTaxDeck();
+      applyDeck(d,validateDeck(deck));
+      return beginMixed(d,deck.cards.map(card=>({deckId:deck.deckId,card})),{type:'train'});
     } else if(key==='test-ki'){
       const deck=d.decks.find(row=>row.deck.deckId==='atlas-demo-vale').deck;
       const cards=deck.cards.filter(card=>card.correct!==null).slice(0,5);
@@ -110,7 +131,7 @@ async function atlasTestAction(key) {
   });
   if(session==='exam-victory')go('vitoria-prova');
   else if(session){
-    nextTestBurst=session;
+    if(key==='test-ki')nextTestBurst=session;
     go('atlas/estudo');
   }else if(key==='test-villain')go('procurados');
   else if(key==='test-fusion')go('fusoes');

@@ -35,18 +35,18 @@ test('fuso de estudo, dia válido, acertos por forma e deduplicação',()=>{
   Atlas.apply(a,d,event(92,19,time,'skip'),card(19));
   assert.equal(a.validDays,0);
   const unlock=Atlas.apply(a,d,event(19,19),card(19));
-  assert.equal(unlock.actor,null);
+  assert.equal(unlock.actor,'rota');
   assert.equal(Atlas.actor(a),'rota');
-  assert.equal(a.hits,0);
+  assert.equal(a.hits,20);
   for(let i=0;i<20;i++)Atlas.apply(a,d,event(100+i,i,time+tick),card(i));
   assert.equal(a.validDays,2);
-  assert.equal(a.hits,20);
+  assert.equal(a.hits,40);
   assert.equal(a.form,1);
   assert.equal(a.xp,19*10+20*6);
   const repeated=Atlas.apply(a,d,event(998,0,time+tick),card(0));
   assert.equal(repeated.xp,0);
   Atlas.apply(a,d,event(998,2,time+tick),card(2));
-  assert.equal(a.hits,20);
+  assert.equal(a.hits,40);
   assert.equal(a.claimed.C01.seals,1);
 });
 
@@ -137,3 +137,40 @@ test('uma cópia real de v1 mantém dados, história e sessão e restaura també
   await assert.rejects(()=>readAtlasBackup({...v2,checksum:'invalid'}),/alterado/);
 });
 if(process.env.ATLAS_QA_FIXTURE) await writeFile(process.env.ATLAS_QA_FIXTURE,JSON.stringify(fixture()));
+
+test('primeira forma nasce no décimo acerto, antes de completar o primeiro dia',()=>{
+  const {d}=entries(Array.from({length:10},(_,i)=>card(i)));
+  const a=Atlas.blankAtlas();
+  for(let i=0;i<9;i++)assert.equal(Atlas.apply(a,d,event(i,i),card(i)).form,null);
+  assert.equal(Atlas.apply(a,d,event(12,9),card(9)).form,1);
+  assert.equal(a.form,1);
+  assert.equal(a.validDays,0);
+  assert.equal(Atlas.actor(a),'rota');
+});
+
+test('crédito retroativo conserva autoria, deduplica dias e pode ser repetido sem efeito',()=>{
+  const {d}=entries(Array.from({length:11},(_,i)=>card(i)));
+  const a=Atlas.blankAtlas();
+  d.attempts=[...Array.from({length:10},(_,i)=>event(i,i)),event(20,0),event(21,0,time+tick),event(22,10)];
+  a.ledger.a22={actor:'lume',day:Atlas.day(time)};
+  a.ledger.a2={actor:'rota',day:Atlas.day(time)};
+  a.hits=1;
+  Atlas.giveRotaHistory(a,d);
+  assert.equal(a.hits,11);
+  assert.equal(a.form,1);
+  assert.equal(a.used[Atlas.day(time)].form[Atlas.identity(card(0)).rewardKey],true);
+  Atlas.giveRotaHistory(a,d);
+  assert.equal(a.hits,11);
+});
+
+test('estimativa do ataque corresponde à regra e ao piso do saldo',()=>{
+  const {d}=entries([card(0)]);
+  const a=Atlas.blankAtlas();
+  a.xp=50;
+  const quote=Atlas.riskQuote(a,'vale-teste',card(0),time);
+  assert.equal(quote.hit,20);
+  assert.equal(quote.miss,-28);
+  const actual=Atlas.apply(a,d,event(1,0,time,'miss',{risk:true}),card(0));
+  assert.equal(actual.xp,quote.miss);
+  assert.equal(Atlas.riskQuote(a,'vale-teste',card(0),time).eligible,false);
+});
