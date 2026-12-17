@@ -160,7 +160,7 @@ Estado inicial registrado: mapa atual visto no Preview em 390×844 e treino atua
 - [x] lume-1
 - [x] lume-2
 - [x] lume-3 (hit: usada guarda)
-- [ ] lume-4
+- [x] lume-4
 - [ ] dorso-1
 - [ ] dorso-2
 - [ ] dorso-3
