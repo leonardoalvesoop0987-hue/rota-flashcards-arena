@@ -2,7 +2,8 @@ function focusNode(node) {
   if (!node) return;
   node.focus({preventScroll:true});
   const bounds=node.getBoundingClientRect();
-  const reading=node.closest('.arena-reading')?.getBoundingClientRect();
+  const panel=node.closest('.arena-reading');
+  const reading=panel&&getComputedStyle(panel).overflowY!=='visible'?panel.getBoundingClientRect():null;
   const top=reading?.top??0, bottom=reading?.bottom??innerHeight;
   if(bounds.top<top || bounds.bottom>bottom)node.scrollIntoView({block:'nearest'});
 }

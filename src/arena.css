@@ -653,12 +653,29 @@ body.study-mode { overflow: hidden; background: #100b23; }
 }
 
 .arena-session .arena-panel {
-  align-self:start;grid-template-rows:minmax(0,auto) auto;max-height:100%;
+  align-self:start;grid-template-rows:minmax(0,1fr) auto;max-height:100%;
 }
 .arena-session .arena-reading {min-width:0;overflow-wrap:anywhere}
 .arena-session .arena-question {margin:0}
 .arena-session .arena-bar:empty {display:none}
 .arena-session .arena-bar {padding-block:7px}
+
+/* On touch screens the document scrolls through the entire question and its actions. */
+@media (max-width:759px), (hover:none) and (pointer:coarse) {
+  body.study-mode {overflow:auto}
+  .study-mode .layout,.study-mode .content,.study-mode main {height:auto;min-height:0}
+  body.study-mode .arena-session {
+    height:auto;min-height:100dvh;align-content:start;
+    grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;
+    padding-bottom:max(12px,env(safe-area-inset-bottom,0px));
+  }
+  .study-mode .arena-session.arena-plain {grid-template-rows:auto auto}
+  .study-mode .arena-session .arena-panel {
+    height:auto;max-height:none;min-height:0;align-self:start;
+    grid-template-rows:auto auto;overflow:visible;
+  }
+  .study-mode .arena-session .arena-reading {overflow:visible;overscroll-behavior:auto}
+}
 @media(max-width:759px) {
   .atlas-mode .arena-session {--stage-height:clamp(130px,25dvh,210px)}
   .atlas-mode .arena-session[data-compact=true] {--stage-height:clamp(115px,19dvh,160px)}
