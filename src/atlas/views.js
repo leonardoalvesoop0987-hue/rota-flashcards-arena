@@ -340,18 +340,23 @@ function atlasPoseCandidates(id,pose){
   return paths;
 }
 function atlasPoseSrc(id,pose){return atlasPoseCandidates(id,pose)[0]??null;}
+// Algumas poses foram desenhadas voltadas para a direita. A direção pertence à imagem,
+// inclusive quando uma pose ausente usa a guarda como alternativa.
+function atlasSpriteFacesRight(src){
+  return /(?:^|\/)vilao-(?:4-(?:guard|attack|laugh)|5-attack)\.webp(?:[?#]|$)/.test(src??'');
+}
 function atlasSpriteAttrs(id,pose){
   const paths=atlasPoseCandidates(id,pose);
   return 'src="'+e(paths[0]??neutralSprite)+'" data-sprite-paths="'+e(JSON.stringify(paths))+
-    '" data-sprite-index="0"'+(!paths.length?' data-sprite-neutral="true" title="Arte indisponível"':'');
+    '" data-sprite-index="0" data-mirror="'+atlasSpriteFacesRight(paths[0])+'"'+(!paths.length?' data-sprite-neutral="true" title="Arte indisponível"':'');
 }
 function atlasSpriteFailure(img){
   if(!img.matches('img[data-sprite-paths]'))return;
   let paths;try{paths=JSON.parse(img.dataset.spritePaths);}catch{return;}
   const index=Number(img.dataset.spriteIndex??0)+1;
-  if(index<paths.length){img.dataset.spriteIndex=String(index);img.src=paths[index];return;}
+  if(index<paths.length){img.dataset.spriteIndex=String(index);img.dataset.mirror=String(atlasSpriteFacesRight(paths[index]));img.src=paths[index];return;}
   if(img.dataset.spriteNeutral)return;
-  img.dataset.spriteNeutral='true';img.title='Arte indisponível';img.src=neutralSprite;
+  img.dataset.spriteNeutral='true';img.dataset.mirror='false';img.title='Arte indisponível';img.src=neutralSprite;
   const scene=img.closest('.ax-arena');
   if(scene&&!scene.querySelector('.ax-art-warning')){
     const note=document.createElement('small');note.className='ax-art-warning';note.textContent='Arte temporariamente indisponível';scene.append(note);
@@ -395,7 +400,7 @@ function atlasSetSprite(img,id,pose){
       }
       if(!img.isConnected||atlasSpriteTokens.get(img)!==token)return;
       img.dataset.spritePaths=JSON.stringify(paths);img.dataset.spriteIndex=String(paths.indexOf(src));
-      delete img.dataset.spriteNeutral;img.removeAttribute('title');img.src=src;return;
+      delete img.dataset.spriteNeutral;img.dataset.mirror=String(atlasSpriteFacesRight(src));img.removeAttribute('title');img.src=src;return;
     }
     if(!img.isConnected||atlasSpriteTokens.get(img)!==token)return;
     if(img.complete&&img.naturalWidth)return;
@@ -411,7 +416,7 @@ function atlasDuelHeroId(fusionId=null) {
 function atlasEnemyVisual(id,portrait,pose='guard') {
   const src=atlasPoseSrc(id,pose);
   if(src)return '<img '+atlasSpriteAttrs(id,pose)+' alt="" draggable="false">';
-  return '<span class="saga-villain" style="--col:'+(portrait%4*100/3)+'%;--row:'+(Math.floor(portrait/4)*50)+'%" aria-hidden="true"></span>';
+  return '<span class="saga-villain" data-mirror="'+[0,1,2,4,5,6,7,8,9].includes(portrait)+'" style="--col:'+(portrait%4*100/3)+'%;--row:'+(Math.floor(portrait/4)*50)+'%" aria-hidden="true"></span>';
 }
 function atlasArenaCharacter(fusionId=null,enemy=null) {
   const combat=atlasCurrentCombat(),equipped=combat?.cosmetics??data.atlas.cosmetics??{};

@@ -22,3 +22,13 @@ test('poses do Aurora usam a guarda como fallback sem repetir URLs',()=>{
 test('catálogo sem arte retorna candidatos vazios para a representação local',()=>{
   assert.deepEqual(resolve([],'special'),[]);
 });
+
+test('a direção acompanha o arquivo de cada pose, inclusive a guarda alternativa',()=>{
+  const facing=source.slice(source.indexOf('function atlasSpriteFacesRight'),source.indexOf('function atlasSpriteAttrs'));
+  const matches=runInNewContext(facing+'\n[...paths].map(atlasSpriteFacesRight)',{paths:[
+    './poses/vilao-4-guard.webp','./poses/vilao-4-attack.webp','./poses/vilao-4-laugh.webp',
+    './poses/vilao-4-hit.webp','./poses/vilao-4-fall.webp','./poses/vilao-5-attack.webp',
+    './poses/vilao-5-guard.webp','./atlas/sentinel-fight-guard.webp',null
+  ]});
+  assert.deepEqual(Array.from(matches),[true,true,true,false,false,true,false,false,false]);
+});

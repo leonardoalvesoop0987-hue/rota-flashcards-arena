@@ -558,6 +558,7 @@ html[data-motion=off] .ax-duel-study * {animation:none!important;transition:none
 
 .ax-duel-study .study-enemy-art {display:grid;place-items:end center;position:relative;isolation:isolate;}
 .ax-duel-study .study-enemy-art img {width:100%;height:100%;min-height:0;object-fit:contain;object-position:center bottom;}
+.ax-duel-study .study-enemy-art [data-mirror=true] {scale:-1 1;}
 .ax-duel-study .study-enemy-art .saga-villain {width:min(100%,220px);align-self:end;border-radius:10%;height:auto;}
 .ax-duel-study .study-enemy[data-rank="2"] .study-enemy-art::before,
 .ax-duel-study .study-enemy[data-rank="3"] .study-enemy-art::before {
