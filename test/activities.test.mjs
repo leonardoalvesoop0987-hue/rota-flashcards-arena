@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {runInNewContext,Script} from 'node:vm';
 import {webcrypto} from 'node:crypto';
-const modules=['model.js','atlas/rules.js','atlas/worlds.js','atlas/learning.js','atlas/combat.js','atlas/economy.js','atlas/exams.js','atlas/campaign.js','atlas/boss.js','atlas/saga.js','atlas/backup.js','activities-images.js','activities.js','import-batch.js'];
+const modules=['model.js','atlas/rules.js','atlas/worlds.js','atlas/learning.js','atlas/combat.js','atlas/economy.js','atlas/exams.js','atlas/campaign.js','atlas/study-plan.js','atlas/boss.js','atlas/saga.js','atlas/backup.js','activities-images.js','activities.js','import-batch.js'];
 const code=(await Promise.all(modules.map(p=>readFile(new URL('../src/'+p,import.meta.url),'utf8')))).join('\n');
 const api=runInNewContext(code+'\n({Activities,Atlas,Worlds,Learning,Economy,ImportBatch,blank,makeAtlasBackup,readAtlasBackup,mergeAtlasRewards})',{crypto:webcrypto,TextEncoder,structuredClone,Date,atob});
 const {Activities:A}=api;

@@ -20,9 +20,11 @@ self.addEventListener('activate', event => {
     const keys = await caches.keys();
     // Caches antigos de poses e packs ficam disponíveis para reaproveitamento
     // após conferência do hash dos bytes.
-    await Promise.all(keys.filter(key => key.startsWith('rota-flashcards-shell-') && !key.endsWith('-poses') && !key.endsWith('-packs') && key !== cacheName)
-      .map(key => caches.delete(key)));
-    await cleanupAssets();
+    try{
+      await cleanupAssets();
+      await Promise.all(keys.filter(key => key.startsWith('rota-flashcards-shell-') && !key.endsWith('-poses') && !key.endsWith('-packs') && key !== cacheName)
+        .map(key => caches.delete(key)));
+    }catch{ /* O shell anterior permanece disponível se a limpeza falhar. */ }
     await caches.delete('rota-flashcards-pack-pins-v1');
     await self.clients.claim();
   })());
@@ -79,17 +81,25 @@ self.addEventListener('message',event=>{
   if(event.data?.type!=='prepare-atlas'||!event.ports?.[0])return;
   event.waitUntil((async()=>{
     const paths=event.data.paths;
-    let ok=Array.isArray(paths)&&paths.length>0&&paths.length<=8&&paths.every(p=>typeof p==='string'&&Object.hasOwn(assetHashes,p));
+    let completed=0;
+    let ok=Array.isArray(paths)&&paths.length>0&&paths.length<=64&&paths.every(p=>typeof p==='string'&&Object.hasOwn(assetHashes,p));
     if(ok)try{
       const shellCache=await caches.open(cacheName),assets=await caches.open(assetCache);
       for(const path of paths){
         const href=new URL(path,self.registration.scope).href;
-        if(shell.includes(href)){if(!await shellCache.match(href))ok=false;continue;}
-        const response=await loadAsset(href);
-        if(!response.ok||!await assets.match(assetKey(path)))ok=false;
+        let saved;
+        if(shell.includes(href))saved=await shellCache.match(href);
+        else{
+          const response=await loadAsset(href);
+          if(response.ok)saved=await assets.match(assetKey(path));
+        }
+        if(!saved){ok=false;continue;}
+        const digest=await crypto.subtle.digest('SHA-256',await saved.arrayBuffer());
+        const hash=[...new Uint8Array(digest)].map(n=>n.toString(16).padStart(2,'0')).join('');
+        if(hash===assetHashes[path])completed++;else ok=false;
       }
     }catch{ok=false;}
-    event.ports[0].postMessage({ok});
+    event.ports[0].postMessage({ok,completed});
   })());
 });
 

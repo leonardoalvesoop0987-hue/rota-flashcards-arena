@@ -106,7 +106,7 @@ function atlasMap(detail=false,requested='vale') {
   const mainAction=active?atlasLink('estudo','Continuar treino','ax-main'):atlasLink(territory,has?'Explorar território':'Abrir território','ax-main');
   const list=[['vale',central],...Saga.territories(data).filter(item=>item.key!=='vale').map(item=>[item.key,item.name])];
   const metrics='<div class="ax-territory-metrics"><div><span>Cobertura</span><b>'+t.coverage+'%</b>'+atlasProgress(t.covered,t.size,'Cobertura')+'</div>'+
-    '<div><span>Domínio</span><b>'+t.mastery+'%</b>'+atlasProgress(t.mastered,t.size,'Domínio')+'</div></div>';
+    '<div><span>Domínio ativo</span><b>'+t.activeMastery+'%</b>'+atlasProgress(t.activeMastered,t.size,'Domínio ativo')+'</div></div>';
   const node=(asset,label,route,note='',locked=false,bar='')=>{
     const [x,y]=atlasTrailmaps[asset];
     return '<a href="#'+e(route)+'" data-detail-title="'+e(label)+'" data-detail-note="'+e(note||label)+'" class="ax-landmark ax-landmark-'+asset+(locked?' locked':'')+
@@ -127,7 +127,8 @@ function atlasMap(detail=false,requested='vale') {
     atlasButton('example','Experimentar Contabilidade Pública','','ax-main')+atlasLink('baralhos','Importar baralho','ax-sub'))+'</section>':'';
   const trailPath='M34 90 Q52 81 46 76 T38 65 Q41 58 54 55 Q62 51 37 43 Q33 36 56 30 T53 16';
   const trail=sceneCameraMarkup('territory-'+key,'<div class="ax-trail ax-trail-world camera-plane" style="--city-wide:url('+atlasDesktop(art.scene)+');--city-mobile:url('+atlasAsset(art.scene)+')">'+
-    '<svg class="ax-trail-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="'+trailPath+'"/></svg>'+
+    '<svg class="ax-trail-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="'+trailPath+'"/>'+
+    (t.coverage?'<path class="ax-trail-earned" pathLength="100" style="--trail-covered:'+t.coverage+'" d="'+trailPath+'"/>':'')+'</svg>'+
     node('castle','Chefão da prova','chefao',exam?examPercent(exam.life)+' de vida':'Cadastrar prova',false,
       exam?atlasProgress(exam.life,100,'Vida do chefão da prova'):'')+
     node('guardian',art.guardian,guardianRoute,guard,!t.open)+
@@ -137,7 +138,7 @@ function atlasMap(detail=false,requested='vale') {
     node('lodge','Estudos',atlasTerritoryRoute(key,'decks'),countText(t.size))+atlasWalker(t.coverage)+'</div>');
   const body='<div class="ax-map-lead"><div class="ax-map-tools"><label for="atlas-territory-select" class="sr-only">Selecionar território</label>'+
     '<select id="atlas-territory-select" class="field">'+options(list,key)+'</select>'+atlasGoalRing(a)+'</div><h1>'+e(name)+'</h1>'+
-    '<p>'+e(has?(t.dominated?'Território dominado':t.coverage+'% de cobertura · '+t.mastery+'% de domínio'):'Importe um baralho para começar')+'</p></div>'+
+    '<p>'+e(has?(t.activeDominated?'Território com domínio ativo':t.coverage+'% de cobertura · '+t.activeMastery+'% de domínio ativo'):'Importe um baralho para começar')+'</p></div>'+
     (studyMapReturn===key?'<p class="atlas-return-banner" role="status">Estudo salvo · progresso do território atualizado.</p>':'')+trail+
     (detail?'':'<div class="ax-map-foot">'+mainAction+atlasLink(atlasTerritoryRoute(key,'decks'),'Missões do território','ax-sub')+offlinePackButton('territory',key)+'<small>'+atlasSealHint(a)+' para o próximo baú de cosmético.</small></div>');
     const map=atlasScene(body,'ax-map ax-map-world',art.scene);

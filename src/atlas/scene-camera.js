@@ -1,6 +1,33 @@
 // A câmera guarda apenas enquadramento de interface durante a navegação.
 const SceneCamera=(()=>{
-  const positions=new Map();
+  const positions=new Map(),returns=new Map();
+  let labelObservers=[];
+  function fitLabels(plane){
+    const nodes=[...plane.querySelectorAll('.city-node')];if(!nodes.length)return;
+    let signature='',frame=0;
+    function check(){
+      cancelAnimationFrame(frame);
+      frame=requestAnimationFrame(()=>{
+        const next=plane.offsetWidth+'/'+getComputedStyle(nodes[0]).fontSize;
+        if(next===signature)return;
+        signature=next;delete plane.dataset.labelLayout;
+        const outer=plane.getBoundingClientRect(),boxes=nodes.map(n=>n.getBoundingClientRect());
+        const outside=boxes.some(r=>r.left<outer.left-1||r.right>outer.right+1||r.top<outer.top-1||r.bottom>outer.bottom+1);
+        const overlap=boxes.some((a,i)=>boxes.slice(i+1).some(b=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top));
+        if(outside||overlap)plane.dataset.labelLayout='flow';
+      });
+    }
+    if(typeof ResizeObserver!=='undefined'){
+      const observer=new ResizeObserver(check);observer.observe(plane);nodes.forEach(n=>observer.observe(n));labelObservers.push(observer);
+    }
+    for(const image of plane.querySelectorAll('img'))if(!image.complete)
+      image.addEventListener('load',()=>{signature='';check();},{once:true});
+    check();
+  }
+  function targetKey(node){
+    const item=node?.closest('a[data-detail-title],button[data-act="city-destination"]');
+    return item?(item.getAttribute('href')??'city:'+item.dataset.value):null;
+  }
   const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
   function zoomAt(state,scale,x=0,y=0){
     const next=clamp(scale,1,3),ratio=next/state.scale;
@@ -11,21 +38,37 @@ const SceneCamera=(()=>{
     return {...state,x:clamp(state.x,-x,x),y:clamp(state.y,-y,y)};
   }
   function init(root){
+    labelObservers.forEach(o=>o.disconnect());labelObservers=[];
     for(const scene of root.querySelectorAll('.scene-camera')){
       const viewport=scene.querySelector('.camera-viewport'),plane=scene.querySelector('.camera-plane');
+      if(plane.matches('.city-scene'))fitLabels(plane);
       const id=scene.dataset.scene,tools=scene.querySelector('.camera-tools');
-      let state={scale:1,x:0,y:0,...positions.get(id)},expanded=false,gesture=null;
+      const saved=positions.get(id);
+      let state={scale:1,x:0,y:0,...saved},expanded=!!saved?.expanded,gesture=null,dragged=false;
+      delete state.expanded;
       const pointers=new Map();
+      const remember=()=>positions.set(id,{...state,expanded});
       function paint(){
-        if(!expanded){plane.style.transform='';return;}
+        if(!expanded){plane.style.transform='';remember();return;}
         state=bounds(state,plane.offsetWidth,plane.offsetHeight,viewport.clientWidth,viewport.clientHeight);
-        plane.style.transform='translate('+state.x+'px,'+state.y+'px) scale('+state.scale+')';positions.set(id,{...state});
+        plane.style.transform='translate('+state.x+'px,'+state.y+'px) scale('+state.scale+')';remember();
       }
-      function setExpanded(next){
+      function setExpanded(next,focus=true){
         expanded=next;scene.classList.toggle('camera-expanded',next);
         tools.querySelector('[data-camera="expand"]').textContent=next?'Fechar mapa ampliado':'Ampliar mapa';
         if(!next){pointers.clear();gesture=null;plane.style.transform='';}
-        requestAnimationFrame(()=>{paint();if(next)viewport.focus();else tools.querySelector('[data-camera="expand"]').focus();});
+        remember();
+        requestAnimationFrame(()=>{if(!scene.isConnected)return;paint();if(focus){if(next)viewport.focus();else tools.querySelector('[data-camera="expand"]').focus();}});
+      }
+      const restore=returns.get(id);
+      if(expanded)setExpanded(true,false);
+      if(restore){
+        const item=[...viewport.querySelectorAll('a[data-detail-title],button[data-act="city-destination"]')].find(n=>targetKey(n)===restore);
+        if(item)requestAnimationFrame(()=>{
+          if(!item.isConnected)return;
+          item.focus({preventScroll:false});
+          if(document.activeElement===item)returns.delete(id);
+        });
       }
       function change(scale,x=0,y=0){state=zoomAt(state,scale,x,y);paint();}
       const point=(x,y)=>{const r=viewport.getBoundingClientRect();return {x:x-r.left-r.width/2,y:y-r.top-r.height/2};};
@@ -53,8 +96,23 @@ const SceneCamera=(()=>{
         const p=point(ev.clientX,ev.clientY);change(state.scale*Math.exp(-ev.deltaY*.002),p.x,p.y);
       },{passive:false});
       viewport.addEventListener('pointerdown',ev=>{
-        if(!expanded||ev.target.closest('button,a'))return;
-        pointers.set(ev.pointerId,point(ev.clientX,ev.clientY));viewport.setPointerCapture(ev.pointerId);gesture=measure();
+        if(!expanded)return;
+        if(!pointers.size)dragged=false;
+        pointers.set(ev.pointerId,point(ev.clientX,ev.clientY));
+        if(!ev.target.closest('button,a'))viewport.setPointerCapture(ev.pointerId);
+        gesture=measure();
+      });
+      viewport.addEventListener('click',ev=>{
+        if(dragged){ev.preventDefault();ev.stopImmediatePropagation();dragged=false;return;}
+        const target=targetKey(ev.target);if(target)returns.set(id,target);
+      },true);
+      viewport.addEventListener('focusin',ev=>{
+        if(!expanded||ev.target===viewport)return;
+        const v=viewport.getBoundingClientRect(),r=ev.target.getBoundingClientRect();
+        if(r.left<v.left||r.right>v.right||r.top<v.top||r.bottom>v.bottom){
+          state.x+=v.left+v.width/2-r.left-r.width/2;
+          state.y+=v.top+v.height/2-r.top-r.height/2;paint();
+        }
       });
       viewport.addEventListener('click',ev=>{
         const link=ev.target.closest('a[data-detail-title]');
@@ -66,6 +124,9 @@ const SceneCamera=(()=>{
         if(!pointers.has(ev.pointerId))return;
         const prev=gesture;pointers.set(ev.pointerId,point(ev.clientX,ev.clientY));const next=measure();
         if(!prev||!next)return;
+        if(Math.hypot(next.x-prev.x,next.y-prev.y)>3||pointers.size>1||dragged){
+          dragged=true;if(!viewport.hasPointerCapture(ev.pointerId))viewport.setPointerCapture(ev.pointerId);
+        }else return;
         if(prev.d&&next.d)state=zoomAt(state,state.scale*next.d/prev.d,prev.x,prev.y);
         state.x+=next.x-prev.x;state.y+=next.y-prev.y;gesture=next;paint();
       });

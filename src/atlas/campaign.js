@@ -14,12 +14,12 @@ const Campaign=(()=>{
   function heat(profile,deckId,module,topic,time=Date.now()){
     const row=profile.decks.find(r=>r.deck.deckId===deckId&&!r.archived);
     const cards=row?.deck.cards.filter(c=>c.module===module&&c.topic===topic)??[];
-    const memory=profile.atlas.rpg?.learning?.byCard??{},today=Atlas.currentDay(profile.atlas,time);
-    const items=cards.map(c=>Atlas.memoryFor(profile.atlas,deckId,c)).filter(Boolean);
-    const seen=items.length,mastered=items.filter(m=>m.stage>=2&&today-m.due<8).length,due=items.filter(m=>m.due<=today).length;
+    const p=Atlas.project(profile.atlas,cards.map(card=>({deckId,card})),time);
+    const {seen,mastered,due}=p;
     const history=profile.atlas.rpg?.campaign?.topics?.[topicKey(deckId,module,topic)];
-    const status=due?(history?.everMastered?'Reconquista':'Revisão pendente'):mastered===cards.length&&cards.length?'Dominado':seen?'Em curso':'Novo';
-    return {total:cards.length,seen,mastered,due,status,history:history?.history??[]};
+    const status=due?(history?.everMastered?'Reconquista':'Revisão pendente'):mastered===p.total&&p.total?'Dominado':seen?'Em curso':'Novo';
+    return {total:p.total,seen,mastered,due,weak:p.weak,objectiveSeen:p.objectiveSeen,
+      historical:!!history?.everMastered,status,history:history?.history??[]};
   }
   function observe(profile,deckId,card,time){
     const r=Worlds.ensure(profile.atlas),campaign=r.campaign??={version:1,events:{}};
@@ -61,8 +61,7 @@ const Campaign=(()=>{
     const weekly=new Set(profile.attempts.filter(r=>Atlas.day(r.at)>=week*7&&Atlas.day(r.at)<=day&&r.outcome==='hit').map(r=>lookup.get(r.deckId+'/'+r.cardId)).filter(Boolean)).size;
     const goal=Worlds.preferences(a).goalCards;
     const activities=Object.values(profile.activities?.sessions??{}).filter(s=>s.status==='completed');
-    const starts=[...profile.sessions.map(s=>s.started),...activities.map(s=>s.started)];
-    const completeTypes=new Set(activities.map(s=>s.type));
+    const participated=s=>Object.values(s.corrections??{}).some(c=>['hit','miss'].includes(c.outcome));
     const modules=new Set(rows.filter(r=>r.outcome==='hit'||r.recalled===true).map(r=>{
       const c=profile.decks.find(d=>d.deck.deckId===r.deckId)?.deck.cards.find(c=>c.id===r.cardId);return c?JSON.stringify([r.deckId,c.module]):null;
     }).filter(Boolean));
@@ -71,9 +70,10 @@ const Campaign=(()=>{
       {id:'recovery:'+day,title:'Recuperação',count:Math.min(3,reviews),goal:3},
       {id:'weekly:'+week,title:'Revisão semanal',count:Math.min(10,weekly),goal:10},
       {id:'diversity:'+day,title:'Diversidade de módulos',count:Math.min(3,modules.size),goal:3},
-      {id:'fusion:'+week,title:'Concluir uma fusão na semana',count:Number(profile.sessions.some(s=>s.type==='fusion'&&Atlas.day(s.ended)>=week*7&&Atlas.day(s.ended)<=day)),goal:1},
+      {id:'fusion:'+week,title:'Concluir uma fusão na semana',count:Number(profile.sessions.some(s=>s.type==='fusion'&&Atlas.day(s.ended)>=week*7&&Atlas.day(s.ended)<=day&&
+        profile.attempts.some(r=>r.sessionId===s.id&&(['hit','miss'].includes(r.outcome)||r.outcome==='recall'&&typeof r.recalled==='boolean')))),goal:1},
       ...['simulado','mini_simulado','pratica_intercalada'].map(type=>({id:type+':'+week,title:'Concluir '+ActivitiesLabel(type)+' na semana',
-        count:Number(activities.some(s=>s.type===type&&Atlas.day(s.ended)>=week*7&&Atlas.day(s.ended)<=day)),goal:1}))];
+        count:Number(activities.some(s=>s.type===type&&participated(s)&&Atlas.day(s.ended)>=week*7&&Atlas.day(s.ended)<=day)),goal:1}))];
   }
   const ActivitiesLabel=type=>({simulado:'simulado',mini_simulado:'minissimulado',pratica_intercalada:'prática intercalada'})[type];
   function timeline(profile){
@@ -87,19 +87,19 @@ const Campaign=(()=>{
       if(r.ended||r.at)items.push({id:r.id??exam.id,title:'Concurso · '+exam.name,at:r.ended??r.at});
     return items.sort((a,b)=>b.at-a.at);
   }
-  function claim(profile,id){
-    const event=events(profile).find(x=>x.id===id);
+  function claim(profile,id,time=Date.now()){
+    const event=events(profile,time).find(x=>x.id===id);
     if(event){
       if(!event.accepted||event.done<event.goal)throw Error('Evento ainda incompleto.');
-      return Economy.credit(profile.atlas,id,{gold:15,fragments:1},event.title);
+      return Economy.credit(profile.atlas,id,{gold:15,fragments:1},event.title,time);
     }
-    const m=missions(profile).find(x=>x.id===id);
-    if(!m||m.count<m.goal)throw Error('Missão ainda incompleta.');
+    const m=missions(profile,time).find(x=>x.id===id);
+    if(!m||(!m.rewardGoal&&m.count<m.goal))throw Error('Missão ainda incompleta.');
     if(id.startsWith('daily:')){
       if(m.economicCount<20)throw Error('O prêmio principal exige 20 unidades diferentes.');
-      return Economy.credit(profile.atlas,id,{gold:20},'Meta diária');
+      return Economy.credit(profile.atlas,id,{gold:20},'Meta diária',time);
     }
-    return Economy.credit(profile.atlas,'mission:'+id,{gold:20},m.title);
+    return Economy.credit(profile.atlas,'mission:'+id,{gold:20},m.title,time);
   }
   function claimMilestone(profile,threshold,time=Date.now()){
     const a=profile.atlas,day=Atlas.currentDay(a,time);

@@ -25,7 +25,8 @@ function startSagaSession(pick,details) {
       Atlas.check(sessionSnapshot(d.active)===prior,'A sessão mudou em outra aba.');
       const id=beginMixed(d,pick(d),details);
       d.active.atlasOrigin=true;
-      if(details.automatic){d.active.studyFlow=true;d.active.studyBaseline=StudyPlan.summary(d);}
+      d.active.studyContext=StudyPlan.context(d,d.active,details.studyOrigin??{kind:'mixed'});
+      if(details.automatic)d.active.studyFlow=true;
       d.active.mode=Worlds.preferences(d.atlas).experience==='full'?'game':'normal';
       if(details.examId)d.active.examId=details.examId;
       if(details.penalty!==undefined)d.active.penalty=details.penalty;

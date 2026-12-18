@@ -9,7 +9,7 @@ with sync_playwright() as playwright:
     device = {**playwright.devices['Pixel 5'], 'viewport': {'width': 390, 'height': 800}}
     context = browser.new_context(**device)
     page = context.new_page()
-    for width, height in [(390, 800), (800, 390)]:
+    for width, height in ([] if os.environ.get('ROTA_GESTURES_ONLY') else [(390, 800), (800, 390)]):
         page.set_viewport_size({'width': width, 'height': height})
         page.goto(url + '/#mapa/vale')
         for index in range(7):
@@ -22,8 +22,37 @@ with sync_playwright() as playwright:
                 assert child.evaluate('(el, p) => el.closest("a").contains(document.elementFromPoint(p.x,p.y))',
                                       {'x': x, 'y': y}), (width, index)
                 page.touchscreen.tap(x, y)
-                page.wait_for_function('(target) => location.hash === target', arg=target)
+                page.locator('dialog[open] [data-act="city-go"]').tap()
+                page.wait_for_function("(target) => location.hash===target || location.hash==='#atlas/'+target.slice(1)", arg=target)
                 page.go_back()
                 page.locator('.ax-landmark').nth(index).wait_for()
+    page.set_viewport_size({'width':800,'height':390})
+    page.goto(url + '/#mapa/vale')
+    page.reload()
+    page.evaluate('window.scrollTo(0,0)')
+    page.locator('[data-camera="expand"]').tap()
+    page.locator('.camera-expanded').wait_for()
+    page.evaluate('() => new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))')
+    viewport=page.locator('.camera-viewport').bounding_box()
+    x,y=viewport['x']+viewport['width']/2,viewport['y']+viewport['height']/2
+    page.evaluate("""() => {window.pointerLog=[];for(const type of ['pointerdown','pointermove','pointerup','pointercancel'])
+      document.addEventListener(type,e=>window.pointerLog.push([type,e.pointerId,e.clientX,e.clientY,e.target.className]),true)}""")
+    cdp=context.new_cdp_session(page)
+    cdp.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[
+        {'x':x-25,'y':y,'id':1},{'x':x+25,'y':y,'id':2}]})
+    cdp.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[
+        {'x':x-65,'y':y,'id':1},{'x':x+65,'y':y,'id':2}]})
+    try:
+        page.wait_for_function("""() => {
+          const t=document.querySelector('.camera-plane').style.transform;
+          return t.includes('scale(')&&Number(t.split('scale(')[1].split(')')[0])>1;
+        }""", timeout=5000)
+    except Exception:
+        print('Diagnóstico do gesto', viewport, page.evaluate("({events:window.pointerLog,transform:document.querySelector('.camera-plane').style.transform})"))
+        raise
+    cdp.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]})
+    assert page.locator('.camera-plane').evaluate("el => Number(el.style.transform.split('scale(')[1].split(')')[0]) > 1")
+    page.set_viewport_size({'width':390,'height':800})
+    page.locator('[data-camera="expand"]').tap()
     browser.close()
     print('Toques Android verificados nas duas orientações.')

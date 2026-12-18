@@ -56,7 +56,7 @@ test('câmera limita zoom e deslocamento e mantém ponto focal',()=>{
 test('arte protegida do Aurora conserva hashes do inventário',async()=>{
   const csv=await readFile(new URL('../docs/rpg/upgrade/INVENTARIO.csv',import.meta.url),'utf8');
   const rows=csv.split(/\r?\n/).map(line=>line.split(';')).filter(r=>r[1]==='aurora'&&r[4]==='sim');
-  assert.ok(rows.length>200);
+  assert.equal(rows.length,283);
   for(const row of rows){
     const path=row[0],hash=row[9];
     const bytes=await readFile(new URL('../'+path,import.meta.url));

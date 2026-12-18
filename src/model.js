@@ -87,6 +87,16 @@ function validateSession(s,deckIds,active=false) {
     typeof s.module==='string' && validTime(s.started) && (active || validTime(s.ended) && s.ended>=s.started),'Há uma sessão inválida no backup.');
   check([s.xp,s.streak,s.best].every(n=>Number.isSafeInteger(n) && n>=0) && s.streak<=s.best,'O placar de uma sessão é inválido.');
   check(s.fusion==null||s.type==='fusion'&&['rotara','beijaruja','capitatu'].includes(s.fusion),'A fusão da sessão é inválida.');
+  if(s.studyContext!==undefined){
+    const c=s.studyContext;
+    check(obj(c)&&c.version===1&&obj(c.origin)&&typeof c.origin.kind==='string'&&
+      Array.isArray(c.territories)&&c.territories.every(k=>typeof k==='string')&&
+      Array.isArray(c.sources)&&c.sources.every(x=>obj(x)&&deckIds.has(x.deckId)&&typeof x.cardId==='string'&&typeof x.edition==='string')&&
+      Array.isArray(c.added)&&c.added.every(k=>typeof k==='string'),'O contexto de estudo é inválido.');
+  }
+  if(s.studyRewards!==undefined)check(Array.isArray(s.studyRewards)&&s.studyRewards.every(r=>obj(r)&&
+    typeof r.id==='string'&&obj(r.amount)&&Object.values(r.amount).every(n=>Number.isSafeInteger(n)&&n>=0)&&validTime(r.at)),
+    'Os prêmios da sessão são inválidos.');
   if (!active) return;
   check(Array.isArray(s.order) && s.order.length && index(s.pos,s.order.length),'A sessão em andamento está incompleta.');
   const sources=s.sources??s.order.map(()=>s.deckId);

@@ -30,7 +30,10 @@ const Learning=(()=>{
     const good=event.outcome==='hit'||event.outcome==='recall'&&event.recalled===true;
     const eligible=!prev||day>=prev.due;
     const stage=good&&event.difficulty<=2?(eligible?Math.min((prev?.stage??0)+1,intervals.length):(prev?.stage??0)):good?(prev?.stage??0):0;
-    const due=good&&event.difficulty<=2?(eligible?day+intervals[Math.max(0,stage-1)]:prev.due):day+1;
+    // Uma tentativa antecipada correta conserva o prazo, mesmo com dificuldade alta.
+    // Um erro antecipado pode aproximar a revisão, sem adiar um prazo anterior.
+    const due=!eligible?(good?prev.due:Math.min(prev.due,day+1)):
+      good&&event.difficulty<=2?day+intervals[Math.max(0,stage-1)]:day+1;
     const dims={...(prev?.dimensions??{})},dim=dimension(card,s.tags?.[id]);
     const evidence=dims[dim]??={days:[],positive:0,negative:0};
     if(good){evidence.positive++;if(!evidence.days.includes(day))evidence.days.push(day);}else evidence.negative++;
@@ -115,24 +118,28 @@ const Learning=(()=>{
     }
     return true;
   }
-  function queue(profile,{preset='mixed',limit=20,time=Date.now(),weights={},examDays=null}={}){
+  function queue(profile,{preset='mixed',limit=20,time=Date.now(),weights={},examDays=null,includeEarly=false}={}){
     const a=profile.atlas,s=a.rpg?.learning??{byCard:{}},today=Atlas.currentDay(a,time);
-    const pools={due:[],weak:[],new:[]},seen=new Set();
+    const pools={due:[],weak:[],new:[],early:[]},representatives=new Map();
     const exams=a.rpg?.exams,exam=exams?.byId[exams.activeId];
     const days=examDays??(exam?Exams.ordinal(exam.date)-today:null);
     for(const row of profile.decks.filter(r=>!r.archived))for(const card of row.deck.cards){
       const identity=Atlas.identity(card),id=key(row.deck.deckId,card.id);
-      if(seen.has(identity.rewardKey))continue;seen.add(identity.rewardKey);
-      const mem=s.byCard[id]?.edition===identity.edition?s.byCard[id]:null;
+      const mem=memory(a,row.deck.deckId,card);
       const weight=Math.max(0,Math.min(10,Number(weights[card.module]??1)||0));
       const overdue=mem?today-mem.due:0;
-      const bucket=!mem?'new':overdue>=0?'due':mem.outcome==='miss'||mem.outcome==='skip'||mem.recalled===false||mem.difficulty>=3?'weak':null;
-      if(!bucket)continue;
+      const bucket=!mem?'new':overdue>=0?'due':mem.outcome==='miss'||mem.outcome==='skip'||mem.recalled===false||mem.difficulty>=3?'weak':'early';
       const examWeight=exam?.deckIds.includes(row.deck.deckId)?Math.min(20,Exams.topicWeight(profile,exam,row.deck.deckId,card)):0;
       const urgency=days!==null&&days>=0?Math.max(0,30-days)/3:0;
-      const score=(bucket==='due'?100+overdue*3:bucket==='weak'?60:10)+weight*3+(mem?.difficulty??0)*2+examWeight*(1+urgency);
-      pools[bucket].push({deckId:row.deck.deckId,card,score,bucket});
+      const score=(bucket==='due'?100+overdue*3:bucket==='weak'?60:bucket==='new'?10:0)+weight*3+(mem?.difficulty??0)*2+examWeight*(1+urgency);
+      const candidate={deckId:row.deck.deckId,card,score,bucket};
+      const previous=representatives.get(identity.rewardKey);
+      const priority={due:3,weak:2,early:1,new:0};
+      if(!previous||priority[bucket]>priority[previous.bucket]||priority[bucket]===priority[previous.bucket]&&
+        (score>previous.score||score===previous.score&&key(candidate.deckId,card.id).localeCompare(key(previous.deckId,previous.card.id))<0))
+        representatives.set(identity.rewardKey,candidate);
     }
+    for(const item of representatives.values())if(item.bucket!=='early'||includeEarly&&preset==='mixed')pools[item.bucket].push(item);
     for(const list of Object.values(pools))list.sort((a,b)=>b.score-a.score||key(a.deckId,a.card.id).localeCompare(key(b.deckId,b.card.id)));
     limit=Math.max(1,Math.min(100,Number(limit)||20));
     if(preset!=='mixed'){
@@ -141,7 +148,8 @@ const Learning=(()=>{
     }
     const out=[];
     for(const [name,fraction] of [['due',.6],['weak',.25],['new',.15]])out.push(...pools[name].splice(0,Math.floor(limit*fraction)));
-    out.push(...Object.values(pools).flat().sort((a,b)=>b.score-a.score).slice(0,limit-out.length));
+    out.push(...Object.values(pools).flat().sort((a,b)=>b.score-a.score||
+      key(a.deckId,a.card.id).localeCompare(key(b.deckId,b.card.id))).slice(0,limit-out.length));
     return out;
   }
   function rival(profile,{history=false}={}){

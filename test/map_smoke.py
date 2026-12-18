@@ -23,13 +23,14 @@ with sync_playwright() as playwright:
             node=page.locator('.ax-landmark').nth(index)
             target=node.get_attribute('href')
             for child in [node.locator(':scope > :first-child'),node.locator('strong')]:
-                child.scroll_into_view_if_needed()
+                child.evaluate("el => el.scrollIntoView({block:'center',inline:'center'})")
                 assert child.evaluate('''el => {
                   const r=el.getBoundingClientRect();
                   return el.closest('a').contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
-                }''')
+                }'''), (width, index)
                 child.click()
-                page.wait_for_function('(target) => location.hash===target',arg=target)
+                page.locator('dialog[open] [data-act="city-go"]').click()
+                page.wait_for_function("(target) => location.hash===target || location.hash==='#atlas/'+target.slice(1)",arg=target)
                 page.go_back()
                 page.locator('.ax-landmark').nth(index).wait_for()
     browser.close()

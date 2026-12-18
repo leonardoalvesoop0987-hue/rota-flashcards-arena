@@ -180,6 +180,7 @@ function activityResult(id){
     '<p>'+t.hit+' acertos · '+t.miss+' erros · '+t.skip+' em branco · '+t.void+' anuladas</p>'+
     '<p>Acerto bruto: '+e(t.rawPercent==null?'Indisponível':t.rawPercent.toFixed(1)+'%')+' · Pontos: '+e(t.pointsPercent==null?'Indisponível':t.pointsPercent.toFixed(1)+'%')+'</p>'+
     '<p>Duração: '+Math.round((t.durationMs??0)/1000)+' segundos</p>'+
+    (s.earned?.length?'<p>Prêmios recebidos · '+s.earned.reduce((n,r)=>n+(r.amount.gold??0),0)+' moedas</p>':'')+
     (t.minimumPercent!=null?'<p>Referência: '+e(t.minimumPercent)+'%</p>':'')+breakdown+
     '<div class="actions">'+actButton('recover','Revisar erros e questões difíceis',{value:id,primary:true})+'</div></section>'+
     '<h2>Correção das questões</h2>'+details+'</div>';

@@ -42,6 +42,7 @@ const Economy=(()=>{
       normalize(q.options.find(o=>o.key===q.answerKey)?.text??'')]);
   }
   function activityComplete(a,session,questions,at){
+    if(!questions.length)return 0;
     const s=state(a),id='activity-complete:'+session.id;
     if(seen(s,id))return 0;
     const day=Atlas.observeClock(a,at),usage=s.activityUsage??={seen:{},days:{}};
@@ -51,7 +52,7 @@ const Economy=(()=>{
     for(const key of keys)daily.completionKeys[key]=true;
     const gold=Math.min(Math.ceil(keys.length/5),Math.max(0,20-daily.completionGold));
     daily.completionGold+=gold;
-    credit(a,id,{gold},'Conclusão com estudo');
+    if(gold)credit(a,id,{gold},'Conclusão com estudo',at);
     return gold;
   }
   const activityBalance={firstHit:4,firstMiss:2,repeat:1,dailyXp:80};

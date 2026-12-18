@@ -91,8 +91,8 @@ function rpgCampaign(){
   const missions=Campaign.missions(data).map(m=>{
     const receipt=m.rewardGoal?m.id:'mission:'+m.id,paid=!!data.atlas.rpg?.economy?.receipts[receipt];
     return '<div class="row"><span>'+e(m.title)+' · '+m.count+'/'+m.goal+
-      (m.rewardGoal?' · Prêmio '+m.economicCount+'/'+m.rewardGoal:'')+'</span>'+
-      btn('rpg-claim',paid?'Recebido':'Receber',{value:m.id,disabled:paid||m.count<m.goal||!!m.rewardGoal&&m.economicCount<m.rewardGoal})+'</div>';
+      (m.rewardGoal?' · Prêmio por '+m.economicCount+'/'+m.rewardGoal+' cartões':'')+'</span>'+
+      btn('rpg-claim',paid?'Recebido':'Receber',{value:m.id,disabled:paid||(m.rewardGoal?m.economicCount<m.rewardGoal:m.count<m.goal)})+'</div>';
   }).join('');
   const events=Campaign.events(data).map(v=>'<div class="rpg-topic"><strong>'+e(v.title)+' · '+e(v.topic)+'</strong><small>'+v.done+'/'+v.goal+' acertos distintos</small><div class="actions">'+
     (!v.accepted?btn('rpg-event-accept','Aceitar',{value:v.id}):btn('rpg-topic','Estudar',{value:JSON.stringify([v.deckId,v.module,v.topic,'all'])})+

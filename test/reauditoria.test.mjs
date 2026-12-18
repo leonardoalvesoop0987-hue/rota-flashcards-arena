@@ -5,9 +5,9 @@ import {runInNewContext} from 'node:vm';
 import {webcrypto} from 'node:crypto';
 
 const files=['model.js','atlas/rules.js','atlas/worlds.js','atlas/learning.js','atlas/combat.js','atlas/economy.js',
-  'atlas/exams.js','atlas/campaign.js','atlas/boss.js','atlas/saga.js','atlas/backup.js','activities-images.js','activities.js','import-batch.js'];
+  'atlas/exams.js','atlas/campaign.js','atlas/study-plan.js','atlas/boss.js','atlas/saga.js','atlas/backup.js','activities-images.js','activities.js','import-batch.js'];
 const code=(await Promise.all(files.map(f=>readFile(new URL('../src/'+f,import.meta.url),'utf8')))).join('\n');
-const api=runInNewContext(code+'\n({Atlas,Activities,Economy,Learning,Combat,Worlds,ImportBatch,blank,makeAtlasBackup,readAtlasBackup,advanceProfileLineage,restoreEconomyChoice,mergeAtlasRewards,activityImageSize})',
+const api=runInNewContext(code+'\n({Atlas,Activities,Economy,Learning,StudyPlan,Combat,Worlds,ImportBatch,blank,makeAtlasBackup,readAtlasBackup,advanceProfileLineage,restoreEconomyChoice,mergeAtlasRewards,activityImageSize})',
   {crypto:webcrypto,TextEncoder,structuredClone,Date,atob});
 const fixture=async name=>JSON.parse(await readFile(new URL('./fixtures/activities/'+name+'-exemplo.arena-activity.json',import.meta.url),'utf8'));
 function profile(){const p=api.blank();p.atlas=api.Atlas.blankAtlas();p.atlas.migrated=true;return p;}
@@ -71,12 +71,16 @@ test('confiança usa apenas respostas com certeza declarada',()=>{
 test('prova em branco não paga e cópias não repetem a conclusão',async()=>{
   const p=profile(),doc=await fixture('mini');api.Activities.importDoc(p,doc);
   const blank=api.Activities.start(p,doc.activityId);api.Activities.submit(p,blank);
+  api.StudyPlan.settle(p);
   assert.equal(p.atlas.rpg.economy.balances.gold,0);
   for(const id of [doc.activityId,'copia']){
     if(id==='copia')api.Activities.importDoc(p,{...doc,activityId:id});
     const s=api.Activities.start(p,id);api.Activities.answer(p,s,'q1',{choice:'B'});api.Activities.submit(p,s);
   }
-  assert.equal(p.atlas.rpg.economy.balances.gold,1);
+  assert.equal(p.atlas.rpg.economy.balances.gold,21);
+  const receipts=Object.keys(p.atlas.rpg.economy.receipts).filter(k=>k.startsWith('mission:mini_simulado:'));
+  assert.equal(receipts.length,1);
+  api.StudyPlan.settle(p);assert.equal(p.atlas.rpg.economy.balances.gold,21);
 });
 
 test('expiração usa o prazo e resumo adulterado é recusado',async()=>{

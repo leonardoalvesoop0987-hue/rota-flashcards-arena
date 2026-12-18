@@ -178,7 +178,7 @@ function study() {
 
 function metrics(s) {
   return '<div class="strip">'+stat(percent(s.accuracy),'Acerto em objetivas')+stat(s.free?s.recalled+'/'+s.free:'—','Recordação autodeclarada')+
-    stat(percent(s.mastery),'Domínio autodeclarado')+stat(s.xp,'XP')+'</div><p class="fine" style="margin-top:8px">'+
+    stat(percent(s.mastery),'Facilidade declarada')+stat(s.xp,'XP')+'</div><p class="fine" style="margin-top:8px">'+
     (s.objective?s.hits+' corretos · '+s.missed+' incorretos · '+s.skipped+' revelados sem resposta. A taxa objetiva inclui os revelados no total.':
     'Nesta seleção, houve apenas recordação livre.')+'</p>';
 }
@@ -198,9 +198,16 @@ function results(id) {
   const {unlocked,recovered,combos}=sessionAchievements(data,id);
   const fight=inAtlas&&!session.combat?Saga.fight(data,session,{damage:testProfile?session.testDamage??0:0}):null;
   const c=session.combat;
+  const territories=session.studyContext?.territories??[...new Set(rows.map(r=>Atlas.territoryKey(entry(r.deckId))).filter(Boolean))];
+  const origin=session.studyContext?.origin;
+  const returnKey=origin?.territory??(territories.length===1?territories[0]:'geral');
+  const mixed=new Set(session.studyContext?.sources.map(s=>s.deckId)??rows.map(r=>r.deckId)).size>1;
+  const resultTitle=session.studyFlow&&mixed?'Sessão mista':title(row);
   const fightLabel=c?({won:'Encontro vencido.',lost:'Encontro encerrado por revés.',completed:'Encontro concluído.'}[c.state]??''):fight?(fight.hp===0?'Inimigo derrotado.':'O inimigo fugiu com '+fight.hp+'/'+fight.max+' de vida.'):'';
   const actions=session.studyFlow?((pending.length?btn('result-review','Revisar erros',{value:id,primary:true}):'')+
-    btn('city-return','Voltar ao mapa',{value:Atlas.territoryKey(row)||'vale'})+btn('city-study','Continuar estudando',{primary:!pending.length})):
+    btn('city-return','Voltar ao mapa',{value:returnKey})+btn('city-study','Continuar estudando',{primary:!pending.length})+
+    (returnKey==='geral'?territories.map(k=>link(atlasMapRoute(k),k==='vale'?'Vale da Aurora':
+      Saga.territories(data).find(t=>t.key===k)?.name??k.replace(/^subject:/,''))).join(''):'')):
     (fight?.hp&&fight.errors.length?btn('fight-review','Revisar os erros',{value:id,primary:true}):'')+(row.archived?'': (pending.length?btn('result-review','Revisar '+countText(pending.length),{value:id,primary:true}):'')+
     btn('repeat','Repetir treino',{value:id,primary:!pending.length}))+(inAtlas&&Atlas.territoryKey(row)?link(atlasTerritoryRoute(Atlas.territoryKey(row)),'Voltar ao território'):link('baralho/'+session.deckId,'Voltar ao baralho'));
   const exam= session.examId?data.atlas.rpg?.exams?.byId[session.examId]:null;
@@ -216,12 +223,13 @@ function results(id) {
         return '<li><span>'+e(card?.prompt||r.topic)+'</span><small class="fine">'+e(r.module)+'</small></li>';
       }).join('')+'</ul></details></li>':'')+'</ul></section>':'';
   return '<div class="stack"><section class="arena-result"><div class="arena-result-copy">'+
-    '<p class="arena-kind">'+e(title(row))+'</p><h1>Sessão concluída</h1>'+
+    '<p class="arena-kind">'+e(resultTitle)+'</p><h1>Sessão concluída</h1>'+
     '<p class="arena-result-count">'+e(countText(score.count,'cartão avaliado','cartões avaliados'))+'</p>'+
     (fightLabel&&!session.studyFlow?'<p class="study-fight-result">'+fightLabel+'</p>':'')+
     '<div class="arena-result-stats">'+stat(score.hits,'Acertos')+stat(inAtlas?(data.atlas.sessionXp['id:'+id]??0):score.xp,inAtlas?'XP Atlas':'XP')+
     stat(session.best>=3?'×'+session.best:'—','Melhor combo')+stat(pending.length,'Para revisar')+'</div>'+
-    (session.studyFlow&&session.studyBaseline?'<p class="fine">Cobertura adicionada · '+Math.max(0,StudyPlan.summary(data).seen-session.studyBaseline.seen)+' cartões</p>':'')+
+    (session.studyFlow&&session.studyContext?'<p class="fine">Cobertura adicionada nesta sessão · '+session.studyContext.added.length+' cartões</p>':'')+
+    (session.studyRewards?.length?'<p class="fine">Prêmios recebidos · '+session.studyRewards.reduce((n,r)=>n+(r.amount.gold??0),0)+' moedas</p>':'')+
     '<div class="actions">'+actions+'</div></div>'+
     '<div class="arena-result-fox" data-form="'+equipped(data)+'">'+(inAtlas?atlasArenaCharacter(session.fusion):arenaCharacter(equipped(data),'hit'))+'</div></section>'+
     examPanel+atlasNext()+'<section class="panel result-overview">'+metrics(score)+'</section>'+rewards+difficultyChart(score)+'</div>';
@@ -338,6 +346,7 @@ function render(focus=false) {
   const section=atlasPage&&!fullStudy&&atlasSections[view];
   main.innerHTML=section?atlasShell('<section class="ax-screen ax-shared">'+content+'</section>',...section):content;
   SceneCamera.init(main);
+  watchMotion(main);
   if(atlasPage&&!fullStudy&&data.atlas.pendingClock>data.atlas.dayMax){
     main.firstElementChild.insertAdjacentHTML('afterbegin','<aside class="ax-clock">A data do aparelho avançou. Seu progresso continua na data anterior. '+
       atlasButton('clock','Usar data atual','','ax-sub')+'</aside>');

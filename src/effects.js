@@ -65,9 +65,21 @@ function play(effect) {
     }
   }catch{ /* Os efeitos visuais continuam ativos. */ }
 }
-function motionOK(){return !!data?.prefs.motion;}
+function motionOK(){return !!data?.prefs.motion&&!globalThis.document?.hidden&&
+  !globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;}
+let motionObserver=null;
+function watchMotion(root){
+  motionObserver?.disconnect();
+  if(typeof IntersectionObserver==='undefined')return;
+  motionObserver=new IntersectionObserver(entries=>{
+    for(const entry of entries)entry.target.dataset.inViewport=String(entry.isIntersecting);
+  });
+  root.querySelectorAll('.arena-session,.scene-camera,.atlas-return-banner').forEach(node=>motionObserver.observe(node));
+}
 function runMotion(node,frames,options){
   if(!motionOK()||typeof node?.animate!=='function')return null;
+  const r=node.getBoundingClientRect();
+  if(r.bottom<0||r.right<0||r.top>innerHeight||r.left>innerWidth)return null;
   return node.animate(frames,options);
 }
 function arenaCharacter(form,mood='') {

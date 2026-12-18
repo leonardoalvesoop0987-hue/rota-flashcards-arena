@@ -3,12 +3,9 @@ async function rpgAction(key,value){
     case 'quick-topic': return rpgAction('topic',$('rpg-quick-topic').value);
     case 'topic': {
       const [deckId,module,topic,kind]=JSON.parse(value);
-      return startSagaSession(d=>{
-        const row=d.decks.find(r=>r.deck.deckId===deckId&&!r.archived);
-        const cards=(row?.deck.cards??[]).filter(c=>c.module===module&&c.topic===topic);
-        const today=Atlas.currentDay(d.atlas);
-        return cards.filter(c=>kind!=='due'||Atlas.memoryFor(d.atlas,deckId,c)?.due<=today).map(card=>({deckId,card}));
-      },{type:'review',combatMode:'review'});
+      const territory=Atlas.territoryKey(entry(deckId));
+      return startSagaSession(d=>StudyPlan.queue(d,{topic:{deckId,module,topic},preset:kind==='due'?'review':'mixed'}),
+        {type:'review',combatMode:'review',studyOrigin:{kind:'topic',territory,deckId,module,topic}});
     }
     case 'map-world': {
       await mutate(d=>{const exams=Exams.state(d.atlas);if(value!=='geral'&&(!exams.byId[value]||exams.byId[value].archived))throw Error('Concurso indisponível.');exams.activeId=value==='geral'?null:value;});render();return;

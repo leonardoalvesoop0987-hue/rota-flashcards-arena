@@ -137,6 +137,28 @@ const Atlas = (() => {
     }
     return results;
   }
+  // Projeção de leitura por conteúdo canônico, com memória da edição de origem.
+  function project(a,items,time=Date.now()){
+    const today=currentDay(a,time),unique=new Map();
+    for(const item of items){
+      const {card,deckId}=item,{rewardKey}=identity(card),mem=memoryFor(a,deckId,card);
+      const due=!!mem&&mem.due<=today;
+      const weak=!!mem&&(mem.outcome==='miss'||mem.outcome==='skip'||mem.recalled===false||mem.difficulty>=3);
+      const active=!!mem&&!due&&mem.good>=(card.correct===null?3:2);
+      const legacy=!!mem&&today-mem.due<8&&mem.good>=(card.correct===null?3:2);
+      const rank=due?3:weak?2:mem?1:0;
+      const next={deckId,card,mem,due,weak,active,legacy,rank};
+      const old=unique.get(rewardKey);
+      if(!old||rank>old.rank||rank===old.rank&&(
+        (mem?.due??Infinity)<(old.mem?.due??Infinity)||
+        (mem?.due??Infinity)===(old.mem?.due??Infinity)&&
+          (deckId+'/'+card.id).localeCompare(old.deckId+'/'+old.card.id)<0))unique.set(rewardKey,next);
+    }
+    const values=[...unique.values()],count=fn=>values.filter(fn).length;
+    return {total:values.length,seen:count(x=>!!x.mem),mastered:count(x=>x.active),
+      historical:count(x=>x.legacy),due:count(x=>x.due),weak:count(x=>x.weak),
+      objectives:count(x=>x.card.correct!==null),objectiveSeen:count(x=>x.card.correct!==null&&!!x.mem),items:values};
+  }
   function territory(a,data,time=Date.now(),key='vale') {
     const now=currentDay(a,time);
     const unique=new Map();
@@ -161,7 +183,11 @@ const Atlas = (() => {
       mastered+=Number(flag.mastered);
     }
     const size=unique.size;
-    return {size,covered,mastered,coverage:size?Math.round(covered*100/size):0,mastery:size?Math.round(mastered*100/size):0,
+    const projection=project(a,ordered(a,data,key),time);
+    return {size,covered,mastered,activeMastered:projection.mastered,
+      activeMastery:size?Math.round(projection.mastered*100/size):0,
+      activeDominated:size>0&&covered*10>=size*9&&projection.mastered*5>=size*4,
+      coverage:size?Math.round(covered*100/size):0,mastery:size?Math.round(mastered*100/size):0,
       open:size>0 && covered*5>=size*3 && pool.size>=Math.min(8,Math.max(3,size)),
       dominated:size>0 && covered*10>=size*9 && mastered*5>=size*4,
       objectives:objectives.size,pool:[...pool.values()],due:[...due.values()]};
@@ -394,6 +420,6 @@ const Atlas = (() => {
     return result;
   }
   const levelFor=a=>level(Math.max(a.xp,a.peakXp??0));
-  return {thresholds,formNames,catalog,day,currentDay,observeClock,blankAtlas,identity,memoryFor,matches,territory,apply,evaluate,
+  return {thresholds,formNames,catalog,day,currentDay,observeClock,blankAtlas,identity,memoryFor,project,matches,territory,apply,evaluate,
     legacyState,settingsForm,actor,missing,grant,level,levelFor,check,roster,character,owns,reached,equip,giveRotaHistory,riskQuote,dailyGoal,dayLabel,heroGoal,actorHits,meritScore,meritTargets,sealCount,sealsLeft,cosmeticTypes,cosmetic,settleChests,reconcileSeals,equipCosmetic,guardMissing,achievementProgress,territoryKey,territoryKeys};
 })();

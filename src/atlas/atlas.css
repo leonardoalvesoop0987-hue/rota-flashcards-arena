@@ -455,7 +455,7 @@ html[data-motion=off] .saga-special::before {display:none;}
 .ax-landmark-castle {z-index:3;}
 .ax-landmark-castle img,.ax-landmark-lodge img {width:min(100%,105px);}
 .ax-walker {position:absolute;left:var(--walker-x);top:var(--walker-y);width:clamp(54px,16vw,100px);
-  aspect-ratio:1;transform:translate(-50%,-57%);z-index:3;pointer-events:none;}
+  aspect-ratio:1;transform:translate(-50%,-57%);z-index:1;pointer-events:none;}
 .ax-walker .ax-map-fox {inset:0;width:100%;height:100%;}
 [data-motion="on"] .ax-walker {animation:ax-follow-coverage 700ms ease-out both;}
 @keyframes ax-follow-coverage {from {left:var(--from-x);top:var(--from-y);}to {left:var(--walker-x);top:var(--walker-y);}}

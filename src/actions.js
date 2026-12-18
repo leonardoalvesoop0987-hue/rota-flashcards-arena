@@ -157,6 +157,8 @@ async function studyAction(key,value) {
       focusNode(main.querySelector('.arena-menu summary'));
     }else {
       const reward=await work(d=>{
+        const card=s.order[s.pos],wasSeen=s.studyContext?StudyPlan.wasSeen(d,card):true;
+        const previousReceipts=new Set(Object.keys(d.atlas.rpg?.economy?.receipts??{}));
         const combat=d.active.combat?Combat.resolve(d,d.active,Number(value)):null;
         const base=grade(d,s.id,s.pos,Number(value));
         const beforeLevel=Atlas.levelFor(d.atlas);
@@ -169,8 +171,19 @@ async function studyAction(key,value) {
         }
         const receipt=Atlas.apply(d.atlas,d,attempt,s.order[s.pos]);
         Learning.record(d.atlas,attempt,s.order[s.pos],d);
+        const target=base.done?d.sessions.at(-1):d.active;
+        if(!wasSeen&&target.studyContext){
+          const key=Atlas.identity(card).rewardKey;
+          if(!target.studyContext.added.includes(key))target.studyContext.added.push(key);
+        }
         Economy.rewards(d.atlas,attempt,receipt,s.order[s.pos]);
-        StudyPlan.settle(d);
+        StudyPlan.settle(d,attempt.at);
+        const earned=Object.entries(d.atlas.rpg?.economy?.receipts??{})
+          .filter(([id])=>!previousReceipts.has(id)).map(([id,r])=>({id,...r}));
+        if(earned.length){
+          const target=base.done?d.sessions.at(-1):d.active;
+          (target.studyRewards??=[]).push(...earned);
+        }
         const finished=d.sessions.at(-1);
         if(base.done&&finished.combat)Combat.finish(d,finished);
         if(base.done&&s.examId){
@@ -287,7 +300,11 @@ async function handle(key,value) {
         reviewQueue(data).filter(r=>here.has(r.deckId+'/'+r.cardId));
       if(!pending.length){notify('Esses cartões já saíram da fila de revisão.');render();break;}
       if(page()[2]){
-        await startSagaSession(d=>sagaStudyItems(d,pending),{type:'review',automatic:!!session?.studyFlow});
+        const recovery=StudyPlan.recovery(data,pending,session?.studyContext);
+        if(!recovery.items.length){notify('O material foi arquivado ou mudou de edição. Abra a biblioteca para revisar a versão atual.');break;}
+        if(recovery.unavailable.length)notify('Parte do material mudou ou foi arquivada. Os cartões disponíveis serão revisados.');
+        await startSagaSession(d=>StudyPlan.recovery(d,pending,session?.studyContext).items,
+          {type:'review',automatic:!!session?.studyFlow,studyOrigin:session?.studyContext?.origin});
       }else await startStudy(session.deckId,{type:'review',cardIds:pending.map(r=>r.cardId)});
       break;
     }
@@ -433,12 +450,13 @@ window.addEventListener('hashchange',()=>{
   render(true);
 });
 systemTheme.addEventListener?.('change',()=>{if(data)applyPrefs();});
+systemMotion.addEventListener?.('change',()=>{if(data)applyPrefs();});
 
 channel?.addEventListener('message',event=>{
   if(event.data?.revision>data?.revision)refreshProfile();
 });
 window.addEventListener('storage',event=>{if(event.key===localKey)refreshProfile();});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshProfile();});
+document.addEventListener('visibilitychange',()=>{if(data)applyPrefs();if(!document.hidden)refreshProfile();});
 try {
   database=await openLocalProfile();
   if(database.type==='choice')database=await choosePortableProfile(database);

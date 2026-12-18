@@ -304,6 +304,8 @@ const Activities=(()=>{
     const summary=stats(profile,s);s.summary=summary;
     const answered=s.order.filter(id=>['hit','miss'].includes(s.corrections[id]?.outcome)).map(id=>doc.questions.find(q=>q.id===id));
     Economy.activityComplete(profile.atlas,s,answered,now);
+    const earned=StudyPlan.settle(profile,now),receipt=profile.atlas.rpg?.economy?.receipts['activity-complete:'+s.id];
+    s.earned=[...(receipt?[{id:'activity-complete:'+s.id,...receipt}]:[]),...earned];
     if(st.activeId===id)st.activeId=null;
     return id;
   }
@@ -371,6 +373,9 @@ const Activities=(()=>{
         check(s.order.includes(qid)&&q&&object(c)&&c.outcome===expected&&c.points===points,'Correção inválida.');
       }
       if(s.status==='completed'){
+        if(s.earned!==undefined)check(Array.isArray(s.earned)&&s.earned.every(r=>object(r)&&typeof r.id==='string'&&
+          object(r.amount)&&Object.values(r.amount).every(n=>Number.isSafeInteger(n)&&n>=0)&&time(r.at)),
+          'Os prêmios da atividade são inválidos.');
         check(s.order.every(q=>s.corrections[q]),'Resultado sem todas as correções.');
         if(s.submittedAt!==undefined)check(time(s.submittedAt)&&s.submittedAt>=s.ended&&
           (!s.deadlineAt||s.ended<=s.deadlineAt),'Horário de entrega inválido.');
