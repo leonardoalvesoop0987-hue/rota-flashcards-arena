@@ -90,7 +90,7 @@ function rpgCampaign(){
     options([['geral','Geral'],...Object.values(exams?.byId??{}).filter(x=>!x.archived).map(x=>[x.id,x.name])],tree.world)+'</select></label>';
   const missions=Campaign.missions(data).map(m=>{
     const receipt=m.rewardGoal?m.id:'mission:'+m.id,paid=!!data.atlas.rpg?.economy?.receipts[receipt];
-    return '<div class="row"><span>'+e(m.title)+' · '+m.count+'/'+m.goal+
+    return '<div class="row"><span>'+e(m.title)+' · '+m.count+'/'+m.goal+(m.description?'<small>'+e(m.description)+'</small>':'')+
       (m.rewardGoal?' · Prêmio por '+m.economicCount+'/'+m.rewardGoal+' cartões':'')+'</span>'+
       btn('rpg-claim',paid?'Recebido':'Receber',{value:m.id,disabled:paid||(m.rewardGoal?m.economicCount<m.rewardGoal:m.count<m.goal)})+'</div>';
   }).join('');

@@ -2,7 +2,7 @@ const cityNames=['Academia Arcana','Caça aos Inimigos','Salão dos Heróis','Ar
 let studyMapReturn=null;
 function sceneCameraMarkup(id,plane){
   return '<section class="scene-camera" data-scene="'+e(id)+'" aria-label="Mapa interativo"><div class="camera-viewport" tabindex="0" aria-label="Mapa">'+plane+'</div>'+
-    '<div class="camera-tools"><button type="button" data-camera="expand">Ampliar mapa</button><button type="button" data-camera="out" aria-label="Diminuir zoom">−</button>'+
+    '<div class="camera-tools"><button type="button" data-camera="expand" aria-expanded="false">Ampliar mapa</button><button type="button" data-camera="out" aria-label="Diminuir zoom">−</button>'+
     '<button type="button" data-camera="in" aria-label="Aumentar zoom">+</button><button type="button" data-camera="center">Centralizar</button></div>'+
     '<p class="camera-help">No mapa ampliado, arraste ou use as setas. Use + e − para ajustar o zoom.</p></section>';
 }
@@ -64,6 +64,22 @@ async function cityAction(key,value){
     if(dialog.open)dialog.close();
     return startSagaSession(d=>StudyPlan.queue(d),{type:'review',automatic:true,studyOrigin:{kind:'home'}});
   }
+  if(key==='continue'){
+    const session=data.sessions.find(s=>s.id===value);
+    if(!session)return notify('Sessão indisponível.');
+    if(data.active){go('atlas/estudo');return;}
+    const next=StudyPlan.continuation(data,session);
+    if(!next.items.length){
+      openDialog('Recorte concluído ou indisponível','<p>Não há mais cartões disponíveis neste recorte. O material pode ter sido arquivado.</p>'+
+        '<div class="actions">'+btn('city-study','Abrir fila geral',{primary:true})+btn('city-go','Voltar à cidade',{value:'atlas'})+
+        link('baralhos','Abrir biblioteca')+'</div>');return;
+    }
+    return startSagaSession(d=>{
+      const items=StudyPlan.continuation(d,session).items;
+      if(!items.length)throw Error('O recorte ficou indisponível. Volte à cidade.');
+      return items;
+    },{type:'review',automatic:true,studyOrigin:next.origin,studyVisited:next.visited});
+  }
   if(key==='scope'){
     const scopes=StudyPlan.scopes(data);
     if(!scopes.length)return notify('Importe um baralho para escolher uma disciplina.');
@@ -117,6 +133,6 @@ async function cityAction(key,value){
     dialog.close();const [deckId,module,topic]=JSON.parse(value);
     const territory=Atlas.territoryKey(entry(deckId));
     return startSagaSession(d=>StudyPlan.queue(d,{topic:{deckId,module,topic},preset:key==='topic-review'?'review':'mixed'}),
-      {type:'review',automatic:true,studyOrigin:{kind:'topic',territory,deckId,module,topic}});
+      {type:'review',automatic:true,studyOrigin:{kind:'topic',territory,deckId,module,topic,preset:key==='topic-review'?'review':'mixed'}});
   }
 }

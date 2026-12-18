@@ -1,0 +1,1 @@
+{"browser": "159.0.4402.55", "results": [{"fault": "missing", "message": "Preparação parcial (27/28). Confira a conexão e o espaço disponível e tente novamente.", "cached_files": 27, "study_resumed": true}, {"fault": "quota", "message": "Preparação parcial (27/28). Confira a conexão e o espaço disponível e tente novamente.", "cached_files": 27, "study_resumed": true}]}

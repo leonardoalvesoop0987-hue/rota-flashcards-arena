@@ -26,6 +26,66 @@ function record(p,id,c,time,outcome='hit',difficulty=1){
   Learning.record(p.atlas,{id:'e'+(++sequence),deckId:id,cardId:c.id,at:time,outcome,
     recalled:outcome==='recall'?true:null,difficulty},c);
 }
+function answer(p,id,c,time,outcome='hit',difficulty=1){
+  const n=++sequence,r={id:'answer'+n,sessionId:'session'+n,deckId:id,cardId:c.id,module:c.module,
+    topic:c.topic,at:time,outcome,recalled:outcome==='recall'?true:null,difficulty,xp:0};
+  p.attempts.push(r);Atlas.apply(p.atlas,p,r,c);return r;
+}
+test('recuperação diária exige tentativa válida, edição e identidade distintas',async()=>{
+  const p=profile(),cards=[0,1,2].map(i=>({...card,id:'c'+i,prompt:'Pergunta '+i}));
+  const row=deck(p,'a','Direito',cards),copy=deck(p,'copia','Contabilidade Pública',[cards[0]]);
+  const mission=t=>Campaign.missions(p,t).find(m=>m.id.startsWith('recovery:'));
+  for(const c of row.deck.cards)answer(p,'a',c,start,'miss');
+  for(const c of row.deck.cards)answer(p,'a',c,start+day);
+  assert.equal(mission(start+day).count,3);
+  for(const c of row.deck.cards)answer(p,'a',c,start+2*day,'miss');
+  answer(p,'copia',copy.deck.cards[0],start+2*day,'miss');
+  assert.equal(mission(start+2*day).count,0);
+  StudyPlan.settle(p,start+2*day);
+  assert.equal(p.atlas.rpg.economy?.receipts?.['mission:'+mission(start+2*day).id],undefined);
+  for(const c of row.deck.cards)answer(p,'a',c,start+3*day);
+  answer(p,'copia',copy.deck.cards[0],start+3*day);
+  answer(p,'a',row.deck.cards[0],start+3*day);
+  assert.equal(mission(start+3*day).count,3);
+  StudyPlan.settle(p,start+3*day);
+  const receipt='mission:'+mission(start+3*day).id,gold=Economy.state(p.atlas).balances.gold;
+  assert.ok(p.atlas.rpg.economy.receipts[receipt]);
+  StudyPlan.settle(p,start+3*day);assert.equal(Economy.state(p.atlas).balances.gold,gold);
+  const restored=await readAtlasBackup(await makeAtlasBackup(p));
+  StudyPlan.settle(restored,start+3*day);assert.equal(Economy.state(restored.atlas).balances.gold,gold);
+  const invalid=structuredClone(p),evidence=Object.values(invalid.atlas.recoveryEvidence)[0];evidence.day++;
+  await assert.rejects(()=>makeAtlasBackup(invalid).then(readAtlasBackup),/recuperação inválida/);
+  const changed={...row.deck.cards[0],options:['A','C']};
+  answer(p,'a',changed,start+4*day);
+  assert.equal(mission(start+4*day).count,0);
+});
+test('sem evidência datada não há recuperação e dez primeiros acertos contam na semana',()=>{
+  const p=profile(),cards=Array.from({length:10},(_,i)=>({...card,id:'c'+i,prompt:'Item '+i}));
+  const row=deck(p,'a','Direito',cards);
+  for(const c of row.deck.cards){p.atlas.recovered[Atlas.identity(c).rewardKey]=true;answer(p,'a',c,start);}
+  const missions=Campaign.missions(p,start);
+  assert.equal(missions.find(m=>m.id.startsWith('recovery:')).count,0);
+  const weekly=missions.find(m=>m.id.startsWith('weekly:'));
+  assert.equal(weekly.count,10);assert.match(weekly.title,/Acertos distintos/);assert.ok(weekly.description);
+});
+test('continuação preserva disciplina, tópico, vencimento e origem arquivada',()=>{
+  const p=profile(),a=deck(p,'a','Contabilidade Pública',[{...card,prompt:'Vale'}]);
+  const b=deck(p,'b','Direito',[0,1,2].map(i=>({...card,id:'c'+i,prompt:'Direito '+i})));
+  const ctx={origin:{kind:'scope',scope:'direito'},sources:[{deckId:'b',cardId:'c0',edition:Atlas.identity(b.deck.cards[0]).edition}]};
+  const session={studyContext:ctx};
+  assert.equal(StudyPlan.continuationLabel(p,session),'Continuar em Direito');
+  assert.ok(StudyPlan.continuation(p,session,start).items.every(i=>i.deckId==='b'&&i.card.id!=='c0'));
+  ctx.origin={kind:'topic',deckId:'b',module:'M',topic:'T',preset:'review'};
+  record(p,'b',b.deck.cards[1],start);record(p,'b',b.deck.cards[2],start+day);
+  const due=StudyPlan.continuation(p,session,start+day).items;
+  assert.equal(due.length,1);assert.equal(due[0].card.id,'c1');
+  b.archived=true;assert.equal(StudyPlan.continuation(p,session,start+day).items.length,0);
+  assert.equal(StudyPlan.continuation(p,{},start).origin.kind,'home');
+  const visited=b.deck.cards.map(c=>({deckId:'b',cardId:c.id,edition:Atlas.identity(c).edition}));
+  ctx.origin={kind:'scope',scope:'direito'};ctx.visited=visited;b.archived=false;
+  assert.equal(StudyPlan.continuation(p,session,start).items.length,0);
+  assert.equal(StudyPlan.continuation(p,{studyContext:{origin:{kind:'scope',scope:'contabilidade publica'},sources:[]}},start).items[0].deckId,'a');
+});
 test('fila escolhe a origem vencida nas duas ordens e respeita recortes e edição',()=>{
   for(const order of [['original','copia'],['copia','original']]){
     const p=profile();

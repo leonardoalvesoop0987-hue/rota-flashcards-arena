@@ -93,6 +93,8 @@ function validateSession(s,deckIds,active=false) {
       Array.isArray(c.territories)&&c.territories.every(k=>typeof k==='string')&&
       Array.isArray(c.sources)&&c.sources.every(x=>obj(x)&&deckIds.has(x.deckId)&&typeof x.cardId==='string'&&typeof x.edition==='string')&&
       Array.isArray(c.added)&&c.added.every(k=>typeof k==='string'),'O contexto de estudo é inválido.');
+    check(c.visited===undefined||Array.isArray(c.visited)&&c.visited.every(x=>obj(x)&&deckIds.has(x.deckId)&&
+      typeof x.cardId==='string'&&typeof x.edition==='string'),'O histórico do recorte é inválido.');
   }
   if(s.studyRewards!==undefined)check(Array.isArray(s.studyRewards)&&s.studyRewards.every(r=>obj(r)&&
     typeof r.id==='string'&&obj(r.amount)&&Object.values(r.amount).every(n=>Number.isSafeInteger(n)&&n>=0)&&validTime(r.at)),

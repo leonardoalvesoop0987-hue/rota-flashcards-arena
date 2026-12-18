@@ -1,0 +1,1 @@
+{"browser": "159.0.4402.55", "camera": "Tab, Shift+Tab, Escape e diálogo", "scope": "Direito e Contabilidade Pública", "continuation": "Direito após 20 cartões", "exhaustion": "fila geral oferecida"}

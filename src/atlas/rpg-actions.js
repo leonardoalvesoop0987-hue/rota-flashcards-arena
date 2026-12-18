@@ -5,7 +5,7 @@ async function rpgAction(key,value){
       const [deckId,module,topic,kind]=JSON.parse(value);
       const territory=Atlas.territoryKey(entry(deckId));
       return startSagaSession(d=>StudyPlan.queue(d,{topic:{deckId,module,topic},preset:kind==='due'?'review':'mixed'}),
-        {type:'review',combatMode:'review',studyOrigin:{kind:'topic',territory,deckId,module,topic}});
+        {type:'review',combatMode:'review',studyOrigin:{kind:'topic',territory,deckId,module,topic,preset:kind==='due'?'review':'mixed'}});
     }
     case 'map-world': {
       await mutate(d=>{const exams=Exams.state(d.atlas);if(value!=='geral'&&(!exams.byId[value]||exams.byId[value].archived))throw Error('Concurso indisponível.');exams.activeId=value==='geral'?null:value;});render();return;

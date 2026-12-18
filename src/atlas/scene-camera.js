@@ -1,7 +1,7 @@
 // A câmera guarda apenas enquadramento de interface durante a navegação.
 const SceneCamera=(()=>{
   const positions=new Map(),returns=new Map();
-  let labelObservers=[];
+  let labelObservers=[],focusListeners=null;
   function fitLabels(plane){
     const nodes=[...plane.querySelectorAll('.city-node')];if(!nodes.length)return;
     let signature='',frame=0;
@@ -38,8 +38,11 @@ const SceneCamera=(()=>{
     return {...state,x:clamp(state.x,-x,x),y:clamp(state.y,-y,y)};
   }
   function init(root){
+    focusListeners?.abort();
     labelObservers.forEach(o=>o.disconnect());labelObservers=[];
-    for(const scene of root.querySelectorAll('.scene-camera')){
+    const scenes=root.querySelectorAll('.scene-camera');if(!scenes.length)return;
+    focusListeners=new AbortController();
+    for(const scene of scenes){
       const viewport=scene.querySelector('.camera-viewport'),plane=scene.querySelector('.camera-plane');
       if(plane.matches('.city-scene'))fitLabels(plane);
       const id=scene.dataset.scene,tools=scene.querySelector('.camera-tools');
@@ -55,11 +58,30 @@ const SceneCamera=(()=>{
       }
       function setExpanded(next,focus=true){
         expanded=next;scene.classList.toggle('camera-expanded',next);
-        tools.querySelector('[data-camera="expand"]').textContent=next?'Fechar mapa ampliado':'Ampliar mapa';
+        const toggle=tools.querySelector('[data-camera="expand"]');
+        toggle.textContent=next?'Fechar mapa ampliado':'Ampliar mapa';
+        toggle.setAttribute('aria-expanded',String(next));
+        if(next){scene.setAttribute('role','dialog');scene.setAttribute('aria-modal','true');}
+        else {scene.removeAttribute('role');scene.removeAttribute('aria-modal');}
         if(!next){pointers.clear();gesture=null;plane.style.transform='';}
         remember();
         requestAnimationFrame(()=>{if(!scene.isConnected)return;paint();if(focus){if(next)viewport.focus();else tools.querySelector('[data-camera="expand"]').focus();}});
       }
+      const controls=()=>[viewport,...viewport.querySelectorAll('a[href],button,[tabindex]'),...tools.querySelectorAll('button')]
+        .filter(n=>!n.disabled&&n.tabIndex>=0&&n.getClientRects().length);
+      const modalAbove=()=>!!document.querySelector('dialog[open]');
+      document.addEventListener('keydown',ev=>{
+        if(!expanded||!scene.isConnected||modalAbove())return;
+        if(ev.key==='Escape'){ev.preventDefault();ev.stopPropagation();setExpanded(false);return;}
+        if(ev.key!=='Tab')return;
+        const list=controls(),index=list.indexOf(document.activeElement);
+        if(index<0||ev.shiftKey&&index===0||!ev.shiftKey&&index===list.length-1){
+          ev.preventDefault();(ev.shiftKey?list.at(-1):list[0])?.focus();
+        }
+      },{capture:true,signal:focusListeners.signal});
+      document.addEventListener('focusin',ev=>{
+        if(expanded&&scene.isConnected&&!modalAbove()&&!scene.contains(ev.target))viewport.focus();
+      },{signal:focusListeners.signal});
       const restore=returns.get(id);
       if(expanded)setExpanded(true,false);
       if(restore){
@@ -90,7 +112,6 @@ const SceneCamera=(()=>{
         else if(['+','=','-','Home'].includes(ev.key)){ev.preventDefault();
           if(ev.key==='Home'){state={scale:1,x:0,y:0};paint();}else change(state.scale*(ev.key==='-'?1/1.35:1.35));}
       });
-      scene.addEventListener('keydown',ev=>{if(expanded&&ev.key==='Escape'){ev.preventDefault();setExpanded(false);}});
       viewport.addEventListener('wheel',ev=>{
         if(!expanded&&!ev.ctrlKey)return;ev.preventDefault();if(!expanded)setExpanded(true);
         const p=point(ev.clientX,ev.clientY);change(state.scale*Math.exp(-ev.deltaY*.002),p.x,p.y);

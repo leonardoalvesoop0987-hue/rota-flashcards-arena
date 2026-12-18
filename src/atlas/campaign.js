@@ -57,7 +57,7 @@ const Campaign=(()=>{
     // O registro diário usa a identidade canônica no momento da resposta.
     const distinct=Object.keys(a.used[day]?.answered??{}).length;
     const lookup=new Map(profile.decks.flatMap(row=>row.deck.cards.map(c=>[row.deck.deckId+'/'+c.id,Atlas.identity(c).rewardKey])));
-    const reviews=new Set(rows.map(r=>lookup.get(r.deckId+'/'+r.cardId)).filter(k=>k&&a.recovered[k])).size;
+    const reviews=new Set(Object.values(a.recoveryEvidence??{}).filter(r=>r.day===day).map(r=>r.key)).size;
     const weekly=new Set(profile.attempts.filter(r=>Atlas.day(r.at)>=week*7&&Atlas.day(r.at)<=day&&r.outcome==='hit').map(r=>lookup.get(r.deckId+'/'+r.cardId)).filter(Boolean)).size;
     const goal=Worlds.preferences(a).goalCards;
     const activities=Object.values(profile.activities?.sessions??{}).filter(s=>s.status==='completed');
@@ -67,8 +67,8 @@ const Campaign=(()=>{
     }).filter(Boolean));
     return [{id:'daily:'+day,title:'Estudo diário',count:Math.min(goal,distinct),goal,
       rewardGoal:20,economicCount:Math.min(20,distinct)},
-      {id:'recovery:'+day,title:'Recuperação',count:Math.min(3,reviews),goal:3},
-      {id:'weekly:'+week,title:'Revisão semanal',count:Math.min(10,weekly),goal:10},
+      {id:'recovery:'+day,title:'Recuperação',description:'Recupere três cartões distintos após uma resposta anterior insatisfatória.',count:Math.min(3,reviews),goal:3},
+      {id:'weekly:'+week,title:'Acertos distintos na semana',description:'Acerte dez cartões distintos durante a semana.',count:Math.min(10,weekly),goal:10},
       {id:'diversity:'+day,title:'Diversidade de módulos',count:Math.min(3,modules.size),goal:3},
       {id:'fusion:'+week,title:'Concluir uma fusão na semana',count:Number(profile.sessions.some(s=>s.type==='fusion'&&Atlas.day(s.ended)>=week*7&&Atlas.day(s.ended)<=day&&
         profile.attempts.some(r=>r.sessionId===s.id&&(['hit','miss'].includes(r.outcome)||r.outcome==='recall'&&typeof r.recalled==='boolean')))),goal:1},

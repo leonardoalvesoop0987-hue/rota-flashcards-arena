@@ -205,7 +205,7 @@ function results(id) {
   const resultTitle=session.studyFlow&&mixed?'Sessão mista':title(row);
   const fightLabel=c?({won:'Encontro vencido.',lost:'Encontro encerrado por revés.',completed:'Encontro concluído.'}[c.state]??''):fight?(fight.hp===0?'Inimigo derrotado.':'O inimigo fugiu com '+fight.hp+'/'+fight.max+' de vida.'):'';
   const actions=session.studyFlow?((pending.length?btn('result-review','Revisar erros',{value:id,primary:true}):'')+
-    btn('city-return','Voltar ao mapa',{value:returnKey})+btn('city-study','Continuar estudando',{primary:!pending.length})+
+    btn('city-return','Voltar ao mapa',{value:returnKey})+btn('city-continue',data.active?'Retomar sessão':StudyPlan.continuationLabel(data,session),{value:id,primary:!pending.length})+
     (returnKey==='geral'?territories.map(k=>link(atlasMapRoute(k),k==='vale'?'Vale da Aurora':
       Saga.territories(data).find(t=>t.key===k)?.name??k.replace(/^subject:/,''))).join(''):'')):
     (fight?.hp&&fight.errors.length?btn('fight-review','Revisar os erros',{value:id,primary:true}):'')+(row.archived?'': (pending.length?btn('result-review','Revisar '+countText(pending.length),{value:id,primary:true}):'')+

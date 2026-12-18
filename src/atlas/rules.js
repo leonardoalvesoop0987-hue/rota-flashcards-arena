@@ -293,7 +293,13 @@ const Atlas = (() => {
       xp=a.xp-before;
       if(prev && satisfied){
         a.revised[rewardKey]=true;
-        if(!prev.satisfied && prev.lastDay<today)a.recovered[rewardKey]=true;
+        if(!prev.satisfied && prev.lastDay<today){
+          a.recovered[rewardKey]=true;
+          if(!legacy&&!boss){
+            a.recoveryEvidence??={};
+            a.recoveryEvidence[r.id]={day:today,key:rewardKey,edition};
+          }
+        }
       }
       if(card&&(legacy||typeof Learning==='undefined')){
         const stage=prev?.stage??0;

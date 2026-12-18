@@ -25,13 +25,39 @@ const StudyPlan=(()=>{
     const {items:_,...projection}=Atlas.project(profile.atlas,items,time);
     return projection;
   }
-  function context(profile,active,origin={kind:'mixed'}){
+  function context(profile,active,origin={kind:'mixed'},visited=[]){
     const sources=active.order.map((card,i)=>{
       const deckId=active.sources?.[i]??active.deckId;
       return {deckId,cardId:card.id,edition:Atlas.identity(card).edition,
         territory:Atlas.territoryKey(profile.decks.find(r=>r.deck.deckId===deckId))};
     });
-    return {version:1,origin,territories:[...new Set(sources.map(s=>s.territory).filter(Boolean))],sources,added:[]};
+    return {version:1,origin,territories:[...new Set(sources.map(s=>s.territory).filter(Boolean))],sources,added:[],
+      ...(visited.length?{visited}:{})};
+  }
+  function continuationLabel(profile,session){
+    const o=session?.studyContext?.origin??{},scope=o.kind==='scope'?o.scope:null;
+    const name=o.kind==='topic'?o.topic:scope?(scopes(profile).find(s=>s.id===scope)?.name??scope):null;
+    return o.kind==='review'||o.preset==='review'?'Continuar revisão'+(name?' de '+name:''):
+      name?'Continuar em '+name:'Continuar fila geral';
+  }
+  function continuation(profile,session,time=Date.now()){
+    const context=session?.studyContext,origin=context?.origin??{kind:'home'};
+    const topic=origin.kind==='topic'?{deckId:origin.deckId,module:origin.module,topic:origin.topic}:null;
+    const scope=origin.kind==='scope'?origin.scope??'':'';
+    const preset=origin.kind==='review'||origin.preset==='review'?'review':'mixed';
+    const examId=origin.examId??null;
+    const label=continuationLabel(profile,session);
+    const excluded=new Set();
+    const visited=[...new Map([...(context?.visited??[]),...(context?.sources??[])].map(s=>
+      [JSON.stringify([s.deckId,s.cardId,s.edition]),{deckId:s.deckId,cardId:s.cardId,edition:s.edition}])).values()];
+    for(const source of visited){
+      const card=profile.decks.find(r=>r.deck.deckId===source.deckId)?.deck.cards.find(c=>c.id===source.cardId);
+      if(card&&Atlas.identity(card).edition===source.edition)excluded.add(Atlas.identity(card).rewardKey);
+    }
+    const available={...profile,decks:profile.decks.map(row=>({...row,deck:{...row.deck,
+      cards:row.deck.cards.filter(c=>!excluded.has(Atlas.identity(c).rewardKey))}}))};
+    const items=queue(available,{scope,topic,preset,examId,time});
+    return {origin,label,items,visited};
   }
   function wasSeen(profile,card){
     const key=Atlas.identity(card).rewardKey;
@@ -60,5 +86,5 @@ const StudyPlan=(()=>{
     for(const event of Campaign.events(profile,time))if(event.accepted&&event.done>=event.goal&&!event.claimed&&Campaign.claim(profile,event.id,time))save(event.id);
     return earned;
   }
-  return {scopes,queue,summary,context,wasSeen,recovery,settle};
+  return {scopes,queue,summary,context,continuationLabel,continuation,wasSeen,recovery,settle};
 })();

@@ -87,6 +87,9 @@ async function readAtlasBackup(raw) {
   }
   const nat=v=>Number.isSafeInteger(v)&&v>=0;
   const stamp=v=>Number.isSafeInteger(v)&&v>0&&v<=8640000000000000;
+  Atlas.check(a.recoveryEvidence===undefined||object(a.recoveryEvidence)&&Object.entries(a.recoveryEvidence).every(([id,r])=>
+    object(r)&&nat(r.day)&&typeof r.key==='string'&&r.key.length>0&&typeof r.edition==='string'&&r.edition.length>0&&
+    a.ledger[id]?.eligible===true&&a.ledger[id].day===r.day),'Evidência de recuperação inválida.');
   for(const [id,r] of Object.entries(a.ledger)){
     Atlas.check(id.length>0&&object(r)&&Number.isSafeInteger(r.xp)&&typeof r.eligible==='boolean'&&nat(r.day)&&
       (r.form===null||Number.isInteger(r.form)&&r.form>=1&&r.form<=3)&&
