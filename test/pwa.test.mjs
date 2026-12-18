@@ -52,7 +52,7 @@ test('cache inclui o app, abre offline e ignora solicitações fora do escopo', 
     },
     caches:{open:async ()=>cache,keys:async ()=>['rota-flashcards-shell-old','another-app'],delete:async name=>deleted.push(name)},
     self:{location:{origin},registration:{scope:origin+'/'},addEventListener:(type,fn)=>handlers.set(type,fn),
-      clients:{claim:async ()=>{claimed=true;}}},
+      skipWaiting:async ()=>{},clients:{claim:async ()=>{claimed=true;},matchAll:async ()=>[]}},
   });
   const lifecycle=type=>new Promise(resolve=>handlers.get(type)({waitUntil:value=>resolve(value)}));
   await lifecycle('install');

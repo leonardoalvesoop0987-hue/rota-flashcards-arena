@@ -14,6 +14,10 @@ let nextFusionIntro=null,nextTestBurst=null;
 let testProfile=false;
 let studyWriting=false, refreshPending=false;
 let writeQueue=Promise.resolve(), pendingWrites=0;
+globalThis.rotaWaitForSave=async()=>{
+  while(studyWriting)await new Promise(resolve=>setTimeout(resolve,50));
+  await writeQueue;
+};
 let query='',archived=false,filters={period:'30',deck:'',module:''};
 function page(hash=location.hash) {
   const [name='',value='',id='']=hash.slice(1).split('/');

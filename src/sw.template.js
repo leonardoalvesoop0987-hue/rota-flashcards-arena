@@ -13,9 +13,11 @@ const scopePath = new URL(self.registration.scope).pathname;
 const indexUrl = new URL('index.html', self.registration.scope).href;
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(cacheName).then(cache => (
-    cache.addAll(shell.map(url => new Request(url, {cache:'reload'})))
-  )));
+  event.waitUntil((async () => {
+    const cache=await caches.open(cacheName);
+    await cache.addAll(shell.map(url => new Request(url, {cache:'reload'})));
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', event => {

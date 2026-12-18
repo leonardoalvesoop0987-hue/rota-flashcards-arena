@@ -32,6 +32,22 @@ window.addEventListener('appinstalled', () => {
 });
 
 if ('serviceWorker' in navigator && window.isSecureContext) {
+  let hadController=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(!hadController){hadController=true;return;}
+    if(document.getElementById('pwa-update'))return;
+    const notice=document.createElement('aside');
+    notice.id='pwa-update';notice.className='pwa-update';notice.setAttribute('role','status');
+    const label=document.createElement('span');label.textContent='Nova versão disponível.';
+    const button=document.createElement('button');button.type='button';button.className='button compact';
+    button.textContent='Atualizar tela';
+    button.addEventListener('click',async()=>{
+      button.disabled=true;
+      try{await window.rotaWaitForSave?.();location.reload();}
+      catch{button.disabled=false;}
+    });
+    notice.append(label,button);document.body.append(notice);
+  });
   navigator.serviceWorker.register('./sw.js').then(async registration => {
     const updateNotice=()=>{
       if(registration.waiting)status.textContent='Atualização pronta. Seus estudos estão salvos. Feche todas as abas do app para ativá-la.';

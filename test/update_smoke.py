@@ -65,9 +65,12 @@ try:
         assert partial.get('cancelled')
         part_info = pack_message(page, 'pack-info', 'fiscal')
         assert 0 < part_info['cached'] < part_info['total'] and part_info['pinned']
+        page.evaluate("""() => navigator.serviceWorker.addEventListener(
+            'controllerchange',()=>window.updated=true,{once:true})""")
         build(True)
         page.evaluate('navigator.serviceWorker.getRegistration().then(r=>r.update())')
-        page.wait_for_function('navigator.serviceWorker.getRegistration().then(r=>!!r.waiting)', timeout=120000)
+        page.wait_for_function('window.updated === true', timeout=120000)
+        page.wait_for_function('navigator.serviceWorker.getRegistration().then(r=>r.active?.state==="activated")')
         context.set_offline(True)
         page.reload(wait_until='domcontentloaded')
         assert page.url == session_url
