@@ -1,4 +1,8 @@
 const Worlds=(()=>{
+  const mobileMapLayout={
+    points:[[74,18],[75,36],[25,39],[50,51],[25,64],[75,83],[25,83]],
+    path:[[48,90],[47,75],[43,63],[50,51],[39,35],[74,18]]
+  };
   const mapLayouts={
     fiscal:{points:[[72,19],[81,47],[62,62],[48,45],[29,63],[73,85],[23,84]],
       path:[[36,88],[39,76],[52,65],[48,45],[59,34],[72,19]]},
@@ -70,5 +74,5 @@ const Worlds=(()=>{
       Object.hasOwn(packs,p?.universeId)&&experiences.includes(p.experience)&&Number.isInteger(p.goalCards)&&p.goalCards>=5&&p.goalCards<=100&&
       typeof p.animations==='boolean'&&typeof p.sound==='boolean'&&police.every(h=>['m','f'].includes(p.policeAvatarVariantByCareer?.[h.id]));
   }
-  return {classes,packs,careers,experiences,ensure,preferences,pack,hero,fusionPair,select,validate,mapLayouts};
+  return {classes,packs,careers,experiences,ensure,preferences,pack,hero,fusionPair,select,validate,mapLayouts,mobileMapLayout};
 })();

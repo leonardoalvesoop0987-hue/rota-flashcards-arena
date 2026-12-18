@@ -2963,6 +2963,159 @@
       "height": 512,
       "anchor": null,
       "origin": "GPT image generation: fiscal-base-1"
+    },
+    {
+      "path": "sources/fiscal-mobile-world.webp",
+      "sha256": "0a68157a68e2587a4ada792a1a458a7f0e1c002bc3297dd0d615f49501595b1a",
+      "bytes": 972260,
+      "width": 1024,
+      "height": 1536,
+      "anchor": null,
+      "origin": "Geração de imagem para mapas móveis"
+    },
+    {
+      "path": "maps/world-mobile.webp",
+      "sha256": "f220730ea9fa89b39ec047b16ff60c5badc34432f701e357b5955010dcd1b7eb",
+      "bytes": 693858,
+      "width": 1024,
+      "height": 1536,
+      "anchor": null,
+      "origin": "Mapa central vertical",
+      "source": {
+        "path": "sources/fiscal-mobile-world.webp",
+        "box": [
+          0,
+          0,
+          1024,
+          1536
+        ]
+      }
+    },
+    {
+      "path": "sources/fiscal-mobile-sheet-0.webp",
+      "sha256": "461ae724802d5fd12564d085c4fa19ba5e2e598d747f3140663d2ec6e99fa873",
+      "bytes": 994952,
+      "width": 1024,
+      "height": 1536,
+      "anchor": null,
+      "origin": "Geração de imagem para mapas móveis"
+    },
+    {
+      "path": "maps/scene-0-map-mobile.webp",
+      "sha256": "3250a862fa596d20e1c5f6a87ec065e9d8b6bcf15c04d03a6946c9989d2d5eee",
+      "bytes": 184386,
+      "width": 512,
+      "height": 768,
+      "anchor": null,
+      "origin": "Mapa territorial vertical",
+      "source": {
+        "path": "sources/fiscal-mobile-sheet-0.webp",
+        "box": [
+          0,
+          0,
+          512,
+          768
+        ]
+      }
+    },
+    {
+      "path": "maps/scene-1-map-mobile.webp",
+      "sha256": "fd0ce2e8cdefd1bcd271126088ddec0238816ce06b0581ca214c3497084d50c1",
+      "bytes": 179336,
+      "width": 512,
+      "height": 768,
+      "anchor": null,
+      "origin": "Mapa territorial vertical",
+      "source": {
+        "path": "sources/fiscal-mobile-sheet-0.webp",
+        "box": [
+          512,
+          0,
+          1024,
+          768
+        ]
+      }
+    },
+    {
+      "path": "maps/scene-2-map-mobile.webp",
+      "sha256": "6e42a23f3eca8684815b2880769a5a525ec3fabcb8cbdfb3719a1166dc74c889",
+      "bytes": 188678,
+      "width": 512,
+      "height": 768,
+      "anchor": null,
+      "origin": "Mapa territorial vertical",
+      "source": {
+        "path": "sources/fiscal-mobile-sheet-0.webp",
+        "box": [
+          0,
+          768,
+          512,
+          1536
+        ]
+      }
+    },
+    {
+      "path": "maps/scene-3-map-mobile.webp",
+      "sha256": "0f85c00cbbe31effeeef5937dbf89af9607778d0980bc2077c9ff04c0a060170",
+      "bytes": 181818,
+      "width": 512,
+      "height": 768,
+      "anchor": null,
+      "origin": "Mapa territorial vertical",
+      "source": {
+        "path": "sources/fiscal-mobile-sheet-0.webp",
+        "box": [
+          512,
+          768,
+          1024,
+          1536
+        ]
+      }
+    },
+    {
+      "path": "sources/fiscal-mobile-sheet-1.webp",
+      "sha256": "b8622f4bbed57d8b9099391ae05279e7cdfae48cfc6b77e923c662138af1488b",
+      "bytes": 1002506,
+      "width": 1024,
+      "height": 1536,
+      "anchor": null,
+      "origin": "Geração de imagem para mapas móveis"
+    },
+    {
+      "path": "maps/scene-4-map-mobile.webp",
+      "sha256": "d2a714103bac5929e3426ec64e898a6534e06fbe95eac84a518fdecbebc14a50",
+      "bytes": 188574,
+      "width": 512,
+      "height": 768,
+      "anchor": null,
+      "origin": "Mapa territorial vertical",
+      "source": {
+        "path": "sources/fiscal-mobile-sheet-1.webp",
+        "box": [
+          0,
+          0,
+          512,
+          768
+        ]
+      }
+    },
+    {
+      "path": "maps/scene-5-map-mobile.webp",
+      "sha256": "27c0a548325a0263318a234754bf14b52caa420a0fdd6e4af9ebe8e72178cb06",
+      "bytes": 185610,
+      "width": 512,
+      "height": 768,
+      "anchor": null,
+      "origin": "Mapa territorial vertical",
+      "source": {
+        "path": "sources/fiscal-mobile-sheet-1.webp",
+        "box": [
+          512,
+          0,
+          1024,
+          768
+        ]
+      }
     }
   ]
 }

@@ -4219,6 +4219,159 @@
       "height": 512,
       "anchor": null,
       "origin": "GPT image generation: operacao-base-1"
+    },
+    {
+      "path": "sources/operacao-mobile-world.webp",
+      "sha256": "e6dbb684b100732b27b3c207a70b1734fb7f6a481bf4610a4138b114c5552ca7",
+      "bytes": 967612,
+      "width": 1024,
+      "height": 1536,
+      "anchor": null,
+      "origin": "Geração de imagem para mapas móveis"
+    },
+    {
+      "path": "maps/world-mobile.webp",
+      "sha256": "2ea39ff34bf23b7a94db537812ee04742a5d4eadf5e3f92d24c73690608684eb",
+      "bytes": 696680,
+      "width": 1024,
+      "height": 1536,
+      "anchor": null,
+      "origin": "Mapa central vertical",
+      "source": {
+        "path": "sources/operacao-mobile-world.webp",
+        "box": [
+          0,
+          0,
+          1024,
+          1536
+        ]
+      }
+    },
+    {
+      "path": "sources/operacao-mobile-sheet-1.webp",
+      "sha256": "b8622f4bbed57d8b9099391ae05279e7cdfae48cfc6b77e923c662138af1488b",
+      "bytes": 1002506,
+      "width": 1024,
+      "height": 1536,
+      "anchor": null,
+      "origin": "Geração de imagem para mapas móveis"
+    },
+    {
+      "path": "maps/scene-0-map-mobile.webp",
+      "sha256": "1fcba5c0e9111babb9e9e0c43443585c056c78d7785505a0df03932364ace952",
+      "bytes": 183016,
+      "width": 512,
+      "height": 768,
+      "anchor": null,
+      "origin": "Mapa territorial vertical",
+      "source": {
+        "path": "sources/operacao-mobile-sheet-1.webp",
+        "box": [
+          0,
+          768,
+          512,
+          1536
+        ]
+      }
+    },
+    {
+      "path": "maps/scene-1-map-mobile.webp",
+      "sha256": "cd8358d3bc83aaf2dd231ff39a02901075bec2a61473e0e6a45ab968d29aed1b",
+      "bytes": 181066,
+      "width": 512,
+      "height": 768,
+      "anchor": null,
+      "origin": "Mapa territorial vertical",
+      "source": {
+        "path": "sources/operacao-mobile-sheet-1.webp",
+        "box": [
+          512,
+          768,
+          1024,
+          1536
+        ]
+      }
+    },
+    {
+      "path": "sources/operacao-mobile-sheet-2.webp",
+      "sha256": "214d73d6b2be5dcf839b8a6b051ebc84978ddb0512f8ebd0a59cef5a39e6e54d",
+      "bytes": 969388,
+      "width": 1024,
+      "height": 1536,
+      "anchor": null,
+      "origin": "Geração de imagem para mapas móveis"
+    },
+    {
+      "path": "maps/scene-2-map-mobile.webp",
+      "sha256": "d76619f96d8eeb88105b7efda18f63653eef2f3b165b7761f6f4f775c7c5ebbb",
+      "bytes": 186156,
+      "width": 512,
+      "height": 768,
+      "anchor": null,
+      "origin": "Mapa territorial vertical",
+      "source": {
+        "path": "sources/operacao-mobile-sheet-2.webp",
+        "box": [
+          0,
+          0,
+          512,
+          768
+        ]
+      }
+    },
+    {
+      "path": "maps/scene-3-map-mobile.webp",
+      "sha256": "fdf0a70be793ec1ed107cd54f6ea12b87f4f709a71f258593483aa2d7ebe13a3",
+      "bytes": 182454,
+      "width": 512,
+      "height": 768,
+      "anchor": null,
+      "origin": "Mapa territorial vertical",
+      "source": {
+        "path": "sources/operacao-mobile-sheet-2.webp",
+        "box": [
+          512,
+          0,
+          1024,
+          768
+        ]
+      }
+    },
+    {
+      "path": "maps/scene-4-map-mobile.webp",
+      "sha256": "7f8405943905a2185a449534a58902434e205df6a883e535b4cfabb501dec4e9",
+      "bytes": 171636,
+      "width": 512,
+      "height": 768,
+      "anchor": null,
+      "origin": "Mapa territorial vertical",
+      "source": {
+        "path": "sources/operacao-mobile-sheet-2.webp",
+        "box": [
+          0,
+          768,
+          512,
+          1536
+        ]
+      }
+    },
+    {
+      "path": "maps/scene-5-map-mobile.webp",
+      "sha256": "a0041239b367e0264fb4e9f8625d262e5516365418b40301daa2364775dcc520",
+      "bytes": 179728,
+      "width": 512,
+      "height": 768,
+      "anchor": null,
+      "origin": "Mapa territorial vertical",
+      "source": {
+        "path": "sources/operacao-mobile-sheet-2.webp",
+        "box": [
+          512,
+          768,
+          1024,
+          1536
+        ]
+      }
     }
   ]
 }

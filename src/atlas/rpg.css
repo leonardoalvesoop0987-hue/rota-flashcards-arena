@@ -118,3 +118,46 @@ body:is([data-universe="fiscal"],[data-universe="operacao"]) .ax-map-foot small 
   body:is([data-universe="fiscal"],[data-universe="operacao"]) .ax-map-world .ax-map-foot {padding:4px 8px}
   .ax-shell .ax-landmark {scroll-margin-block:70px}
 }
+
+/* Portrait artwork and its own landmark positions on phones. */
+@media (max-width:759px) and (orientation:portrait) {
+  body:is([data-universe="fiscal"],[data-universe="operacao"]) .ax-map-world .ax-trail-portrait {
+    width:100%;max-width:520px;aspect-ratio:2/3;min-height:0;height:auto;margin:8px auto;
+    background:linear-gradient(180deg,#19233208,#18233018),var(--ax-mobile-scape) center/cover no-repeat;
+  }
+  body:is([data-universe="fiscal"],[data-universe="operacao"]) .ax-map-world .ax-trail-portrait .ax-trail-line {
+    display:none;
+  }
+  body:is([data-universe="fiscal"],[data-universe="operacao"]) .ax-map-world .ax-trail-portrait .ax-landmark {
+    left:var(--mobile-map-x);top:var(--mobile-map-y);width:45%;min-height:44px;
+    display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;justify-items:start;gap:5px;
+    padding:4px 5px;box-sizing:border-box;text-align:left;border:1px solid #b69b70;
+    border-radius:10px;background:#211a30f5;box-shadow:0 3px 9px #100a24a6;
+  }
+  body:is([data-universe="fiscal"],[data-universe="operacao"]) .ax-map-world .ax-trail-portrait .world-landmark {
+    width:28px;height:28px;padding:3px;border-radius:7px;box-shadow:none;
+  }
+  body:is([data-universe="fiscal"],[data-universe="operacao"]) .ax-map-world .ax-trail-portrait .world-landmark .ax-icon {
+    width:17px;height:17px;
+  }
+  body:is([data-universe="fiscal"],[data-universe="operacao"]) .ax-map-world .ax-trail-portrait .ax-landmark>span:not(.world-landmark) {
+    width:auto;padding:0;background:none;border:0;box-shadow:none;line-height:1.15;
+  }
+  body:is([data-universe="fiscal"],[data-universe="operacao"]) .ax-map-world .ax-trail-portrait .ax-landmark strong {
+    font-size:.75rem;overflow-wrap:normal;
+  }
+  body:is([data-universe="fiscal"],[data-universe="operacao"]) .ax-map-world .ax-trail-portrait .ax-landmark small {
+    font-size:.625rem;line-height:1.2;
+  }
+  body:is([data-universe="fiscal"],[data-universe="operacao"]) .ax-map-world .ax-trail-portrait .ax-landmark.locked {
+    border-color:#74627d;
+  }
+  body:is([data-universe="fiscal"],[data-universe="operacao"]) .ax-map-world .ax-trail-portrait .ax-walker {
+    left:var(--mobile-walker-x);top:var(--mobile-walker-y);
+    animation-name:ax-follow-mobile-coverage;
+  }
+  @keyframes ax-follow-mobile-coverage {
+    from {left:var(--mobile-from-x);top:var(--mobile-from-y)}
+    to {left:var(--mobile-walker-x);top:var(--mobile-walker-y)}
+  }
+}

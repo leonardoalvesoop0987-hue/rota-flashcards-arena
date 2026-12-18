@@ -35,6 +35,15 @@ function worldArt(name,pose='guard',kind='map',packId=Worlds.preferences(data.at
 }
 const atlasAsset=name=>worldArt(name)??'./atlas/'+name+'.webp';
 const atlasDesktop=name=>worldArt(name)??'./desktop/'+name+'.webp';
+function atlasMobileMap(scene){
+  const pack=Worlds.preferences(data.atlas).universeId;
+  if(pack==='aurora')return null;
+  const match=scene.match(/^terrain-([1-6])$/);
+  const path=scene==='vale'?'maps/world-mobile.webp':
+    match?'maps/scene-'+(Number(match[1])-1)+'-map-mobile.webp':null;
+  const entry=path&&typeof ATLAS_WORLD_ART!=='undefined'&&ATLAS_WORLD_ART[pack]?.[path];
+  return entry?'./universes/'+pack+'/'+path+'?v='+entry.sha256:null;
+}
 const atlasGlyphs={
   map:'M2 6l6-3 8 3 6-3v15l-6 3-8-3-6 3Z M8 3v15 M16 6v15',
   book:'M3 5c4-2 6-1 9 2 3-3 5-4 9-2v13c-5-1-7 0-9 2-2-2-4-3-9-2Z M12 7v13',
@@ -72,7 +81,8 @@ const atlasTop=(name,back='inicio')=>'<header class="ax-top"><a class="ax-icon-l
   '<div><span class="ax-caption">'+(testProfile?'ATLAS · SIMULAÇÃO':e(Worlds.pack(data.atlas).name))+'</span><strong>'+e(name)+'</strong></div>'+
   '<a class="ax-level" href="#nivel" aria-label="Nível '+Atlas.levelFor(data.atlas)+'">'+atlasIcon('star')+'<b>'+Atlas.levelFor(data.atlas)+'</b></a></header>';
 const atlasShell=(inside,name,active='atlas',back='inicio')=>'<div class="ax-shell" data-screen="'+e(page()[0])+'">'+atlasTop(name,back)+inside+atlasNav(active)+'</div>';
-const atlasScene=(content,cls='',scene='vale')=>'<section class="ax-scene '+cls+'" style="--ax-landscape:url('+atlasAsset(scene)+');--ax-desktop-scape:url('+atlasDesktop(scene)+')"><div class="ax-backdrop" aria-hidden="true"></div><div class="ax-mist" aria-hidden="true"></div>'+content+'</section>';
+const atlasScene=(content,cls='',scene='vale',mobileMap=null)=>'<section class="ax-scene '+cls+'" style="--ax-landscape:url('+atlasAsset(scene)+');--ax-desktop-scape:url('+atlasDesktop(scene)+')'+
+  (mobileMap?';--ax-mobile-scape:url('+mobileMap+')':'')+'"><div class="ax-backdrop" aria-hidden="true"></div><div class="ax-mist" aria-hidden="true"></div>'+content+'</section>';
 
 function atlasGoalRing(a) {
   const target=Worlds.preferences(a).goalCards,goal=Math.min(target,a.daily[Atlas.currentDay(a)]?.answers??0);
@@ -112,8 +122,14 @@ function atlasWalker(coverage,layout=null) {
   const desktopPath=layout?.path??[[10,55],[23,58],[36,54],[50,52],[63,55],[76,53],[89,51]];
   const [dx,dy]=desktopPath[edge], [nx,ny]=desktopPath[edge+1];
   const deskX=dx+(nx-dx)*mix, deskY=dy+(ny-dy)*mix;
+    const mobilePath=layout?Worlds.mobileMapLayout.path:path;
+    const [mx,my]=mobilePath[edge], [mnx,mny]=mobilePath[edge+1];
+    const mobileX=mx+(mnx-mx)*mix, mobileY=my+(mny-my)*mix;
+    const mobileFromX=before?.style.getPropertyValue('--mobile-walker-x')||mobileX+'%';
+    const mobileFromY=before?.style.getPropertyValue('--mobile-walker-y')||mobileY+'%';
   const style='--walker-x:'+(x+(nextX-x)*mix)+'%;--walker-y:'+(y+(nextY-y)*mix)+'%;--from-x:'+fromX+';--from-y:'+fromY+
-    ';--desk-x:'+deskX+'%;--desk-y:'+deskY+'%';
+      ';--desk-x:'+deskX+'%;--desk-y:'+deskY+'%;--mobile-walker-x:'+mobileX+'%;--mobile-walker-y:'+mobileY+
+      '%;--mobile-from-x:'+mobileFromX+';--mobile-from-y:'+mobileFromY;
   return '<div class="ax-walker" style="'+style+'" aria-hidden="true">'+atlasFighter('ax-map-fox')+'</div>';
 }
 function atlasMap(detail=false,requested='vale') {
@@ -144,8 +160,9 @@ function atlasMap(detail=false,requested='vale') {
     const layout=Worlds.mapLayouts[world];
     const index=['castle','guardian','mural','portal','observatory','vault','lodge'].indexOf(asset);
     const [x,y]=layout?.points[index]??atlasTrailmaps[asset];
+      const [mobileX,mobileY]=Worlds.mobileMapLayout.points[index];
     return '<a href="#'+e(route)+'" data-detail-title="'+e(label)+'" data-detail-note="'+e(note||label)+'" class="ax-landmark ax-landmark-'+asset+(locked?' locked':'')+
-      '" style="--map-x:'+x+'%;--map-y:'+y+'%">'+(modern?'<span class="world-landmark">'+atlasIcon(({castle:'home',guardian:'star',mural:'face',portal:'loop',observatory:'book',vault:'chest',lodge:'book'})[asset]??'star')+'</span>':atlasImg('landmark-'+asset))+
+        '" style="--map-x:'+x+'%;--map-y:'+y+'%;--mobile-map-x:'+mobileX+'%;--mobile-map-y:'+mobileY+'%">'+(modern?'<span class="world-landmark">'+atlasIcon(({castle:'home',guardian:'star',mural:'face',portal:'loop',observatory:'book',vault:'chest',lodge:'book'})[asset]??'star')+'</span>':atlasImg('landmark-'+asset))+
       '<span><strong>'+e(label)+'</strong>'+(note?'<small>'+e(note)+'</small>':'')+bar+'</span></a>';
   };
   const guardianRoute=run?'desafio/'+run.id:atlasBossRoute(key);
@@ -162,7 +179,8 @@ function atlasMap(detail=false,requested='vale') {
     atlasButton('example','Experimentar Contabilidade Pública','','ax-main')+atlasLink('baralhos','Importar baralho','ax-sub'))+'</section>':'';
   const layout=Worlds.mapLayouts[world];
   const trailPath=layout?'M'+layout.path.map(p=>p.join(' ')).join(' L'):'M34 90 Q52 81 46 76 T38 65 Q41 58 54 55 Q62 51 37 43 Q33 36 56 30 T53 16';
-  const trail='<div class="ax-trail ax-trail-world">'+
+    const mobileMap=modern?atlasMobileMap(art.scene):null;
+    const trail='<div class="ax-trail ax-trail-world'+(mobileMap?' ax-trail-portrait':'')+'">'+
     '<svg class="ax-trail-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="'+trailPath+'"/></svg>'+
     node('castle','Chefão da prova','chefao',exam?examPercent(exam.life)+' de vida':'Cadastrar prova',false,
       exam?atlasProgress(exam.life,100,'Vida do chefão da prova'):'')+
@@ -175,7 +193,7 @@ function atlasMap(detail=false,requested='vale') {
     '<select id="atlas-territory-select" class="field">'+options(list,key)+'</select>'+atlasGoalRing(a)+'</div><h1>'+e(name)+'</h1>'+
     '<p>'+e(has?(t.dominated?'Território dominado':t.coverage+'% de cobertura · '+t.mastery+'% de domínio'):'Importe um baralho para começar')+'</p></div>'+trail+
     (detail?'':'<div class="ax-map-foot">'+mainAction+(modern?atlasLink('rpg-hub','Central do RPG','ax-sub'):'')+'<small>'+atlasSealHint(a)+' para o próximo baú de cosmético.</small></div>');
-  const map=atlasScene(body,'ax-map ax-map-world',art.scene);
+    const map=atlasScene(body,'ax-map ax-map-world',art.scene,mobileMap);
   const next=Atlas.missing(a);
   const wanted=Saga.wanted(data);
   const desktop='<aside class="ax-desktop-panel"><p class="ax-caption">Território</p><h1>'+e(subject)+'</h1>'+metrics+
@@ -407,7 +425,8 @@ function atlasCheckScenes(){
   const pack=atlasSpriteContext().pack;
   const fallback=pack==='aurora'?'./atlas/vale.webp':'./universes/'+pack+'/maps/world.webp';
   for(const el of main.querySelectorAll('[style*="--ax-landscape"],[style*="--ax-studyscape"],[style*="--menu-scene"]')){
-    for(const key of ['--ax-landscape','--ax-desktop-scape','--ax-studyscape','--menu-scene','--menu-desktop']){
+      for(const key of ['--ax-landscape','--ax-desktop-scape','--ax-mobile-scape','--ax-studyscape','--menu-scene','--menu-desktop']){
+        if(key==='--ax-mobile-scape'&&!matchMedia('(max-width:759px) and (orientation:portrait)').matches)continue;
       const value=el.style.getPropertyValue(key),match=value.match(/^url\(["']?(.*?)["']?\)$/);
       if(!match)continue;
       const check=new Image();check.src=match[1];
