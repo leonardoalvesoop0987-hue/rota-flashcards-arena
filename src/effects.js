@@ -292,12 +292,12 @@ function preloadDuelPoses(scene) {
   }
 }
 let lastDuelSession=null;
-function studyDuelIntro() {
+function studyDuelIntro(sessionId=data.active?.id) {
   const scene=main.querySelector('.ax-duel-study');
   if(!scene){lastDuelSession=null;duelPreloads.clear();preloadKey='';return;}
   preloadDuelPoses(scene);
-  if(lastDuelSession===data.active?.id)return;
-  lastDuelSession=data.active?.id;
+  if(lastDuelSession===sessionId)return;
+  lastDuelSession=sessionId;
   if(!motionOK())return;
   runMotion(scene.querySelector('.arena-character'),[{transform:'translateX(-90%)',opacity:0},{transform:'none',opacity:1}],{duration:600,easing:'ease-out'});
   runMotion(scene.querySelector('.study-enemy-art'),[{transform:'translateX(90%)',opacity:0},{transform:'none',opacity:1}],{duration:600,easing:'ease-out'});
@@ -310,7 +310,7 @@ function duelLabel(scene,text,duration,kind='') {
   scene.append(label);
   setTimeout(()=>label.remove(),duration);
 }
-function atlasFightEffect(kind) {
+function atlasFightEffect(kind,{action,damage}={}) {
   const scene=main.querySelector('.ax-duel-study');
   if(!scene||!motionOK())return;
   const actor=scene.querySelector('.arena-character'), hero=scene.querySelector('.ax-fight-hero');
@@ -333,8 +333,8 @@ function atlasFightEffect(kind) {
   const hit=kind==='hit', critical=hit&&!!data.active?.pending?.risk;
   const strike=hit?actor:foe, victim=hit?foe:actor;
   if(hit){
-    const chain=(data.active.streak+1)%3;
-    heroPose(chain===0?'special':chain===2?'kick':'punch');
+    const chain=((data.active?.streak??atlasCurrentCombat()?.combo??0)+1)%3;
+    heroPose(action&&['special','form','team','link'].includes(action)?'special':chain===0?'special':chain===2?'kick':'punch');
     if(support)atlasSetSprite(support,support.dataset.poseId,'special',context);
   }
   else foePose('attack');
@@ -344,7 +344,7 @@ function atlasFightEffect(kind) {
     {transform:'none'}],{duration:750,easing:'linear'});
   later(240,()=>{
     if(hit)foePose('hit');else heroPose('hit');
-    duelLabel(scene,critical?'CRÍTICO':hit?'✦ −1':'✦',450,critical?'critical':'');
+    duelLabel(scene,critical?'CRÍTICO':hit?'✦ −'+(damage??1):'✦',450,critical?'critical':'');
     scene.classList.add('duel-flash');
     runMotion(scene,[{transform:'translateX(0)'},{transform:'translateX(-'+(critical?9:4)+'px)'},{transform:'translateX(4px)'},{transform:'none'}],{duration:220});
     runMotion(victim,[{transform:'none',filter:hit?'none':'sepia(1) saturate(6)'},{transform:'translateX('+(dir*16)+'%) rotate('+(dir*9)+'deg)',offset:.4},{transform:'none'}],{duration:440,easing:'ease-out'});

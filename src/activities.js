@@ -254,7 +254,8 @@ const Activities=(()=>{
     const b=s.battleSession;if(!b)return;
     b.order[b.pos].topic=q.topicIds[0];b.pending={outcome};
     const receipt=Combat.resolve(profile,b,difficulty??5);
-    s.battleLast={state:b.combat.state,hp:b.combat.hp,maxHp:b.combat.maxHp,enemyHp:b.combat.enemyHp,enemyMax:b.combat.enemyMax,damage:receipt?.damage??0};
+    s.battleLast={state:b.combat.state,hp:b.combat.hp,maxHp:b.combat.maxHp,enemyHp:b.combat.enemyHp,enemyMax:b.combat.enemyMax,
+      damage:receipt?.damage??0,action:receipt?.action??'basic',questionId:q.id,outcome,combat:structuredClone(b.combat)};
     if(b.combat.state!=='awaitingAnswer'||b.pos===b.order.length-1){
       Combat.finish(profile,b);startBattle(profile,s,doc,s.order.indexOf(q.id)+1);
     }else {b.pos++;delete b.pending;}
@@ -354,6 +355,7 @@ const Activities=(()=>{
         (s.status==='in_progress'||time(s.ended)&&s.ended>=s.started)&&
         (s.pausedAt==null||s.pauseAllowed===true&&time(s.pausedAt)),'Sessão de atividade inválida.');
       check(!s.battleSession||Combat.validate(s.battleSession.combat)&&Array.isArray(s.battleSession.order)&&Number.isInteger(s.battleSession.pos)&&s.battleSession.pos>=0&&s.battleSession.pos<s.battleSession.order.length,'Encontro de atividade inválido.');
+      check(!s.battleLast?.combat||known.has(s.battleLast.questionId)&&Combat.validate(s.battleLast.combat),'Resultado de encontro inválido.');
       for(const [qid,a] of Object.entries(s.answers)){
         const q=doc.questions.find(x=>x.id===qid);
         check(s.order.includes(qid)&&q&&(a.choice===null||q.options.some(o=>o.key===a.choice))&&

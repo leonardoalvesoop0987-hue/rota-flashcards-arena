@@ -70,9 +70,27 @@ test('prática usa turnos RPG e restaura o histórico corrigido',async()=>{
   A.answer(p,id,'q1',{choice:'B'});A.confirmPI(p,id);A.nextPI(p,id);
   A.answer(p,id,'q2',{choice:'E'});A.confirmPI(p,id);A.nextPI(p,id);
   assert(p.activities.sessions[id].battleLast);
+  const last=p.activities.sessions[id].battleLast;
+  assert.equal(last.questionId,'q2');
+  assert.equal(last.outcome,'miss');
+  assert.equal(last.combat.hp,last.hp);
+  assert.equal(last.combat.enemyHp,last.enemyHp);
   const restored=await api.readAtlasBackup(await api.makeAtlasBackup(p));
   assert.equal(restored.activities.sessions[id].summary.hit,1);
   assert.equal(A.validateStore(restored.activities),true);
+});
+
+test('correção em bloco preserva o combate até a liberação',async()=>{
+  const p=profile(),d=await fixture('pi');A.importDoc(p,d);
+  const id=A.start(p,d.activityId,{experience:'full',feedback:'block',blockSize:2});
+  const s=p.activities.sessions[id],before=structuredClone(s.battleSession.combat);
+  A.answer(p,id,'q1',{choice:'B'});A.confirmPI(p,id);
+  assert.equal(s.battleLast,undefined);
+  assert.equal(JSON.stringify(s.battleSession.combat),JSON.stringify(before));
+  A.nextPI(p,id);A.answer(p,id,'q2',{choice:'E'});A.confirmPI(p,id);
+  assert.equal(s.battleLast.questionId,'q2');
+  assert.equal(s.battleLast.outcome,'miss');
+  assert.equal(A.validateStore(p.activities),true);
 });
 
 test('restauração rejeita recibo incompleto e conserva compra e consumo locais',async()=>{

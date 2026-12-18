@@ -98,6 +98,28 @@ function activityStimulus(doc,q){
     (s.text?'<p class="act-text">'+e(s.text)+'</p>':'')+table(s.table)+(s.assetRefs??[]).map(image).join('')+'</div>':'';}).join('')+
     (q.assetRefs??[]).map(image).join('');
 }
+function activityBattleStage(s){
+  if(s.experience!=='full')return '';
+  const c=atlasCurrentCombat();if(!c)return '';
+  const enemy={name:atlasEnemyName(c.enemy,c.universeId),art:c.enemy,portrait:0,hp:c.enemyHp,max:c.enemyMax};
+  const backdrop=worldArt('vale','guard','arena',c.universeId)??'./atlas/vale.webp';
+  const hero=worldCharacter(c.hero,c.universeId,c.variants);
+  return '<section class="act-battle-stage" aria-label="Arena da prática" style="--act-battle-bg:url('+backdrop+')">'+
+    atlasArenaCharacter(null,enemy)+'<div class="act-battle-hud"><strong>'+e(hero.name)+' · '+e(hero.names[c.heroForm])+'</strong>'+
+    '<span>Vida '+c.hp+'/'+c.maxHp+' · '+e(Worlds.packs[c.universeId].terms.energy)+' '+c.energy+'/6</span></div></section>';
+}
+function activityBattleControls(s){
+  const c=s.battleSession?.combat;
+  if(s.experience!=='full'||!c||c.state!=='awaitingAnswer'||s.answers[s.order[s.cursor]]?.confirmed)return '';
+  const topic=s.battleSession.order[s.battleSession.pos]?.topic;
+  return '<details class="rpg-combat-note"><summary>Ação · '+e(Combat.actions[c.action])+'</summary><div class="actions">'+
+    Object.entries(Combat.actions).map(([key,label])=>{
+      const disabled=key==='special'&&c.energy<3||key==='recover'&&c.energy<2||
+        ['form','team','link'].includes(key)&&c.energy<3||key==='form'&&(!c.heroForm||!!c.formCooldown||!!c.formTurns)||
+        key==='team'&&!c.ally||key==='link'&&(!c.ally||!c.lastHitTopic||c.lastHitTopic===topic);
+      return actButton('battle-action',label,{value:key,disabled,primary:c.action===key});
+    }).join('')+'</div></details>';
+}
 function activitySession(id){
   const s=data.activities?.sessions?.[id],doc=s&&Activities.documentFor(data,s);
   if(!s||!doc)return header('Sessão indisponível','',link('estudos','Voltar aos estudos'));
@@ -124,7 +146,7 @@ function activitySession(id){
   return '<header class="act-session-head"><div><p class="ax-caption">Questão '+(s.cursor+1)+' de '+s.order.length+'</p><h1>'+e(s.origin==='recovery'?'Treino de recuperação':activityName(activityRow(s.activityId)))+'</h1></div>'+
     '<div class="actions">'+link('atividade/'+s.activityId,'Voltar à atividade')+
     btn('font','Texto menor',{value:-2,disabled:data.prefs.font===17})+btn('font','Texto maior',{value:2,disabled:data.prefs.font===34})+'</div></header>'+
-    '<div class="ax-menu-content act-layout"><section class="panel"><p class="fine">'+e(disc?.name??'')+' · '+e(q.originalNumber)+'</p>'+
+    '<div class="ax-menu-content act-layout">'+activityBattleStage(s)+'<section class="panel">'+activityBattleControls(s)+'<p class="fine">'+e(disc?.name??'')+' · '+e(q.originalNumber)+'</p>'+
     (s.deadlineAt?'<p data-act-clock="'+s.deadlineAt+'" role="timer">Tempo restante</p>':'')+meter(s.cursor+1,s.order.length,'Questão atual')+
     activityStimulus(doc,q)+'<h2 class="act-text">'+e(q.prompt)+'</h2>'+
     '<div data-activity-answer data-session="'+e(id)+'" data-question="'+e(q.id)+'">'+choices+

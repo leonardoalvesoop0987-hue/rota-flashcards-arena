@@ -153,7 +153,19 @@ async function activityAction(key,value){
   }
   if(key==='confirm'){
     const form=activityForm();
-    await mutate(d=>{saveActivityForm(d,form);Activities.confirmPI(d,value);});render();return;
+    await mutate(d=>{saveActivityForm(d,form);Activities.confirmPI(d,value);});render();
+    const s=data.activities?.sessions?.[value],last=s?.battleLast;
+    if(s?.experience==='full'&&last?.questionId===form?.qid&&page()[1]===value)
+      atlasFightEffect(last.outcome,{action:last.action,damage:last.damage});
+    return;
+  }
+  if(key==='battle-action'){
+    const id=page()[1];
+    await mutate(d=>{
+      const s=d.activities?.sessions?.[id];
+      if(s?.status!=='in_progress'||s.answers[s.order[s.cursor]]?.confirmed||!s.battleSession)throw Error('Ação indisponível.');
+      Combat.choose(s.battleSession,value);
+    });render();return;
   }
   if(key==='next'){
     const result=await mutate(d=>Activities.nextPI(d,value));

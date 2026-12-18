@@ -1,6 +1,21 @@
 .act-layout{display:grid;gap:1rem;min-width:0}.act-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem}.act-card{min-width:0;overflow-wrap:anywhere}.act-filters{display:flex;gap:.75rem;flex-wrap:wrap;margin:1rem 0}.act-filters label{display:grid;gap:.3rem;flex:1 1 140px}.act-choice{display:flex;align-items:flex-start;gap:.7rem;padding:.85rem;border:1px solid var(--line,#646479);border-radius:.65rem;margin:.55rem 0;cursor:pointer;overflow-wrap:anywhere}.act-choice:has(input:checked){outline:2px solid var(--accent,#8178ec);outline-offset:-2px}.act-choice input{margin-top:.25rem;flex:none}.act-text,.act-stimulus{white-space:pre-wrap;overflow-wrap:anywhere}.act-stimulus,.act-feedback{border:1px solid var(--line,#646479);border-radius:.7rem;padding:1rem;margin:1rem 0}.act-image{max-width:100%;height:auto;display:block}.act-nav{display:flex;flex-wrap:wrap;gap:.4rem}.act-nav .button{min-width:2.5rem}.act-layout [hidden],.act-grid [hidden]{display:none!important}.act-layout .filter{margin:.7rem 0}.act-layout section{min-width:0}.act-layout [data-act-clock]{font-variant-numeric:tabular-nums}.act-layout summary{cursor:pointer}.act-layout figure{margin:1rem 0}.act-layout [data-activity-answer]{margin:1rem 0}
 .act-session-head{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap;padding:1rem clamp(.75rem,3vw,2rem);border-bottom:1px solid var(--line,#646479)}
 .act-session-head h1{font-size:clamp(1.25rem,3vw,1.9rem);line-height:1.2;margin:.2rem 0}
+.act-battle-stage{
+  --stage-height:clamp(170px,29dvh,290px);min-width:0;border:1px solid #725b91;border-radius:14px;overflow:hidden;
+  background:linear-gradient(180deg,#170d2c38,#1c1239a8),var(--act-battle-bg) center/cover;
+}
+.act-battle-stage .ax-arena{width:min(100%,560px);margin:auto}
+.act-battle-hud{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 12px;
+  padding:7px 12px;background:#1b122de8;color:#fff1dc;font-size:.85rem;
+}
+.act-battle-stage .study-enemy-hud{top:auto;bottom:0}
+.act-layout .rpg-combat-note .actions{margin-top:.5rem}
+@media(max-width:759px), (hover:none) and (pointer:coarse){
+  .act-battle-stage{position:sticky;top:0;z-index:7;--stage-height:clamp(125px,21dvh,185px)}
+  .act-battle-hud{padding:4px 8px;font-size:.75rem}
+}
 .act-layout [data-activity-answer],.act-layout .act-text,.act-layout .act-stimulus{font-size:var(--study-font,22px)}
 .act-figure summary{cursor:zoom-in;display:grid;gap:.4rem}
 .act-figure .act-image{max-height:220px;object-fit:contain;object-position:left}

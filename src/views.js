@@ -338,7 +338,8 @@ function render(focus=false) {
   }
   hydrateFoxes();
   if(atlasPage)atlasCheckScenes();
-  if(fullStudy&&atlasPage){watchStudyScroll();studyDuelIntro();}
+  if(view==='atividade-sessao'&&main.querySelector('.act-battle-stage'))studyDuelIntro('activity:'+id);
+  else if(fullStudy&&atlasPage){watchStudyScroll();studyDuelIntro();}
   else lastDuelSession=null;
   if(fullStudy&&nextTestBurst===data.active.id){nextTestBurst=null;atlasSpecial();}
   if(fullStudy&&nextFusionIntro===data.active.id){
