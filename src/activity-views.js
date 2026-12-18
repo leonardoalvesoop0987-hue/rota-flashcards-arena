@@ -101,12 +101,12 @@ function activityStimulus(doc,q){
 function activityBattleStage(s){
   if(s.experience!=='full')return '';
   const c=atlasCurrentCombat();if(!c)return '';
-  const enemy={name:atlasEnemyName(c.enemy,c.universeId),art:c.enemy,portrait:0,hp:c.enemyHp,max:c.enemyMax};
-  const backdrop=worldArt('vale','guard','arena',c.universeId)??'./atlas/vale.webp';
-  const hero=worldCharacter(c.hero,c.universeId,c.variants);
+  const enemy={name:atlasEnemyName(c.enemy),art:c.enemy,portrait:0,hp:c.enemyHp,max:c.enemyMax};
+  const backdrop=atlasAsset('vale');
+  const hero=Atlas.character(c.hero);
   return '<section class="act-battle-stage" aria-label="Arena da prática" style="--act-battle-bg:url('+backdrop+')">'+
     atlasArenaCharacter(null,enemy)+'<div class="act-battle-hud"><strong>'+e(hero.name)+' · '+e(hero.names[c.heroForm])+'</strong>'+
-    '<span>Vida '+c.hp+'/'+c.maxHp+' · '+e(Worlds.packs[c.universeId].terms.energy)+' '+c.energy+'/6</span></div></section>';
+    '<span>Vida '+c.hp+'/'+c.maxHp+' · Ki '+c.energy+'/6</span></div></section>';
 }
 function activityBattleControls(s){
   const c=s.battleSession?.combat;

@@ -25,17 +25,13 @@ base = f'http://127.0.0.1:{server.server_port}'
 try:
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=True)
-        for width, pack, experience in [(390, 'fiscal', 'full'), (1280, 'operacao', 'full'),
-                                        (390, 'fiscal', 'conventional')]:
+        for width, experience in [(390, 'full'), (1280, 'full'), (390, 'conventional')]:
             context = browser.new_context(viewport={'width': width, 'height': 800},
                                           is_mobile=width < 760, has_touch=width < 760,
                                           service_workers='block')
             page = context.new_page()
             errors = []
             page.on('pageerror', lambda error: errors.append(str(error)))
-            page.goto(base + '/#atlas/ajustes')
-            page.locator('#rpg-universe').select_option(pack)
-            page.wait_for_function('document.querySelector("#save-status").hidden')
             page.goto(base + '/#estudos')
             page.locator('#deck-file').set_input_files(str(fixture))
             page.get_by_role('button', name='Salvar selecionados').click()

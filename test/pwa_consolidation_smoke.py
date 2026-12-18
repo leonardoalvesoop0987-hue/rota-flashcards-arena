@@ -48,17 +48,19 @@ try:
         map_page.wait_for_function('!!navigator.serviceWorker.controller')
         print('PWA antiga ativa', flush=True)
         map_page.get_by_role('button', name='Experimentar baralho').click()
-        map_page.get_by_role('button', name='Importar', exact=True).click()
-        map_page.goto(base + '/#atlas/ajustes')
-        map_page.locator('#rpg-universe').select_option('fiscal')
-        map_page.wait_for_function('document.querySelector("#save-status").hidden')
-        map_page.goto(base + '/#atlas')
+        map_page.wait_for_function("location.hash === '#atlas/estudo'")
+        map_page.goto(base + '/#mapa/vale')
+        await_legacy = '''async () => {
+          const cache = await caches.open('rota-flashcards-assets-v1');
+          await cache.put(location.origin + '/universes/fiscal/maps/world.webp', new Response('legacy'));
+          await caches.open('rota-flashcards-pack-pins-v1');
+        }'''
+        map_page.evaluate(await_legacy)
         assert map_page.locator('meta[name="legacy-test"]').count() == 1
         print('Mapa antigo aberto', flush=True)
 
         study = context.new_page()
-        study.goto(base + '/#atlas/baralho/rota-contabilidade-publica-consolidado-30-v1')
-        study.get_by_role('button', name='Estudar', exact=True).first.click()
+        study.goto(base + '/#atlas/estudo')
         study.locator('.arena-choice').nth(2).click()
         study.locator('[data-act="grade"]').first.click()
         study.get_by_role('button', name='Revelar resposta', exact=True).click()
@@ -75,7 +77,9 @@ try:
         map_page.wait_for_function('navigator.serviceWorker.getRegistration().then(r=>r.active?.state==="activated")')
         map_page.reload()
         map_page.locator('meta[name="legacy-test"]').wait_for(state='detached', timeout=90000)
-        map_page.locator('.ax-trail-portrait').wait_for()
+        map_page.locator('.ax-landmark').first.wait_for()
+        assert not map_page.evaluate("caches.has('rota-flashcards-pack-pins-v1')")
+        assert not map_page.evaluate("caches.match('/universes/fiscal/maps/world.webp').then(Boolean)")
         assert study.locator('.arena-feedback .answer-table').is_visible()
         study.locator('#pwa-update button').click()
         study.locator('.arena-feedback .answer-table').wait_for()
@@ -83,6 +87,6 @@ try:
         study.locator('[data-act="recall"]').first.click()
         study.locator('[data-act="grade"]').first.click()
         browser.close()
-        print('Atualização da PWA preservou a sessão e abriu o mapa vertical atualizado.')
+        print('Atualização da PWA preservou a sessão e abriu o mapa do Aurora.')
 finally:
     server.shutdown()

@@ -50,7 +50,7 @@ test('cache inclui o app, abre offline e ignora solicitações fora do escopo', 
       if(offline)throw Error('offline');
       return new Response('online');
     },
-    caches:{open:async ()=>cache,keys:async ()=>['rota-flashcards-shell-old','another-app'],delete:async name=>deleted.push(name)},
+    caches:{open:async ()=>cache,keys:async ()=>['rota-flashcards-shell-old','rota-flashcards-pack-pins-v1','another-app'],delete:async name=>deleted.push(name)},
     self:{location:{origin},registration:{scope:origin+'/'},addEventListener:(type,fn)=>handlers.set(type,fn),
       skipWaiting:async ()=>{},clients:{claim:async ()=>{claimed=true;},matchAll:async ()=>[]}},
   });
@@ -58,13 +58,15 @@ test('cache inclui o app, abre offline e ignora solicitações fora do escopo', 
   await lifecycle('install');
   await lifecycle('activate');
   assert(claimed);
-  assert.deepEqual(deleted,['rota-flashcards-shell-old']);
+  assert.deepEqual(deleted,['rota-flashcards-shell-old','rota-flashcards-pack-pins-v1']);
   const atlasFiles=await readdir(new URL('atlas/',dist));
   const desktopFiles=await readdir(new URL('desktop/',dist)).catch(()=>[]);
   assert(atlasFiles.includes('vale.webp') && atlasFiles.includes('balanco.webp'));
-  assert.equal(responses.size,7+atlasFiles.length+desktopFiles.length);
-  for(const name of atlasFiles)assert(responses.has(origin+'/atlas/'+name));
-  for(const name of desktopFiles)assert(responses.has(origin+'/desktop/'+name));
+  for(const name of ['vale.webp','landmark-lodge.webp','rota-1.webp','sentinel-fight-hit.webp'])
+    assert(responses.has(origin+'/atlas/'+name));
+  assert(desktopFiles.includes('vale.webp') && responses.has(origin+'/desktop/vale.webp'));
+  assert(atlasFiles.includes('terrain-1.webp') && !responses.has(origin+'/atlas/terrain-1.webp'));
+  assert(!responses.has(origin+'/desktop/terrain-1.webp'));
   const navigate=(url,method='GET')=>{
     let answer;
     handlers.get('fetch')({request:{url,mode:'navigate',method},respondWith:r=>{answer=r;}});

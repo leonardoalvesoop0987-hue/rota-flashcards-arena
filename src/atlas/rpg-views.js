@@ -1,38 +1,20 @@
-function worldFusion(id){
-  const f=Saga.fusion(id),w=Worlds.preferences(data.atlas).universeId;
-  if(!f||w==='aurora')return f;
-  const index=Saga.fusions.findIndex(x=>x.id===id),suffix=['Alfa','Beta','Gama'][index];
-  return {...f,displayHeroes:Worlds.fusionPair(data.atlas,id,f.heroes),name:(w==='operacao'?'Força-tarefa ':'Auditoria integrada ')+suffix};
-}
-function worldCharacter(id,packId=Worlds.preferences(data.atlas).universeId,variants){
-  const base=Atlas.character(id),w=Worlds.packs[packId]??Worlds.pack(data.atlas);
-  if(w===Worlds.packs.aurora)return base;
-  const h=Worlds.hero(data.atlas,id,packId,variants);
-  return {...base,name:h.name,names:w===Worlds.packs.operacao?['Recruta','Operacional','Especialista','Elite']:['Base','Pulso','Fluxo','Plenitude'],
-    attack:Combat.classes[id]?.name+' · '+Combat.classes[id]?.passive};
-}
 function worldSettings(){
   const r=Worlds.ensure(data.atlas),p=r.preferences;
   const select=(id,values,current)=>'<select class="field" id="'+id+'">'+options(values,current)+'</select>';
-  const variants=p.universeId==='operacao'?Worlds.packs.operacao.avatars.map(h=>'<div class="row"><label for="rpg-variant-'+h.id+'">'+e(h.name)+'</label>'+
-    select('rpg-variant-'+h.id,[['m','Masculina'],['f','Feminina']],p.policeAvatarVariantByCareer[h.id])+'</div>').join(''):'';
-  return '<section class="panel rpg-settings"><div class="panel-heading"><h2>Universo e estudo</h2></div>'+
-    '<div class="row"><label for="rpg-universe">Universo de jogo</label>'+select('rpg-universe',Object.entries(Worlds.packs).map(([id,w])=>[id,w.name]),p.universeId)+'</div>'+
+  return '<section class="panel rpg-settings"><div class="panel-heading"><h2>Atlas da Aurora e estudo</h2></div>'+
     '<div class="row"><label for="rpg-career">Carreira acadêmica</label>'+select('rpg-career',Worlds.careers,r.career.id)+'</div>'+
     (r.career.id==='outras'?'<div class="row"><label for="rpg-career-label">Nome da carreira</label><input class="field" id="rpg-career-label" maxlength="120" value="'+e(r.career.label)+'"></div>':'')+
     '<div class="row"><label for="rpg-experience">Experiência</label>'+select('rpg-experience',[['full','RPG completo'],['light','Gamificação leve'],['conventional','Estudo convencional']],p.experience)+'</div>'+
     '<div class="row"><label for="rpg-goal">Meta pessoal de cartões</label><input class="field" id="rpg-goal" type="number" min="5" max="100" value="'+p.goalCards+'"></div>'+
-    '<div class="rpg-world-previews">'+Object.entries(Worlds.packs).map(([id,w])=>'<figure><img src="'+(id==='aurora'?'./atlas/vale.webp':'./universes/'+id+'/maps/world.webp')+'" alt=""><figcaption>'+e(w.name)+(id===p.universeId?' · Atual':'')+'</figcaption></figure>').join('')+'</div>'+
-    variants+'<div class="actions">'+link('rpg-hub','Central do RPG',true)+'</div>'+
-    (p.universeId==='aurora'?'':'<div class="actions">'+btn('rpg-offline','Baixar universo offline',{value:'download-pack:'+p.universeId})+btn('rpg-offline','Remover cache',{value:'remove-pack:'+p.universeId})+'</div>')+'</section>';
+    '<div class="actions">'+link('rpg-hub','Central do RPG',true)+'</div></section>';
 }
 function rpgPanel(name,note,body){
-  return atlasShell('<section class="ax-screen rpg-screen"><header class="saga-head"><p class="ax-caption">'+e(Worlds.pack(data.atlas).name)+'</p><h1>'+e(name)+'</h1><p>'+e(note)+'</p></header>'+body+'</section>',name,'atlas','atlas');
+  return atlasShell('<section class="ax-screen rpg-screen"><header class="saga-head"><p class="ax-caption">'+e(Worlds.name)+'</p><h1>'+e(name)+'</h1><p>'+e(note)+'</p></header>'+body+'</section>',name,'atlas','atlas');
 }
 function rpgHub(){
   const a=data.atlas,bal=Economy.state(a).balances;
   return rpgPanel('Central do RPG','Escolha sua próxima atividade.',
-    '<div class="rpg-grid">'+[['rpg-rival','Rival pessoal','Lacunas recorrentes'],['rpg-study','Revisão inteligente','Fila adaptativa e pontos fracos'],['rpg-combat','Encontros','Duelo, campanha e desafios'],['rpg-shop','Loja e inventário','Equipamentos e recursos'],['rpg-exams','Concursos','Editais, pesos e simulados'],['rpg-campaign','Mapa de estudo','Módulos, tópicos e missões'],['rpg-team','Equipe','Principal, suporte e afinidade'],['rpg-hall','Hall','Histórico e prestígio'],...(Worlds.pack(a).capabilities.baseUpgrades?[['rpg-base','Base e garagem','Melhorias e veículos']]:[])].map(([id,n,d])=>
+    '<div class="rpg-grid">'+[['rpg-rival','Rival pessoal','Lacunas recorrentes'],['rpg-study','Revisão inteligente','Fila adaptativa e pontos fracos'],['rpg-combat','Encontros','Duelo, campanha e desafios'],['rpg-shop','Loja e inventário','Equipamentos e recursos'],['rpg-exams','Concursos','Editais, pesos e simulados'],['rpg-campaign','Mapa de estudo','Módulos, tópicos e missões'],['rpg-team','Equipe','Principal, suporte e afinidade'],['rpg-hall','Hall','Histórico e prestígio']].map(([id,n,d])=>
       '<article class="ax-console-panel"><h2>'+e(n)+'</h2><p>'+e(d)+'</p>'+link(id,'Abrir')+'</article>').join('')+'</div>'+
     '<p class="fine">Créditos '+bal.gold+' · Fragmentos '+bal.fragments+' · Medalhas '+bal.medals+'</p>');
 }
@@ -54,25 +36,8 @@ function rpgCombat(){
     '<details><summary>Regras das modalidades</summary><ul><li>Duelo: encontro curto.</li><li>Campanha: etapas com recuperação.</li><li>Sobrevivência: ondas variadas.</li><li>Torre: fases progressivas e recorde.</li><li>Revanche: erros anteriores e revisões.</li><li>Dupla: alternância entre tópicos.</li><li>Torneio: sequência de fases.</li></ul></details>'+
     btn('rpg-start-combat','Iniciar encontro',{primary:true,disabled:!kept().length})+'</section>');
 }
-function rpgItemArt(id){
-  const w=Worlds.preferences(data.atlas).universeId,index=[...Economy.catalog,...Economy.consumables].findIndex(i=>i.id===id);
-  if(w==='aurora'||index<0)return '<span class="rpg-item-glyph" aria-hidden="true">◇</span>';
-    if(index>=Economy.catalog.length){
-    const icon=({restore:'loop',focus:'star',shield:'lock'})[id]??'gear';
-    return '<span class="rpg-item-glyph" aria-hidden="true">'+atlasIcon(icon)+'</span>';
-  }
-  return '<img class="rpg-item-art" src="./universes/'+w+'/items/'+Math.floor(index/12)+'-'+index%12+'.webp" alt="">';
-}
-function rpgBase(){
-  const a=data.atlas,b=Economy.base(a),w=Worlds.preferences(a).universeId;
-  if(!Worlds.pack(a).capabilities.baseUpgrades)return rpgPanel('Base','Este universo não dispõe de base evolutiva.',link('rpg-hub','Central'));
-  return rpgPanel('Base e garagem','Melhorias visuais e transporte para destinos de estudo.',
-    '<section class="ax-console-panel"><h2>Base · nível '+(b.level+1)+'</h2><img class="rpg-base-art" src="./universes/'+w+'/base/0-'+b.level+'.webp" alt="Base no nível '+(b.level+1)+'">'+
-      btn('rpg-base-upgrade','Melhorar · '+(b.level+1)*30+' créditos',{disabled:b.level>=5||Economy.state(a).balances.gold<(b.level+1)*30})+'</section>'+
-    '<section class="ax-console-panel"><h2>Garagem</h2><div class="rpg-grid">'+Array.from({length:6},(_,i)=>
-      '<article><img class="rpg-base-art" src="./universes/'+w+'/base/1-'+i+'.webp" alt="Veículo '+(i+1)+'">'+
-      btn('rpg-vehicle',b.vehicle===i?'Selecionado':'Selecionar veículo '+(i+1),{value:String(i),disabled:b.vehicle===i})+'</article>').join('')+
-      '</div><div class="actions">'+link('rpg-campaign','Escolher destino')+'</div></section>');
+function rpgItemArt(){
+  return '<span class="rpg-item-glyph" aria-hidden="true">◇</span>';
 }
 function rpgHall(){
   const a=data.atlas,p=Economy.prestigeStatus(data),s=Economy.state(a);
@@ -94,7 +59,7 @@ function rpgShop(){
   const items=[...Economy.catalog,...Economy.consumables].map(item=>{
     const own=s.inventory[item.id],equipped=!!item.slot&&s.equipped[item.slot]===item.id;
     const current=item.slot?s.equipped[item.slot]:null,old=Economy.catalog.find(i=>i.id===current);
-    return '<article class="ax-console-panel rpg-item" data-rarity="'+e(item.rarity??'consumível')+'">'+rpgItemArt(item.id)+'<h3>'+e(item.name)+'</h3><p>'+e(item.rarity??'Consumível')+(item.bonus?' · +'+item.bonus:' · '+e(item.effect))+'</p>'+
+    return '<article class="ax-console-panel rpg-item" data-rarity="'+e(item.rarity??'consumível')+'">'+rpgItemArt()+'<h3>'+e(item.name)+'</h3><p>'+e(item.rarity??'Consumível')+(item.bonus?' · +'+item.bonus:' · '+e(item.effect))+'</p>'+
       (old?'<small>Equipado no slot: '+e(old.name)+' · +'+(old.bonus+(s.inventory[old.id]?.level??1)-1)+'</small>':'')+
       (own?'<small>Nível '+own.level+' · '+own.quantity+' un.</small>':'')+
       '<div class="actions">'+(!own||!item.slot?btn('rpg-buy','Comprar · '+item.price,{value:item.id,disabled:s.balances.gold<item.price||!Economy.unlocked(a,item)}):'')+
@@ -121,14 +86,7 @@ function rpgExams(){
 let campaignDeckFilter='';
 function rpgCampaign(){
   const tree=Campaign.tree(data),exams=data.atlas.rpg?.exams;
-  const pack=Worlds.preferences(data.atlas).universeId,transport=Worlds.pack(data.atlas).capabilities.vehicles;
-  const trip=data.atlas.rpg?.base?.lastTrip;
-  const destination=trip&&tree.territories.find(t=>t.id===trip.deckId);
-  const travel=transport&&destination?'<section class="ax-console-panel"><h2>Chegada a '+e(destination.name)+'</h2>'+
-    '<img class="rpg-base-art" src="./universes/'+pack+'/base/1-'+trip.vehicle+'.webp" alt="Veículo da viagem">'+
-      (trip.topic?btn('rpg-topic','Retomar tópico',{value:JSON.stringify([trip.deckId,trip.module,trip.topic,'all'])}):'')+
-      link('baralho/'+destination.id,'Abrir baralho')+'</section>':'';
-  const selector='<label class="filter">Mundo<select class="field" id="rpg-map-world">'+
+  const selector='<label class="filter">Jornada ou edital<select class="field" id="rpg-map-world">'+
     options([['geral','Geral'],...Object.values(exams?.byId??{}).filter(x=>!x.archived).map(x=>[x.id,x.name])],tree.world)+'</select></label>';
   const missions=Campaign.missions(data).map(m=>{
     const receipt=m.rewardGoal?m.id:'mission:'+m.id,paid=!!data.atlas.rpg?.economy?.receipts[receipt];
@@ -144,7 +102,7 @@ function rpgCampaign(){
         due:Campaign.heat(data,t.id,m.name,topic).due}))));
     const quick=topics.length?'<section class="ax-console-panel"><h2>Acesso rápido</h2><label class="filter">Tópico<select class="field" id="rpg-quick-topic">'+
       options(topics.sort((a,b)=>b.due-a.due).map(t=>[t.value,t.label+(t.due?' · '+t.due+' vencidos':'')]),topics[0]?.value)+'</select></label>'+
-      '<div class="actions">'+btn('rpg-quick-topic','Estudar tópico',{primary:true})+(transport?btn('rpg-quick-travel','Viajar para tópico'):'')+'</div></section>':'';
+      '<div class="actions">'+btn('rpg-quick-topic','Estudar tópico',{primary:true})+'</div></section>':'';
     const deckFilter='<label class="filter">Baralho<select class="field" id="rpg-map-deck">'+options([['','Todos'],...tree.territories.map(t=>[t.id,t.name])],campaignDeckFilter)+'</select></label>';
     const territories=tree.territories.filter(t=>!campaignDeckFilter||t.id===campaignDeckFilter).map(t=>'<article class="ax-console-panel"><h2>'+e(t.name)+'</h2>'+
     t.modules.map(m=>'<details><summary>'+e(m.name)+'</summary>'+m.topics.map(topic=>{
@@ -153,59 +111,31 @@ function rpgCampaign(){
           ' · Domínio '+h.mastered+'/'+h.total+(h.history.some(x=>x.type==='reconquered')?' · Reconquista registrada':'')+'</small><div class="actions">'+
         btn('rpg-topic','Estudar',{value:JSON.stringify([t.id,m.name,topic,'all'])})+
         (h.due?btn('rpg-topic','Revisar vencidos',{value:JSON.stringify([t.id,m.name,topic,'due']),ghost:true}):'')+'</div></div>';
-    }).join('')+'</details>').join('')+link('baralho/'+t.id,'Abrir baralho')+
-    (transport?btn('rpg-travel','Viajar para cá',{value:t.id}):'')+'</article>').join('');
+    }).join('')+'</details>').join('') +link('baralho/'+t.id,'Abrir baralho')+'</article>').join('');
   return rpgPanel('Mapa de estudo','Territórios, módulos, tópicos e missões.',
-      selector+deckFilter+travel+quick+'<section class="ax-console-panel"><h2>Missões</h2>'+missions+'</section>'+
+      selector+deckFilter+quick+'<section class="ax-console-panel"><h2>Missões</h2>'+missions+'</section>'+
     '<section class="ax-console-panel"><h2>Eventos do dia</h2>'+events+'</section>'+
     '<section class="ax-console-panel"><h2>Contratos de estudo</h2><p>Selecione a duração aproximada.</p><div class="actions">'+[5,10,20].map(n=>btn('rpg-contract',n+' minutos',{value:String(n),disabled:!kept().length})).join('')+
     '</div></section><div class="rpg-grid">'+territories+'</div>');
 }
 function rpgTeam(){
   const a=data.atlas,team=a.rpg?.team??{},hero=Atlas.actor(a);
-  const optionsHtml=Atlas.roster.filter(h=>Atlas.owns(a,h.id)&&Worlds.hero(a,h.id).id!==Worlds.hero(a,hero).id).map(h=>[h.id,worldCharacter(h.id).name+' · '+Combat.classes[h.id].name]);
+  const optionsHtml=Atlas.roster.filter(h=>Atlas.owns(a,h.id)&&h.id!==hero).map(h=>[h.id,h.name+' · '+Combat.classes[h.id].name]);
   return rpgPanel('Equipe','Escolha um suporte de avatar distinto do principal.',
     '<section class="ax-console-panel"><label>Suporte<select class="field" id="rpg-ally">'+options([['','Sem suporte'],...optionsHtml],team.ally??'')+'</select></label>'+
     '<p>Afinidade: '+(team.affinity??0)+'</p>'+btn('rpg-team-save','Salvar equipe',{primary:true})+'</section>');
 }
 function rpgCombatControls(session){
   const c=session.combat;if(!c)return '';
-    const pack=Worlds.packs[c.universeId]??Worlds.pack(data.atlas);
   if(c.state!=='awaitingAnswer')return '<p class="rpg-combat-note">Encontro '+({won:'vencido',lost:'encerrado por revés',completed:'concluído'}[c.state]??'pausado')+'. O estudo pode continuar.</p>';
-    const avatar=id=>Worlds.hero(data.atlas,id,c.universeId,c.variants);
-    const swap=c.swapWindow?'<div class="actions">'+Atlas.roster.filter(h=>Atlas.owns(data.atlas,h.id)&&avatar(h.id).id!==avatar(c.hero).id).map(h=>btn('rpg-swap',avatar(h.id).name,{value:h.id,disabled:!!session.pending})).join('')+'</div>':'';
-    return '<details class="rpg-combat-note"><summary>Ação · '+e(!pack.capabilities.supernaturalEffects&&c.action==='special'?'Sequência':Combat.actions[c.action])+' · '+c.energy+'/6 '+e(pack.terms.energy)+'</summary>'+
-    '<p>Vida '+c.hp+'/'+c.maxHp+' · Fase '+c.phase+' · '+e(atlasEnemyName(c.enemy,c.universeId))+'</p>'+
+    const swap=c.swapWindow?'<div class="actions">'+Atlas.roster.filter(h=>Atlas.owns(data.atlas,h.id)&&h.id!==c.hero).map(h=>btn('rpg-swap',h.name,{value:h.id,disabled:!!session.pending})).join('')+'</div>':'';
+    return '<details class="rpg-combat-note"><summary>Ação · '+e(Combat.actions[c.action])+' · '+c.energy+'/6 Ki'+'</summary>'+
+    '<p>Vida '+c.hp+'/'+c.maxHp+' · Fase '+c.phase+' · '+e(atlasEnemyName(c.enemy))+'</p>'+
       (c.formTurns?'<p>Forma ativa · '+c.formTurns+' turnos</p>':c.formCooldown?'<p>Forma em recarga · '+c.formCooldown+' turnos</p>':'')+
     (c.objective?'<p class="fine">'+e(c.objective)+'</p>':'')+'<div class="actions">'+Object.entries(Combat.actions).map(([id,label])=>
-        btn('rpg-action',!pack.capabilities.supernaturalEffects&&id==='special'?'Sequência':label,{value:id,disabled:!!session.pending||id==='special'&&c.energy<3||id==='recover'&&c.energy<2||['form','team','link'].includes(id)&&c.energy<3||id==='form'&&(!c.heroForm||!!c.formCooldown||!!c.formTurns)||id==='team'&&!c.ally||id==='link'&&(!c.ally||!c.lastHitTopic||c.lastHitTopic===session.order[session.pos]?.topic)})).join('')+
+        btn('rpg-action',label,{value:id,disabled:!!session.pending||id==='special'&&c.energy<3||id==='recover'&&c.energy<2||['form','team','link'].includes(id)&&c.energy<3||id==='form'&&(!c.heroForm||!!c.formCooldown||!!c.formTurns)||id==='team'&&!c.ally||id==='link'&&(!c.ally||!c.lastHitTopic||c.lastHitTopic===session.order[session.pos]?.topic)})).join('')+
     Economy.consumables.filter(i=>data.atlas.rpg?.economy?.inventory[i.id]).map(i=>btn('rpg-action','Usar '+i.name,{value:'item:'+i.id,disabled:!!session.pending})).join('')+
     btn('rpg-pause','Pausar encontro',{disabled:!!session.pending})+'</div>'+swap+'</details>';
-}
-
-function worldCharacters(id){
-  const a=data.atlas,hero=worldCharacter(id),pack=Worlds.pack(a),active=Atlas.actor(a);
-    const avatar=Worlds.hero(a,hero.id),stats=Economy.attributes(a);
-    const variant=pack.capabilities.avatarVariants?'<label class="filter">Aparência<select class="field" id="rpg-variant-'+e(avatar.id)+'">'+
-      options([['m','Masculina'],['f','Feminina']],Worlds.preferences(a).policeAvatarVariantByCareer[avatar.id])+'</select></label>':'';
-  const roster=pack.avatars.map(avatar=>{
-    const ids=Worlds.classes.filter(k=>Worlds.hero(a,k).id===avatar.id);
-    const canonical=ids.find(k=>k===id)??ids[0];
-    return '<a class="ax-hero-choice" href="#personagens/'+canonical+'">'+atlasImg(canonical+'-1')+
-      '<strong>'+e(avatar.name)+'</strong><small>'+e(avatar.id.toUpperCase())+'</small></a>';
-  }).join('');
-  const specs=Worlds.classes.filter(k=>Worlds.hero(a,k).id===Worlds.hero(a,hero.id).id).map(k=>
-    atlasLink('personagens/'+k,Combat.classes[k].name,k===hero.id?'ax-main':'ax-sub')).join('');
-  const forms=hero.names.map((name,i)=>'<article class="'+(Atlas.owns(a,hero.id)&&i<=Atlas.reached(a,hero.id)?'unlocked':'locked')+'">'+
-      atlasImg(hero.id+'-'+(i+1),'',name)+'<strong>'+e(name)+'</strong><small>'+Math.max(Atlas.actorHits(a,hero.id),Atlas.meritScore(a,hero.id))+'/'+Atlas.thresholds[i]+' acertos ou mérito</small>'+
-    (Atlas.owns(a,hero.id)&&i<=Atlas.reached(a,hero.id)?atlasButton('equip-hero',active===hero.id&&Atlas.settingsForm(a)===i?'Equipada':'Equipar',hero.id+':'+i,'ax-sub'):'<small>Bloqueada</small>')+'</article>').join('');
-  return atlasShell('<section class="ax-screen rpg-screen"><header class="saga-head"><p class="ax-caption">'+e(pack.name)+'</p><h1>'+e(hero.name)+'</h1><p>'+e(hero.attack)+'</p></header>'+
-      '<p class="fine">Forma alcançada '+(Atlas.reached(a,hero.id)+1)+'/4 · '+e(Combat.classes[hero.id].passive)+'</p>'+variant+
-      '<p>Especial · 3 de '+e(pack.terms.energy)+' · dano ampliado em acertos.</p>'+
-      (active===hero.id?'<div class="ax-console-panel"><h2>Equipamento atual</h2>'+worldEquipment(a.rpg?.economy?.equipped,Worlds.preferences(a).universeId)+
-        '<p class="fine">'+Object.entries(stats).map(([k,v])=>e(({attack:'Ataque',defense:'Defesa',vitality:'Vitalidade',mobility:'Mobilidade',focus:'Foco'})[k])+': +'+v).join(' · ')+'</p></div>':'')+
-      '<div class="saga-roster">'+roster+'</div><h2>Especializações</h2><div class="actions">'+specs+'</div><h2>'+e(pack.terms.form)+'</h2>'+
-      '<div class="ax-form-grid">'+forms+'</div></section>','Personagens','personagens/'+hero.id,'atlas');
 }
 
 function rpgRival(){

@@ -7,8 +7,7 @@ screenshots = os.environ.get('ROTA_MAP_SCREENSHOTS')
 
 with sync_playwright() as playwright:
     browser = playwright.chromium.launch(headless=True)
-    for width, height, atlas in [(360, 640, False), (390, 800, True),
-                                 (430, 932, True), (800, 390, True)]:
+    for width, height in [(360, 640), (390, 800), (430, 932), (800, 390)]:
         context = browser.new_context(viewport={'width': width, 'height': height},
                                       is_mobile=True, has_touch=True, service_workers='block')
         page = context.new_page()
@@ -16,13 +15,7 @@ with sync_playwright() as playwright:
         page.on('pageerror', lambda error: errors.append(str(error)))
         page.goto(base + '/#inicio', wait_until='networkidle')
         page.get_by_role('button', name='Experimentar baralho').click()
-        page.get_by_role('button', name='Importar', exact=True).click()
-        if atlas:
-            page.goto(base + '/#atlas/ajustes')
-            page.locator('#rpg-universe').select_option('fiscal')
-            page.wait_for_function('document.querySelector("#save-status").hidden')
-            page.goto(base + '/#atlas/baralho/rota-contabilidade-publica-consolidado-30-v1')
-        page.get_by_role('button', name='Estudar', exact=True).first.click()
+        page.wait_for_function("location.hash === '#atlas/estudo'")
         page.locator('.arena-choice').nth(2).click()
         page.locator('[data-act="grade"]').first.click()
         page.locator('#question').get_by_text('No Manual de Contabilidade', exact=False).wait_for()

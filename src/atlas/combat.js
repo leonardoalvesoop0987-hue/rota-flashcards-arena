@@ -71,11 +71,11 @@ const Combat=(()=>{
       session.order=order.map(i=>cards[i]);session.options=order.map(i=>options[i]);if(sources)session.sources=order.map(i=>sources[i]);
     }
     const selected=profile.atlas.rpg?.team?.ally;
-    const ally=selected&&Atlas.owns(a,selected)&&Worlds.hero(a,selected).id!==Worlds.hero(a,hero).id?selected:null;
+    const ally=selected&&Atlas.owns(a,selected)&&selected!==hero?selected:null;
     return session.combat={version:1,rulesVersion:3,mode,seed:String(seed),hero,heroForm:Atlas.settingsForm(a,hero),
-      universeId:Worlds.preferences(a).universeId,heroAsset:Worlds.hero(a,hero).asset,
-      ally,allyForm:ally?Atlas.reached(a,ally):null,allyAsset:ally?Worlds.hero(a,ally).asset:null,swapWindow:false,
-      variants:structuredClone(Worlds.preferences(a).policeAvatarVariantByCareer),misses:[],
+      universeId:'aurora',heroAsset:hero,
+      ally,allyForm:ally?Atlas.reached(a,ally):null,allyAsset:ally,swapWindow:false,
+      misses:[],
       reviewEligible:session.order.map((card,i)=>{
         const deckId=session.sources?.[i]??session.deckId;if(!card?.options||!deckId)return false;
         const m=Atlas.memoryFor(a,deckId,card);return !!m&&(m.due<=Atlas.currentDay(a)||m.outcome==='miss'||m.difficulty>=3);
@@ -95,9 +95,8 @@ const Combat=(()=>{
   function swap(profile,session,ally){
     const c=session.combat;
     if(!c||session.pending||c.state!=='awaitingAnswer'||!c.swapWindow)throw Error('Troca disponível entre fases.');
-    const avatar=id=>Worlds.hero(profile.atlas,id,c.universeId,c.variants);
-    if(!Atlas.owns(profile.atlas,ally)||avatar(ally).id===avatar(c.hero).id)throw Error('Suporte inválido.');
-    c.ally=ally;c.allyForm=Atlas.reached(profile.atlas,ally);c.allyAsset=avatar(ally).asset;c.swapWindow=false;c.action='basic';
+    if(!Atlas.owns(profile.atlas,ally)||ally===c.hero)throw Error('Suporte inválido.');
+    c.ally=ally;c.allyForm=Atlas.reached(profile.atlas,ally);c.allyAsset=ally;c.swapWindow=false;c.action='basic';
   }
   function pause(session){
     const c=session.combat;if(!c||session.pending||!['awaitingAnswer','paused'].includes(c.state))throw Error('Encontro indisponível.');

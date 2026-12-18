@@ -1,5 +1,24 @@
 # Plano de execução · Atlas da Aurora
 
+## Retomada para o executor · somente Atlas da Aurora
+
+**Objetivo.** Entregar o Vale da Aurora como uma cidade de RPG de estudos. O aluno inicia ou retoma flashcards em até dois toques pela tela inicial. Cidade, campanha, personagens, chefes e inventário ficam no caminho opcional. Cobertura, revisão, domínio ativo e recompensas mudam automaticamente a partir dos registros de estudo.
+
+**Ponto de partida.** Use a pasta existente do repositório e confirme o remote e a branch rpg. Confira as mudanças locais antes de editar. A remoção de Código Fiscal e Operação Rota está no código da cópia de trabalho. A distribuição local só inclui o Aurora. Os arquivos-fonte dos temas anteriores ficam como acervo, fora da distribuição. Preserve tudo que já estiver em andamento. A carreira acadêmica continua independente da ambientação, inclusive nas áreas Fiscal e Policial.
+
+| Ordem | Entrega | Quando considerar concluída |
+|---|---|---|
+| 1 | Conferir o Início, o caminho direto de estudo e a cidade já presentes na cópia de trabalho. Reusar a fila, o snapshot da sessão e os destinos existentes. | Medir início, retomada, seleção de disciplina e demonstração. O primeiro cartão aceita resposta em até dois toques. Trocar de rota ou recarregar conserva a pergunta e a dificuldade pendente. |
+| 2 | Completar a fatia do Vale em Contabilidade Pública. Usar dois prédios funcionais na cidade, uma região, painel de missão, sessão, resultado e retorno ao mapa. | Percurso completo em 390 × 844 e desktop. O jogador pode chegar ao estudo pelo Início ou pelo mapa. O mapa comunica cobertura, revisão e domínio de forma distinta, em cima dos dados acadêmicos reais. |
+| 3 | Fazer a progressão aparecer no cenário. Usar os recibos de recompensa existentes para crédito automático. Apresentar no conjunto inicial um prédio que muda de estado e uma rota de revisão. | O mapa responde à gravação do estudo. Repetir, recarregar, restaurar ou abrir outra aba mantém um único recibo por benefício. A fila e a agenda de revisão ficam equivalentes às da base. |
+| 4 | Fechar a fatia antes de expandir. Medir toque, teclado, tempo de resposta, uso offline e atualização da PWA. Em seguida completar os seis destinos do Vale e levar o mesmo fluxo aos demais territórios do Aurora. | Passar pelos [critérios de aceitação](upgrade/CRITERIOS_DE_ACEITACAO.md) aplicáveis. Comparar o build com uma sessão em aberto e perfis das três versões de backup. Ampliar a arte só depois de medir o piloto. |
+
+**Proteções.** Preserve os arquivos atuais de personagens, formas, fusões, inimigos protegidos e chefões do Aurora. Confira os 283 hashes marcados no [inventário](upgrade/INVENTARIO.csv). A apresentação pode mudar com escala, enquadramento, sombra, iluminação e efeitos externos. Backups e perfis dos temas anteriores devem abrir no Aurora com baralhos, histórico, estatísticas, conquistas, configurações e sessões preservados. Mantenha a PWA, o armazenamento local e os modos de intensidade do estudo. Energia, itens e conquistas jamais condicionam o acesso ao conteúdo acadêmico.
+
+**Material de execução.** Use o [roadmap](upgrade/ROADMAP.md), os [mapas](upgrade/MAPAS.md), os [fluxos de interface](upgrade/UX_UI.md), a [arquitetura](upgrade/ARQUITETURA.md) e a [prancha da fatia Aurora](upgrade/evidencias/conceito-fatia.jpg). As seções históricas abaixo e a [auditoria comparativa](upgrade/AUDITORIA.md) registram a evolução do projeto. Este bloco prevalece para o próximo trabalho. A publicação é uma etapa separada e depende de autorização.
+
+---
+
 **Gate atual:** aprovar as sete fichas refeitas, quatro poses de ação por personagem. Os documentos descrevem o projeto e o fluxo da Vercel. Nesta etapa as alterações são restritas a `docs/rpg/`. A implementação e o Preview funcional começam depois da aprovação das fichas. Cada fase só está concluída quando o fluxo da fase estiver funcional em Preview e os testes de aceitação tiverem evidência.
 
 ## 12. Contrato técnico
@@ -199,3 +218,14 @@ Estado inicial registrado: mapa atual visto no Preview em 390×844 e treino atua
 ## Entrega RPG 3
 
 O código de universos, aprendizagem, combate, economia, campanhas e concursos está em src/atlas. Consulte GDD.md para as regras atuais, ARTE.md para os recursos e QA.md para as verificações. A publicação destina-se somente ao Preview da branch rpg.
+
+## Reestruturação do Atlas da Aurora
+
+A próxima etapa mantém a referência da branch `rpg` e parte da [auditoria em 9cab65d](upgrade/AUDITORIA.md). O histórico acima registra entregas anteriores e permanece como base de consulta. Para decisões futuras sobre hub, campanha e arena, seguir o planejamento abaixo.
+
+- [Referências](upgrade/REFERENCIAS.md) e [direção artística](upgrade/DIRECAO_ARTISTICA.md)
+- [Game design](upgrade/GAME_DESIGN.md), [mapas](upgrade/MAPAS.md) e [UX/UI](upgrade/UX_UI.md)
+- [Personagens](upgrade/PERSONAGENS.md) e [inventário de assets](upgrade/ASSETS.md)
+- [Arquitetura](upgrade/ARQUITETURA.md), [roadmap](upgrade/ROADMAP.md) e [critérios de aceitação](upgrade/CRITERIOS_DE_ACEITACAO.md)
+
+Decisão de planejamento: colocar **Estudar agora** e **Continuar sessão** no início, com limite de dois toques até o primeiro cartão. Progredir automaticamente com evidência acadêmica e manter exploração e sistemas complementares opcionais. Preservar os arquivos dos personagens e chefões do Atlas da Aurora por hash. A primeira fatia proposta usa Contabilidade Pública e cobre cidade, território, missão, flashcards, recompensa e mudança visual do mapa. O produto oferece somente o Atlas da Aurora. Perfis e backups dos antigos universos abrem no Aurora e preservam estudos e progressão. A documentação anterior serve de registro histórico. O roadmap expande a cidade e os territórios do próprio Aurora.

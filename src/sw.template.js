@@ -1,13 +1,8 @@
 'use strict';
 
 const cacheName = 'rota-flashcards-shell-__BUILD_ID__';
-const poseCache = cacheName + '-poses';
-const packCache = cacheName + '-packs';
-const packFiles = __PACK_FILES__;
-const packBytes = __PACK_BYTES__;
 const assetHashes = __ASSET_HASHES__;
 const assetCache = 'rota-flashcards-assets-v1';
-const pinCache = 'rota-flashcards-pack-pins-v1';
 const shell = __SHELL_FILES__.map(path => new URL(path, self.registration.scope).href);
 const scopePath = new URL(self.registration.scope).pathname;
 const indexUrl = new URL('index.html', self.registration.scope).href;
@@ -28,6 +23,7 @@ self.addEventListener('activate', event => {
     await Promise.all(keys.filter(key => key.startsWith('rota-flashcards-shell-') && !key.endsWith('-poses') && !key.endsWith('-packs') && key !== cacheName)
       .map(key => caches.delete(key)));
     await cleanupAssets();
+    await caches.delete('rota-flashcards-pack-pins-v1');
     await self.clients.claim();
   })());
 });
@@ -68,14 +64,32 @@ self.addEventListener('fetch', event => {
     })());
     return;
   }
-  if (url.pathname.startsWith(scopePath + 'poses/') || url.pathname.startsWith(scopePath + 'universes/')) {
-    event.respondWith(loadAsset(url.href));
+  if (!shell.includes(url.href)) {
+    if (['poses/','atlas/','desktop/'].some(path=>url.pathname.startsWith(scopePath+path)))
+      event.respondWith(loadAsset(url.href));
     return;
   }
-  if (!shell.includes(url.href)) return;
   event.respondWith((async () => {
     const cache = await caches.open(cacheName);
     return await cache.match(request) || fetch(request);
+  })());
+});
+
+self.addEventListener('message',event=>{
+  if(event.data?.type!=='prepare-atlas'||!event.ports?.[0])return;
+  event.waitUntil((async()=>{
+    const paths=event.data.paths;
+    let ok=Array.isArray(paths)&&paths.length>0&&paths.length<=8&&paths.every(p=>typeof p==='string'&&Object.hasOwn(assetHashes,p));
+    if(ok)try{
+      const shellCache=await caches.open(cacheName),assets=await caches.open(assetCache);
+      for(const path of paths){
+        const href=new URL(path,self.registration.scope).href;
+        if(shell.includes(href)){if(!await shellCache.match(href))ok=false;continue;}
+        const response=await loadAsset(href);
+        if(!response.ok||!await assets.match(assetKey(path)))ok=false;
+      }
+    }catch{ok=false;}
+    event.ports[0].postMessage({ok});
   })());
 });
 
@@ -110,42 +124,3 @@ async function loadAsset(href){
   }
   return response;
 }
-
-self.addEventListener('message',event=>{
-  const {action,pack}=event.data??{},port=event.ports?.[0];
-  if(!port||!Object.hasOwn(packFiles,pack))return;
-  event.waitUntil((async()=>{
-    const cache=await caches.open(assetCache),files=packFiles[pack];
-    const pins=await caches.open(pinCache),pinKey=new URL('pack-pin/'+pack,self.registration.scope).href;
-    if(action==='pack-info'){
-      const cached=await Promise.all(files.map(p=>cache.match(assetKey(p))));
-      port.postMessage({done:true,bytes:packBytes[pack],cached:cached.filter(Boolean).length,total:files.length,pinned:!!await pins.match(pinKey)});return;
-    }
-    if(action==='remove-pack'){
-      await Promise.all(files.map(p=>cache.delete(assetKey(p))));
-      await pins.delete(pinKey);
-      port.postMessage({done:true});return;
-    }
-    if(action!=='download-pack')return;
-    let cancelled=false;
-    port.onmessage=message=>{if(message.data?.action==='cancel')cancelled=true;};
-    try{
-      await pins.put(pinKey,new Response('1'));
-      let current=0;
-      for(let i=0;i<files.length;i+=8){
-        if(cancelled){port.postMessage({done:true,cancelled:true});return;}
-        await Promise.all(files.slice(i,i+8).map(async p=>{
-          const url=new URL(p,self.registration.scope).href,key=assetKey(p);
-          if(!await cache.match(key)){
-            const response=await loadAsset(url);
-            if(!response.ok)throw Error('Falha ao baixar o pacote.');
-            await cache.put(key,response);
-          }
-          current++;
-        }));
-        port.postMessage({current,total:files.length});
-      }
-      port.postMessage({done:true});
-    }catch(error){port.postMessage({error:error.message});}
-  })());
-});

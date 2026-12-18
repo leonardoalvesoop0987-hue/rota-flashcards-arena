@@ -12,7 +12,7 @@ function atlasMenuStyle(scene) {
   return '--menu-scene:url('+atlasAsset(scene)+');--menu-desktop:url('+atlasDesktop(scene)+')';
 }
 function atlasMenuHeading(name,note='',actions='',scene='vale') {
-  const [caption,icon]=menuMeta[page()[0]]||[Worlds.pack(data.atlas).name,'map'];
+  const [caption,icon]=menuMeta[page()[0]]||[Worlds.name,'map'];
   return '<header class="ax-menu-heading" style="'+atlasMenuStyle(scene)+'"><div class="ax-menu-heading-copy">'+
     '<p class="ax-caption">'+atlasIcon(icon)+e(caption)+'</p><h1>'+e(name)+'</h1>'+
     (note?'<p class="ax-menu-note">'+e(note)+'</p>':'')+

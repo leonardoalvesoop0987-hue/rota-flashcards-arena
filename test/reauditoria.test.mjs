@@ -45,11 +45,8 @@ test('forma temporária mantém duração e recarga no snapshot',()=>{
   assert.equal(api.Combat.validate(structuredClone(c)),true);
 });
 
-test('duplas fiscais usam três pares distintos e torneio reserva o campeão',()=>{
-  const p=profile();api.Worlds.select(p.atlas,{universeId:'fiscal'});
-  const pairs=['rotara','beijaruja','capitatu'].map(id=>api.Worlds.fusionPair(p.atlas,id,[])
-    .map(h=>api.Worlds.hero(p.atlas,h).id).join('+'));
-  assert.deepEqual(pairs,['fiscal-1+fiscal-2','fiscal-1+fiscal-3','fiscal-2+fiscal-3']);
+test('torneio reserva o campeão para o encontro final',()=>{
+  const p=profile();
   const s={id:'final',order:[{id:'c',topic:'Soma'}],options:[[0,1]],pos:0};
   assert.equal(api.Combat.start(p,s,{mode:'tournament'}).enemy,'campeao');
 });

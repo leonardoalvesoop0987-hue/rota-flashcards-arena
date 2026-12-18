@@ -12,16 +12,33 @@ function profile(){
   api.applyDeck(d,{format:'rota-flashcards.deck',schemaVersion:1,deckId:'teste',revision:1,title:'Teste',subject:'Tema',source:'Teste',cards});
   return d;
 }
-test('universos preservam classes, carreira e variantes independentes',()=>{
-  const d=profile(),a=d.atlas;
-  api.Worlds.select(a,{universeId:'operacao',career:{id:'fiscal'},variant:{id:'pc',value:'f'}});
-  assert.equal(api.Worlds.pack(a).avatars.length,5);
-  assert.equal(api.Worlds.hero(a,'lume').asset,'pc-f');
-  api.Worlds.select(a,{universeId:'fiscal'});
-  assert.equal(api.Worlds.pack(a).avatars.length,3);
-  api.Worlds.select(a,{universeId:'operacao'});
-  assert.equal(api.Worlds.hero(a,'lume').asset,'pc-f');
-  assert.equal(a.rpg.career.id,'fiscal');
+test('backups dos universos antigos abrem no Aurora e conservam carreira, sessão e economia',async()=>{
+  for(const universeId of ['fiscal','operacao']){
+    const d=profile(),a=d.atlas;
+    api.Worlds.select(a,{career:{id:'fiscal'},experience:'light',goalCards:35});
+    api.Economy.credit(a,'seed',{gold:50},'Teste');
+    a.rpg.base={version:1,level:2,vehicle:4};
+    api.begin(d,'teste',{mode:'game'});api.Combat.start(d,d.active,{mode:'duel'});
+    api.reveal(d,d.active.id,0,0);
+    a.rpg.preferences.universeId=universeId;
+    a.rpg.preferences.policeAvatarVariantByCareer={pc:'f'};
+    Object.assign(d.active.combat,{universeId,heroAsset:'legacy-avatar',variants:{pc:'f'}});
+    const restored=await api.readAtlasBackup(await api.makeAtlasBackup(d));
+    assert.equal(restored.atlas.rpg.preferences.universeId,'aurora');
+    assert.equal(restored.atlas.rpg.preferences.experience,'light');
+    assert.equal(restored.atlas.rpg.preferences.goalCards,35);
+    assert.equal(restored.atlas.rpg.career.id,'fiscal');
+    assert.equal(restored.atlas.rpg.base.vehicle,4);
+    assert.equal(restored.atlas.rpg.economy.balances.gold,50);
+    assert.equal(restored.decks[0].deck.deckId,'teste');
+    assert.equal(restored.active.id,d.active.id);
+    assert.equal(restored.active.pending.outcome,d.active.pending.outcome);
+    assert.equal(restored.active.combat.hero,d.active.combat.hero);
+    assert.equal(restored.active.combat.heroAsset,'legacy-avatar');
+    api.Worlds.ensure(restored.atlas);
+    assert.equal(restored.atlas.rpg.preferences.universeId,'aurora');
+    assert.ok(api.Combat.resolve(restored,restored.active,1));
+  }
 });
 test('cinco alternativas, aprendizagem e recibos de combate',()=>{
   const d=profile();api.begin(d,'teste',{mode:'game'});api.Combat.start(d,d.active,{mode:'duel'});
@@ -130,11 +147,7 @@ test('classificação manual e prestígio preservam histórico',()=>{
   assert.equal(d.atlas.rpg.learning.tags['teste/c0'],'contrast');
   assert.equal(api.Learning.dimension(d.decks[0].deck.cards[0],'contrast'),'contrast');
   assert.throws(()=>api.Economy.prestige(d));
-  api.Worlds.select(d.atlas,{universeId:'operacao'});
-  api.Economy.credit(d.atlas,'seed',{gold:50},'Teste');
-  api.Economy.upgradeBase(d.atlas);assert.equal(api.Economy.base(d.atlas).level,1);
-  assert.equal(d.atlas.rpg.economy.balances.gold,20);
-  api.Economy.vehicle(d.atlas,4);assert.equal(api.Economy.base(d.atlas).vehicle,4);
+
 });
 test('fusão distribui cartões únicos e permite treino simplificado',()=>{
   const d=profile();const row=d.decks[0];const second=structuredClone(row);

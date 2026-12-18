@@ -170,6 +170,7 @@ async function studyAction(key,value) {
         const receipt=Atlas.apply(d.atlas,d,attempt,s.order[s.pos]);
         Learning.record(d.atlas,attempt,s.order[s.pos],d);
         Economy.rewards(d.atlas,attempt,receipt,s.order[s.pos]);
+        StudyPlan.settle(d);
         const finished=d.sessions.at(-1);
         if(base.done&&finished.combat)Combat.finish(d,finished);
         if(base.done&&s.examId){
@@ -192,7 +193,7 @@ async function studyAction(key,value) {
       const after=sessionSnapshot(data.active);
       const advance=()=>{
         if(location.hash!==studyRoute||after!==sessionSnapshot(data.active))return;
-        if(reward.done)go(inAtlas?'episodio/'+reward.id:'resultado/'+reward.id);
+        if(reward.done)go(inAtlas&&!s.studyFlow?'episodio/'+reward.id:'resultado/'+reward.id);
         else {
           render();
           focusNode($('question'));
@@ -226,6 +227,7 @@ async function studyAction(key,value) {
 }
 
 async function handle(key,value) {
+  if(key.startsWith('city-'))return cityAction(key.slice(5),value);
   if(key.startsWith('act-'))return activityAction(key.slice(4),value);
   if(key.startsWith('rpg-'))return rpgAction(key.slice(4),value);
   if(key.startsWith('atlas-'))return atlasAction(key.slice(6),value);
@@ -280,10 +282,12 @@ async function handle(key,value) {
     case 'result-review': {
       const session=data.sessions.find(s=>s.id===value);
       const here=new Set(data.attempts.filter(r=>r.sessionId===value).map(r=>r.deckId+'/'+r.cardId));
-      const pending=reviewQueue(data).filter(r=>here.has(r.deckId+'/'+r.cardId));
+      const pending=session?.studyFlow?[...new Map(data.attempts.filter(r=>r.sessionId===value&&
+        (r.outcome==='miss'||r.outcome==='skip'||r.recalled===false)).map(r=>[r.deckId+'/'+r.cardId,r])).values()]:
+        reviewQueue(data).filter(r=>here.has(r.deckId+'/'+r.cardId));
       if(!pending.length){notify('Esses cartões já saíram da fila de revisão.');render();break;}
       if(page()[2]){
-        await startSagaSession(d=>sagaStudyItems(d,pending),{type:'review'});
+        await startSagaSession(d=>sagaStudyItems(d,pending),{type:'review',automatic:!!session?.studyFlow});
       }else await startStudy(session.deckId,{type:'review',cardIds:pending.map(r=>r.cardId)});
       break;
     }
@@ -360,7 +364,7 @@ document.addEventListener('click',event=>{
 });
 document.addEventListener('change',event=>{
   const field=event.target;
-  if(['rpg-universe','rpg-experience','rpg-goal','rpg-career','rpg-career-label','rpg-exam-template'].includes(field.id)||field.id.startsWith('rpg-variant-'))actionEvent(()=>rpgPreference(field));
+  if(['rpg-experience','rpg-goal','rpg-career','rpg-career-label','rpg-exam-template'].includes(field.id))actionEvent(()=>rpgPreference(field));
   if(field.id==='atlas-territory-select')go(atlasMapRoute(field.value));
   if(field.id==='rpg-shop-filter')for(const item of document.querySelectorAll('#rpg-shop-grid [data-rarity]'))item.hidden=!!field.value&&item.dataset.rarity!==field.value;
   if(field.id==='rpg-map-world')actionEvent(()=>rpgAction('map-world',field.value));
@@ -422,7 +426,7 @@ document.addEventListener('keydown',event=>{
     if(i!==undefined){event.preventDefault();primeSound();actionEvent(()=>handle('choose',i));}
   }
 });
-dialog.addEventListener('close',()=>{modalAction=modalDownload=null;});
+dialog.addEventListener('close',()=>{if(!dialog.open)modalAction=modalDownload=null;});
 window.addEventListener('hashchange',()=>{
   if(dialog.open)dialog.close();
   if(powerDialog.open)cancelPower();

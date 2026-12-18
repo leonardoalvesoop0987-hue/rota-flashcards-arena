@@ -1,10 +1,6 @@
 async function rpgAction(key,value){
   switch(key){
     case 'quick-topic': return rpgAction('topic',$('rpg-quick-topic').value);
-    case 'quick-travel': {
-      const [deckId,module,topic]=JSON.parse($('rpg-quick-topic').value);
-      await mutate(d=>Economy.travel(d,deckId,{module,topic}));render();return;
-    }
     case 'topic': {
       const [deckId,module,topic,kind]=JSON.parse(value);
       return startSagaSession(d=>{
@@ -47,36 +43,6 @@ async function rpgAction(key,value){
     }
     case 'equip':
       await mutate(d=>Economy.equip(d.atlas,value));render();return;
-    case 'offline': {
-      if(!('serviceWorker' in navigator))throw Error('O cache offline exige HTTPS.');
-      const registration=await navigator.serviceWorker.ready;
-      const [action,pack]=value.split(':');
-      const send=op=>new Promise((resolve,reject)=>{
-        const channel=new MessageChannel();
-        channel.port1.onmessage=event=>{
-          const m=event.data;
-          if(m.error){channel.port1.close();reject(Error(m.error));}
-          else if(m.done){channel.port1.close();resolve(m);}
-          else notify('Download '+m.current+'/'+m.total);
-        };
-        registration.active.postMessage({action:op,pack},[channel.port2]);
-      });
-      if(action==='download-pack'){
-        const info=await send('pack-info');
-          const storage=await navigator.storage?.estimate?.().catch(()=>null);
-          openDialog('Baixar universo offline','<p>'+Math.ceil(info.bytes/1048576)+' MB · '+info.cached+'/'+info.total+' arquivos em cache.</p>'+
-            (storage?.quota?'<p class="fine">Espaço estimado disponível · '+Math.floor((storage.quota-storage.usage)/1048576)+' MB.</p>':'')+
-            '<p>Feche a janela de progresso para cancelar. Os arquivos válidos ficam disponíveis para retomada.</p>',
-            info.cached?'Retomar download':'Baixar',()=>{setTimeout(()=>actionEvent(()=>downloadWorldPack(registration,pack)),0);});return;
-      }
-      await send(action);notify('Cache atualizado.');return;
-    }
-    case 'base-upgrade':
-      await mutate(d=>Economy.upgradeBase(d.atlas));render();return;
-    case 'vehicle':
-      await mutate(d=>Economy.vehicle(d.atlas,Number(value)));render();return;
-    case 'travel':
-      await mutate(d=>Economy.travel(d,value));go('rpg-campaign');render();return;
     case 'prestige':
       openDialog('Confirmar prestígio','<p>Seu progresso e sua coleção serão preservados.</p>','Confirmar',async()=>{
         await mutate(d=>Economy.prestige(d));render();notify('Prestígio registrado.');
@@ -99,7 +65,7 @@ async function rpgAction(key,value){
       const ally=$('rpg-ally').value;
       await mutate(d=>{
         const hero=Atlas.actor(d.atlas);
-        if(ally&&(!Atlas.owns(d.atlas,ally)||Worlds.hero(d.atlas,ally).id===Worlds.hero(d.atlas,hero).id))throw Error('Escolha outro avatar.');
+        if(ally&&(!Atlas.owns(d.atlas,ally)||ally===hero))throw Error('Escolha outro avatar.');
         const r=Worlds.ensure(d.atlas);r.team??={affinity:0};r.team.ally=ally||null;
       });render();return;
     }
@@ -177,31 +143,10 @@ async function rpgPreference(field){
   }
   await mutate(d=>{
     if(id==='rpg-exam-template')return;
-    if(id==='rpg-universe')Worlds.select(d.atlas,{universeId:value});
-    else if(id==='rpg-experience')Worlds.select(d.atlas,{experience:value});
+    if(id==='rpg-experience')Worlds.select(d.atlas,{experience:value});
     else if(id==='rpg-goal')Worlds.select(d.atlas,{goalCards:Number(value)});
     else if(id==='rpg-career')Worlds.select(d.atlas,{career:{id:value,label:value==='outras'?'Outra carreira':''}});
     else if(id==='rpg-career-label')Worlds.select(d.atlas,{career:{id:'outras',label:value}});
-    else if(id.startsWith('rpg-variant-'))Worlds.select(d.atlas,{variant:{id:id.slice(12),value}});
   });
   render();focusNode($(id));
-}
-async function downloadWorldPack(registration,pack){
-  const channel=new MessageChannel();let finished=false;
-  openDialog('Download do universo','<p id="pack-progress" role="status">Preparando download…</p>'+
-    '<progress id="pack-meter" max="1" value="0"></progress>',null,null);
-  const cancel=()=>{if(!finished)channel.port1.postMessage({action:'cancel'});};
-  dialog.addEventListener('close',cancel,{once:true});
-  await new Promise((resolve,reject)=>{
-    channel.port1.onmessage=event=>{
-      const m=event.data;
-      if(m.error||m.done){finished=true;channel.port1.close();m.error?reject(Error(m.error)):resolve(m);return;}
-      if($('pack-progress'))$('pack-progress').textContent='Baixando '+m.current+' de '+m.total+' arquivos.';
-      if($('pack-meter')){$('pack-meter').max=m.total;$('pack-meter').value=m.current;}
-    };
-    registration.active.postMessage({action:'download-pack',pack},[channel.port2]);
-  }).then(result=>{
-    if(dialog.open)dialog.close();
-    notify(result.cancelled?'Download pausado. Os arquivos válidos foram mantidos.':'Universo disponível offline.');
-  },error=>{if(dialog.open)dialog.close();throw error;});
 }

@@ -1,0 +1,919 @@
+﻿arquivo;universo;familia;decisao;protegido;formato;largura;altura;bytes;sha256;origem_no_manifesto
+assets/atlas/ach-b01.svg;aurora;conquistas;Preservar;;svg;64;64;342;61b4b465264af98d72d2f32f1f21f727be5a8a160a35561872fb04e3d5b4ca57;
+assets/atlas/ach-c01.svg;aurora;conquistas;Preservar;;svg;64;64;360;8d76ba987d39e9ca3d664647b37835ffbd5abc830b62b65e809d46682296109b;
+assets/atlas/ach-d01.svg;aurora;conquistas;Preservar;;svg;64;64;350;b9be5940a2aebe5f62a08b8f6503f1d47c93dd727298fbeffd4e628660dbf7ad;
+assets/atlas/ach-d02.svg;aurora;conquistas;Preservar;;svg;64;64;340;63e0688a3bdba3d64af898a90b43613c8223e8ece119b5ac9addf2be53152f7f;
+assets/atlas/ach-e01.svg;aurora;conquistas;Preservar;;svg;64;64;360;2d5e985f037b4df1efed67b657f17a2b2f97c2ab06614083ea2d7b8988b7c6e8;
+assets/atlas/ach-e02.svg;aurora;conquistas;Preservar;;svg;64;64;346;856b19f07dcd1fbf51eaf743c992ed2544ffc87193192b4893631a6e8655b167;
+assets/atlas/ach-e03.svg;aurora;conquistas;Preservar;;svg;64;64;351;8f8331d05bdf6da0a46f3e0305c2c06c3fc85ab3b4c1488f7251f29a2f61b951;
+assets/atlas/ach-r01.svg;aurora;conquistas;Preservar;;svg;64;64;338;0ffae4f8393d63860ab9766ae9787cc83732232c93ccf22279b15d390da7ebb7;
+assets/atlas/ach-r02.svg;aurora;conquistas;Preservar;;svg;64;64;342;8f29b808f8930023cc350331a5151abc15edc642040e2836721957da2970b9bc;
+assets/atlas/ach-s01.svg;aurora;conquistas;Preservar;;svg;64;64;329;af8458e34bc619551d8d50bb0947c98be55a21622f08032ca1849f6aabd10554;
+assets/atlas/balanco.webp;aurora;cenarios;Reutilizar;;webp;512;479;75952;8109abdcc51fbbfbc42a18b974fb7b8747d58992c0581566ba44adb000e04cc3;
+assets/atlas/beijaruja.webp;aurora;criaturas e elenco;Preservar;sim;webp;480;458;71564;8490922139fde48b6eaf316535322daadea434f458fdbe1699e9c8dc4a8dff78;
+assets/atlas/bento-1.webp;aurora;criaturas e elenco;Preservar;sim;webp;268;365;28640;5a5a605ced90212a0122cd22629b88989cf40792d8994c73fc96d70f981497b0;
+assets/atlas/bento-2.webp;aurora;criaturas e elenco;Preservar;sim;webp;263;365;35872;95951d17ee2f6aeb01a43ea1ad1c183f50243d2bb0226919405c0a88e86d637e;
+assets/atlas/bento-3.webp;aurora;criaturas e elenco;Preservar;sim;webp;286;365;45766;d2c1c4c8c92fa36074c86b0dd8bc33ffdaaad11b8f5b6b7881a9a9e3fba1ef34;
+assets/atlas/bento-4.webp;aurora;criaturas e elenco;Preservar;sim;webp;320;352;52078;b7ff695666385521186828f561c2c6b1d640018313b741e0f1b7a69985b8835d;
+assets/atlas/capitatu.webp;aurora;criaturas e elenco;Preservar;sim;webp;480;475;90120;af249ac13dcc5ffe286adf6dda5c730a2b300588d0637ebb0310472db7a73392;
+assets/atlas/dorso-1.webp;aurora;criaturas e elenco;Preservar;sim;webp;255;365;41318;783bab5a25bc45a467da20b1f9a86e2b2045db4fef2e567f3b99bdce30aee666;
+assets/atlas/dorso-2.webp;aurora;criaturas e elenco;Preservar;sim;webp;302;365;57382;886b236ab9b2a1b9d400c8e9f0e34b09a9929d5e20a3c6a072dcdbec2d842013;
+assets/atlas/dorso-3.webp;aurora;criaturas e elenco;Preservar;sim;webp;300;365;58768;6e6598f9350989e53e391b6b20406dca31bec17792faf7131689a04e759eadd8;
+assets/atlas/dorso-4.webp;aurora;criaturas e elenco;Preservar;sim;webp;320;334;54084;46ed0a392197ea675e3d3025816b1696cb82a002798f97f28725a76d6f400d00;
+assets/atlas/guara-1.webp;aurora;criaturas e elenco;Preservar;sim;webp;230;365;32242;5eb25df8ebaa85aa530fb4500e12ae8ed22a8e01fec78cf906ecbf6a7a86a38b;
+assets/atlas/guara-2.webp;aurora;criaturas e elenco;Preservar;sim;webp;281;365;42114;a45afa33d3e560ac3fd677cdb3809880265aed1fb735b776803c306a18f67ef2;
+assets/atlas/guara-3.webp;aurora;criaturas e elenco;Preservar;sim;webp;271;365;49018;44ccc6ac7f912cc233b459de899625b113638a0b3479e8b3fbde36509e00ff50;
+assets/atlas/guara-4.webp;aurora;criaturas e elenco;Preservar;sim;webp;318;365;53532;c73ea90f7add1bca684a39383a0269c89a9e6a8044ec52674c62a68ba3434576;
+assets/atlas/guardian-1.webp;aurora;criaturas e elenco;Preservar;sim;webp;328;328;54966;72e5687c971610c1549173fc9647806120a34092e4853d4a76284a1bb40d9768;
+assets/atlas/guardian-2.webp;aurora;criaturas e elenco;Preservar;sim;webp;328;328;67400;e64c8109092e1a938c53cd1255a63da5e244f064506bfefca70fd8856bbc6e2f;
+assets/atlas/guardian-3.webp;aurora;criaturas e elenco;Preservar;sim;webp;328;325;43560;45aabe2300d9c7de7122900eec1f3162a360b2858860ed213bb7cbb095257962;
+assets/atlas/guardian-4.webp;aurora;criaturas e elenco;Preservar;sim;webp;328;328;61064;8d3e75c3f718a7b13e92d1d58be3bf85ce46ef5af96689eb3221ddc1890f37f3;
+assets/atlas/guardian-5.webp;aurora;criaturas e elenco;Preservar;sim;webp;328;328;62336;c9cb5ff14a8283beaf980362cd224493e62e713c1036429f540de102dfb90c5f;
+assets/atlas/guardian-6.webp;aurora;criaturas e elenco;Preservar;sim;webp;328;328;55590;39ccee4885c7cbbe9e2f80d40649fa1e5fa88592c1690e33212581df628ad3c3;
+assets/atlas/landmark-castle.webp;aurora;marcos;Reutilizar;;webp;176;172;12782;53f4d31d981c0d27d813431774814989c2ea931c4fcb58335497d7320cb2497a;
+assets/atlas/landmark-guardian.webp;aurora;criaturas e elenco;Preservar;sim;webp;176;158;15346;acd65a3e2857212e570c87ecd72415adfe8f7a1e3f158081409ff96cdf67cd06;
+assets/atlas/landmark-lodge.webp;aurora;marcos;Reutilizar;;webp;176;170;15476;b18105b4bb5ff9bfe3953a0ae222b61030691bf163f54b1e8abc59bfe3c458c2;
+assets/atlas/landmark-mural.webp;aurora;marcos;Reutilizar;;webp;176;169;11528;b50509f1df111e7e8aacec10253003342b7571ee6375921c8273864b9edbdae0;
+assets/atlas/landmark-observatory.webp;aurora;marcos;Reutilizar;;webp;176;176;12986;ce209ab9b630805f9f7c62235dde760a987c496637a27f357daad9f8a2de1fd4;
+assets/atlas/landmark-portal.webp;aurora;marcos;Reutilizar;;webp;176;172;15870;e4dfd9cff6330fe640b326563abf9f8acfde93468c1731c1e4bac94c9b5cacc0;
+assets/atlas/landmark-vault.webp;aurora;marcos;Reutilizar;;webp;176;159;13136;dfc155c2150a016046a70fd62a1b485da70e04670d8bd6ec25c45ffd43981a0d;
+assets/atlas/lume-1.webp;aurora;criaturas e elenco;Preservar;sim;webp;257;365;30426;b4bc70de772bbfcd6fb2fe76aa6e511aa384c8077072dd5c32ac1bc10cf00cec;
+assets/atlas/lume-2.webp;aurora;criaturas e elenco;Preservar;sim;webp;286;365;44478;7f5c4a6c80e0d135c5d880391f4dc1436d69aa1bb29c229996fee2a0bae7ac5c;
+assets/atlas/lume-3.webp;aurora;criaturas e elenco;Preservar;sim;webp;303;365;40878;eb3650c2a05aa2b148d1e853431be4dc663b645d5462463caedb2af0c9891f64;
+assets/atlas/lume-4.webp;aurora;criaturas e elenco;Preservar;sim;webp;318;365;61148;59269e3ef79a64d17445226a0587c7d4cce78db37904b9c229fb1f0548d43671;
+assets/atlas/nara-1.webp;aurora;criaturas e elenco;Preservar;sim;webp;258;365;31964;84e78242e40709a4d300c3705d45e90489ee35f1eac7fd2f4b402b104ddf41bf;
+assets/atlas/nara-2.webp;aurora;criaturas e elenco;Preservar;sim;webp;284;365;49024;f6f1479bba836c951e55db5d0ed7500ce197d00cb418fe0dd56644507497b3e2;
+assets/atlas/nara-3.webp;aurora;criaturas e elenco;Preservar;sim;webp;286;365;53226;1516833283d12f1181d94c475f71406285905ff88748128268e89e234a099efc;
+assets/atlas/nara-4.webp;aurora;criaturas e elenco;Preservar;sim;webp;320;351;61508;4ca39077eabaa7ee3fd93e9a86291fa8ebea8260cd0375b0e67566a146df45ba;
+assets/atlas/procurados.webp;aurora;cenarios;Reutilizar;;webp;960;720;139860;44cd18cbb52f589564e95c007562ab8fa1322e16aa065af06364a8e5e2a5492b;
+assets/atlas/rota-1.webp;aurora;criaturas e elenco;Preservar;sim;webp;400;520;47592;96570ac057b12a0cca366a2d6e600751be5167080bf61e94903a5349f2a111af;
+assets/atlas/rota-2.webp;aurora;criaturas e elenco;Preservar;sim;webp;366;520;66620;12e10bfa4bbfdf72d2746f3db9dd24cb22c1df8c2f31250816794549eee2fd43;
+assets/atlas/rota-3.webp;aurora;criaturas e elenco;Preservar;sim;webp;373;520;86782;6b0c411bfb2ffefdf618e7a670a73c4ed734d802ec793bb2fa6aca40082f045d;
+assets/atlas/rota-4.webp;aurora;criaturas e elenco;Preservar;sim;webp;420;467;80968;aae1bc138905a231fb1fd7a022133252ada29fcbc380da32bb03249b77388a65;
+assets/atlas/rota-fight-guard.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;30726;bba57f7378e28fdcc028e6bdfce1f36ded6cfd27815fdf5b93a99be3e081febd;
+assets/atlas/rota-fight-hit.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;33002;850cfeb6fbb49dfc5c0a70edc689cb38482d0e9156213667879575b427b6d5f9;
+assets/atlas/rota-fight-kick.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;29536;60e8c398d3c310343e23a2e08741a3d6e258957e3553ea72c04e7b487bd0e66e;
+assets/atlas/rota-fight-punch.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;32596;1d7d1cfac21a5d07fcd4cbd09b102b2ef219e9dd1af1e1649350cf6139c2e8ba;
+assets/atlas/rota-fight-win.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;30456;5f84c4718042f4141b52f9c5e4d451f419b87708a5c83d24045c9b32fac13109;
+assets/atlas/rotara.webp;aurora;criaturas e elenco;Preservar;sim;webp;478;480;67530;89af406579162cff59e861055e8d15d604bfe2349a16fe5bdd36bc8461d18d0a;
+assets/atlas/sentinel-fight-attack.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;49202;f152de13662863d6795a6839db3730207f873c2b8efe973d7cd173ef61e70bb7;
+assets/atlas/sentinel-fight-fall.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;31206;00693cb515a890a890e1944c2b590eb5fa0003757dbfa5ee512fbeb9c55d6717;
+assets/atlas/sentinel-fight-guard.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;57032;ece515d08c46dd617b560e09ad78dda37af45a9e04decda7d210e67fb8918fa0;
+assets/atlas/sentinel-fight-hit.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;54552;348d95232a967b39fd3200015b6bb14bffb703f0c9570c3d7e661df1df4d2bb6;
+assets/atlas/sentinel-fight-laugh.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;58640;ad1928dd3a1de2a8ef95ebfea4a3cf07857a04eb6f6160584cc83ca8b0201849;
+assets/atlas/terrain-1.webp;aurora;mapas;Reutilizar;;webp;512;512;68336;a12adcf24ab2d09d6031c9dfff9cadd6fa10276319f7cca430c45a9790f63679;
+assets/atlas/terrain-2.webp;aurora;mapas;Reutilizar;;webp;512;512;72384;260bb296c2c3aef7c7bbb5cf4190bfcf7756f63647ee9c609c1132523d34d4c0;
+assets/atlas/terrain-3.webp;aurora;mapas;Reutilizar;;webp;512;512;60806;ef549d99c8907f5516be98de908e82a067e27dbca0ca9d22ccf2936016940517;
+assets/atlas/terrain-4.webp;aurora;mapas;Reutilizar;;webp;512;512;78402;c0feba89ef9b879bd4f3f4220165a3391863c2b995035099dabbc765dc1ee934;
+assets/atlas/terrain-5.webp;aurora;mapas;Reutilizar;;webp;512;512;63274;5004bad037090dc80ce421dbe275098d85f2efe54ba1f50163a25d673c043794;
+assets/atlas/terrain-6.webp;aurora;mapas;Reutilizar;;webp;512;512;65908;81a6f206fbb96c1c3113734fbd21b9aef7cd7df7f3a8122172376f95f2134ff2;
+assets/atlas/vale.webp;aurora;mapas;Reutilizar;;webp;900;1350;202694;aeaca0c88ac9ecc19cf5af0dc56d2c2e292d9efb5f40b661287cb95f3965daaa;
+assets/atlas/vertice-1.webp;aurora;criaturas e elenco;Preservar;sim;webp;267;365;40780;b9b78a393dac948edd28712d464e9ed2ebc7dd385347267110ab9ef5f31a7d12;
+assets/atlas/vertice-2.webp;aurora;criaturas e elenco;Preservar;sim;webp;316;365;36076;15a6649fe43e76322f9181303919fa50dab4b736139d29bda255ddcb0ffae468;
+assets/atlas/vertice-3.webp;aurora;criaturas e elenco;Preservar;sim;webp;320;360;59618;ed992cac221929b7bb1a83ecf7440cec6056c2f97357458bbfff6cdeed2f9400;
+assets/atlas/vertice-4.webp;aurora;criaturas e elenco;Preservar;sim;webp;305;365;38842;6c681bdf4298fc68f9aea64e4b236d19bc3a89030c506cb57d682ac5903cddb6;
+assets/desktop/terrain-1.webp;aurora;mapas;Reutilizar;;webp;1600;900;432046;8965bee062dddfc6f3eab6c28b793bfc9e1103cd3fccdcdb5b8d3f2b5d127a75;
+assets/desktop/terrain-2.webp;aurora;mapas;Reutilizar;;webp;1600;900;544866;e38248d74d90561e6df825e27d02e731021cae1fd7ffd6ba8cf784a465ba1879;
+assets/desktop/terrain-3.webp;aurora;mapas;Reutilizar;;webp;1600;900;423276;174daf2cbcbc892672ce9f235d18cd5175eda10f0bca5dadc54ab5a710898a5c;
+assets/desktop/terrain-4.webp;aurora;mapas;Reutilizar;;webp;1600;900;518480;fee5571fc6a1f2e9af783aa5ebffa056e9e5fe52abfdb7ed5c8eb1e2ea012b7a;
+assets/desktop/terrain-5.webp;aurora;mapas;Reutilizar;;webp;1600;900;451618;5e345e1110075d3848d2c1ecc1e2f303ab118fb2f06c78825843efed0f0b098e;
+assets/desktop/terrain-6.webp;aurora;mapas;Reutilizar;;webp;1600;900;495980;14193bc7955ea25c0aec089ef52c5f41510a5855689dc2514dead73646d5d04d;
+assets/desktop/vale.webp;aurora;mapas;Reutilizar;;webp;1600;900;308308;e3076cb43504aee9e109c5c382df17c69202c5a74ef856b74d4f554871cba135;
+assets/icons/rota-180.png;comum;icons;Preservar;;png;180;180;13892;c5f32f7aa49b91459cc0377c5871c5cbaa235351f6c21a4ef157f5a0c0939eba;
+assets/icons/rota-192.png;comum;icons;Preservar;;png;192;192;15636;105ed8f492a84d61f3b1f43c3c003a67c9a8182c33461d6e3c3411813155682f;
+assets/icons/rota-512.png;comum;icons;Preservar;;png;512;512;30226;f96d9bda61b5a3f33324349792b5215db380e55c751a19394259cd22d923ea74;
+assets/icons/rota-maskable-512.png;comum;icons;Preservar;;png;512;512;29324;ef4b4512e38945f7ec2a473c065c3d321ee25a06d48b5ff53a77744c2919300c;
+assets/install.js;comum;install.js;Preservar;;js;;;2652;22068822e3a5e4e0adfe71ba15615d8ef964bf19a6493b5454ebd9041eb06d32;
+assets/manifest.webmanifest;comum;manifest.webmanifest;Preservar;;webmanifest;;;652;612d5b2b84d6a1c6c1e948e3b168135c3766b57f415d600c4fb6e04a084b3484;
+assets/poses/beijaruja-guard.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;100732;b96a18d15602f482d15dd143db05135a61ec8cfbc24e3f46d36551dad9d0098f;
+assets/poses/beijaruja-hit.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;99088;70a7daec268bac05ce638b9666035abd54bfe1f6135b375652c9ec0be02f5b43;
+assets/poses/beijaruja-kick.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;107594;6632fc0d1a4d0582fd5a4c36e7ea98d0e7df33f1f4ddc30291d23284f6254cc1;
+assets/poses/beijaruja-punch.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;104616;0e005ac4099116d46fee493a03ece40ced3b5afe016e4515beb01d1332dd461c;
+assets/poses/beijaruja-special.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;119966;e2a6657bb903fe61b72b6515d4239c6a885d2a8413a0e914ff484413aa6f6249;
+assets/poses/beijaruja-win.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;101482;1a41fcf8e5457d56e0cae09287d1311b4b9edc1e362bdf83bae949d42490d4a4;
+assets/poses/bento-1-guard.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;69028;9930b1a32dfa1cca232eaf1e2e82444d385e643c38c4d962de9e7f2713d23886;
+assets/poses/bento-1-hit.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;92694;aa45cebd0cda3d4f6aa88114ad8f55c996174e6566dcf3fe8d554c7a670e3673;
+assets/poses/bento-1-kick.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;85584;8893021f5fe616a6aa1defa6fd26dc193cabb40b7ed7f5cc7769783395805b1b;
+assets/poses/bento-1-punch.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;84214;159b7af3374c454cb99109c260bbe19f191545984aebdc85784f5768ae0f8b34;
+assets/poses/bento-1-special.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;92962;33cc578f7354a58453425484e30bd4ed55f873c593bb380ae141d0ddfbf38ad4;
+assets/poses/bento-1-win.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;76512;4eceef8b3aed5ebb149a29e278cf4e614b5fdea3387e1a9af2655d062b13cfbf;
+assets/poses/bento-2-guard.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;73136;d3ffe8e161875770c4e47b3130fba97dd194baef3a1ba8ba6c8fc9a2f775c0d6;
+assets/poses/bento-2-hit.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;88090;38280d0101af6437e64d9908701af30d1bc61e6064f86ab615c647e2633bde4f;
+assets/poses/bento-2-kick.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;82870;9bed0ed3829412d4bb35b9482f7e5ac9f238358fa310fa7d2bf1eec4423e5aaf;
+assets/poses/bento-2-punch.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;80002;34069b5cdac3e16a74dbc06b39a3c59493c796632a253d3f7be6f67661e44523;
+assets/poses/bento-2-special.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;97302;e0c1a938b4c14fbe70b08c09cbb0b06f49d08aaf1c0261ee186658908e718488;
+assets/poses/bento-2-win.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;80340;d65b616224007fe49242804e917db6c983118a2b6cbe785e5144dd17e307fe67;
+assets/poses/bento-3-guard.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;69956;07394ba6a9239172d4b106ed6757b7253d319b158efcabccd230df1dacd564ce;
+assets/poses/bento-3-hit.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;92420;aa895ed2da34cf6c16852d3212aa1989e54fa4298c24289a31b62cfe3e0783f2;
+assets/poses/bento-3-kick.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;81988;b6290376956379e61baea8321cacc4e3fa3f93ca72d27ef5d700b9a9e678ea63;
+assets/poses/bento-3-punch.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;79498;9ce38e5db3c738912cf178badf8f2e9e96855d6901f44c8e004b3cfe761d748a;
+assets/poses/bento-3-special.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;97124;cb980b53465b8988194b59a4ea0ed5798fe287c4de54bf29e824b37ba16beba4;
+assets/poses/bento-3-win.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;78240;bfe9ffc7edeeb0e7c0250f3298db8855961458ded5e2428a38a94d75f9e548f8;
+assets/poses/bento-4-guard.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;85838;4c60c1f577a6688ce18025b6ed12cb87bbf3fc97736737cbff05a194a01f639e;
+assets/poses/bento-4-hit.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;102060;34ebaabd9c9782e9d219c9355c122ea1b1a9cb8329ffc4da2f5cb57fd6a0d4f6;
+assets/poses/bento-4-kick.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;101574;551954477a8d30b9ef835d6a617c42c249b3c5712cd199ab8c5b9a373339ff5f;
+assets/poses/bento-4-punch.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;95670;0723549880101b9832048005f410aa47575b6400099f57f0fac1d97dfd1b14e6;
+assets/poses/bento-4-special.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;114886;bcdb7379d90d06657982bfc3c0dea4e50b07df888169e71a60cf1f34b7b2462b;
+assets/poses/bento-4-win.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;99630;e3370e30aa777c640c2b6921d693c440475a9888007fe805688f017d9edb3673;
+assets/poses/capitatu-guard.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;101022;786fcca016300056d3e1489789336e8577d4ff31a354daa9dc2e637aa917326d;
+assets/poses/capitatu-hit.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;116774;444f420c6065aecc9db35208d2d59be5e5393d3c3aefb6bf0e93dc3e8fc2c2d3;
+assets/poses/capitatu-kick.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;104850;d79e7289987b38173070829e7038b22681ff6cd87bb3375dc34ee558d62b3f28;
+assets/poses/capitatu-punch.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;119046;f53f607c52dc134e967a6d88a2f260a89715407f56106cef5520d177a96cb92d;
+assets/poses/capitatu-special.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;136798;d8844de98d0933999e94e3ad5f97619919103df05a03ed538ad181464baf5ce8;
+assets/poses/capitatu-win.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;118342;b860413ebfcfea6b9b79e4c7412c5d6af520331ed75fadb46edd2d405578944e;
+assets/poses/dorso-1-guard.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;100984;922d7f0df262466070b833c61a0fd9f53112f4fffe1b99203be37ff398bd6fd4;
+assets/poses/dorso-1-hit.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;129758;6d5963385caf5f5ce2ed3d3975a1d752f2ecdcd8e3f0a07aa9915afef4c3cf4c;
+assets/poses/dorso-1-kick.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;114112;8776734123267c964f797966151c4ed2f9df52d11c8883afc03bf6e114680847;
+assets/poses/dorso-1-punch.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;119370;81d964c0b25f073375f4f99d92ca8bf1d591761879839c36ac58ab918c3fc156;
+assets/poses/dorso-1-special.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;115840;f44ae86c37e4ad394dc7496b9462db43c160a0576fd6b98af1f28baa324c0282;
+assets/poses/dorso-1-win.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;113878;79428baf42eb6b2520f2ac3613c58ec100de0309cdccadd744d7d3a12a32ec19;
+assets/poses/dorso-2-guard.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;84782;c6c1b0bc1e1a2a6ff03da7b86c64d4ec9f58c58232f8b2bb6c84d5cf91d78bc8;
+assets/poses/dorso-2-hit.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;117230;d2f425dcf8f3d234d6ae196275f752e8113488f679920b1845e8eed278ecbaf1;
+assets/poses/dorso-2-kick.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;98206;864022f655ac39651ca7566eb53563b98247e250b0297af2fb538e98e44376d3;
+assets/poses/dorso-2-punch.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;97088;363e4ca2be311c154be22966483f06932956fc0bee8107f5dea3ff4f5f71edbd;
+assets/poses/dorso-2-special.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;101002;80a7526d6f3cdb0f516529c15f595d5ed81bf63bcfd9d6c3eb7682fc43c86da4;
+assets/poses/dorso-2-win.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;108290;ad610eca751d30540e369013ad1c069e4a8c420d734489731e6bce190facbeca;
+assets/poses/dorso-3-guard.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;97620;87f2a89219d13c1f6aa75ab5a55355130ef3b82b2cd112e2aecba23a269cebee;
+assets/poses/dorso-3-hit.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;118198;8d36b72d589ba0fd8cba6701bee992e72663bc50ab57791f36c3cf4c4951c135;
+assets/poses/dorso-3-kick.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;107960;32ad9bde9ef572db82e6127568fff2548317d2b0a0009a936d4a785aa17abeac;
+assets/poses/dorso-3-punch.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;111030;c93c517cb1bc275a3259cdfec62464d6c6b4d6e01d98e8c602b1a6b74509f284;
+assets/poses/dorso-3-special.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;117128;2c0e13bb5046baab7faa1c8c30d7e11902128246fad4efe21b254aee0109d704;
+assets/poses/dorso-3-win.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;109816;60439f6cb402260ce6197d4527129f04b07fdcd662770d06482164d4deb7c80a;
+assets/poses/dorso-4-guard.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;86160;8a5ae48ea947f264d48a297fdf62a442f53ccc8632c6a2a1033666c066088c53;
+assets/poses/dorso-4-hit.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;105214;18a7a160d1bc8052fb3193ac42a2904178dab6ca86249110288e71a2a5c1dd3e;
+assets/poses/dorso-4-kick.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;96894;74c2abda41e35ef3bece3a6e6b12b21e833df9ad1ec9e33d1b4d2f153d862966;
+assets/poses/dorso-4-punch.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;96456;27d75809ed5fb487f1603bea53c6a03d90b6fcde43c923ebadd5431a94acba2d;
+assets/poses/dorso-4-special.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;99708;cf1e8414aa511d0d020241719ecd9833ee4b50e68c656c94e0f06d58da079369;
+assets/poses/dorso-4-win.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;97272;75a2d84425dfd621099b2e417bd7ac25bc2c6d7b19fd4c1039842074f44f3d2c;
+assets/poses/guara-1-guard.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;65802;357ff7d97190658d774c8bbd48b6bcbd97c2cb1c9861e787446fcdce14ffd98d;
+assets/poses/guara-1-hit.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;84746;0aeca5cfdab64eaa506d992ac81b3d3b414d08b2056ddecf84350f0abdf77d66;
+assets/poses/guara-1-kick.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;63964;e140717e79b048790e58a0639a5659c80aff2ff6dfac3a18e5cd2ba8f8250605;
+assets/poses/guara-1-punch.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;77850;45326ef4d4943b802e7621e34ae2b4b834ade2914e434b5f5409c4f237da3ca7;
+assets/poses/guara-1-special.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;91926;8d8ba9ffa7dc439860d003f00be899309942f1a322dd40625ebfff9e55476fa0;
+assets/poses/guara-1-win.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;78972;c54990d15e04b3eba76c8145e7d00ea074893700c7fa8f1dd8288509588b7ff8;
+assets/poses/guara-2-guard.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;75886;31f8b8651e3849cefdd8b6136ce8e18c1ef38b52e8a2a487a4a07a4346d660ed;
+assets/poses/guara-2-hit.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;84724;de83d121df1fcf39644c77a2f802766026254c716548190803806269ac4c6abd;
+assets/poses/guara-2-kick.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;86166;794dc32b7c1db1d87b9538bbed08657da9f0f7db67ac7df280712a078c09dcb9;
+assets/poses/guara-2-punch.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;87212;b75c995d945d4b03136d4f0c047651a7d43ee92743f2ecaf78c5f6d7f6b9d5f8;
+assets/poses/guara-2-special.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;88602;93a12d3cf81898e4ad516f9cb3be4b9c8a32960ed52aaa3eaaf96b518d84d004;
+assets/poses/guara-2-win.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;79408;7fcbc3b643e51984e97bc35755a1d06c64d1c62a626269bfd7be2803072d65bf;
+assets/poses/guara-3-guard.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;91768;8b88877d030164c49be0917afe7c393a17a1b1580ce31636df10d28fd647c12e;
+assets/poses/guara-3-hit.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;100182;ff1c7644f40575bc0b95f39e5df7154c269a0cb14a4da84dbd2eb41d5525106b;
+assets/poses/guara-3-kick.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;92562;b60d86f789ffd8457622db085b68f4349f391463963d9050551f70a1358a5922;
+assets/poses/guara-3-punch.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;102134;4f4fc3e5dcfda27356c777f885b3b7f546a0642a78fd3339aeac948c6d25a614;
+assets/poses/guara-3-special.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;106978;bdd70da5b2a07016f70ba826976344b3d9a5260b75f1a8c2a9d6f3fd0cab3b4e;
+assets/poses/guara-3-win.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;92682;d89698187dd5952251ffc281153d5ed32de9b322863eae830b522666439c7d5f;
+assets/poses/guara-4-guard.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;92728;2f7bf0ddf962a8bc378f69ee3accb1d380f26fe72bf9e10b37ca17709e210152;
+assets/poses/guara-4-hit.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;107248;2d53793b9693921d5ff8f7269f49bf078137a8d46d458702fc4341af76542510;
+assets/poses/guara-4-kick.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;103500;30dcae4db15e4fde8c8fe2fbb2e231c3c1566ec2bfd03fdb67922cd9f8ecc5f0;
+assets/poses/guara-4-punch.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;103238;6c1b5a1e8db005a6a60e2743864a72218ee8baef516213aa6dc6c4d66ea8dd9d;
+assets/poses/guara-4-special.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;110750;0818272ac44cd45f10e8ff3abf8e1e3d6327ceb3d95ef8f7c9caa1281584c715;
+assets/poses/guara-4-win.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;100620;aa6c11c328fd2a31d33cf21f8a749ee424a7d2ee8e20cf94d6b73ee8962d3ef4;
+assets/poses/lume-1-guard.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;63008;31bc0346a37387503b54249adce50a3508b74a7d58f04c8e0fd93cf165a4b93d;
+assets/poses/lume-1-hit.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;74484;186c46169097db0d2f6cb589307d88fc90e1efd3560cac31b8ec4909ce003c52;
+assets/poses/lume-1-kick.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;75844;d7a4d468a668b28ecaa477388f83992420700142ffacf103a0cbf99353081a55;
+assets/poses/lume-1-punch.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;74176;e7467565eec1a1ed61b12892756b52d3d9c707d6b437c60d26e6d9c605db3d57;
+assets/poses/lume-1-special.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;130298;11f4db6c527917972917a7e107607a0894381def3dc0f62c331252dbb3f2a59f;
+assets/poses/lume-1-win.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;69882;e5e8b6cad0edc70fd277cb2ad161810759c8ad41473bcbc06f9be14af027998f;
+assets/poses/lume-2-guard.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;71560;98a9bf4733dc916e318426f692a15452f2bb3c3ed42b6901c0ab2b30dfc94aca;
+assets/poses/lume-2-hit.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;87292;be2d3f0c87210ff0e9630e04e27dc3d76632d69449d760a5e63c941421647c2e;
+assets/poses/lume-2-kick.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;81088;8bf30a9f4642992f1323d1561571d50acef8fcb22b598391d313e4b43a511135;
+assets/poses/lume-2-punch.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;79462;0402f5bbedd6f63ccdaa95d7675ee33a7d8baf894dab08ae55885672803e0339;
+assets/poses/lume-2-special.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;107444;41791188842a15ee2c1cc0bc58784ee17980b2bcc257576c7142adb116945ec6;
+assets/poses/lume-2-win.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;80546;8153cfe4d766414790d5d812c038ba03b3a0f71332b7d1393a8563531487c6e9;
+assets/poses/lume-3-guard.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;25580;72b6f8398ddd5930ffaa1ff312ba44855b77eb5e18e2146872952a815fa12818;
+assets/poses/lume-3-hit.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;25580;72b6f8398ddd5930ffaa1ff312ba44855b77eb5e18e2146872952a815fa12818;
+assets/poses/lume-3-kick.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;29124;bdacbdd67fb49dd9f9138f3dfa37cdf6406988051e54ba7a6604d4172bb82146;
+assets/poses/lume-3-punch.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;28252;9c1751ad44845df8ca5741cd3d3929b28cf9b51c1ce5068bdc6c76cb32fe2dfd;
+assets/poses/lume-3-special.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;67708;b1cc0d4098c9eced5d4c53d7a60d5b604a9f3f2f82f53b6bfe60f629f1f077da;
+assets/poses/lume-3-win.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;28234;0a9203a45eacc983d2feb2444609b124ea6e4f22b5116e93b4dd81ac3d1fc018;
+assets/poses/lume-4-guard.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;84388;0c975b67c273de031ca68e0fb802bbef97d797dfb8bf921cfe617d3c8ee35b74;
+assets/poses/lume-4-hit.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;91222;8dbcc6969a2e789ae1995fb16946446a8b590e9c94d3a68250fd1242732b61d3;
+assets/poses/lume-4-kick.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;96996;5a533e4008861215bb3b47bd38117f9f31a9e139aec1bd84c095a9e21cd08218;
+assets/poses/lume-4-punch.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;94240;7376a33b8ea76ec072dec07eef4faf65649dc33ab56238f1df7e6835938cf022;
+assets/poses/lume-4-special.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;118048;d22abe2a9a3a174c9b7f5428f4ffe1714c25d33fad7a5bfa703c6a2a9927384d;
+assets/poses/lume-4-win.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;91428;b8cddb62576ab0ff553aca5d196f717b40ecd9e089a3e57ec8dd237c1ad376d9;
+assets/poses/nara-1-guard.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;76508;4db40578efb8285377c05098280b545d850c05ab6efbc3354155b8493c947d10;
+assets/poses/nara-1-hit.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;93998;9172317da659886f96877dce94cf8676b0d3ba0899202be6ee04e1730106c5cc;
+assets/poses/nara-1-kick.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;81572;61e1bd3a118382635d60d296c275b38c97cf3e1b358a257b1391133fa1fbe12f;
+assets/poses/nara-1-punch.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;80452;770e727cacc4ed17884baaba63dfac3864518aa54a7c5b518bc170b3c48fdc0c;
+assets/poses/nara-1-special.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;107006;0109086b2c6c0e944e1aca1c5160e4dc64ddd2cd5fb144ed93b4cbc80465ceae;
+assets/poses/nara-1-win.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;79874;a9a0691fb65ae235dbba85e0e092e1f79fd48c5689ac295e2065dd7926449cc0;
+assets/poses/nara-2-guard.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;86750;b0fdbcb8a9d7ac7afd5a36d8b308ba7e6f0425898019c407d4d718fee437e4dc;
+assets/poses/nara-2-hit.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;94870;707ac63779fd28d9b911b5cee7b44d208133285a3a3378e9633ba28483177024;
+assets/poses/nara-2-kick.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;95330;69b70b4273f46ee7f1040c17244aa5a3d0417519bc841b08f613e35bd71bd8ae;
+assets/poses/nara-2-punch.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;93516;1307cae81656e4b6fe8041aebade11d37d9c8c8497d271e7c419a5275cbb630f;
+assets/poses/nara-2-special.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;104174;7386c939b11d774fc5c468786b1271254d3fe37a410cb2c7efd518cb52396084;
+assets/poses/nara-2-win.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;94356;447aafc3bfa430848d092f051b95234b8fc2cf0dc2425aba539dbb95920928ea;
+assets/poses/nara-3-guard.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;81398;623a8616c4d059fea3fb60f680e1aa833f54c31fd2073372dc4ddc6fece09207;
+assets/poses/nara-3-hit.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;85894;f7f766879d2cabcee81fd765f50b8dbba0cdcc8f25ff6fea96c1a0f095b080f7;
+assets/poses/nara-3-kick.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;84670;bc3825b1655c4d5fead8ba160980b874e71a25c33ea97bbd304ddd6ec13ac3fc;
+assets/poses/nara-3-punch.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;84328;588797c5a59f84a710402bbec238a803826815cf79e2463d3e1a7674918d6fbb;
+assets/poses/nara-3-special.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;99156;78ec14265fe47c287bd3deade875968bfe09121cf945073d847952d929fd9a46;
+assets/poses/nara-3-win.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;86246;5864eb4dab175563ee0d31cb493f3eb9e2a8908c1d4ddb8ab26b210a43953d34;
+assets/poses/nara-4-guard.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;82160;ba1916138572f1ef9678466b1477e0994bcbb1b3db2b45a12d1332227b1f90ca;
+assets/poses/nara-4-hit.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;92880;01b2e2fc888f348144281d3560832441adc11eb2e58fd01891ac917bec435737;
+assets/poses/nara-4-kick.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;91962;e4055861aaf6a54db25941a1d593c04a6fef9758a1fc20cda5f6c7a6d24a7af0;
+assets/poses/nara-4-punch.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;85878;6e134bbcc22a7386773f5e151b9c50cc3cd951983a9e9c555e2f799fc4227f9e;
+assets/poses/nara-4-special.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;103810;ecee0cc5dce9924b7ba19a47df5e85ee072609b2a6ee8c07c005c25f1243b907;
+assets/poses/nara-4-win.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;87614;32732d6a494461482dc1cf2c82f8a87fb2db021f1d6f3f351ab245bced683ba6;
+assets/poses/rota-2-guard.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;73972;40baf2b583a827f6afc2de12e028c1419b0b0918cfbc199e5c492a0de2a8fdd1;
+assets/poses/rota-2-hit.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;80938;96d29763f8a1139691c0cff2faa2f73934ce70d1c7261bc80fb10a7e65f64b35;
+assets/poses/rota-2-kick.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;75656;dfd853b8d8e9b57e490e76a3bd597bdf83c9047e703d27a470312b95dde56791;
+assets/poses/rota-2-punch.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;79398;346b526d133bb4315e35ed3a2be72762eb7a03c4ffc66881606db59445811b34;
+assets/poses/rota-2-special.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;93354;cdee7459461cc63838101b45bae64695a27846db037160b7a0a431440a7b5861;
+assets/poses/rota-2-win.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;75872;faf482482cc3ae5cefc04b771586090d5f4fe8adf6626ea32ab3da6dcadb7ad6;
+assets/poses/rota-3-guard.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;74894;d93f1a20769602749451951d234fea01f7c97d8a2d099fb8ecb6db198ecd33fe;
+assets/poses/rota-3-hit.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;80224;867204ee29068151a9376fe34f71d1340f65dccf1a651cd4883652069c5853a9;
+assets/poses/rota-3-kick.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;82724;44e47179718a20566107272d3d6f30e354cb6566b47021fb7d5dfd1a65500925;
+assets/poses/rota-3-punch.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;84304;177c8550553c72cd4b1e05ea9a2ff17bad8b60f62855cf242dbaf3b408b31aa6;
+assets/poses/rota-3-special.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;98580;6f2c7c4255c487683fa811ba1a2a462fc04e1ffae6b21531f4f9926b56325ed0;
+assets/poses/rota-3-win.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;77602;09ea71d65d8e382e25948b3586b860ec011267d74ecb7f25c667c44f8467adea;
+assets/poses/rota-4-guard.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;82080;bfda33a546a4cae33611d7f92fec857ff4b649d97ffcc91e06784fb0cd8dd1cb;
+assets/poses/rota-4-hit.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;93262;588b8ac05e636f3b58f7837cd6d498ed5f6967188337d5ae31fd50cb3a5bdc1a;
+assets/poses/rota-4-kick.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;94324;64aa885079f3e7ed312cce086b6a812046fd573a5ea58ad109f3d4a872fd277a;
+assets/poses/rota-4-punch.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;90398;f04883c7e101c968f0a3ba3503350bf90bc10363726f9b2eca0c914b1796b2d3;
+assets/poses/rota-4-special.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;104742;e637fc4cb8a56bc00b043c8bee7599ea50b0e0656c03ffaf1d6638628f6c7c1e;
+assets/poses/rota-4-win.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;93980;d0ffa1b1a7383c7344881b25d3e276459a1c97462096e4ae606b691a72596680;
+assets/poses/rotara-guard.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;93208;faec290bba8c57dfb7339282c4f3099c371d8b60233ed2698aca9dc18ecae70a;
+assets/poses/rotara-hit.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;97200;b2a7ec261b39d01322ef02a66029b00217e57806dcba6951a9a0d8bfe082b8d9;
+assets/poses/rotara-kick.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;94904;d94bd7b30fdb90541bb9b64265168913706f26738c0538e939393529966b9dd4;
+assets/poses/rotara-punch.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;104754;b4b5b20ccfdf9d1d6ec3b252e21e06f67374c5da5e9f81a2f62286ce878113f9;
+assets/poses/rotara-special.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;134562;1ee0bea623b2154a08654c42cce23dce122ca8aa6fe12d42ce7551d4c98d162e;
+assets/poses/rotara-win.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;93928;17c2a89a94fb137256d053b74e4e6766ce64c52830a4545abcdb0c6277231c1b;
+assets/poses/vertice-1-guard.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;69176;0a043f70edb4330f47656a806befc94794560c5ae069aa063bc2fb929f982016;
+assets/poses/vertice-1-hit.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;94952;2896c4d07502d6de5f64c62fdc4278433961514e3d1b17c4f27083d77d585f38;
+assets/poses/vertice-1-kick.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;81846;84c4d33ff1f00e17cf2e71528e7595819e53a2acec871d570538abf88c04f7b3;
+assets/poses/vertice-1-punch.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;81662;c311ec2d3dea523952de588cd1172b8789bb0bd52255c6fa1ce633c3e1ad19f5;
+assets/poses/vertice-1-special.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;110034;65647d98ebc1feb9338a9398a7d214c695412f09971566ed3160a625c3d384ba;
+assets/poses/vertice-1-win.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;82588;30d14f06ef1384a19c3dee169749f530243cafc6111e487b6865fa9b49960bcb;
+assets/poses/vertice-2-guard.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;73230;ca8297cd98dcbcf187ac97f1ad5df2b748de47837abc59e599e2b30c600ce54c;
+assets/poses/vertice-2-hit.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;82702;637e9f01a2b02db34ffc9a0a2182df48d6529185a4976029371489d742dd2fe4;
+assets/poses/vertice-2-kick.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;85930;1522b5037389d7f78f443041df054fab03289bcd31e950fb0b5686df0427f8a4;
+assets/poses/vertice-2-punch.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;80102;e7b3f5e551e3b76a565fcf8682889b39326c04207ec5192bbc638a43882605df;
+assets/poses/vertice-2-special.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;87496;95715fd89a8d16a964c05844b8be6398e6d13e6f1a582e8b15bd96ea9dc62c88;
+assets/poses/vertice-2-win.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;79648;4bd272dc0b17739247c3717501dac6008acfeb6e84f689771ed22679c742caea;
+assets/poses/vertice-3-guard.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;96710;37c4d71e7eaa30e7996f658b764d96762c57547ac8ffdeda79c1ac6d1d02b643;
+assets/poses/vertice-3-hit.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;99498;38873de1c7af5556cf9816ad394a8475b578d90ee6be550520563ec6449e56da;
+assets/poses/vertice-3-kick.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;98492;7ba56c2b81c4d0ad6454b3f0ba2b5e2fc8aa104eca9912cc38a662bd0bdedbb9;
+assets/poses/vertice-3-punch.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;101248;83fd861057194b80921b63e9f04c293147c1bdf7bcaf9d533f5494d26631b33d;
+assets/poses/vertice-3-special.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;114356;b9a43387523f69cedb0c2521f3eaac8f8c82c5106b740a3c1bdb21ae4c492189;
+assets/poses/vertice-3-win.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;102256;3b4455b2198399ea8c2f9102a629c4af93a0fa4c3fc9c460ecb95a51537ac71b;
+assets/poses/vertice-4-guard.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;70542;2838354053d7468695387406076449d89e6458f5462cb2081285a706f9dea2d1;
+assets/poses/vertice-4-hit.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;81390;41ce21751e3104f2fcb34f41de7e6d0ac1993d059ca6181634a574bd19e83f03;
+assets/poses/vertice-4-kick.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;89672;ebdf7b949a269f2195463a39a055dae959ec28676fa78bbd6da1b1030dc516df;
+assets/poses/vertice-4-punch.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;78736;dacc7b87c6846873c2e4d8d839642b5e7f48ae378253dd84936d4330dbea318e;
+assets/poses/vertice-4-special.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;78686;6e9a8a4cb9dd23bfc571a3e8ba091631ad1b804811431f99e830d248bbc20e6c;
+assets/poses/vertice-4-win.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;80004;a678ee40c9584d9d227633fa8d91e3fb533d173ad2c557f14bafce767fd8137b;
+assets/poses/vilao-0-attack.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;59680;5bce5240cc1bf470ee2fe2194ca237a56dc130946043ff15c3e4226450e5167d;
+assets/poses/vilao-0-fall.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;37154;819baad585fcccfd2a5e2774ed5a69435adc412bd8c71794eca95ca8d506d1cd;
+assets/poses/vilao-0-guard.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;48740;8b80c9f796949a234908a873fc7b386dd62d447933822580b4acc346226f35b5;
+assets/poses/vilao-0-hit.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;54810;1b1158c89a30d81b900f9984725fb6d23b108600e644fa22efd5a9f745290878;
+assets/poses/vilao-0-laugh.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;53002;7b6781b22769dccbf2a32fdcf4e863907cd2dfd5af51d02c9ada1e1b0680d7d9;
+assets/poses/vilao-1-attack.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;87986;2d87744263bb95a3a338f7d17d307cd6dff4eb32068a6c444bfff67f719c8b0b;
+assets/poses/vilao-1-fall.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;48642;4f06c4366dac2f6c8f49dc9070e6d5c28ac9eceae7b6c2fda8057d17135ace73;
+assets/poses/vilao-1-guard.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;62378;84c61a01d08dd1b453ed64c054e9781d00e07aa372a813e0dc8a38158e9dd3e6;
+assets/poses/vilao-1-hit.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;75936;624c628503e1416cd723d79142c5dfbb9e2a2fad54ee081b0c45ada4a99be60c;
+assets/poses/vilao-1-laugh.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;69458;d88fe430bcb1b160dd873e7a07c9c405902035956b941e232d64708ca3546bb9;
+assets/poses/vilao-10-attack.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;80448;2093edb7586361e711503b37b71fcb24862a70672cfb0b8ef624b09ba7aa674f;
+assets/poses/vilao-10-fall.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;40538;43b1c2b19944e85a64980754dcfd237a3931e6100579ed0522b9b8abba6a867f;
+assets/poses/vilao-10-guard.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;65916;598a6b2229a820ba55e71876d74388b099078e368dbb5a2f14b7b5d1f6c27089;
+assets/poses/vilao-10-hit.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;69998;10e6103d19b9856d3b77e6f3f7e2f41bcf4ddbd30d1fcb9951647a7ef08d48ae;
+assets/poses/vilao-10-laugh.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;63644;da6845222b961341ac2dc60a7f553c5712ec60392b6c1ae3d4ea5fa4a410d736;
+assets/poses/vilao-11-attack.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;81592;20f62f8000a5cd5fe5f9045ecfdfcee8506a9d2397b5167ae4d5f1d75a6f55aa;
+assets/poses/vilao-11-fall.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;46230;d3e9d8332a9d90296abe57c688fe42f5d95b392e16372d27b97d48f13764849e;
+assets/poses/vilao-11-guard.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;58690;643c04d815da0f3b0ae63a40756531d78bf2c9f779fde51d885b111c4a390014;
+assets/poses/vilao-11-hit.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;69430;851f096e164e34217ed2fbbc7ba74d4f2ef12736cc051022f3f15222366e4f59;
+assets/poses/vilao-11-laugh.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;62172;92b28cb1f638f91ed2ddd800b8d0a1cb7563e77fe9144bf80bd75c270dfa4dda;
+assets/poses/vilao-2-attack.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;73000;f8cd39050e9e81908fe480e21dea465ae42bfe80a66d358e556ff670e7fb469f;
+assets/poses/vilao-2-fall.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;42100;ccd86231d446f6c004baa6a050604b2c65b964ba74d0c1bed63c530f7bc12992;
+assets/poses/vilao-2-guard.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;52156;ae8266c1f6d972b099177babe4844bb83ab8c227bbe4acf1737a980227da4558;
+assets/poses/vilao-2-hit.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;72670;98866b8c9ce5e15e21dd6007ce14c47ac0f3c4644a068bfa90185dc9300d427e;
+assets/poses/vilao-2-laugh.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;59964;4d393a75a869a34b712111faf198260c3e53b0e170eaa83ab9e686f1f6eabb18;
+assets/poses/vilao-4-attack.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;74406;6ad27f5a2d488826a9452b160f3f8b44d9c884fb1b5535af7142b761d343f5bc;
+assets/poses/vilao-4-fall.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;44766;9ed4d557f16f47bf7969631a8658880f4a47782c92582859bb88bba5f5fb95a4;
+assets/poses/vilao-4-guard.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;69512;69c5cec8eaebe6b2ec789ec77e10b9d3a39b0498d196cf02ff1085e9c9c8f5db;
+assets/poses/vilao-4-hit.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;73804;c47cde47fe7d30df955945345957bdf33d30778124974068b41d0c98de864944;
+assets/poses/vilao-4-laugh.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;73562;237a4105aef000f4a2558ccbf99d33a6271ce2107bfc884be242511faa9695ef;
+assets/poses/vilao-5-attack.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;71940;51d8bf04ed6ae022c0bbc7f8f9ae07ddcf25a38113c3f10ab0c92c57ed208750;
+assets/poses/vilao-5-fall.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;42464;b37ce764b3555f7396560f8a70fa730f53cf5555dc852aec8f06a595c90bb17a;
+assets/poses/vilao-5-guard.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;56288;122aaada601f733eb4f9696c5977712a1a8b104754026b292b6d103c503867d7;
+assets/poses/vilao-5-hit.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;71698;a4f85fc88b9af622332e6fa36121f11978ebfa37d93fff7a3e9b1ac46d478499;
+assets/poses/vilao-5-laugh.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;69722;a03d7ee9d7407943c84988f1206047a9ff9fba0e5c802a8b0966c24e7163e4e2;
+assets/poses/vilao-6-attack.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;74306;995a6bd79958e9989116b248e221823be2bf623659f31703602b4d5c0d876768;
+assets/poses/vilao-6-fall.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;45154;8cedd0e1e5e3b1aa6795f457ab0a20c3312259bcef9afd5b23e07dc2864e994c;
+assets/poses/vilao-6-guard.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;52300;1ae92dc8fa8e6bc5aca7b0cec81e0dcf4757f7646467c367e3674424f91e1169;
+assets/poses/vilao-6-hit.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;70404;8e7dd7b06975989faa89a9888233591c9ac308fbe387578890075089c47cfc0f;
+assets/poses/vilao-6-laugh.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;60358;a7daeed54ddc4b93e71d291661176687d6e9432d5eaa4fb18b84cf654a2fb939;
+assets/poses/vilao-7-attack.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;68240;659d9d4eb4bf5264e89566f25d40fbd9fa608160b878de72b7650247d254b9d0;
+assets/poses/vilao-7-fall.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;43866;2ad36c342d7e2ec0101476b4b9aeeaf2e38f467a3825cff6e231948a674b13df;
+assets/poses/vilao-7-guard.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;51452;e93dc703d36823e506c1bb310312668b691885dc9ed4da72fc27073535574a53;
+assets/poses/vilao-7-hit.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;65562;c1710b07fa63a7820f0160f6d43b527ecc4a6a173e8544764e4ffec3bbd701e2;
+assets/poses/vilao-7-laugh.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;57758;e142a353683ef123b01a0614c6da681430e9ff15544773b58a130a23ef07b8cb;
+assets/poses/vilao-8-attack.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;73096;54be3600b32eb3864ef329d1e618d747667f49c99cd0be19388940ca32f25f9c;
+assets/poses/vilao-8-fall.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;47714;a4aafc545d9a9d9f85061db56312fe782cbabae8177c33e6abf7caf8ba67bb2e;
+assets/poses/vilao-8-guard.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;57054;a432e9ee628977f26e714282d2345dc9a51fba4ecab9421111c85cad3d5d5954;
+assets/poses/vilao-8-hit.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;67894;99223c1e1abf2a1b70a618f4c35ea6b269f8b6c964720c9ee26312b574a32cfe;
+assets/poses/vilao-8-laugh.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;54450;87b1b49950cd9745d6ce165c361b3adc5edd8f6bdcb4e6f3824a4f03a1b172d1;
+assets/poses/vilao-9-attack.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;78242;dc56278e90c2605f4ae680e121f4f810ed4d7c5a774e855eefd799fb0a080d24;
+assets/poses/vilao-9-fall.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;42144;a4abfd8a3fa4a5215293622b5152e5efd74460818b04fae8a3b2471b74fd523b;
+assets/poses/vilao-9-guard.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;57138;ccb6902603fa362e9e8b46a8014087aa3395a869de71e4e7d60309849fe1eac0;
+assets/poses/vilao-9-hit.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;71944;c7d8be5b7966703df4dc4b50fe91ea7b2c794704429aa3169db59be2bd0a3a57;
+assets/poses/vilao-9-laugh.webp;aurora;criaturas e elenco;Preservar;sim;webp;600;600;54358;0f8721665b8d79f4990cdca3883e0e4d936127621e17b1112d104c7af956a12c;
+assets/universes/fiscal/base/0-0.webp;fiscal;base;Acervo histórico fora da distribuição;;webp;512;512;64820;1240a1648beb7f72bcc4231c2d17bacf009d8e6450a63d45b631ece6d0f17b4b;GPT image generation: fiscal-base-0
+assets/universes/fiscal/base/0-1.webp;fiscal;base;Acervo histórico fora da distribuição;;webp;512;512;70902;546c7468cdc16da0e27a2fcb4884f4a12bc024bf1f8f67f0dca534e98f07fbad;GPT image generation: fiscal-base-0
+assets/universes/fiscal/base/0-2.webp;fiscal;base;Acervo histórico fora da distribuição;;webp;512;512;68736;b6419104fb985c590164e2e5b33e92534ac7f4c5c75db6e3a4ccae6ad87142e2;GPT image generation: fiscal-base-0
+assets/universes/fiscal/base/0-3.webp;fiscal;base;Acervo histórico fora da distribuição;;webp;512;512;65458;b847d16da9b8ab974c66b17bcae97017af5b47841cf6b43d6a6e48f5335626ae;GPT image generation: fiscal-base-0
+assets/universes/fiscal/base/0-4.webp;fiscal;base;Acervo histórico fora da distribuição;;webp;512;512;82546;8d3e4977cd85919ba34eb59db575591155061e4eb1b5b54949d1c33e77c1756a;GPT image generation: fiscal-base-0
+assets/universes/fiscal/base/0-5.webp;fiscal;base;Acervo histórico fora da distribuição;;webp;512;512;86644;2e18b00fdfe08aa6ee2ea2372d5da332d4e4485dfe86f8fd404b82d89380877e;GPT image generation: fiscal-base-0
+assets/universes/fiscal/base/1-0.webp;fiscal;base;Acervo histórico fora da distribuição;;webp;512;512;54144;1eb229f9c875ba24eacf3bd17280aea88bc010c39748e41270bd4e6da5efdcb8;GPT image generation: fiscal-base-1
+assets/universes/fiscal/base/1-1.webp;fiscal;base;Acervo histórico fora da distribuição;;webp;512;512;72220;2c5913c17ced26117063c39338ff249fdfc5aaa79780b7a81a9c0cf2d9fda244;GPT image generation: fiscal-base-1
+assets/universes/fiscal/base/1-2.webp;fiscal;base;Acervo histórico fora da distribuição;;webp;512;512;87802;a1403f165a3d6802ba7dc7d2cec844fc9a2a8dbe96aaacf299a889b045369fe9;GPT image generation: fiscal-base-1
+assets/universes/fiscal/base/1-3.webp;fiscal;base;Acervo histórico fora da distribuição;;webp;512;512;66338;287a2ac740d494a2ffac16aee06f36bc9b787b4ce35d5756930722dd4a770c72;GPT image generation: fiscal-base-1
+assets/universes/fiscal/base/1-4.webp;fiscal;base;Acervo histórico fora da distribuição;;webp;512;512;84872;33db210ad87503ee8f7a2f21a968580bfc1a321f427a7f60961e1f77682b4dcd;GPT image generation: fiscal-base-1
+assets/universes/fiscal/base/1-5.webp;fiscal;base;Acervo histórico fora da distribuição;;webp;512;512;80878;9dee7b44584a2fb92daba84b8433d963840f0d914179cc0eeb0b94f4b3a47caf;GPT image generation: fiscal-base-1
+assets/universes/fiscal/enemies/boss-guard.webp;fiscal;enemies;Acervo histórico fora da distribuição;;webp;512;512;62782;d108cd861ed2bfa3212e5830ea9ad5695b9fcf2fdba6100302964e7882a7a799;GPT image generation: fiscal-boss
+assets/universes/fiscal/enemies/boss-hit.webp;fiscal;enemies;Acervo histórico fora da distribuição;;webp;512;512;74056;15232890575fd7239cb6cc8ef027ea85909f8875ad4ec8e8b8463844138b51b0;GPT image generation: fiscal-boss
+assets/universes/fiscal/enemies/boss-kick.webp;fiscal;enemies;Acervo histórico fora da distribuição;;webp;512;512;93032;18a7200620334dd4b84dad3c34ef77bc0267d35b9ab9b9acb86d59e72ddf1f3c;GPT image generation: fiscal-boss
+assets/universes/fiscal/enemies/boss-punch.webp;fiscal;enemies;Acervo histórico fora da distribuição;;webp;512;512;77956;31f5c92125732336cf7d2fb7c923ce72712c9a28751d8b4a0547912b6fefb4f6;GPT image generation: fiscal-boss
+assets/universes/fiscal/enemies/boss-special.webp;fiscal;enemies;Acervo histórico fora da distribuição;;webp;512;512;63128;c1dc35de5661b2d610738bcb2e990caa2ed6a641fe510b99345cb1f4167c8773;GPT image generation: fiscal-boss
+assets/universes/fiscal/enemies/boss-win.webp;fiscal;enemies;Acervo histórico fora da distribuição;;webp;512;512;110300;cc904dbdc6487c1a6209235f99b5e69999e13e143e42c43c5effec045b30795d;GPT image generation: fiscal-boss
+assets/universes/fiscal/enemies/enemy-0-attack.webp;fiscal;enemies;Acervo histórico fora da distribuição;;webp;512;512;103196;a2b5a9fb231a456b509a00b0f1a8fea82c326156356129a6ad371ccdc1e46d6c;GPT image generation: fiscal-enemy-0
+assets/universes/fiscal/enemies/enemy-0-fall.webp;fiscal;enemies;Acervo histórico fora da distribuição;;webp;512;512;54316;a7d613cfe1eed3358290390ddc5df0e5f300fa4d6e93c2afab471213c46ce85a;GPT image generation: fiscal-enemy-0
+assets/universes/fiscal/enemies/enemy-0-guard.webp;fiscal;enemies;Acervo histórico fora da distribuição;;webp;512;512;71284;99e130788e8f60f91a5eb45bf6ccff688ed346403f51244e9b3bffa880302173;GPT image generation: fiscal-enemy-0
+assets/universes/fiscal/enemies/enemy-0-hit.webp;fiscal;enemies;Acervo histórico fora da distribuição;;webp;512;512;76266;a704026fde66a9aecdd361252b7b18de0d30a1fb11a7941c44250838012e5169;GPT image generation: fiscal-enemy-0
+assets/universes/fiscal/enemies/enemy-0-laugh.webp;fiscal;enemies;Acervo histórico fora da distribuição;;webp;512;512;64382;71d58d563b4d5794fef2beab9ff5ee4040850c4c7b14d7c086c32a135063025a;GPT image generation: fiscal-enemy-0
+assets/universes/fiscal/enemies/enemy-1-attack.webp;fiscal;enemies;Acervo histórico fora da distribuição;;webp;512;512;103154;7fc9730ab6fc0f7819e76593c54304c574568ca94470bfbac29857e7d73f7d07;GPT image generation: fiscal-enemy-1
+assets/universes/fiscal/enemies/enemy-1-fall.webp;fiscal;enemies;Acervo histórico fora da distribuição;;webp;512;512;40738;617335249e32c8ca0c4823ecef91cbf198466903c52080bc05e68d539f1019cc;GPT image generation: fiscal-enemy-1
+assets/universes/fiscal/enemies/enemy-1-guard.webp;fiscal;enemies;Acervo histórico fora da distribuição;;webp;512;512;67898;5849fe28b6f3b5992f796b46ea591875d5a2bf9f21d6ef6258a044c52128203b;GPT image generation: fiscal-enemy-1
+assets/universes/fiscal/enemies/enemy-1-hit.webp;fiscal;enemies;Acervo histórico fora da distribuição;;webp;512;512;67384;bc0a0c1cbe7f9dae3b757b04a276550b8e4f2e564fdb1838a8326b00be76488f;GPT image generation: fiscal-enemy-1
+assets/universes/fiscal/enemies/enemy-1-laugh.webp;fiscal;enemies;Acervo histórico fora da distribuição;;webp;512;512;49762;94a95554335436337a1bb407bc114a4e22cedcf6baf2f218f5abdb7c2aeaa5f3;GPT image generation: fiscal-enemy-1
+assets/universes/fiscal/enemies/enemy-2-attack.webp;fiscal;enemies;Acervo histórico fora da distribuição;;webp;512;512;63496;be07dc7cbf0ae5c04d871736d5a12c3e1f41f574ecf8be1bc22ad54145e22ceb;GPT image generation: fiscal-enemy-2
+assets/universes/fiscal/enemies/enemy-2-fall.webp;fiscal;enemies;Acervo histórico fora da distribuição;;webp;512;512;33704;0037473ed4c88477e7c4087fd2071688034297bb2690702699ae915950b168af;GPT image generation: fiscal-enemy-2
+assets/universes/fiscal/enemies/enemy-2-guard.webp;fiscal;enemies;Acervo histórico fora da distribuição;;webp;512;512;35424;563d635b3abab4be8c2c728f372eda7bf49861a3898734d97ff7574660a53278;GPT image generation: fiscal-enemy-2
+assets/universes/fiscal/enemies/enemy-2-hit.webp;fiscal;enemies;Acervo histórico fora da distribuição;;webp;512;512;72074;271c40ade47cba1a30491cbbe4ce5895ae5cfbd220a280e693580c1bb527914c;GPT image generation: fiscal-enemy-2
+assets/universes/fiscal/enemies/enemy-2-laugh.webp;fiscal;enemies;Acervo histórico fora da distribuição;;webp;512;512;51772;b6d324634561e697f2173f54cdaf94e9aecc980dd6deda2b1ca694d7e81f0aaf;GPT image generation: fiscal-enemy-2
+assets/universes/fiscal/enemies/enemy-3-attack.webp;fiscal;enemies;Acervo histórico fora da distribuição;;webp;512;512;114852;4e13943dde31fefb6d724171c0f7734e2ed87f25cf634ffbdc5d2baefba8bfe4;GPT image generation: fiscal-enemy-3
+assets/universes/fiscal/enemies/enemy-3-fall.webp;fiscal;enemies;Acervo histórico fora da distribuição;;webp;512;512;76358;569243e9457c4ee35ce863a98e7a8b9f1e12efb8e4e239168e1365f9c1839da1;GPT image generation: fiscal-enemy-3
+assets/universes/fiscal/enemies/enemy-3-guard.webp;fiscal;enemies;Acervo histórico fora da distribuição;;webp;512;512;75960;ecdaa7a5601790248681a6aadf4c24d5e98d9a7cf92a992e41fe3b67083dc471;GPT image generation: fiscal-enemy-3
+assets/universes/fiscal/enemies/enemy-3-hit.webp;fiscal;enemies;Acervo histórico fora da distribuição;;webp;512;512;89958;69a0ba4721256f16c46133aefdb89e0b33991e90e78c48eb242a95558d83d465;GPT image generation: fiscal-enemy-3
+assets/universes/fiscal/enemies/enemy-3-laugh.webp;fiscal;enemies;Acervo histórico fora da distribuição;;webp;512;512;92202;fa54d01fbb4ef6be96c9f6751b5ad6bf96e662b346dfd8ca67c2c6f76448617c;GPT image generation: fiscal-enemy-3
+assets/universes/fiscal/enemies/enemy-4-attack.webp;fiscal;enemies;Acervo histórico fora da distribuição;;webp;512;512;113218;4fb59d43cd303e30bb2d8565831534150f4fac30984b76ab05d43979af14d44f;GPT image generation: fiscal-enemy-4
+assets/universes/fiscal/enemies/enemy-4-fall.webp;fiscal;enemies;Acervo histórico fora da distribuição;;webp;512;512;58962;ba0303c64355f891100cebafdad463f3d87f0215fe0ce1d5e7f5f20fc2e0b06d;GPT image generation: fiscal-enemy-4
+assets/universes/fiscal/enemies/enemy-4-guard.webp;fiscal;enemies;Acervo histórico fora da distribuição;;webp;512;512;76200;df71b7798ddba34d5120b2bbad09628105d9ca96a7bf6da0c30ecf39305ae916;GPT image generation: fiscal-enemy-4
+assets/universes/fiscal/enemies/enemy-4-hit.webp;fiscal;enemies;Acervo histórico fora da distribuição;;webp;512;512;89950;43b4a293d14937c88d3cddf5789327cdb327168f4b416cdc9504271c0114b7b8;GPT image generation: fiscal-enemy-4
+assets/universes/fiscal/enemies/enemy-4-laugh.webp;fiscal;enemies;Acervo histórico fora da distribuição;;webp;512;512;88396;dd7919835efa033d9d24ed836a6662a19b7dae71538ce0ef0b18bb65ee63eed3;GPT image generation: fiscal-enemy-4
+assets/universes/fiscal/enemies/enemy-5-attack.webp;fiscal;enemies;Acervo histórico fora da distribuição;;webp;512;512;96924;757889983dcaa411d80aae4e29662a89dec88de0e115c4fc61c9c2e098523697;GPT image generation: fiscal-enemy-5
+assets/universes/fiscal/enemies/enemy-5-fall.webp;fiscal;enemies;Acervo histórico fora da distribuição;;webp;512;512;41020;370c1cb48bf897d435c5d1e1c4314a2ac6635e1be1c6b3e1c738144ab9f85152;GPT image generation: fiscal-enemy-5
+assets/universes/fiscal/enemies/enemy-5-guard.webp;fiscal;enemies;Acervo histórico fora da distribuição;;webp;512;512;61866;3e3051527ba45b1d0f4956bdfa4a1c6f600285c15190a7602cf4397e67746dd3;GPT image generation: fiscal-enemy-5
+assets/universes/fiscal/enemies/enemy-5-hit.webp;fiscal;enemies;Acervo histórico fora da distribuição;;webp;512;512;64794;b7d16d6d998b106edcce729123b15cb362c1adfe30f9b91bfd9cdd7bffd74d1a;GPT image generation: fiscal-enemy-5
+assets/universes/fiscal/enemies/enemy-5-laugh.webp;fiscal;enemies;Acervo histórico fora da distribuição;;webp;512;512;72208;a86b481dc5a658429716b5f918ec788837013bda40073bf5bfe711b3593e3087;GPT image generation: fiscal-enemy-5
+assets/universes/fiscal/enemies/enemy-6-attack.webp;fiscal;enemies;Acervo histórico fora da distribuição;;webp;512;512;96746;94b21f6af6a835e1e4a224a0ae9b8be83020ee40c01f40b1dc8c1ceacde353ae;GPT image generation: fiscal-enemy-6
+assets/universes/fiscal/enemies/enemy-6-fall.webp;fiscal;enemies;Acervo histórico fora da distribuição;;webp;512;512;30890;cd9e9de8e6479ccf2f1bca68f579d496634120ebab278fbfcc8439f32bc3653b;GPT image generation: fiscal-enemy-6
+assets/universes/fiscal/enemies/enemy-6-guard.webp;fiscal;enemies;Acervo histórico fora da distribuição;;webp;512;512;63158;92c7703ee661845e88c79905e85387f00209c74e7be672647ffca7220bd855f6;GPT image generation: fiscal-enemy-6
+assets/universes/fiscal/enemies/enemy-6-hit.webp;fiscal;enemies;Acervo histórico fora da distribuição;;webp;512;512;80534;14fbabaebdb110cf393ef2b42af2bc99a80ff392419b3da3aa778db8734d0b5d;GPT image generation: fiscal-enemy-6
+assets/universes/fiscal/enemies/enemy-6-laugh.webp;fiscal;enemies;Acervo histórico fora da distribuição;;webp;512;512;49632;e73919d6675a9e7f38f4c218467de306aee87eebb2faca16b0cbcbdb551ef4a6;GPT image generation: fiscal-enemy-6
+assets/universes/fiscal/heroes/fiscal-1/form-1-guard.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;32264;fedea50ab699313772b6465f65c17a4b4837077aa7007b0bf1cc0c5ca13902fc;GPT image generation: fiscal-1
+assets/universes/fiscal/heroes/fiscal-1/form-1-hit.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;56246;82e85a7b6dabc1e5dd117b87fbf44352c17e49368268ad992e09bb4b71511ae5;GPT image generation: fiscal-1
+assets/universes/fiscal/heroes/fiscal-1/form-1-kick.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;96158;8cbdc313b3355bad9968116974cf9dbedefadc45f45919d175c1008e46d2164c;GPT image generation: fiscal-1
+assets/universes/fiscal/heroes/fiscal-1/form-1-punch.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;65260;8f36e2c60165f4d232fd6c4ec980bcf95f0cb32578dd05dc46c7cee2650d3236;GPT image generation: fiscal-1
+assets/universes/fiscal/heroes/fiscal-1/form-1-special.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;78494;d3e6eab0e3a29701b65144164f6d14b022b53ab3d76bd07fc8b3e8b321846b81;GPT image generation: fiscal-1
+assets/universes/fiscal/heroes/fiscal-1/form-1-win.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;64108;ad9efda24d46a1164b4f7f5a02b053795eca04c2410647195bba2d8d5af19b6e;GPT image generation: fiscal-1
+assets/universes/fiscal/heroes/fiscal-1/form-2-guard.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;43066;4a487bae34d8a4f065bbbde0a2150016a57b3a3753b76592c59da8ddde7d69b9;GPT image generation: fiscal-1
+assets/universes/fiscal/heroes/fiscal-1/form-2-hit.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;64616;67bb7916f2ead61967db6f6aedc671393ddc7807c919b06619cfd19c77113af6;GPT image generation: fiscal-1
+assets/universes/fiscal/heroes/fiscal-1/form-2-kick.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;100964;994678e3727f4f2c3704f07b034deab2f7b3a2d241093e0b88bca3ff3c50529b;GPT image generation: fiscal-1
+assets/universes/fiscal/heroes/fiscal-1/form-2-punch.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;72114;0419c1d6777579beae3e5d0c693ca9b8524ebde33d3a6e76cc86f8094aacc95e;GPT image generation: fiscal-1
+assets/universes/fiscal/heroes/fiscal-1/form-2-special.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;81738;dfe9caeecb372c0e57cfd4ff177f62e88b4c6d101ad9c339564136ded53b712d;GPT image generation: fiscal-1
+assets/universes/fiscal/heroes/fiscal-1/form-2-win.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;70320;51cf4a37f6a84b52c9190bbe2592362c9e69d567c4da1cb169c60085a2c49064;GPT image generation: fiscal-1
+assets/universes/fiscal/heroes/fiscal-1/form-3-guard.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;44962;d86c47bb909c78ea344fdb372a2cce68acf5532fd4aa427397af1b428870c285;GPT image generation: fiscal-1
+assets/universes/fiscal/heroes/fiscal-1/form-3-hit.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;66806;53549e1d125c7b106d9c6dc64f3eade9875be5f60de7c558fec6e04a835cf7fb;GPT image generation: fiscal-1
+assets/universes/fiscal/heroes/fiscal-1/form-3-kick.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;101732;6b0bf3c6e641ae4b4cdc5f881bda60b47028e90f00b2a09fc15ce5d17e39b430;GPT image generation: fiscal-1
+assets/universes/fiscal/heroes/fiscal-1/form-3-punch.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;74526;0e808ae091cf580ccd8c22dcfce4cb602be9153d96d6c3fee4e5d424ddad1a12;GPT image generation: fiscal-1
+assets/universes/fiscal/heroes/fiscal-1/form-3-special.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;82536;79dc021c46ef46f0a9025539669a569f3c15a8bdec39ff34e399fdd08bfa3b85;GPT image generation: fiscal-1
+assets/universes/fiscal/heroes/fiscal-1/form-3-win.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;72226;b5f70634d2cad90906e1e9d4a96d9551725a57da6694844a7b93a56245d8cc52;GPT image generation: fiscal-1
+assets/universes/fiscal/heroes/fiscal-1/form-4-guard.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;46338;be53d95e43f9b407138e34bd06c8b3c5fa5ea0d69fcaad685fe91b80aba55757;GPT image generation: fiscal-1
+assets/universes/fiscal/heroes/fiscal-1/form-4-hit.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;68292;ab3f2389903848cc97896ba41ee5a60415881525dc3a07005ef8a2b04270a97e;GPT image generation: fiscal-1
+assets/universes/fiscal/heroes/fiscal-1/form-4-kick.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;101920;885877274877729c2fb3d9200f51f18feaa190b8ad9c4215ca3a873eee7e412d;GPT image generation: fiscal-1
+assets/universes/fiscal/heroes/fiscal-1/form-4-punch.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;75158;7843b7d484b66f808d09bbeb1d7fb1a3070424d448f0ed74a480404c9e0400a0;GPT image generation: fiscal-1
+assets/universes/fiscal/heroes/fiscal-1/form-4-special.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;83002;d502566c359d4273ff62d15fcef4b2d83ca2c7178171de44a530b8cecdb08bdd;GPT image generation: fiscal-1
+assets/universes/fiscal/heroes/fiscal-1/form-4-win.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;72974;5adb2dd46397c702c1ac0110de0206fe2374f7cee921a61bc115ee7097d3d570;GPT image generation: fiscal-1
+assets/universes/fiscal/heroes/fiscal-2/form-1-guard.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;51096;55c2c22be630fabf7772b32734b41b96377346a2ed13fffcb913cb86452b695f;GPT image generation: fiscal-2
+assets/universes/fiscal/heroes/fiscal-2/form-1-hit.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;60906;888815bfb81a4222300f1ba6dd0ee0dc2486eea32c7f0441778919c0b1f562c2;GPT image generation: fiscal-2
+assets/universes/fiscal/heroes/fiscal-2/form-1-kick.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;74044;6d25cb9bb083999e645f32075e862086b9e801da039c5838d16b8d6210d025c7;GPT image generation: fiscal-2
+assets/universes/fiscal/heroes/fiscal-2/form-1-punch.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;66956;a303a48948ff5663cc3932e8bff9ee5662ffe1b59ec066dd0455f3b98bdb46f2;GPT image generation: fiscal-2
+assets/universes/fiscal/heroes/fiscal-2/form-1-special.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;59960;312da943d91ce43f3bdde1899005e7522701f9c12a5f41a006cfcc09a0e6a74b;GPT image generation: fiscal-2
+assets/universes/fiscal/heroes/fiscal-2/form-1-win.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;49382;a86268a0a2711253cdf7d1b7ff6acc33d6c6761ac8d1014552dfb60eca80aa7a;GPT image generation: fiscal-2
+assets/universes/fiscal/heroes/fiscal-2/form-2-guard.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;59728;9f65f02423302970664291ce627a1a1229c235b02b36ce84a7974d65e429fd85;GPT image generation: fiscal-2
+assets/universes/fiscal/heroes/fiscal-2/form-2-hit.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;69864;cd49c492ea32d6542206b7b44a4721f443286c0e1ca37dc6940bb95adefa479c;GPT image generation: fiscal-2
+assets/universes/fiscal/heroes/fiscal-2/form-2-kick.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;80110;2332ec9de4521127296783c82be0a1151eb4005c655828235d0a604a8c8000fc;GPT image generation: fiscal-2
+assets/universes/fiscal/heroes/fiscal-2/form-2-punch.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;76098;f47ca6d5dfed8d4b7b45c74e3f24b53fb4f8d25b23d0356dee4b73bae7c792fa;GPT image generation: fiscal-2
+assets/universes/fiscal/heroes/fiscal-2/form-2-special.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;68434;cceb9e3799c5afa507c3811edce52e562187da618444e626663ee3d93f4e1cce;GPT image generation: fiscal-2
+assets/universes/fiscal/heroes/fiscal-2/form-2-win.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;57548;a5dad911d7886678bf1d89c1158d6bfc5bb0e0cbbaba9a052bcfff8467bd26fb;GPT image generation: fiscal-2
+assets/universes/fiscal/heroes/fiscal-2/form-3-guard.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;61312;5c3421b96ed36b170cdfb18779fc8d389214908cf8c841a0c14edb27050be75e;GPT image generation: fiscal-2
+assets/universes/fiscal/heroes/fiscal-2/form-3-hit.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;70952;3dd394f4e470f7932c907cde8278e9ef019ad4c779a91019b0f477f13d002369;GPT image generation: fiscal-2
+assets/universes/fiscal/heroes/fiscal-2/form-3-kick.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;81242;c297e97a7cc5bfca87498b8a347261a53904ab9b8b2280f9d494a0037c6104a9;GPT image generation: fiscal-2
+assets/universes/fiscal/heroes/fiscal-2/form-3-punch.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;77154;b6b2dadafe589310357af6f1be2760bcab8d5b6c85eda955043c19a2d895b827;GPT image generation: fiscal-2
+assets/universes/fiscal/heroes/fiscal-2/form-3-special.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;70466;124e78f42cafef6c4f9a1bed863334d38d8eb362a6d2a4437c5471f100e412ed;GPT image generation: fiscal-2
+assets/universes/fiscal/heroes/fiscal-2/form-3-win.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;59282;52f765cd06caeb4e6f419dc84379750b374d333f61a09fdd5c49fef59a5470e9;GPT image generation: fiscal-2
+assets/universes/fiscal/heroes/fiscal-2/form-4-guard.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;62618;56c158a11021d91142a67a4c9eebfea473b9e15b25600395a0d5adff361a6ff8;GPT image generation: fiscal-2
+assets/universes/fiscal/heroes/fiscal-2/form-4-hit.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;72512;9f4335e237273bfdaea6241a613e78e93717a8f4823e57e9b4c568381e29571e;GPT image generation: fiscal-2
+assets/universes/fiscal/heroes/fiscal-2/form-4-kick.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;81880;445d7df35b38e699b4823095bc6d57a324e2fa1624b030f2ea8ea678a63d47b0;GPT image generation: fiscal-2
+assets/universes/fiscal/heroes/fiscal-2/form-4-punch.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;78252;82214b89e31bdc1a2b80037bfea641936bc4eda9bf3c71f01ae0036371c8d597;GPT image generation: fiscal-2
+assets/universes/fiscal/heroes/fiscal-2/form-4-special.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;71514;0ecb14e32362f5d91723d0d4df73d7069be79b06233e32db8af71fd56b51ce74;GPT image generation: fiscal-2
+assets/universes/fiscal/heroes/fiscal-2/form-4-win.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;60114;4a2bf2e73afe3defdef6478c791a4d90a7082a35807ca67750068f37c6f0d24c;GPT image generation: fiscal-2
+assets/universes/fiscal/heroes/fiscal-3/form-1-guard.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;39526;ab50c1cd15d4a41630d466d721c3a97d66df2a5a51312a0390f47127dbe78ee6;GPT image generation: fiscal-3
+assets/universes/fiscal/heroes/fiscal-3/form-1-hit.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;64886;8b1a0196652f6364b7bf75cd283004712d135ecaec926119daf0d3235c1f2751;GPT image generation: fiscal-3
+assets/universes/fiscal/heroes/fiscal-3/form-1-kick.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;71520;b2d98c8267c4ddbbd5b4fcc19c66c436558e77315678d4db9b91b0799d571741;GPT image generation: fiscal-3
+assets/universes/fiscal/heroes/fiscal-3/form-1-punch.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;64700;0a6b5505c17318986dbf34105ebd126d04fe8fb88d6c1dbabc66db56ddd7b800;GPT image generation: fiscal-3
+assets/universes/fiscal/heroes/fiscal-3/form-1-special.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;68638;00ce3604dd2003bb7f7834c1e57f35633cdbf899e900754855f3b41c3c29a9ae;GPT image generation: fiscal-3
+assets/universes/fiscal/heroes/fiscal-3/form-1-win.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;53704;db30f831462e5105236ea403582b8201db46788ef52172d986565a34559ed908;GPT image generation: fiscal-3
+assets/universes/fiscal/heroes/fiscal-3/form-2-guard.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;49474;9802f6816446ba9b21ac9253fb024a4a91a948fd640a3fe761925bd5427cb4ad;GPT image generation: fiscal-3
+assets/universes/fiscal/heroes/fiscal-3/form-2-hit.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;73114;bee5b6cefbed145ab38fff1cf292ef2aad1eb252ed23024086fa2a1b2bf3a84b;GPT image generation: fiscal-3
+assets/universes/fiscal/heroes/fiscal-3/form-2-kick.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;76874;52fb2b2579a23a4bc26452628a56b55412188c80b321b9d7e76cf0b3ca283e7d;GPT image generation: fiscal-3
+assets/universes/fiscal/heroes/fiscal-3/form-2-punch.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;73704;858bb3a1b6456e7d7538181d09ba6745c0496197fde6ace18e56293ad6750c50;GPT image generation: fiscal-3
+assets/universes/fiscal/heroes/fiscal-3/form-2-special.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;74984;9bae0fa18178ac83a31e0bce10f18b83b7f407a89ce57de21b9fe775db72b800;GPT image generation: fiscal-3
+assets/universes/fiscal/heroes/fiscal-3/form-2-win.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;60134;00dd666e2e48bf704a63890610d65d13c740c1eacd055e5794dff6a91b44052a;GPT image generation: fiscal-3
+assets/universes/fiscal/heroes/fiscal-3/form-3-guard.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;51852;32f059f4ee5b06ecfa2c74bc42fc45505c2160ca999a2e6699bf8acf149c1538;GPT image generation: fiscal-3
+assets/universes/fiscal/heroes/fiscal-3/form-3-hit.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;74392;4ba197392e2a319aee4a57eabbe35108fb5e747ab737683d3aec00c8ac196816;GPT image generation: fiscal-3
+assets/universes/fiscal/heroes/fiscal-3/form-3-kick.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;77782;60af26e3f8873372c45cdb8561344d8038ddda4e142d865ad44a785c0e25aa15;GPT image generation: fiscal-3
+assets/universes/fiscal/heroes/fiscal-3/form-3-punch.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;74964;7374ac7685d68007c9acdab51801c45b86e98317782d58725e1e3ba14187d32e;GPT image generation: fiscal-3
+assets/universes/fiscal/heroes/fiscal-3/form-3-special.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;76562;93e221a58cadf8b1bfa8e3e6a4b40369ea92586c62d85f40ede65dc5819c79e4;GPT image generation: fiscal-3
+assets/universes/fiscal/heroes/fiscal-3/form-3-win.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;61996;8ec4fcca7aa50dbbcc912a0b83bd333e54d43ee75bef74be36b27b5e917e0ed9;GPT image generation: fiscal-3
+assets/universes/fiscal/heroes/fiscal-3/form-4-guard.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;53606;d982d74b79493defd10b0580b3e3d76daaa529efa1e97d3e2df72108735ab433;GPT image generation: fiscal-3
+assets/universes/fiscal/heroes/fiscal-3/form-4-hit.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;75426;56d5edf47d5de5d791119f0c429ad04c1a302e6a5bfa6f967cd418f16e1aa8c4;GPT image generation: fiscal-3
+assets/universes/fiscal/heroes/fiscal-3/form-4-kick.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;78138;0b8747c8c37863c867aa4b95e882e8533a380eb19a0ce82cc8b267092e970210;GPT image generation: fiscal-3
+assets/universes/fiscal/heroes/fiscal-3/form-4-punch.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;75860;04ca72d8895574c516772201c20a565d376e175cef7647a7f5aa7d7a46ea1770;GPT image generation: fiscal-3
+assets/universes/fiscal/heroes/fiscal-3/form-4-special.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;77682;1af270aed8591d2c5f41d57df409be2ee1d52166b4b94a41e3c6f08d7dd600b1;GPT image generation: fiscal-3
+assets/universes/fiscal/heroes/fiscal-3/form-4-win.webp;fiscal;heroes;Acervo histórico fora da distribuição;;webp;512;512;62810;49cddfd4f9e97ba41afc9fc9f252498fe016360007bcab61f7d15299882a72d3;GPT image generation: fiscal-3
+assets/universes/fiscal/items/0-0.webp;fiscal;items;Acervo histórico fora da distribuição;;webp;384;341;46744;c528c3f3fb9612d5797f6670c36ee4f3e556267e14b472ac5b954acf2579dcef;GPT image generation: fiscal-items-0
+assets/universes/fiscal/items/0-1.webp;fiscal;items;Acervo histórico fora da distribuição;;webp;384;341;47822;54afa45aca993efd5e3424e22802ac7641da1b046a867b9d9d07e4ec7d74b5b6;GPT image generation: fiscal-items-0
+assets/universes/fiscal/items/0-10.webp;fiscal;items;Acervo histórico fora da distribuição;;webp;384;341;44928;5cfd54faa1e03fbf46778bbf20b88766381ced79317480694583f82f59a6fe80;GPT image generation: fiscal-items-0
+assets/universes/fiscal/items/0-11.webp;fiscal;items;Acervo histórico fora da distribuição;;webp;384;341;45496;b15b6521d37b17caf9f9bb5eb6a1ff0f2cdf45be9b054d392773341d7e55d9af;GPT image generation: fiscal-items-0
+assets/universes/fiscal/items/0-2.webp;fiscal;items;Acervo histórico fora da distribuição;;webp;384;341;35536;724fb1b2ca990b1f420372423f6bf34b76ae30ce7d04dfe1b864f152fb45dd37;GPT image generation: fiscal-items-0
+assets/universes/fiscal/items/0-3.webp;fiscal;items;Acervo histórico fora da distribuição;;webp;384;341;44818;cd6b08a5842eae7878d8bd357e65d595ea040dc6abbfecfecb4268110868a8bc;GPT image generation: fiscal-items-0
+assets/universes/fiscal/items/0-4.webp;fiscal;items;Acervo histórico fora da distribuição;;webp;384;342;45220;d8634d34d0330ada0526d45300d94776d9f3f2a76a80f061e5d4f5eb4a81769f;GPT image generation: fiscal-items-0
+assets/universes/fiscal/items/0-5.webp;fiscal;items;Acervo histórico fora da distribuição;;webp;384;342;51162;8d14c1c621d8901b9b8f9c7499e352217449bd2359dd3cb536dc5afe7c53cf07;GPT image generation: fiscal-items-0
+assets/universes/fiscal/items/0-6.webp;fiscal;items;Acervo histórico fora da distribuição;;webp;384;342;47376;810b0e48a863f8e0daec8c59bc86108eedeb3ba12ecc0beb26f44734e8eb1351;GPT image generation: fiscal-items-0
+assets/universes/fiscal/items/0-7.webp;fiscal;items;Acervo histórico fora da distribuição;;webp;384;342;46108;a4b9a23c9fd898a7a46f7553d49d1ab26d6b77f0ecaa4b3c158903a784892253;GPT image generation: fiscal-items-0
+assets/universes/fiscal/items/0-8.webp;fiscal;items;Acervo histórico fora da distribuição;;webp;384;341;47508;e99c0d73bce3388018f5f84bae11a9444bd4511e4d8468b659abacd16a410a99;GPT image generation: fiscal-items-0
+assets/universes/fiscal/items/0-9.webp;fiscal;items;Acervo histórico fora da distribuição;;webp;384;341;48162;ced931ce133389c0424667eb6d758d367d3de9f4e938fba47bb42acfa60ac1b8;GPT image generation: fiscal-items-0
+assets/universes/fiscal/items/1-0.webp;fiscal;items;Acervo histórico fora da distribuição;;webp;362;362;55134;3f4024ee93e9170267437738da3a0acb8ac21e9bd32e0ecf1c1d07fc0d25f564;GPT image generation: fiscal-items-1
+assets/universes/fiscal/items/1-1.webp;fiscal;items;Acervo histórico fora da distribuição;;webp;362;362;52442;09376e7263f165cbc9c91c75b6c0ff0a8335198258a9a59315827ad33b1178b1;GPT image generation: fiscal-items-1
+assets/universes/fiscal/items/1-10.webp;fiscal;items;Acervo histórico fora da distribuição;;webp;362;362;50778;87cd44f8926a45fa3c27251c181e8952e18b91744fff333806cab5db64dec8df;GPT image generation: fiscal-items-1
+assets/universes/fiscal/items/1-11.webp;fiscal;items;Acervo histórico fora da distribuição;;webp;362;362;52112;c4580bc86a5e26500073be14135cef0a1529780a274d02c1b1762fedb1e74550;GPT image generation: fiscal-items-1
+assets/universes/fiscal/items/1-2.webp;fiscal;items;Acervo histórico fora da distribuição;;webp;362;362;53102;ac3a1b2d2d039940d7a02934cfe98ab8df43486a904ae095f4a7549163787b9a;GPT image generation: fiscal-items-1
+assets/universes/fiscal/items/1-3.webp;fiscal;items;Acervo histórico fora da distribuição;;webp;362;362;53702;8b9c6779434783ea6640cf0e0a7c09da9313bb2acac4a005e30d6561e49e28ca;GPT image generation: fiscal-items-1
+assets/universes/fiscal/items/1-4.webp;fiscal;items;Acervo histórico fora da distribuição;;webp;362;362;45452;b9a8c838d345ae93553704b5338561d28d1011b9f6d375a25c5af8c8601d0e2f;GPT image generation: fiscal-items-1
+assets/universes/fiscal/items/1-5.webp;fiscal;items;Acervo histórico fora da distribuição;;webp;362;362;53710;cdb5d4c46534d1a54e52602b3331bdc1446e602f498c351bec14c7e0639cfb1f;GPT image generation: fiscal-items-1
+assets/universes/fiscal/items/1-6.webp;fiscal;items;Acervo histórico fora da distribuição;;webp;362;362;51686;415fb751bfb40ef11a2260e21f2ed4072f0063bb83cb3310cc125f7cfeb51f0f;GPT image generation: fiscal-items-1
+assets/universes/fiscal/items/1-7.webp;fiscal;items;Acervo histórico fora da distribuição;;webp;362;362;62022;6d73c75397c95004a64f20031ee3cf67a4629ef9cf4f78828317d588bf2175e7;GPT image generation: fiscal-items-1
+assets/universes/fiscal/items/1-8.webp;fiscal;items;Acervo histórico fora da distribuição;;webp;362;362;53872;cc9e4cbab434d817a95765f06aad2a7c9dee01f3f32d1d2e9c756c491ef50040;GPT image generation: fiscal-items-1
+assets/universes/fiscal/items/1-9.webp;fiscal;items;Acervo histórico fora da distribuição;;webp;362;362;72538;4ba609d5947819ce6209380d224723e6b083bb7f685ace7294734acfa386b3b8;GPT image generation: fiscal-items-1
+assets/universes/fiscal/layers/0-0.webp;fiscal;layers;Acervo histórico fora da distribuição;;webp;512;512;79330;14a9e1d1532df3a1240d588168d4eb036f07e9befd59523d35437a8dc50935fe;GPT image generation: fiscal-layers-0
+assets/universes/fiscal/layers/0-1.webp;fiscal;layers;Acervo histórico fora da distribuição;;webp;512;512;68320;76e59946d87f32941360595418ceabb5fce2a698f21ef3841052b441914c079c;GPT image generation: fiscal-layers-0
+assets/universes/fiscal/layers/0-2.webp;fiscal;layers;Acervo histórico fora da distribuição;;webp;512;512;52748;418099c06ebe7e887e8c0057a12ae077c572e6dce5ce784e473fc3cf55dd3447;GPT image generation: fiscal-layers-0
+assets/universes/fiscal/layers/0-3.webp;fiscal;layers;Acervo histórico fora da distribuição;;webp;512;512;67096;b7e72551a431bc3a0a9ac2ea62eb1314b3f1ebfb8f99e93d911250f91483ff4c;GPT image generation: fiscal-layers-0
+assets/universes/fiscal/layers/0-4.webp;fiscal;layers;Acervo histórico fora da distribuição;;webp;512;512;92706;949f511a3d91cdea94b25315916b488c9898220934892b908d1abbf39ce5edc2;GPT image generation: fiscal-layers-0
+assets/universes/fiscal/layers/0-5.webp;fiscal;layers;Acervo histórico fora da distribuição;;webp;512;512;59752;7bced65efef3831943f70348930330865a01953937b843888fb691a2b3b013b6;GPT image generation: fiscal-layers-0
+assets/universes/fiscal/layers/1-0.webp;fiscal;layers;Acervo histórico fora da distribuição;;webp;512;512;79662;82b90a217501e08f7e1b03fc5e3a0f3ba4b84dac388d8942c8566c9fb5b8e7c5;GPT image generation: fiscal-layers-1
+assets/universes/fiscal/layers/1-1.webp;fiscal;layers;Acervo histórico fora da distribuição;;webp;512;512;59350;d58962d29b5f5cf282b4c947a9e64b76fb4f5233c62414840f296f1b617b7bd4;GPT image generation: fiscal-layers-1
+assets/universes/fiscal/layers/1-2.webp;fiscal;layers;Acervo histórico fora da distribuição;;webp;512;512;52772;d59d7ec0d0273dd6b6563319562181567aca35cb0f91430aad8067f3932869c9;GPT image generation: fiscal-layers-1
+assets/universes/fiscal/layers/1-3.webp;fiscal;layers;Acervo histórico fora da distribuição;;webp;512;512;51378;4f590d0c584738eee13b91aa0f1df4e0b0e56a27e175bc002392bf15a4a3a9a7;GPT image generation: fiscal-layers-1
+assets/universes/fiscal/layers/1-4.webp;fiscal;layers;Acervo histórico fora da distribuição;;webp;512;512;88424;050fca5e1a30ac88e1225862550bee0366df1e04ead195a51c31a18013374406;GPT image generation: fiscal-layers-1
+assets/universes/fiscal/layers/1-5.webp;fiscal;layers;Acervo histórico fora da distribuição;;webp;512;512;65214;070c373760b98317d15f35b9fd915fda25ef1de676face0291c92cfc577c1ba6;GPT image generation: fiscal-layers-1
+assets/universes/fiscal/manifest.json;fiscal;manifest.json;Acervo histórico fora da distribuição;;json;;;78988;e4fb8ebc98ad6af8c48cced2bb2ab70c4aaba31059f972970043f3cef402029c;
+assets/universes/fiscal/maps/scene-0-arena.webp;fiscal;maps;Acervo histórico fora da distribuição;;webp;1086;724;228812;48a282a02f5f40fddeecc059f304412327e6f5233080be9e7f7ea8dd6f2800b8;GPT image generation: fiscal-scene-0
+assets/universes/fiscal/maps/scene-0-map-mobile.webp;fiscal;maps;Acervo histórico fora da distribuição;;webp;512;768;184386;3250a862fa596d20e1c5f6a87ec065e9d8b6bcf15c04d03a6946c9989d2d5eee;Mapa territorial vertical
+assets/universes/fiscal/maps/scene-0-map.webp;fiscal;maps;Acervo histórico fora da distribuição;;webp;1086;724;326548;709c6b3022d79f955835b7414c7b4af2097369ced36f871e311f407ccb7b3ff5;GPT image generation: fiscal-scene-0
+assets/universes/fiscal/maps/scene-1-arena.webp;fiscal;maps;Acervo histórico fora da distribuição;;webp;1086;724;246072;e2645066e4f01795870af82e4d7033713342bbaf6d0932f8723c05d57f0f829b;GPT image generation: fiscal-scene-1
+assets/universes/fiscal/maps/scene-1-map-mobile.webp;fiscal;maps;Acervo histórico fora da distribuição;;webp;512;768;179336;fd0ce2e8cdefd1bcd271126088ddec0238816ce06b0581ca214c3497084d50c1;Mapa territorial vertical
+assets/universes/fiscal/maps/scene-1-map.webp;fiscal;maps;Acervo histórico fora da distribuição;;webp;1086;724;299458;76c477284030014f6fe199527f442394ba33b4b4e02b2a182c6f0fd67104a1e3;GPT image generation: fiscal-scene-1
+assets/universes/fiscal/maps/scene-2-arena.webp;fiscal;maps;Acervo histórico fora da distribuição;;webp;887;887;158354;b7c5f4be3d6b51facb03fe86e166fa744d8e2c51b5037297a8ef20f7bd408318;GPT image generation: fiscal-scene-2
+assets/universes/fiscal/maps/scene-2-map-mobile.webp;fiscal;maps;Acervo histórico fora da distribuição;;webp;512;768;188678;6e42a23f3eca8684815b2880769a5a525ec3fabcb8cbdfb3719a1166dc74c889;Mapa territorial vertical
+assets/universes/fiscal/maps/scene-2-map.webp;fiscal;maps;Acervo histórico fora da distribuição;;webp;887;887;323992;6b5d648a2fed0e9c291bd14988e9feb3673f8cdf1dda707b0525607cd8007426;GPT image generation: fiscal-scene-2
+assets/universes/fiscal/maps/scene-3-arena.webp;fiscal;maps;Acervo histórico fora da distribuição;;webp;887;887;210718;bd4847a4a3a335385bb266c6a854776c41299351b16c1360cf67a5a3e618ae52;GPT image generation: fiscal-scene-3
+assets/universes/fiscal/maps/scene-3-map-mobile.webp;fiscal;maps;Acervo histórico fora da distribuição;;webp;512;768;181818;0f85c00cbbe31effeeef5937dbf89af9607778d0980bc2077c9ff04c0a060170;Mapa territorial vertical
+assets/universes/fiscal/maps/scene-3-map.webp;fiscal;maps;Acervo histórico fora da distribuição;;webp;887;887;342030;2af05e91a6a501daa662d8e92271da5d7719465e7fa77c935a872973ecd9e415;GPT image generation: fiscal-scene-3
+assets/universes/fiscal/maps/scene-4-arena.webp;fiscal;maps;Acervo histórico fora da distribuição;;webp;887;887;228046;fc5270dbaf672ec1b40c382ed5186f1b2f1c62c3332e8da349a3bc29f2fa9101;GPT image generation: fiscal-scene-4
+assets/universes/fiscal/maps/scene-4-map-mobile.webp;fiscal;maps;Acervo histórico fora da distribuição;;webp;512;768;188574;d2a714103bac5929e3426ec64e898a6534e06fbe95eac84a518fdecbebc14a50;Mapa territorial vertical
+assets/universes/fiscal/maps/scene-4-map.webp;fiscal;maps;Acervo histórico fora da distribuição;;webp;887;887;358606;b6d047800a9710103bee2414c4c1ed97b6ba2f5c6e2988e03d8ff723f2f0357a;GPT image generation: fiscal-scene-4
+assets/universes/fiscal/maps/scene-5-arena.webp;fiscal;maps;Acervo histórico fora da distribuição;;webp;1086;724;194088;f6e63e4353751cfa3d3f3bccaf12e0b59346fefee29aeb3bbfb8e325b97c5d25;GPT image generation: fiscal-scene-5
+assets/universes/fiscal/maps/scene-5-map-mobile.webp;fiscal;maps;Acervo histórico fora da distribuição;;webp;512;768;185610;27c0a548325a0263318a234754bf14b52caa420a0fdd6e4af9ebe8e72178cb06;Mapa territorial vertical
+assets/universes/fiscal/maps/scene-5-map.webp;fiscal;maps;Acervo histórico fora da distribuição;;webp;1086;724;292350;216c51042b998033f3c7eed3d2d44fe4fa01467a605a286231203f8b407ab5d0;GPT image generation: fiscal-scene-5
+assets/universes/fiscal/maps/world-mobile.webp;fiscal;maps;Acervo histórico fora da distribuição;;webp;1024;1536;693858;f220730ea9fa89b39ec047b16ff60c5badc34432f701e357b5955010dcd1b7eb;Mapa central vertical
+assets/universes/fiscal/maps/world.webp;fiscal;maps;Acervo histórico fora da distribuição;;webp;1672;941;713070;759f11e64cda12d482bed78a320316c52e5492b9263d2db300469c7eca7323ab;GPT image generation: fiscal-world
+assets/universes/fiscal/sources/fiscal-1.webp;fiscal;sources;Acervo histórico fora da distribuição;;webp;1536;1024;406714;0951ebd5010b5a491d0d58e4670fd38c715a4224bf707fc327cde25025fffb30;GPT image generation: fiscal-1
+assets/universes/fiscal/sources/fiscal-2.webp;fiscal;sources;Acervo histórico fora da distribuição;;webp;1536;1024;459670;7b52307762a3562cda00775e5560f706f6599c29f56df277919bac84ccf8ffdb;GPT image generation: fiscal-2
+assets/universes/fiscal/sources/fiscal-3.webp;fiscal;sources;Acervo histórico fora da distribuição;;webp;1536;1024;457364;dec6aaf28d3080bbe45640b4608ab82d6e1de3ce692103a22ed5ab68fa3bedd8;GPT image generation: fiscal-3
+assets/universes/fiscal/sources/fiscal-base-0.webp;fiscal;sources;Acervo histórico fora da distribuição;;webp;1536;1024;446366;045c37769ad9755e45f738f06e23a48ae69719f3009bc0acb6d0799117599006;GPT image generation: fiscal-base-0
+assets/universes/fiscal/sources/fiscal-base-1.webp;fiscal;sources;Acervo histórico fora da distribuição;;webp;1536;1024;454712;5281595561edb023201be80c1a797e32c6777c2f63427645a142e95fba38f022;GPT image generation: fiscal-base-1
+assets/universes/fiscal/sources/fiscal-boss.webp;fiscal;sources;Acervo histórico fora da distribuição;;webp;1536;1024;469742;e379a9878772bc1e29c2f959ae78d8d4190ba31431f8a48a7aa5bea27ee9a379;GPT image generation: fiscal-boss
+assets/universes/fiscal/sources/fiscal-enemy-0.webp;fiscal;sources;Acervo histórico fora da distribuição;;webp;2172;724;535894;43d962c7a1e45308b06e91f1942f13e0ac1fd309b90f72185fdcdf2707124436;GPT image generation: fiscal-enemy-0
+assets/universes/fiscal/sources/fiscal-enemy-1.webp;fiscal;sources;Acervo histórico fora da distribuição;;webp;2172;724;465130;5e4ab90e49ed9fcb2f72af7a886b990e876d709d358178227bd706140eca2f66;GPT image generation: fiscal-enemy-1
+assets/universes/fiscal/sources/fiscal-enemy-2.webp;fiscal;sources;Acervo histórico fora da distribuição;;webp;2172;724;416392;d33699ce1aae5e8e2de6882f9ecf7b27b64d6f973ebafaeba42df1ea2f5ccf9a;GPT image generation: fiscal-enemy-2
+assets/universes/fiscal/sources/fiscal-enemy-3.webp;fiscal;sources;Acervo histórico fora da distribuição;;webp;2172;724;677268;e229109e1a3c062c36b16ae7e19613da2bbd9f3a2c37a5859b25e821c0d2643a;GPT image generation: fiscal-enemy-3
+assets/universes/fiscal/sources/fiscal-enemy-4.webp;fiscal;sources;Acervo histórico fora da distribuição;;webp;2172;724;655494;570eca7a323c71d88f6de25dfe4d6946e0bd42f5c0d609dc7a5e48909ce5b222;GPT image generation: fiscal-enemy-4
+assets/universes/fiscal/sources/fiscal-enemy-5.webp;fiscal;sources;Acervo histórico fora da distribuição;;webp;2146;732;524370;237fd30cdf9803292b15dce67d6f996a2dfb83d90908224c0d4a56af5ae7dea7;GPT image generation: fiscal-enemy-5
+assets/universes/fiscal/sources/fiscal-enemy-6.webp;fiscal;sources;Acervo histórico fora da distribuição;;webp;2172;724;458556;64a7f8e5ac5f58a4d0db3886dcb15ffc2d68e979b6fd59a9971f52321fff08e8;GPT image generation: fiscal-enemy-6
+assets/universes/fiscal/sources/fiscal-guide.webp;fiscal;sources;Acervo histórico fora da distribuição;;webp;1536;1024;317330;6cf7786e1fc4434b17536f6897fdd96e55635a178d18ce93ed8071223427698e;GPT image generation: fiscal-guide
+assets/universes/fiscal/sources/fiscal-items-0.webp;fiscal;sources;Acervo histórico fora da distribuição;;webp;1536;1024;554748;d91394878915b9df84a5f7aa7c17c5b249185ca02a7ec08c5e6f642f5a6ecad8;GPT image generation: fiscal-items-0
+assets/universes/fiscal/sources/fiscal-items-1.webp;fiscal;sources;Acervo histórico fora da distribuição;;webp;1448;1086;661158;f3ecb6c54da69258a3c24f521a77e8fab3e2c91b9bc1ec47a78e6511018a45ea;GPT image generation: fiscal-items-1
+assets/universes/fiscal/sources/fiscal-layers-0.webp;fiscal;sources;Acervo histórico fora da distribuição;;webp;1536;1024;420608;6a821af8f2a26482fb4741c21c67c24adc59e4e0286cb7da1b1cfbac47addc8c;GPT image generation: fiscal-layers-0
+assets/universes/fiscal/sources/fiscal-layers-1.webp;fiscal;sources;Acervo histórico fora da distribuição;;webp;1536;1024;408842;533645f74222de1207a5310aefa4cfca1c82d9fabbf208cc17c691dbdbb94ff1;GPT image generation: fiscal-layers-1
+assets/universes/fiscal/sources/fiscal-mobile-sheet-0.webp;fiscal;sources;Acervo histórico fora da distribuição;;webp;1024;1536;994952;461ae724802d5fd12564d085c4fa19ba5e2e598d747f3140663d2ec6e99fa873;Geração de imagem para mapas móveis
+assets/universes/fiscal/sources/fiscal-mobile-sheet-1.webp;fiscal;sources;Acervo histórico fora da distribuição;;webp;1024;1536;1002506;b8622f4bbed57d8b9099391ae05279e7cdfae48cfc6b77e923c662138af1488b;Geração de imagem para mapas móveis
+assets/universes/fiscal/sources/fiscal-mobile-world.webp;fiscal;sources;Acervo histórico fora da distribuição;;webp;1024;1536;972260;0a68157a68e2587a4ada792a1a458a7f0e1c002bc3297dd0d615f49501595b1a;Geração de imagem para mapas móveis
+assets/universes/fiscal/sources/fiscal-scene-0.webp;fiscal;sources;Acervo histórico fora da distribuição;;webp;2172;724;519452;00fb6981d56c7d987978b5de64cefc6037e4bff48a025beef47baee901887b35;GPT image generation: fiscal-scene-0
+assets/universes/fiscal/sources/fiscal-scene-1.webp;fiscal;sources;Acervo histórico fora da distribuição;;webp;2172;724;499888;c06173cc78c2f68ce980eabaf3f0c89455d62cab772b82b7887b38f3f41a0c92;GPT image generation: fiscal-scene-1
+assets/universes/fiscal/sources/fiscal-scene-2.webp;fiscal;sources;Acervo histórico fora da distribuição;;webp;1774;887;444252;7e72953a222367fb89f79abb63d3c758acad137bb908d2e5e061468a45a5e81c;GPT image generation: fiscal-scene-2
+assets/universes/fiscal/sources/fiscal-scene-3.webp;fiscal;sources;Acervo histórico fora da distribuição;;webp;1774;887;513924;b019393325e55c3d156e13dbeb5d4481fe1669d73de4c86f993de6469839efb0;GPT image generation: fiscal-scene-3
+assets/universes/fiscal/sources/fiscal-scene-4.webp;fiscal;sources;Acervo histórico fora da distribuição;;webp;1774;887;553710;125cda3589ab07d2bbd120bcf47ca4afd255ad5c6cf9fa34e2c4f7ae5573b1a5;GPT image generation: fiscal-scene-4
+assets/universes/fiscal/sources/fiscal-scene-5.webp;fiscal;sources;Acervo histórico fora da distribuição;;webp;2172;724;453078;e3a2a0447e28f253fa2e72588bfc7980d794f0fa60a3a678585ae7ba8069396f;GPT image generation: fiscal-scene-5
+assets/universes/fiscal/sources/fiscal-world.webp;fiscal;sources;Acervo histórico fora da distribuição;;webp;1672;941;635862;638887d5dbcbd21a67e5e51c8458575bb99dcb55e46388f7d0c6e936b6cc5fa0;GPT image generation: fiscal-world
+assets/universes/fiscal/ui/guide.webp;fiscal;ui;Acervo histórico fora da distribuição;;webp;1536;1024;304918;527b3ac116b8f14cb6250f0e7edeaea459e693c98225ef6f0a1066fa1f22f898;GPT image generation: fiscal-guide
+assets/universes/operacao/base/0-0.webp;operacao;base;Acervo histórico fora da distribuição;;webp;512;512;41912;02cc1a60077eea7c063576bf7101ffc0e06047bdefab23b1477632f6537def40;GPT image generation: operacao-base-0
+assets/universes/operacao/base/0-1.webp;operacao;base;Acervo histórico fora da distribuição;;webp;512;512;42998;61d07940ff64a46e2586f19f63ffe666e1af291b0c9448a2affb92fb1f97002e;GPT image generation: operacao-base-0
+assets/universes/operacao/base/0-2.webp;operacao;base;Acervo histórico fora da distribuição;;webp;512;512;39608;d2976226bfd024cb2eb9f7f79b6e0011cb1a7d8c18b98196b741db937726433e;GPT image generation: operacao-base-0
+assets/universes/operacao/base/0-3.webp;operacao;base;Acervo histórico fora da distribuição;;webp;512;512;75148;df5a363288c94eb00dc29f8b1eced19b22a262cff267a93c9a6159176dfcad8a;GPT image generation: operacao-base-0
+assets/universes/operacao/base/0-4.webp;operacao;base;Acervo histórico fora da distribuição;;webp;512;512;61252;ed227c57cf98f64d633406337e0886742198bcba22c2c843656afbeeb36af5a7;GPT image generation: operacao-base-0
+assets/universes/operacao/base/0-5.webp;operacao;base;Acervo histórico fora da distribuição;;webp;512;512;82228;10377f2a7d6b13e6920022cd42a20cd0b5fe400ca8900ab0f3f620bcf996c038;GPT image generation: operacao-base-0
+assets/universes/operacao/base/1-0.webp;operacao;base;Acervo histórico fora da distribuição;;webp;512;512;38684;226dd9f6025e6ca4f1f2b33b4519058a82575399ea1820fb95125c3e858643aa;GPT image generation: operacao-base-1
+assets/universes/operacao/base/1-1.webp;operacao;base;Acervo histórico fora da distribuição;;webp;512;512;45996;fd94302e3683ac5ec67b8d652695b18b989b1e289669b7048e402680970a26a4;GPT image generation: operacao-base-1
+assets/universes/operacao/base/1-2.webp;operacao;base;Acervo histórico fora da distribuição;;webp;512;512;59848;bb127e593a43b56872a71d78e3df376cd6b5e6c18d70f023acb246482d0e02aa;GPT image generation: operacao-base-1
+assets/universes/operacao/base/1-3.webp;operacao;base;Acervo histórico fora da distribuição;;webp;512;512;49526;29fb343abc2b566482f9cb387b24633683257217800d36a022ff8e7b4af522f1;GPT image generation: operacao-base-1
+assets/universes/operacao/base/1-4.webp;operacao;base;Acervo histórico fora da distribuição;;webp;512;512;57180;df7ffdc1a714b7d0d67b875b641cb426b23fc83137a1b2cfa4d422c5f0674120;GPT image generation: operacao-base-1
+assets/universes/operacao/base/1-5.webp;operacao;base;Acervo histórico fora da distribuição;;webp;512;512;58896;4d35a97b624f9ce7e5c9b7168900db61947f5bfdf2789a40d6f2eb70cd4b3126;GPT image generation: operacao-base-1
+assets/universes/operacao/enemies/boss-guard.webp;operacao;enemies;Acervo histórico fora da distribuição;;webp;512;512;26998;ecbe1659437524e79a43649344627bdceddc15abad7ebf8f7e98e5fe7c77e259;GPT image generation: operacao-boss
+assets/universes/operacao/enemies/boss-hit.webp;operacao;enemies;Acervo histórico fora da distribuição;;webp;512;512;38904;5f43f9c440baddfa869fe6678f40bad15a9360b3b8ba2bb1cc2d492f1aadb7ac;GPT image generation: operacao-boss
+assets/universes/operacao/enemies/boss-kick.webp;operacao;enemies;Acervo histórico fora da distribuição;;webp;512;512;32982;8c29cd37ddc42f0ea290e29096d2eefe9f78f73c70a7b87063e71105cce0b434;GPT image generation: operacao-boss
+assets/universes/operacao/enemies/boss-punch.webp;operacao;enemies;Acervo histórico fora da distribuição;;webp;512;512;29274;187225a8e105590703d0f2a8a5c4974830ddc4942b6a53bb9ec2fe989edf4a78;GPT image generation: operacao-boss
+assets/universes/operacao/enemies/boss-special.webp;operacao;enemies;Acervo histórico fora da distribuição;;webp;512;512;34852;0f6d618387976f26a7811a62d1ea12a6bfcbb2b9d695cef673c1183b75378b9f;GPT image generation: operacao-boss
+assets/universes/operacao/enemies/boss-win.webp;operacao;enemies;Acervo histórico fora da distribuição;;webp;512;512;42948;51d66d78a352dcc5863e78416def2a0f9762cda853a78084285887cc0fafd512;GPT image generation: operacao-boss
+assets/universes/operacao/enemies/enemy-0-attack.webp;operacao;enemies;Acervo histórico fora da distribuição;;webp;512;512;39174;fab3b076d2eb86b00f0cd2db43a87cd72e8072eb5e7551524b4ca83e2fb7caff;GPT image generation: operacao-enemy-0
+assets/universes/operacao/enemies/enemy-0-fall.webp;operacao;enemies;Acervo histórico fora da distribuição;;webp;512;512;21950;8b5b9be30277d9220a9d5390f6373c98c4677866a10d84b7e098348137435836;GPT image generation: operacao-enemy-0
+assets/universes/operacao/enemies/enemy-0-guard.webp;operacao;enemies;Acervo histórico fora da distribuição;;webp;512;512;23068;ca47fadf3c9376e72d0144d71d22791f8c6779f96351969936f3c2be6681183f;GPT image generation: operacao-enemy-0
+assets/universes/operacao/enemies/enemy-0-hit.webp;operacao;enemies;Acervo histórico fora da distribuição;;webp;512;512;33888;73984e08b0e41057a93506e12d42c4c529cd3e32cd6a64bc028d328bdd6a67e8;GPT image generation: operacao-enemy-0
+assets/universes/operacao/enemies/enemy-0-laugh.webp;operacao;enemies;Acervo histórico fora da distribuição;;webp;512;512;38632;13012e1e7f2bebbcc485822eabef8bf01dc706a8a4568a2ccf95cb9915421ba1;GPT image generation: operacao-enemy-0
+assets/universes/operacao/enemies/enemy-1-attack.webp;operacao;enemies;Acervo histórico fora da distribuição;;webp;512;512;37198;73499e2510734e4f6d7584637536c50e2b311f9294785552c667300a7ecc3c1a;GPT image generation: operacao-enemy-1
+assets/universes/operacao/enemies/enemy-1-fall.webp;operacao;enemies;Acervo histórico fora da distribuição;;webp;512;512;23588;984bfa424379e2062e6ae1555ed5bda4d3efb29ff22f4b57c5a0739a658c4c13;GPT image generation: operacao-enemy-1
+assets/universes/operacao/enemies/enemy-1-guard.webp;operacao;enemies;Acervo histórico fora da distribuição;;webp;512;512;26982;fabe0964bdd1210b286275e63e244b299bcd032e34a38eac14a46472421b238f;GPT image generation: operacao-enemy-1
+assets/universes/operacao/enemies/enemy-1-hit.webp;operacao;enemies;Acervo histórico fora da distribuição;;webp;512;512;33078;1bf55b6a6723d8df883aee18e271fa2e0ba112a756381f55675cbf89d312d576;GPT image generation: operacao-enemy-1
+assets/universes/operacao/enemies/enemy-1-laugh.webp;operacao;enemies;Acervo histórico fora da distribuição;;webp;512;512;31844;a7dbc0d88d90d9fb1dcb74ed3f359ffb7a75476f56dc2cffe6f1ed243c1b6f7c;GPT image generation: operacao-enemy-1
+assets/universes/operacao/enemies/enemy-2-attack.webp;operacao;enemies;Acervo histórico fora da distribuição;;webp;512;512;80736;05a549c4d9a923db1b59c3477737f002c03d1aa52b1eca24509d3a9154aea66d;GPT image generation: operacao-enemy-2
+assets/universes/operacao/enemies/enemy-2-fall.webp;operacao;enemies;Acervo histórico fora da distribuição;;webp;512;512;25896;cf2da6c2d5ddfef0d71cc04df1fadf16412d4cf2eb828065013a139cac0901db;GPT image generation: operacao-enemy-2
+assets/universes/operacao/enemies/enemy-2-guard.webp;operacao;enemies;Acervo histórico fora da distribuição;;webp;512;512;50524;5d2f6a19347fff66ca7e4520ee009279c41be060995dce9e69ac6082b48d309b;GPT image generation: operacao-enemy-2
+assets/universes/operacao/enemies/enemy-2-hit.webp;operacao;enemies;Acervo histórico fora da distribuição;;webp;512;512;75360;89df56c8d2a6da0a89ddf1321878bcb2327e63e1e8a000ce860f0e7b55f99e9f;GPT image generation: operacao-enemy-2
+assets/universes/operacao/enemies/enemy-2-laugh.webp;operacao;enemies;Acervo histórico fora da distribuição;;webp;512;512;66670;25075f682e309e34434b6ab5430de09f3ff6fc296dd909092fae649d3a7a6e0d;GPT image generation: operacao-enemy-2
+assets/universes/operacao/enemies/enemy-3-attack.webp;operacao;enemies;Acervo histórico fora da distribuição;;webp;512;512;45560;0ffb54e8582399cab07b9429d2378f374528a358cea0478c362207adea21ddfa;GPT image generation: operacao-enemy-3
+assets/universes/operacao/enemies/enemy-3-fall.webp;operacao;enemies;Acervo histórico fora da distribuição;;webp;512;512;35142;9e9e4194f037c904b96a0b9e822931b022cab17ca7f2eaacb6db36af08e842e5;GPT image generation: operacao-enemy-3
+assets/universes/operacao/enemies/enemy-3-guard.webp;operacao;enemies;Acervo histórico fora da distribuição;;webp;512;512;25810;dc0811720631c18d4ae1af38f8eb09828b36a3822952ca5b32efbdd06d5eb8e1;GPT image generation: operacao-enemy-3
+assets/universes/operacao/enemies/enemy-3-hit.webp;operacao;enemies;Acervo histórico fora da distribuição;;webp;512;512;39372;8bdfa90b3c7909dba9a6ba9cd22860f6e3cdf863640a1b78b9fb621940b22578;GPT image generation: operacao-enemy-3
+assets/universes/operacao/enemies/enemy-3-laugh.webp;operacao;enemies;Acervo histórico fora da distribuição;;webp;512;512;39356;6238e8bc2accbb94264c1acf499bce20bdb16e973b3e1ce3dfbf0b70d83b831a;GPT image generation: operacao-enemy-3
+assets/universes/operacao/enemies/enemy-4-attack.webp;operacao;enemies;Acervo histórico fora da distribuição;;webp;512;512;43456;2d464b4be631916c6aa404a0bf36b76401c7fee733ee5d1977a5673c958e9091;GPT image generation: operacao-enemy-4
+assets/universes/operacao/enemies/enemy-4-fall.webp;operacao;enemies;Acervo histórico fora da distribuição;;webp;512;512;20890;f5b8ab3006a7eacb902efc39701eeca598cd519b3cef2a2a158f59386e09429b;GPT image generation: operacao-enemy-4
+assets/universes/operacao/enemies/enemy-4-guard.webp;operacao;enemies;Acervo histórico fora da distribuição;;webp;512;512;24252;01aab1f7b1dbf5f1c11d84d1133f484cb3be58f3230bce28b64fe5a6fd1da499;GPT image generation: operacao-enemy-4
+assets/universes/operacao/enemies/enemy-4-hit.webp;operacao;enemies;Acervo histórico fora da distribuição;;webp;512;512;32470;c45babe78a12c80f28f8e1455fc4ce3a0b8a697a53be24d50ca1d0bd2bb74d66;GPT image generation: operacao-enemy-4
+assets/universes/operacao/enemies/enemy-4-laugh.webp;operacao;enemies;Acervo histórico fora da distribuição;;webp;512;512;40870;3f1bd74e621f0782a5db2b7b59c5e6ee82497027bd7cd0669017962cc4e81ccb;GPT image generation: operacao-enemy-4
+assets/universes/operacao/enemies/enemy-5-attack.webp;operacao;enemies;Acervo histórico fora da distribuição;;webp;512;512;53084;2f0386ee090eb00533d69d3e55483d083c7e345dc74e48aef218978e7f0e5e3e;GPT image generation: operacao-enemy-5
+assets/universes/operacao/enemies/enemy-5-fall.webp;operacao;enemies;Acervo histórico fora da distribuição;;webp;512;512;26164;aea6e3933f1f3fe99ba1b90f8e7fb4f81c9cd34c5518353655359c307b62ed2f;GPT image generation: operacao-enemy-5
+assets/universes/operacao/enemies/enemy-5-guard.webp;operacao;enemies;Acervo histórico fora da distribuição;;webp;512;512;28400;9957a5506b55f9938fe5a984332d76f4f797eb17bce52e8d90d0d01f12e327ef;GPT image generation: operacao-enemy-5
+assets/universes/operacao/enemies/enemy-5-hit.webp;operacao;enemies;Acervo histórico fora da distribuição;;webp;512;512;46928;8bfc20cd2d28d0efa9e957d01cfc06d24118cf93503bdec46b9ffd3d90242cf9;GPT image generation: operacao-enemy-5
+assets/universes/operacao/enemies/enemy-5-laugh.webp;operacao;enemies;Acervo histórico fora da distribuição;;webp;512;512;42630;38b2b8a433db1178974b1838f14b04eaebf3a3af67c066314ef56ce21d80c8b2;GPT image generation: operacao-enemy-5
+assets/universes/operacao/enemies/enemy-6-attack.webp;operacao;enemies;Acervo histórico fora da distribuição;;webp;512;512;35968;534f87f14fc5c2a00aa686ad08aceda7f0471bd71512d852b26ff370e12b5c0d;GPT image generation: operacao-enemy-6
+assets/universes/operacao/enemies/enemy-6-fall.webp;operacao;enemies;Acervo histórico fora da distribuição;;webp;512;512;34710;8f06159281de583141dfb550bf768bbcdc5a48403a118ea85ad0aefe98f57bce;GPT image generation: operacao-enemy-6
+assets/universes/operacao/enemies/enemy-6-guard.webp;operacao;enemies;Acervo histórico fora da distribuição;;webp;512;512;26422;dbbcdbc1a1d83716046de661a85e19918ff66f9ab65e985cc0d5bac91e8d7a00;GPT image generation: operacao-enemy-6
+assets/universes/operacao/enemies/enemy-6-hit.webp;operacao;enemies;Acervo histórico fora da distribuição;;webp;512;512;31996;3615782ff503c069174b99c99380f1129b9b8e5fabe50cce4dd2002b14f54750;GPT image generation: operacao-enemy-6
+assets/universes/operacao/enemies/enemy-6-laugh.webp;operacao;enemies;Acervo histórico fora da distribuição;;webp;512;512;36948;3acc6466e8c4e72559763cd2ae6c564170c4bded64b47a4a2857d8fb18e2d905;GPT image generation: operacao-enemy-6
+assets/universes/operacao/heroes/pc-f/form-1-guard.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;26164;51c3043bed30bd31aefcc877849ddc4096d0f97265cfaf5487e4c3607336edea;GPT image generation: pc-f
+assets/universes/operacao/heroes/pc-f/form-1-hit.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;36276;f5566e13195aff39601267e3beaad8d4643ea276e26a7e39ec980d4d4b6f4ecb;GPT image generation: pc-f
+assets/universes/operacao/heroes/pc-f/form-1-kick.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;42582;5ee80008ab7f77d2d58c3fb5cc1b13f573363919a8de53fd0095eb5e27e1ffde;GPT image generation: pc-f
+assets/universes/operacao/heroes/pc-f/form-1-punch.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;33356;7178d3045eba057b4ea57913ab101e8c4aa0a22551ff5a6a3f8189ec0565458e;GPT image generation: pc-f
+assets/universes/operacao/heroes/pc-f/form-1-special.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;31342;01be3747ca3b66340a56c30864479731b0561ddffbe6cbc5b4da35a96a3cf971;GPT image generation: pc-f
+assets/universes/operacao/heroes/pc-f/form-1-win.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;35530;34f2c6b1fd049a285f9b7fddf42301006f2c71a8355fa26278e4a2bf1382c784;GPT image generation: pc-f
+assets/universes/operacao/heroes/pc-f/form-2-guard.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;26546;53273aec884af2cf7c76900e5a332c1c9cc6a7f25d9e3e8d17e07afb346d8aa0;GPT image generation: pc-f
+assets/universes/operacao/heroes/pc-f/form-2-hit.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;36682;2cdce95e30664ffa052e5d3042c4ea3aeeb5f74724dc637306e21c057358cbf4;GPT image generation: pc-f
+assets/universes/operacao/heroes/pc-f/form-2-kick.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;42976;12d4332a8d8e820e6e6bf56c1404e2079d1864368b538cf730ab9d7499e389e9;GPT image generation: pc-f
+assets/universes/operacao/heroes/pc-f/form-2-punch.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;33906;32297131f318e14927fa84ff6f9d83888013cd9f34993e72b85c109beb531df5;GPT image generation: pc-f
+assets/universes/operacao/heroes/pc-f/form-2-special.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;32012;7edd5aab44dc9078b4b4412798777236abd78ff8d254c17bc7ee6545642ca7e8;GPT image generation: pc-f
+assets/universes/operacao/heroes/pc-f/form-2-win.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;35940;086457e78c5615645c5f1c136d956ad1b56ce01e1ee06ccf0c4607b051d73ea9;GPT image generation: pc-f
+assets/universes/operacao/heroes/pc-f/form-3-guard.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;26840;5df9a37d416129abb50f6e5bef8bb1587ba9d61774189f331222dfd8f23bb457;GPT image generation: pc-f
+assets/universes/operacao/heroes/pc-f/form-3-hit.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;36954;4efd28120a35d302923496423b61633a79f1a69f8fb12a676b9de83672a62307;GPT image generation: pc-f
+assets/universes/operacao/heroes/pc-f/form-3-kick.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;43298;ce3a97ec4f12ae3ba0a11919fc88b779614a3fc2cad2abbdfda4408bd92f2638;GPT image generation: pc-f
+assets/universes/operacao/heroes/pc-f/form-3-punch.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;34258;99832a82df51996135ace7360f7cf9e273b62eee9e7fd38278eca22f64702d35;GPT image generation: pc-f
+assets/universes/operacao/heroes/pc-f/form-3-special.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;32260;cb1ed64b9d191a8875b7d6c89d1827243a5b7006c9028ba14e994332a00abd4c;GPT image generation: pc-f
+assets/universes/operacao/heroes/pc-f/form-3-win.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;36274;7958f30b19d2d7b26c99a2d1b2d0fdb04da76a73b8a442d881b4da2d55875ef6;GPT image generation: pc-f
+assets/universes/operacao/heroes/pc-f/form-4-guard.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;27174;78b8fc3e1d67c6497e916487a6367db2bc17e9aaecbe8e238294da4ff6c48077;GPT image generation: pc-f
+assets/universes/operacao/heroes/pc-f/form-4-hit.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;37354;d84943f6b9df972a341fb3e496e7954877b50743e8eb4a217d972f92ec9219e7;GPT image generation: pc-f
+assets/universes/operacao/heroes/pc-f/form-4-kick.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;43588;9b77949630f44608534f67d487dc1dc3a53262494fe46276b1cceeda98b542b4;GPT image generation: pc-f
+assets/universes/operacao/heroes/pc-f/form-4-punch.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;34636;b74e2ed55e5e33868855ba1c8b9f457a7687a15e2ecdbc18be9324f5335fd0db;GPT image generation: pc-f
+assets/universes/operacao/heroes/pc-f/form-4-special.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;32604;afc9db79662f04a1e896b8851b150010e2752f2dd9ac0e6ed033a61554f7dba0;GPT image generation: pc-f
+assets/universes/operacao/heroes/pc-f/form-4-win.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;36962;118472af68ff0450fa7d397c209e02e78378f5f8109c2967afce9aa420cb48c0;GPT image generation: pc-f
+assets/universes/operacao/heroes/pc-m/form-1-guard.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;21140;9b7d490a04837614108723ec09b3eb2329f6fe37250e4c2508e2290207492640;GPT image generation: pc-m
+assets/universes/operacao/heroes/pc-m/form-1-hit.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;27278;429249bb5cb2d9d94803c0ca09bfaeabd667ccb41793521678c05dd569bc9293;GPT image generation: pc-m
+assets/universes/operacao/heroes/pc-m/form-1-kick.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;28126;dfb1b51ad652dad6a18c7c4906b6f05467df3950b879b14bcb6243a6b6906fcb;GPT image generation: pc-m
+assets/universes/operacao/heroes/pc-m/form-1-punch.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;29614;a82a08e2c0d335a2abca191c4fb5f86bc2eb485a5098d570f55984475563200c;GPT image generation: pc-m
+assets/universes/operacao/heroes/pc-m/form-1-special.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;28418;0f2ad3f5352e6ab474131a6ff25adb091e7243b6264030402667f1d31448d131;GPT image generation: pc-m
+assets/universes/operacao/heroes/pc-m/form-1-win.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;25946;89d6c453a49ac5bd927ce5c02b4aa1c2de1ae906d4565ec94d11ca8b09f6fb9a;GPT image generation: pc-m
+assets/universes/operacao/heroes/pc-m/form-2-guard.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;21536;42e74dba0caac337fac17c138e06b39dd674b1d261e973094427c7d45f3e3a7c;GPT image generation: pc-m
+assets/universes/operacao/heroes/pc-m/form-2-hit.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;27540;a83dd001c9c98bacc5b5f27e6fb40e51e8a78fdcd67c41c566d542b18e3b339e;GPT image generation: pc-m
+assets/universes/operacao/heroes/pc-m/form-2-kick.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;28378;37a78ed3d7da9893071cf8094a9516a77fe7030a16cf2ea5a6ad02e252b6eb51;GPT image generation: pc-m
+assets/universes/operacao/heroes/pc-m/form-2-punch.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;30034;144ec9e6a81c7618fb2546f45d49138cdad23778091809c378d7b154a18d97b3;GPT image generation: pc-m
+assets/universes/operacao/heroes/pc-m/form-2-special.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;28730;e587e496dd37921692ea6172b442b564c299747b3936d4eb528bd4ff951589d9;GPT image generation: pc-m
+assets/universes/operacao/heroes/pc-m/form-2-win.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;26414;f1579120d1bc97964a2baa1125fcf5fa5d6e2465e019f5cc95c87851bc5a85f7;GPT image generation: pc-m
+assets/universes/operacao/heroes/pc-m/form-3-guard.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;21740;0599284d709a950ff87a12a261f6819af45ec7aac183fd04bf98415cb912c180;GPT image generation: pc-m
+assets/universes/operacao/heroes/pc-m/form-3-hit.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;27918;592a4365220e377a2690608b88a1899102c448aa2c0a9fa0419dc9fe5c2b249b;GPT image generation: pc-m
+assets/universes/operacao/heroes/pc-m/form-3-kick.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;28780;8b80f4a5e744a299c419cbf7419607d1a7e0e30612eb96d86e50a61b939d2caa;GPT image generation: pc-m
+assets/universes/operacao/heroes/pc-m/form-3-punch.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;30336;974667d62a7f06bf324e12aa4193da4375a586f3598a8d80243d371a99a92796;GPT image generation: pc-m
+assets/universes/operacao/heroes/pc-m/form-3-special.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;29520;3ecefd058c7b7d411127dce2a22b58d402acb324e93c22191b1c7dad201d1494;GPT image generation: pc-m
+assets/universes/operacao/heroes/pc-m/form-3-win.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;26736;4dfa7faaaf9553e6281cea22ff951544579674dd27cb00c8b1d8d662dfa7b965;GPT image generation: pc-m
+assets/universes/operacao/heroes/pc-m/form-4-guard.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;21968;5e6c1b46ffab2c9e8d83267d7d3ecde7768c83dc8d8f2fd633920438885c43d1;GPT image generation: pc-m
+assets/universes/operacao/heroes/pc-m/form-4-hit.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;28056;eba4f2fcaacee5e9105550268d2d797fdfec36b14096857f34e9d99e0d9be795;GPT image generation: pc-m
+assets/universes/operacao/heroes/pc-m/form-4-kick.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;28972;c83578a8ca1dab4dff901f590524880f137fd0d4b05c826b6b4daa46a5c2cbcd;GPT image generation: pc-m
+assets/universes/operacao/heroes/pc-m/form-4-punch.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;30800;f70bade321af426fd68125d05ef2dd97d02a8e2dd123e3d7411d275fe0c5d392;GPT image generation: pc-m
+assets/universes/operacao/heroes/pc-m/form-4-special.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;29786;23032a3a4a25766a63a0230ad1ed85928f50adb973bcad38150c0d1194622ad2;GPT image generation: pc-m
+assets/universes/operacao/heroes/pc-m/form-4-win.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;27064;8813f0c1ec131128cdff598b283d30f0d3496f75ff329116aac79a640854084e;GPT image generation: pc-m
+assets/universes/operacao/heroes/pf-f/form-1-guard.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;22552;89a7efc72b51502950842bbc047bcf542d8ef88cce5cda58763dac097be4ce63;GPT image generation: pf-f
+assets/universes/operacao/heroes/pf-f/form-1-hit.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;31498;c62c7a9a0bd512ec3a52d7ef91844b5a136d72acd91ad8741834657d7b089c60;GPT image generation: pf-f
+assets/universes/operacao/heroes/pf-f/form-1-kick.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;26666;02ceeea2c0b37c5ee252a8ad93950b214ead212658ed331182303cbf1bd72124;GPT image generation: pf-f
+assets/universes/operacao/heroes/pf-f/form-1-punch.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;29608;9f97f36a1ecea95985ac2bad83fc8bfe96cdb77c1434af18ea81712ec0feef56;GPT image generation: pf-f
+assets/universes/operacao/heroes/pf-f/form-1-special.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;28284;9a3a679d2b1c8d571ab88f960526761df8dbca1e496823b5e0f98b8b02316ee9;GPT image generation: pf-f
+assets/universes/operacao/heroes/pf-f/form-1-win.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;35768;f59a86347a65e5d2be412130325abcb0a2c8e16292723759f0d13ebe05e5770d;GPT image generation: pf-f
+assets/universes/operacao/heroes/pf-f/form-2-guard.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;22950;1fdc7a3aa2101eae9b1c53aa62bdbc88c532d2880fb95e2d54605937a98c70c6;GPT image generation: pf-f
+assets/universes/operacao/heroes/pf-f/form-2-hit.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;31946;6c792ee4eac5fa1886a729513ba41e7541a5d1e91f658d8e691dbd0e6fa3fb27;GPT image generation: pf-f
+assets/universes/operacao/heroes/pf-f/form-2-kick.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;27186;0c3c0606dcf4401e10d380ca81dbb916ad5de10bfd76275b21abd8fbac556f5b;GPT image generation: pf-f
+assets/universes/operacao/heroes/pf-f/form-2-punch.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;30108;2ed710f0fdcaf2b09d5041f59d16a1b0d13e8c07e5a7d392ee3a980ddcebc046;GPT image generation: pf-f
+assets/universes/operacao/heroes/pf-f/form-2-special.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;28800;240d16c886b0dbce552188b310b43e1f75d9e42bf03b58de9034af751c5f92c5;GPT image generation: pf-f
+assets/universes/operacao/heroes/pf-f/form-2-win.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;35990;86bf02dfe6070e6af6ad94d1fa459fe92e98b110ea621704a7af99bb20755fe3;GPT image generation: pf-f
+assets/universes/operacao/heroes/pf-f/form-3-guard.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;23220;46223f8c43e88b913f333c4c47587d7feb851eb0e0dad421491f7a482a0e49fd;GPT image generation: pf-f
+assets/universes/operacao/heroes/pf-f/form-3-hit.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;32226;367496629737ce919ebc0d59ef69cd10892b98db2a2e5056a6984af6bc24c03a;GPT image generation: pf-f
+assets/universes/operacao/heroes/pf-f/form-3-kick.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;27450;960b6dcf7c81a65944ca72a4f270990ecf7520d2a0f241fd66d3a25ad804bbc2;GPT image generation: pf-f
+assets/universes/operacao/heroes/pf-f/form-3-punch.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;30456;d6272cdee6cf079c85173cdf84a9dfe6a422d7d1808d47596fb9601ee5f5bf4c;GPT image generation: pf-f
+assets/universes/operacao/heroes/pf-f/form-3-special.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;29308;e1e6bcba8d96231d5e94c9036aea816f5b4e5a147fceab9e183e3bfa869e6d37;GPT image generation: pf-f
+assets/universes/operacao/heroes/pf-f/form-3-win.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;36370;94b77ebdbabeea207ed1b4a6747c8137f9e95436a298c9e0da649b3e8225ac9e;GPT image generation: pf-f
+assets/universes/operacao/heroes/pf-f/form-4-guard.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;23472;418c102915e9e270ae29189f94ee70410cb174fcf3c047b659cd1fe2d9ea4c28;GPT image generation: pf-f
+assets/universes/operacao/heroes/pf-f/form-4-hit.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;32470;6bda14e198f686f21e71b66a3892facef030cf284b16117059cadf95709b7de0;GPT image generation: pf-f
+assets/universes/operacao/heroes/pf-f/form-4-kick.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;27792;0435e1d7485157a02afa31efe422f938890f108b213f40fe984796a0b4765b2d;GPT image generation: pf-f
+assets/universes/operacao/heroes/pf-f/form-4-punch.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;30790;559b4b9b9ada009e8d2bb0ec7521a128949f1b663db8034e2b706d043ccf6fa4;GPT image generation: pf-f
+assets/universes/operacao/heroes/pf-f/form-4-special.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;29528;346d29866d54541858db654aa6f6c85f54483d3071fff1633bd9ae379bd7b067;GPT image generation: pf-f
+assets/universes/operacao/heroes/pf-f/form-4-win.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;36666;16f8fd90fe4e67e5b28ce6a83f66ff7165ad7c8322d2fc6eb5b83c19b89102f0;GPT image generation: pf-f
+assets/universes/operacao/heroes/pf-m/form-1-guard.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;20542;648c902c6d8152499613ed2ea03d15908a684214a676608f897de61d05afa512;GPT image generation: pf-m
+assets/universes/operacao/heroes/pf-m/form-1-hit.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;29338;c68464cab7e6dbff113d8b0023704205a789c08e010dba257b90582b743cda8f;GPT image generation: pf-m
+assets/universes/operacao/heroes/pf-m/form-1-kick.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;27604;47b935845fb709c9b04bac4da41733a877a59926737e5e917f3e2f352710143d;GPT image generation: pf-m
+assets/universes/operacao/heroes/pf-m/form-1-punch.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;28340;e4c4304bbc50a64b1ae99739b1cc3fc51bec90ec3284d8ab4428d5b7006f8eb1;GPT image generation: pf-m
+assets/universes/operacao/heroes/pf-m/form-1-special.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;26916;2a274acae52be91a356ccfdf2c00e923b927574aaa40c6db438ae95d0924b3e9;GPT image generation: pf-m
+assets/universes/operacao/heroes/pf-m/form-1-win.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;33326;9054b13b9f6270ea10c61ad5b710b936c7da001b8f7bb262d65fe4bd07b188da;GPT image generation: pf-m
+assets/universes/operacao/heroes/pf-m/form-2-guard.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;20936;3104dfa7b533b4d38dd79cfa575cc948a364cf2bdde76857fd54c2e0122624f0;GPT image generation: pf-m
+assets/universes/operacao/heroes/pf-m/form-2-hit.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;29876;d8a776edea335cc872e6e13d82d91bc0ae97ca886ea0e52f2ea1a0ed9ba916b9;GPT image generation: pf-m
+assets/universes/operacao/heroes/pf-m/form-2-kick.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;28076;982697805fabb0c6539626a8438fa717baa32c7715a7acfaccd8af2d222a55df;GPT image generation: pf-m
+assets/universes/operacao/heroes/pf-m/form-2-punch.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;28936;d936d368d9ef80cea81d949706d63a97ee06fd04cd1b72e4dc796dba30ac3d89;GPT image generation: pf-m
+assets/universes/operacao/heroes/pf-m/form-2-special.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;27324;27710d7d45a95cc13b7bb11ea9a9c8263b1c75a61e1f6dd7dbb13cd6f7e9f697;GPT image generation: pf-m
+assets/universes/operacao/heroes/pf-m/form-2-win.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;33738;ea2acdf027f57bb1782184e68919d48c66c9bf68058ea39db80a38a8255a2cea;GPT image generation: pf-m
+assets/universes/operacao/heroes/pf-m/form-3-guard.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;21196;3ebf93c7fba1d257843bb988c5feca1a6addc41d8e71ed9acd22e740bc679ea6;GPT image generation: pf-m
+assets/universes/operacao/heroes/pf-m/form-3-hit.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;30000;7be41d879685f8cdb3a04ca9c2d78fef7ee2f32b740575fb479883cf476ba819;GPT image generation: pf-m
+assets/universes/operacao/heroes/pf-m/form-3-kick.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;28456;e819a93f198beebe068fe8edf43c155229df9da99e205f023696e064bfaf67d8;GPT image generation: pf-m
+assets/universes/operacao/heroes/pf-m/form-3-punch.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;29150;b2a6d50d1bcb0648a5d20ced88abd46b8590b4acd4d83437cdcc6e7926069d50;GPT image generation: pf-m
+assets/universes/operacao/heroes/pf-m/form-3-special.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;27742;e7fe69557d619b99ac7658cdc896969158e9085ab52103555a1075b3bb64b21f;GPT image generation: pf-m
+assets/universes/operacao/heroes/pf-m/form-3-win.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;34188;1dd991a8b116bfbb08f794f6fb945c696672a1136deb8343d77575ae78f3aeb2;GPT image generation: pf-m
+assets/universes/operacao/heroes/pf-m/form-4-guard.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;21356;f50a0a44abb278d2693894806703da813498bcfaace0685ba2dcd8eac2a4ac12;GPT image generation: pf-m
+assets/universes/operacao/heroes/pf-m/form-4-hit.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;30314;be374fe264c7e8e55dac8f521202e5decd2cce59988912c248c648e9cf64f8f5;GPT image generation: pf-m
+assets/universes/operacao/heroes/pf-m/form-4-kick.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;28814;c2ef4ad1ee496e53aa2c400c5cea824c80ca59d977ccf104bf85a1bb499ae31e;GPT image generation: pf-m
+assets/universes/operacao/heroes/pf-m/form-4-punch.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;29400;8655b7c7d0587fd849872ff5ae635e67f6a922c7b7dac642a3ae6c1db6919d3c;GPT image generation: pf-m
+assets/universes/operacao/heroes/pf-m/form-4-special.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;27994;14ecf5c2b37c5eef8e240e326d78ab07ef2f5b2a34d2feb174b77899f335d6f7;GPT image generation: pf-m
+assets/universes/operacao/heroes/pf-m/form-4-win.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;34444;105dee449031322565f44a15785421069825d90be80d0c84c80508e7b1dcb192;GPT image generation: pf-m
+assets/universes/operacao/heroes/pm-f/form-1-guard.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;19054;3ad3a98966d1052b0bf64a2ce886ffd4e4f9ebc83ea153676f2d9ad44a8a6304;GPT image generation: pm-f
+assets/universes/operacao/heroes/pm-f/form-1-hit.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;27040;5297dd3379a819cb5fc7ebd9e85f31b3bce8bf80420e1dd89dc3177b611b0d3f;GPT image generation: pm-f
+assets/universes/operacao/heroes/pm-f/form-1-kick.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;27328;568e68e39ab8e9280b42dac69309ea2bed2224e757dc1a7f3168412c3c8a2bcb;GPT image generation: pm-f
+assets/universes/operacao/heroes/pm-f/form-1-punch.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;29958;243cf2899ae3a6e88ede67d45c1a62da18af62eb03284a6c225b6bb6ff5eaca1;GPT image generation: pm-f
+assets/universes/operacao/heroes/pm-f/form-1-special.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;25644;9a8dc3ac1bffb04c7b35c4cf3194a38f47eb815d1c3c77126aa88a1ca2aa9720;GPT image generation: pm-f
+assets/universes/operacao/heroes/pm-f/form-1-win.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;24400;f8b1bb0aafbc7422b2039468d6b181244200916eef36ec0b9aa07c36c390067c;GPT image generation: pm-f
+assets/universes/operacao/heroes/pm-f/form-2-guard.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;19370;d656b399428d970d4b9b315856600b379711860df8daf4bd12b65a52a639e814;GPT image generation: pm-f
+assets/universes/operacao/heroes/pm-f/form-2-hit.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;27352;081249d8267c68b0cb916cc123af4d25ab115592e65c5f95a1a07c3932b09559;GPT image generation: pm-f
+assets/universes/operacao/heroes/pm-f/form-2-kick.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;27580;cd928ff364d009f8a2ca7f4f920a22819692815f402ce0c3ec8a7985fc54ca92;GPT image generation: pm-f
+assets/universes/operacao/heroes/pm-f/form-2-punch.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;30438;0edb3c5a8444d762cda1d65c170993d91b583dc51ce8c34af148d78bb6a97592;GPT image generation: pm-f
+assets/universes/operacao/heroes/pm-f/form-2-special.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;25976;c0ff967c043ae65821f9fafb75cb3a260cf8146070309656ed349cb508b8df58;GPT image generation: pm-f
+assets/universes/operacao/heroes/pm-f/form-2-win.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;24636;eff3197e2185d99acbc14d59b0d1530ec8d08efc6390d539bc779f13c87e6709;GPT image generation: pm-f
+assets/universes/operacao/heroes/pm-f/form-3-guard.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;19676;4d58c250cea962b9048483edd339edfd4d5e72e8e58edd5299d89ef25e1bb70b;GPT image generation: pm-f
+assets/universes/operacao/heroes/pm-f/form-3-hit.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;27746;15aa56ba36d7f8004e75a26967704c0a7d8ac6fde425a858384459d452ea1430;GPT image generation: pm-f
+assets/universes/operacao/heroes/pm-f/form-3-kick.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;27908;62a11bf306d46ea57edd01100cfa12be06d4a5607d02bc9ebb658abfff82d9e2;GPT image generation: pm-f
+assets/universes/operacao/heroes/pm-f/form-3-punch.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;30680;63c8aeaabae2902ef364cba23cca68ee53cc7e9537eef3dec41f68c7b18aedd7;GPT image generation: pm-f
+assets/universes/operacao/heroes/pm-f/form-3-special.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;26358;8c68e126fc0a6cbcf7d9b57d68e37f3ab80a5e0c8a386610531348ad9c0c700f;GPT image generation: pm-f
+assets/universes/operacao/heroes/pm-f/form-3-win.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;24944;09400e3c7c21eadf7176ec391f09dfbe268d3f8569942d8b67017acaced93455;GPT image generation: pm-f
+assets/universes/operacao/heroes/pm-f/form-4-guard.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;19858;45681f4b8d2a4e07f52e62db2f6319f86907a9897d45f85212988e93be21f204;GPT image generation: pm-f
+assets/universes/operacao/heroes/pm-f/form-4-hit.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;28004;3e356caa3ea0142b2b5eb2b318988a66cdffa6974040a0bad46b888d051acd71;GPT image generation: pm-f
+assets/universes/operacao/heroes/pm-f/form-4-kick.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;28218;8fcaf58f5346ae0ffcf10a62a7063eb0282a18b22c9e1454562457894db36430;GPT image generation: pm-f
+assets/universes/operacao/heroes/pm-f/form-4-punch.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;31074;09d29a17b0cb3e3dffb0459c9d4821a0ba8f6552f02e7a834cd4e4b48af82b8e;GPT image generation: pm-f
+assets/universes/operacao/heroes/pm-f/form-4-special.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;26656;a4ca517f3a4124752bc0cab9ffbd07366821e85fc76b41a70c64ceca59ae8435;GPT image generation: pm-f
+assets/universes/operacao/heroes/pm-f/form-4-win.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;25194;06e52fe5067f22ed5de9a71463ba095e42ce49784a72895f839df78783e97f26;GPT image generation: pm-f
+assets/universes/operacao/heroes/pm-m/form-1-guard.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;17374;011610d2491281cc2e5e9d9d6c66329a9c2c353959909d922c0c4dce9c3d7704;GPT image generation: pm-m
+assets/universes/operacao/heroes/pm-m/form-1-hit.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;34670;7ebfbe1be09aae4cfa267b517b9927d0b7c92384996fed72c793f402e22da630;GPT image generation: pm-m
+assets/universes/operacao/heroes/pm-m/form-1-kick.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;34706;5842175be846e801544c4ad5dfbc4bfb1beb19d20267f8e3c41b93550bfd81ae;GPT image generation: pm-m
+assets/universes/operacao/heroes/pm-m/form-1-punch.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;36990;77403bcd98961a622834b0ca4fb960d7bb1e1a54ab10486025b03a510243d8cb;GPT image generation: pm-m
+assets/universes/operacao/heroes/pm-m/form-1-special.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;28750;959101ea3ffffd26877f4f79fb3637da42187f56f27d9de19a994591265b533f;GPT image generation: pm-m
+assets/universes/operacao/heroes/pm-m/form-1-win.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;34862;43cf39a8487f0b163329ad731eb42174238c4b833adef5e855b41c0065d78135;GPT image generation: pm-m
+assets/universes/operacao/heroes/pm-m/form-2-guard.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;17830;d5f8dc4885d9e435fe33f51ca41c60abd22eed70f651349855cbff7e39728afc;GPT image generation: pm-m
+assets/universes/operacao/heroes/pm-m/form-2-hit.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;34988;78aca9c2a506afb5a5aa6b19ba4ea91035feb8e52e9c5b80f989640853d8e210;GPT image generation: pm-m
+assets/universes/operacao/heroes/pm-m/form-2-kick.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;35252;5891bf420066e705fffa97c2ee2b7648562f664adc567cce57781bf8254ab7c4;GPT image generation: pm-m
+assets/universes/operacao/heroes/pm-m/form-2-punch.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;37506;921e2ac4bd2cfad6363a90b93be4044f50f58917c7fd1af536acfcd2cd69a4ba;GPT image generation: pm-m
+assets/universes/operacao/heroes/pm-m/form-2-special.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;29142;6f3dc01c6748d0d4df4e70473d0b660871fad2fdbff774031490d1b9c9a66024;GPT image generation: pm-m
+assets/universes/operacao/heroes/pm-m/form-2-win.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;35288;542a56ed5db3bae7f958d0854ef1a99ab658a275b3eaccccf0548ca5a9b998d3;GPT image generation: pm-m
+assets/universes/operacao/heroes/pm-m/form-3-guard.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;18068;c516c04186d942a78a51f6e790b2f3c58c8c96e62dda416703ddf9abd5273c30;GPT image generation: pm-m
+assets/universes/operacao/heroes/pm-m/form-3-hit.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;35522;cc25d6d3d03eacb3c95c2964cd2e755b3408bc4d2d33d6c8ad07f34f5f3bd431;GPT image generation: pm-m
+assets/universes/operacao/heroes/pm-m/form-3-kick.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;35550;675f260315ebd01d59f8000e097272258427eb3824c320cdd963add2028508ac;GPT image generation: pm-m
+assets/universes/operacao/heroes/pm-m/form-3-punch.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;37826;2168a4ac46c53afa2254b423c34eed7a5d74bcadf5f612d801932602b0cf01c8;GPT image generation: pm-m
+assets/universes/operacao/heroes/pm-m/form-3-special.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;29516;98096ade9079e8222c0dfbd920239870964d1356e14171a6fa96943265feeddb;GPT image generation: pm-m
+assets/universes/operacao/heroes/pm-m/form-3-win.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;35622;df525afd8f3f22dc4753afd6becd9c784c7b9f6ba250b1da048c670675c25baf;GPT image generation: pm-m
+assets/universes/operacao/heroes/pm-m/form-4-guard.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;18288;943fde995b0a57e7135366591ef59e09be1d738c8f91b778d0f0d32fac0e4da0;GPT image generation: pm-m
+assets/universes/operacao/heroes/pm-m/form-4-hit.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;35944;882facfa1b72c1a2d57d2a36bd8a1aaf692d2e53827a509647c7fa9a62b2db30;GPT image generation: pm-m
+assets/universes/operacao/heroes/pm-m/form-4-kick.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;35856;1ace923b3d2071f368d10c00682ad8096e0932c1eb59de566aef36050077f760;GPT image generation: pm-m
+assets/universes/operacao/heroes/pm-m/form-4-punch.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;37992;76f6c0d50a9a2a9da769e53ec8054b8eefa6e795398c86fb37fb1a91beb7d6cf;GPT image generation: pm-m
+assets/universes/operacao/heroes/pm-m/form-4-special.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;29624;b3c0b584041730eac7ff250111bf662357c9b974007d57fed0d727c355a0c6c7;GPT image generation: pm-m
+assets/universes/operacao/heroes/pm-m/form-4-win.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;35932;f0792d153cd9990283ea6444b4ef128b8f428d62fc6b198bd80c62c92dc6bebc;GPT image generation: pm-m
+assets/universes/operacao/heroes/pp-f/form-1-guard.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;21762;73acd522fe3ce00db6a726c1433ab2bfe798b47d7ae70a79d41074537b0a7ace;GPT image generation: pp-f
+assets/universes/operacao/heroes/pp-f/form-1-hit.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;31820;706c8dce778a1b0d749452cd9024a09ad2dc62e1341cc25d674b891a978ada63;GPT image generation: pp-f
+assets/universes/operacao/heroes/pp-f/form-1-kick.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;29664;e46fea90bf619005e7f4c565030bbfefe9bad86f92d49eb124971527c4dffb6b;GPT image generation: pp-f
+assets/universes/operacao/heroes/pp-f/form-1-punch.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;28876;36c791e263933d2303a4ef31695ec312efba3ebc53da395f68f1223872cce6b3;GPT image generation: pp-f
+assets/universes/operacao/heroes/pp-f/form-1-special.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;30120;2b0a0dfce173360473fb27afe6666be7849bf591ff531dc5f1d73ae75442ead5;GPT image generation: pp-f
+assets/universes/operacao/heroes/pp-f/form-1-win.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;34954;deb3aef2d5e02a91cb47da379cb5a50a3c7630347eb4a76b873b24c49715db0d;GPT image generation: pp-f
+assets/universes/operacao/heroes/pp-f/form-2-guard.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;22050;e388d15a257b4df6b54c3792a90769119881ab391516ee09d024303751262943;GPT image generation: pp-f
+assets/universes/operacao/heroes/pp-f/form-2-hit.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;32406;8152ea3ee78988302d69d28871bd2135140d2e16186957ad07ab008e7a6be1bf;GPT image generation: pp-f
+assets/universes/operacao/heroes/pp-f/form-2-kick.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;30052;be8cf66d7a095fcb845230ffc897a5f20c4b04b085320f24a52fd03863ca2462;GPT image generation: pp-f
+assets/universes/operacao/heroes/pp-f/form-2-punch.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;29150;2bd9cbd94fabf178a22f42dca6e4af981696dd777ff3447fe08028cd5da99679;GPT image generation: pp-f
+assets/universes/operacao/heroes/pp-f/form-2-special.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;30544;d9a598a1fed3aba1807782fc5479a9fcdaed9b7642b241db6564e4c1a2f0402f;GPT image generation: pp-f
+assets/universes/operacao/heroes/pp-f/form-2-win.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;35424;c4fa7624bc76f6913f232424ad7f7bdb370f6b604a2b96c568ae940b038850e0;GPT image generation: pp-f
+assets/universes/operacao/heroes/pp-f/form-3-guard.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;22282;f7f0b49fa694397125e67bd53bfb150fcf2638227cbd59cc40cb34534ee0d039;GPT image generation: pp-f
+assets/universes/operacao/heroes/pp-f/form-3-hit.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;32830;c5b1888fdb3707a7be418ac717fd62f6146811f299f681cffb340bcc67a19bbb;GPT image generation: pp-f
+assets/universes/operacao/heroes/pp-f/form-3-kick.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;30370;87a457ce3b71def2f12e3cb002594df86edb554d93d8511418237ed0b4d489b6;GPT image generation: pp-f
+assets/universes/operacao/heroes/pp-f/form-3-punch.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;29530;aaeff14f114bca2ec6068b2c2f3ad9706935cb95e2f58a5c4ce9cefcf24649e4;GPT image generation: pp-f
+assets/universes/operacao/heroes/pp-f/form-3-special.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;30954;f179abdbdfea4cb90bba990e6841300ec0776617b8f54faf12eb76fa1fcce319;GPT image generation: pp-f
+assets/universes/operacao/heroes/pp-f/form-3-win.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;35740;12429b62d1d8e9eba8d4f675672a2f484f1e2bb50378ed253115f02e401e93c5;GPT image generation: pp-f
+assets/universes/operacao/heroes/pp-f/form-4-guard.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;22540;0bb661209d70fe0d99071458518f36e267dea944dbadc113f91972657af7e3d6;GPT image generation: pp-f
+assets/universes/operacao/heroes/pp-f/form-4-hit.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;33132;e9aabe8138cba48a972ee82ba511e6efbf1f90e34e4d1e1092947d7173aa4a29;GPT image generation: pp-f
+assets/universes/operacao/heroes/pp-f/form-4-kick.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;30720;92d77415a9a72b3bb5bb50111ec27a53c4507066d25a7ecf9f7bc6f33f7d2684;GPT image generation: pp-f
+assets/universes/operacao/heroes/pp-f/form-4-punch.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;29796;37246cbe48000069d3c9d102078c3a0df4042a2cc38816980fc2951d3d28d5df;GPT image generation: pp-f
+assets/universes/operacao/heroes/pp-f/form-4-special.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;31212;9234cdd5adae0a9ff154a578f89e0ffadd96b97ad25044c434106e7c6e1b5f3b;GPT image generation: pp-f
+assets/universes/operacao/heroes/pp-f/form-4-win.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;36058;99d44dddd8060f75016a125ac72bd843bf7d967bc07e5cc13eb60e123573b0af;GPT image generation: pp-f
+assets/universes/operacao/heroes/pp-m/form-1-guard.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;21018;abc69c311f01d1fa9c375314737bdfaa390c8cdbc8c5fd18226248c2d7819d3d;GPT image generation: pp-m
+assets/universes/operacao/heroes/pp-m/form-1-hit.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;32636;05d8acb086886d6f164d9d80180db40bbc70ab500b65723ef10cffb83a988e4c;GPT image generation: pp-m
+assets/universes/operacao/heroes/pp-m/form-1-kick.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;29332;8f9a1853315255d20a012d844c0d8e1f021fd063dfcc075d2dc974d015f77e20;GPT image generation: pp-m
+assets/universes/operacao/heroes/pp-m/form-1-punch.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;30608;b74ae1a756119e8d4ea9f3c561ae316519425167b24594bf16086dc8cf97b209;GPT image generation: pp-m
+assets/universes/operacao/heroes/pp-m/form-1-special.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;29332;2aebd8b27f533f259427788d42511e8bb55fd6e7e7ab1c963782c0fe1c21f1dc;GPT image generation: pp-m
+assets/universes/operacao/heroes/pp-m/form-1-win.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;37438;233c53c750a1f0477e18f4cde2820475f51120491a85902ebf2958a55cf93ccc;GPT image generation: pp-m
+assets/universes/operacao/heroes/pp-m/form-2-guard.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;21424;f4a0591abb0c439df60a7d975f98cf493b2f9c4cc2dff6c2cd7313bcd90e49a8;GPT image generation: pp-m
+assets/universes/operacao/heroes/pp-m/form-2-hit.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;33090;b3bd25e577b9921ff777201f0d307a8ad8f1e17a26b1d9a71bc2e94c7944fe81;GPT image generation: pp-m
+assets/universes/operacao/heroes/pp-m/form-2-kick.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;29642;b05648618c876a88fd0b09223b40dce5a2666cf62b0906a90f85600a33503e2c;GPT image generation: pp-m
+assets/universes/operacao/heroes/pp-m/form-2-punch.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;31122;b20f779fea3d29f02d9bac7045f42b75980dddf7b995437faed97b2e40296157;GPT image generation: pp-m
+assets/universes/operacao/heroes/pp-m/form-2-special.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;29756;6e4543282573be347ec3eac373cadba071943bd5a612ca809b58e7eb2852c174;GPT image generation: pp-m
+assets/universes/operacao/heroes/pp-m/form-2-win.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;37992;4a8e627d06617e3a677ef85f576d4282b5745021a0606ac10d531ccf43d86155;GPT image generation: pp-m
+assets/universes/operacao/heroes/pp-m/form-3-guard.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;21680;a4190d74cac9518ce31916c7261cc069b59920013b05ea1b9281e98a97a68bc1;GPT image generation: pp-m
+assets/universes/operacao/heroes/pp-m/form-3-hit.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;33392;d046c644653fd662025961b183a3178a4c8f677804e53fe73e4d0f156d5b88fb;GPT image generation: pp-m
+assets/universes/operacao/heroes/pp-m/form-3-kick.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;30016;0d9e8ac3490387b38e5f10fe7cb1c9e7379f92ad3dae3808066ddabd5dc401f5;GPT image generation: pp-m
+assets/universes/operacao/heroes/pp-m/form-3-punch.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;31496;91761ec36e7ab39e9013851304854140ae87a8029a21328f50c5db3906e19451;GPT image generation: pp-m
+assets/universes/operacao/heroes/pp-m/form-3-special.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;30086;fb88843701a914f3ed33a9013dede68db9260f8b4f4c192a1b24bcbf258ccd89;GPT image generation: pp-m
+assets/universes/operacao/heroes/pp-m/form-3-win.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;38432;45bb8ad0e36ee6d8cc20e008174b25997b0ca8dc5aa0371ccfb7b99558f19f95;GPT image generation: pp-m
+assets/universes/operacao/heroes/pp-m/form-4-guard.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;22016;cb09a84ebab24c639830acb812aa073c81f19e346ae525eb3be45bd8ecd2a8ca;GPT image generation: pp-m
+assets/universes/operacao/heroes/pp-m/form-4-hit.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;33790;03b0d9677cc255cd8220fd5efa0abd9ef91ef5277fc6b479dcb0b41b2cdbec5e;GPT image generation: pp-m
+assets/universes/operacao/heroes/pp-m/form-4-kick.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;30430;5ea295ce61a9ea8433b1c6e6aa3db90825248edb73cd95a5acfc05e849b325e7;GPT image generation: pp-m
+assets/universes/operacao/heroes/pp-m/form-4-punch.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;31894;9a24dd9779cdb658c189b8fac3d13e9ab6367d21a5ea2e59055455b50b10891b;GPT image generation: pp-m
+assets/universes/operacao/heroes/pp-m/form-4-special.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;30360;5ec02b2100f5b4fcd0ec363500aa40a36684a670584547c5e749e480d258b838;GPT image generation: pp-m
+assets/universes/operacao/heroes/pp-m/form-4-win.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;38800;3c72ca5ba4f7d8e9d6e27248a8172b4c695f89d1249f86d6e880a15d281e2162;GPT image generation: pp-m
+assets/universes/operacao/heroes/prf-f/form-1-guard.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;22244;0c6827b7665d6670d52deb949061a278226faefbb84faa3792049493055ba9f9;GPT image generation: prf-f
+assets/universes/operacao/heroes/prf-f/form-1-hit.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;32512;932500c8900087706ba4808d854cd30b5a75a4667b30d254db5de778e66720b3;GPT image generation: prf-f
+assets/universes/operacao/heroes/prf-f/form-1-kick.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;31464;c6ad6294e550806e1aa65e82338b206447d291767cc6ffb08622a3ab1b5ccd1a;GPT image generation: prf-f
+assets/universes/operacao/heroes/prf-f/form-1-punch.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;33290;e11c50a089d010fe933e16631c4eb223aace8da96969342ab746b8b7c75883a9;GPT image generation: prf-f
+assets/universes/operacao/heroes/prf-f/form-1-special.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;27396;059b28593d93092f5a874fe320817b7ee02122d8dab06ce438510d05bfcabc47;GPT image generation: prf-f
+assets/universes/operacao/heroes/prf-f/form-1-win.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;35222;c8276fbed12883810dad01b4dd772c9f3636dc794d0194d86c3ad05683598f21;GPT image generation: prf-f
+assets/universes/operacao/heroes/prf-f/form-2-guard.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;22694;05adf5e489ab8249b1846c6b62c6ddc02a9c60fc698913344918536fefd7fca7;GPT image generation: prf-f
+assets/universes/operacao/heroes/prf-f/form-2-hit.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;32918;01a3ffc3b071a92a14fd5e07d6adac1088fc22113f76da8d46ec1ef7c5c116cd;GPT image generation: prf-f
+assets/universes/operacao/heroes/prf-f/form-2-kick.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;31944;e24d9b5954586a97e5ccb8fb90d45c1877972a6dfcf5659352898aa274f584c4;GPT image generation: prf-f
+assets/universes/operacao/heroes/prf-f/form-2-punch.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;33698;e14573f31de53b3314b9385a1d7817e49245af0648d533adb9b9b9b33004e4f2;GPT image generation: prf-f
+assets/universes/operacao/heroes/prf-f/form-2-special.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;27738;2efe5f4c1d72561323d78ee89c843d64cfc9eac0c2fec51c428b9e6332ec97d4;GPT image generation: prf-f
+assets/universes/operacao/heroes/prf-f/form-2-win.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;35606;71db62845f617f418914c19c75200f4627a7c2575b20bfb7b27814d064ca83f8;GPT image generation: prf-f
+assets/universes/operacao/heroes/prf-f/form-3-guard.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;22870;7983fa28faee9d9b9c837ab3866c313a4cc4446230816424a9cd29ba653d95ca;GPT image generation: prf-f
+assets/universes/operacao/heroes/prf-f/form-3-hit.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;33286;901cf4b598f2076765a1cac3c3da703c8b93347022e288719055c16b02b55b2a;GPT image generation: prf-f
+assets/universes/operacao/heroes/prf-f/form-3-kick.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;32250;4093e723af62e9c79786ab19bcf1e3abaa601fcca99e2481492d82d2c7841975;GPT image generation: prf-f
+assets/universes/operacao/heroes/prf-f/form-3-punch.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;34048;7de482f356cc9cb7ffd13716ecc2b33676ce1bdeddde888fb7aab23cc78d46a9;GPT image generation: prf-f
+assets/universes/operacao/heroes/prf-f/form-3-special.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;27946;ecff9b4342035864b3435655e0c079a70d9f443846a3cd559699dfe68b1a9939;GPT image generation: prf-f
+assets/universes/operacao/heroes/prf-f/form-3-win.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;36074;24bcd09e542ac6904344cc80c0240cd4cee8fa8e378d51c60c4dedc9abe0c0fe;GPT image generation: prf-f
+assets/universes/operacao/heroes/prf-f/form-4-guard.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;23082;4c7e132d74d0a5dd5d88e16037f70b02279626fd045ace7029a9053fede66d9f;GPT image generation: prf-f
+assets/universes/operacao/heroes/prf-f/form-4-hit.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;33610;6cdbec48c0fa28c9124895cdde0ae4b4d90b55cbdeabd55cc8a91a2953d568ee;GPT image generation: prf-f
+assets/universes/operacao/heroes/prf-f/form-4-kick.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;32704;18bb549f97983e6799f23dcc83bc890626f01e63e6bcd39c56bc210eb63c498e;GPT image generation: prf-f
+assets/universes/operacao/heroes/prf-f/form-4-punch.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;34280;6038c40ab2efec67b77c0a273cb26b9cc6a570f701f5fb6a347539735b469f19;GPT image generation: prf-f
+assets/universes/operacao/heroes/prf-f/form-4-special.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;28270;fc4e5b50d217eb13464f3e0ca8c3448c3ddc33fdf5fa71f8cb93c6cf99edd921;GPT image generation: prf-f
+assets/universes/operacao/heroes/prf-f/form-4-win.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;36598;26511460d88a2220b6652d73d2d02fbd81f84d0f25fddd0cea879d2bc15ff737;GPT image generation: prf-f
+assets/universes/operacao/heroes/prf-m/form-1-guard.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;22356;a415d91f7aa6260d77d1fe753ed6e2026a013e2cfd9d4ab0c2b37a5eb91c806c;GPT image generation: prf-m
+assets/universes/operacao/heroes/prf-m/form-1-hit.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;33154;9bd7f775c94ef433bc172911ffdb239542b40e7159813fc3ccdf32cc9a9c3959;GPT image generation: prf-m
+assets/universes/operacao/heroes/prf-m/form-1-kick.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;29264;64698404fc1d7fb1850202ec4ed29cda4c75712724945e78950a3d5da2c9aa03;GPT image generation: prf-m
+assets/universes/operacao/heroes/prf-m/form-1-punch.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;30402;d3ffbc0f5df510bc33978ee88ab725446a5a07893bee2942259ebe3893c8691f;GPT image generation: prf-m
+assets/universes/operacao/heroes/prf-m/form-1-special.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;25658;b30247f071cc8c814adf9f346b4095f08bbf430121355e00f0026ef35594b30a;GPT image generation: prf-m
+assets/universes/operacao/heroes/prf-m/form-1-win.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;31950;e7c23f65ba33aff13f64bd3983bd14059346af85faee3d1136c408548271c413;GPT image generation: prf-m
+assets/universes/operacao/heroes/prf-m/form-2-guard.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;22772;41ee5174682055027b036bb773e655d40c9ed9d6b9fa2c0aef07db444bb6cebb;GPT image generation: prf-m
+assets/universes/operacao/heroes/prf-m/form-2-hit.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;33466;eb03989198b9376bc7a8f781159512cf961ec410b252ba43d51c21351122f302;GPT image generation: prf-m
+assets/universes/operacao/heroes/prf-m/form-2-kick.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;29600;8e774f7ee19d200637c34d3ded1bd2357660319dce77f7dba5ce3805670c1078;GPT image generation: prf-m
+assets/universes/operacao/heroes/prf-m/form-2-punch.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;30872;0f6b2520fba9441ad8ca19fc95e7e3a1e6e8498e57c793c1294b2ac5a2f2fa67;GPT image generation: prf-m
+assets/universes/operacao/heroes/prf-m/form-2-special.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;25956;0cdc460ba7c55dd3581fb4b64d3ae692c7f4c414f695375de6ee9329e3599d7f;GPT image generation: prf-m
+assets/universes/operacao/heroes/prf-m/form-2-win.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;32296;ade1ba58e982989b513f2903911dcdd20530280ab9638a2f32b531c666b58df4;GPT image generation: prf-m
+assets/universes/operacao/heroes/prf-m/form-3-guard.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;23070;8eecc8726114109d53922cc5ffb45c825712a2cdde2c3730c6e712c8601572b5;GPT image generation: prf-m
+assets/universes/operacao/heroes/prf-m/form-3-hit.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;33992;aa80d04f76b37b93995c36acf728be572eed9c47f63369b5759f729a896b0362;GPT image generation: prf-m
+assets/universes/operacao/heroes/prf-m/form-3-kick.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;30060;4fc76f2638059db011d6e820905a884966c9975f8416b88ae0013363d9ba807a;GPT image generation: prf-m
+assets/universes/operacao/heroes/prf-m/form-3-punch.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;31236;7b150aaf3341a545561fb1ba805148365b3feeb02b10e8ca5ef6d9e56d285dcb;GPT image generation: prf-m
+assets/universes/operacao/heroes/prf-m/form-3-special.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;26202;44422ed25b17af6d85b088a98caa5aeaa39cbcb0195c6f9dc94b31923c810900;GPT image generation: prf-m
+assets/universes/operacao/heroes/prf-m/form-3-win.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;32802;06203fc56aa4bd29b58e6371c0d121447e0ab45f2dd025ba80afcaa53cd96b09;GPT image generation: prf-m
+assets/universes/operacao/heroes/prf-m/form-4-guard.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;23294;ace803bcb2dcd4266d3695c76550ddf294207534f61ec8ef22bad67aacc7b55c;GPT image generation: prf-m
+assets/universes/operacao/heroes/prf-m/form-4-hit.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;34270;311ca08a930bf1194cf864e5705950e12b0c35879452cadf7305178e31c4e4bb;GPT image generation: prf-m
+assets/universes/operacao/heroes/prf-m/form-4-kick.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;30308;83ee0ec2db402d3344583cf3cc1aad8c9678489cbf8caa30992a91840e6a41ca;GPT image generation: prf-m
+assets/universes/operacao/heroes/prf-m/form-4-punch.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;31576;fa8817620c6640c2274f1d8bcda7c90f50983d88b16058049302132cdacfbe50;GPT image generation: prf-m
+assets/universes/operacao/heroes/prf-m/form-4-special.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;26532;e9b9fee0a949933beff0469be71547a53a23534073835570a1eeb7f74e8c726b;GPT image generation: prf-m
+assets/universes/operacao/heroes/prf-m/form-4-win.webp;operacao;heroes;Acervo histórico fora da distribuição;;webp;512;512;33296;c6c78a0a44406982aaf65ed5ca7c9ca540b5fd2eaef58e42f13bfcdfafdeef04;GPT image generation: prf-m
+assets/universes/operacao/items/0-0.webp;operacao;items;Acervo histórico fora da distribuição;;webp;362;362;24836;2b1bb133e2d85d8a25c9484a008dc4a36092fd066753e3cd08e77bed3f96a085;GPT image generation: operacao-items-0
+assets/universes/operacao/items/0-1.webp;operacao;items;Acervo histórico fora da distribuição;;webp;362;362;19282;312e0c9c58935175575d73c588434348def570153d92383eaba5c6953659f1b0;GPT image generation: operacao-items-0
+assets/universes/operacao/items/0-10.webp;operacao;items;Acervo histórico fora da distribuição;;webp;362;362;36976;e4fdaf6217fc8a6b6fe30708e2acd7f10a3243dd1ac104f03feae2da98a12e98;GPT image generation: operacao-items-0
+assets/universes/operacao/items/0-11.webp;operacao;items;Acervo histórico fora da distribuição;;webp;362;362;36078;a706866c08130214960eaf112bc4e197bf95c23bda3b9b5d18d938a70b2782fd;GPT image generation: operacao-items-0
+assets/universes/operacao/items/0-2.webp;operacao;items;Acervo histórico fora da distribuição;;webp;362;362;26834;d0992d6f9af8597e3d34a4bcb54e90dbf4ae2e621d945cc6cad01a411cf7bfb3;GPT image generation: operacao-items-0
+assets/universes/operacao/items/0-3.webp;operacao;items;Acervo histórico fora da distribuição;;webp;362;362;18116;02ae6f58d1c6ea0a1b1f94069f4e724226f2ba8d69571f3df9eafacb94769fe8;GPT image generation: operacao-items-0
+assets/universes/operacao/items/0-4.webp;operacao;items;Acervo histórico fora da distribuição;;webp;362;362;40824;81d7b85d4213561f310c3dead31dce2c53fffde4ee27cbc2a5c80e407264c12f;GPT image generation: operacao-items-0
+assets/universes/operacao/items/0-5.webp;operacao;items;Acervo histórico fora da distribuição;;webp;362;362;32226;749aef65faa987a7c87ec162b3fc7e8dd6c3594261369695f55f7cf1438921e9;GPT image generation: operacao-items-0
+assets/universes/operacao/items/0-6.webp;operacao;items;Acervo histórico fora da distribuição;;webp;362;362;31308;5c6e86b1154b56762554c7b814ec0cbc7d6737ad71d012347b929a1564b6d9af;GPT image generation: operacao-items-0
+assets/universes/operacao/items/0-7.webp;operacao;items;Acervo histórico fora da distribuição;;webp;362;362;32564;235511a912aac5dba449100ee7e6fb330c309fefb136b2bfd13f8a2dacf7dfd2;GPT image generation: operacao-items-0
+assets/universes/operacao/items/0-8.webp;operacao;items;Acervo histórico fora da distribuição;;webp;362;362;40146;91eee2c12830816f8a0958fce04fa7f701e215d82e37af44f9aa05eb6eadf1f5;GPT image generation: operacao-items-0
+assets/universes/operacao/items/0-9.webp;operacao;items;Acervo histórico fora da distribuição;;webp;362;362;31254;9b53c040be91382531c9862e79c5d9b6111c31d4dc1787b17701f9291d08c720;GPT image generation: operacao-items-0
+assets/universes/operacao/items/1-0.webp;operacao;items;Acervo histórico fora da distribuição;;webp;384;341;30000;e3a7f5a98569f3a71075a795d8124b88657b15b6f6ec8ccd0575d5a0f12b2260;GPT image generation: operacao-items-1
+assets/universes/operacao/items/1-1.webp;operacao;items;Acervo histórico fora da distribuição;;webp;384;341;22222;c7fe80c55d0dc84697af39fe78bdcc99dcdd75525fd6eb1508828e295d9d9418;GPT image generation: operacao-items-1
+assets/universes/operacao/items/1-10.webp;operacao;items;Acervo histórico fora da distribuição;;webp;384;341;30354;12fac2b320ee024449d749d9a0e2ce08a302f358155716d25ddd119f1ff7c872;GPT image generation: operacao-items-1
+assets/universes/operacao/items/1-11.webp;operacao;items;Acervo histórico fora da distribuição;;webp;384;341;36648;1d61b374547e8e6a9c6caa1ffd088d2114f8f655dd03790ded1d5cd62018dd00;GPT image generation: operacao-items-1
+assets/universes/operacao/items/1-2.webp;operacao;items;Acervo histórico fora da distribuição;;webp;384;341;19982;08901f0235729f6dd4f4c1d9604ddb47e2a65f36f43ea8437db5a29cd7264826;GPT image generation: operacao-items-1
+assets/universes/operacao/items/1-3.webp;operacao;items;Acervo histórico fora da distribuição;;webp;384;341;38400;ff485fa5e2e415ef370286e3a615eb180711d2b3b94c1dc2f3bc609a44fa6fa2;GPT image generation: operacao-items-1
+assets/universes/operacao/items/1-4.webp;operacao;items;Acervo histórico fora da distribuição;;webp;384;342;31280;1d22b074c0ab70fe50779a75c729a76469742cc8267aee379c1cf02abc8db9e2;GPT image generation: operacao-items-1
+assets/universes/operacao/items/1-5.webp;operacao;items;Acervo histórico fora da distribuição;;webp;384;342;31030;b7b648fab2b716381c5b49213fbe76d94f339fe9023ca7de2789eee38963e597;GPT image generation: operacao-items-1
+assets/universes/operacao/items/1-6.webp;operacao;items;Acervo histórico fora da distribuição;;webp;384;342;38154;fdd8b04ffbecf6d58071780a33a235c9bccf892af9d6b1aa2f1712b795502dd9;GPT image generation: operacao-items-1
+assets/universes/operacao/items/1-7.webp;operacao;items;Acervo histórico fora da distribuição;;webp;384;342;30042;494794e1e9dc012e21aa6e2d93236bbf6dbfa80cf8cb782e78ece57a3ce66c0a;GPT image generation: operacao-items-1
+assets/universes/operacao/items/1-8.webp;operacao;items;Acervo histórico fora da distribuição;;webp;384;341;39128;cdbb776193705d9d53966776d5c316c42db20cb016b8959f00cf50dc5c5441ba;GPT image generation: operacao-items-1
+assets/universes/operacao/items/1-9.webp;operacao;items;Acervo histórico fora da distribuição;;webp;384;341;37938;9610e5d00a409178d0709007e714564929139bfa51a76b80d608ff4626560bc4;GPT image generation: operacao-items-1
+assets/universes/operacao/layers/0-0.webp;operacao;layers;Acervo histórico fora da distribuição;;webp;512;512;45824;8c2211db332f2e14915d67abad97a8444613a4ad533c1d737b42974f8f5fcd33;GPT image generation: operacao-layers-0
+assets/universes/operacao/layers/0-1.webp;operacao;layers;Acervo histórico fora da distribuição;;webp;512;512;62668;79b9327592fb75d7ab6fd6357012bb55016f3efc9cb4b0129b3a51bc3098a33e;GPT image generation: operacao-layers-0
+assets/universes/operacao/layers/0-2.webp;operacao;layers;Acervo histórico fora da distribuição;;webp;512;512;44020;b13e7473f6872d9c59a6e024788a82c93f74bc1e2d2f906e1a584ae5b37affaf;GPT image generation: operacao-layers-0
+assets/universes/operacao/layers/0-3.webp;operacao;layers;Acervo histórico fora da distribuição;;webp;512;512;40450;9b29165e91b1026d64eddf93afd74609ffc88dab6cc7b13169012585eb0af287;GPT image generation: operacao-layers-0
+assets/universes/operacao/layers/0-4.webp;operacao;layers;Acervo histórico fora da distribuição;;webp;512;512;55242;26b0ef6eafd0840939931230ba0b598cb27d38794f94f003921997ab68139d77;GPT image generation: operacao-layers-0
+assets/universes/operacao/layers/0-5.webp;operacao;layers;Acervo histórico fora da distribuição;;webp;512;512;49122;1d4845f1e22bd2ef42149d7f6466519e591543216addab28e902ec42582e4491;GPT image generation: operacao-layers-0
+assets/universes/operacao/layers/1-0.webp;operacao;layers;Acervo histórico fora da distribuição;;webp;512;512;46188;4b3078fe8dd474f58ec7729041e621b6ca4551c9af0bd138ca09a942390273ed;GPT image generation: operacao-layers-1
+assets/universes/operacao/layers/1-1.webp;operacao;layers;Acervo histórico fora da distribuição;;webp;512;512;57770;745db88326e9411ce6593a31580576b4ec06365ea6bfca262f9084fe0d1d9f53;GPT image generation: operacao-layers-1
+assets/universes/operacao/layers/1-2.webp;operacao;layers;Acervo histórico fora da distribuição;;webp;512;512;65372;4e586c2284fb1a296938242dd933e8121a40052adfb3d227907c037744a66e40;GPT image generation: operacao-layers-1
+assets/universes/operacao/layers/1-3.webp;operacao;layers;Acervo histórico fora da distribuição;;webp;512;512;49070;2dbc52a8a4d76debf00cc6bfc6969bf7afec0e94fbc799f8c7a2a8925b816278;GPT image generation: operacao-layers-1
+assets/universes/operacao/layers/1-4.webp;operacao;layers;Acervo histórico fora da distribuição;;webp;512;512;56456;6d9b9434f4c2574dcf72090fc07b641df1d97c52ceceb3634b3f650ec7f2886e;GPT image generation: operacao-layers-1
+assets/universes/operacao/layers/1-5.webp;operacao;layers;Acervo histórico fora da distribuição;;webp;512;512;51446;c3e47f34aa0850ef89797af51b5453d39c58441aad8d78d03e3d5aeb5ec5f09d;GPT image generation: operacao-layers-1
+assets/universes/operacao/manifest.json;operacao;manifest.json;Acervo histórico fora da distribuição;;json;;;120306;0529ebfd69ff0c250bd78a979cab333ac07d003e48d4f179b3c02141eb9d274e;
+assets/universes/operacao/maps/scene-0-arena.webp;operacao;maps;Acervo histórico fora da distribuição;;webp;1774;443;209736;2ad784ff08a22e3a8209263c49bc61f7a58396681a8c3c93f20027392d3f48f8;GPT image generation: operacao-scene-0
+assets/universes/operacao/maps/scene-0-map-mobile.webp;operacao;maps;Acervo histórico fora da distribuição;;webp;512;768;183016;1fcba5c0e9111babb9e9e0c43443585c056c78d7785505a0df03932364ace952;Mapa territorial vertical
+assets/universes/operacao/maps/scene-0-map.webp;operacao;maps;Acervo histórico fora da distribuição;;webp;1774;444;320140;c62b96c819c70167342ccf4f50d3cb53525470f95fa5754886e73cd73e95892d;GPT image generation: operacao-scene-0
+assets/universes/operacao/maps/scene-1-arena.webp;operacao;maps;Acervo histórico fora da distribuição;;webp;1086;724;180312;3712e01de0632341277ca4eced4a847445b2e1bd43f7ea1a9f8fec0946af4dbe;GPT image generation: operacao-scene-1
+assets/universes/operacao/maps/scene-1-map-mobile.webp;operacao;maps;Acervo histórico fora da distribuição;;webp;512;768;181066;cd8358d3bc83aaf2dd231ff39a02901075bec2a61473e0e6a45ab968d29aed1b;Mapa territorial vertical
+assets/universes/operacao/maps/scene-1-map.webp;operacao;maps;Acervo histórico fora da distribuição;;webp;1086;724;312044;45c6a944bc9a2373f87bf776eafa27e07b290562beed935079d86583329a8d53;GPT image generation: operacao-scene-1
+assets/universes/operacao/maps/scene-2-arena.webp;operacao;maps;Acervo histórico fora da distribuição;;webp;1086;724;188020;6160ed83c69d11880ec7d036a832a47b0cd6d2560b1e72ffbf308e33d21cee74;GPT image generation: operacao-scene-2
+assets/universes/operacao/maps/scene-2-map-mobile.webp;operacao;maps;Acervo histórico fora da distribuição;;webp;512;768;186156;d76619f96d8eeb88105b7efda18f63653eef2f3b165b7761f6f4f775c7c5ebbb;Mapa territorial vertical
+assets/universes/operacao/maps/scene-2-map.webp;operacao;maps;Acervo histórico fora da distribuição;;webp;1086;724;312234;a20a840e5a24317814ac910497f042079211681801802bea9aaf2618e9585e9d;GPT image generation: operacao-scene-2
+assets/universes/operacao/maps/scene-3-arena.webp;operacao;maps;Acervo histórico fora da distribuição;;webp;1086;724;220964;e8c58e886fedec5f97b86929df06afc41ccbf493d4ba7632751c4e647966e963;GPT image generation: operacao-scene-3
+assets/universes/operacao/maps/scene-3-map-mobile.webp;operacao;maps;Acervo histórico fora da distribuição;;webp;512;768;182454;fdf0a70be793ec1ed107cd54f6ea12b87f4f709a71f258593483aa2d7ebe13a3;Mapa territorial vertical
+assets/universes/operacao/maps/scene-3-map.webp;operacao;maps;Acervo histórico fora da distribuição;;webp;1086;724;340646;3c94327b8556186e5f77be698267cd2095dd57644de6f0a8fb92a63bc2e4b056;GPT image generation: operacao-scene-3
+assets/universes/operacao/maps/scene-4-arena.webp;operacao;maps;Acervo histórico fora da distribuição;;webp;887;887;205778;ae08188109ad4b862d55ff8c8631328433b7d64ff0934935d71b1446ab01b749;GPT image generation: operacao-scene-4
+assets/universes/operacao/maps/scene-4-map-mobile.webp;operacao;maps;Acervo histórico fora da distribuição;;webp;512;768;171636;7f8405943905a2185a449534a58902434e205df6a883e535b4cfabb501dec4e9;Mapa territorial vertical
+assets/universes/operacao/maps/scene-4-map.webp;operacao;maps;Acervo histórico fora da distribuição;;webp;887;887;308788;5a2a56a57e4fd5aa8f7ea7903a83fe8e1f837fbe62ecd48cb9921911ff4b685e;GPT image generation: operacao-scene-4
+assets/universes/operacao/maps/scene-5-arena.webp;operacao;maps;Acervo histórico fora da distribuição;;webp;887;887;171290;9d577b198efd329187d671073666d9dcebd4feb3def41087b1877eec27124b09;GPT image generation: operacao-scene-5
+assets/universes/operacao/maps/scene-5-map-mobile.webp;operacao;maps;Acervo histórico fora da distribuição;;webp;512;768;179728;a0041239b367e0264fb4e9f8625d262e5516365418b40301daa2364775dcc520;Mapa territorial vertical
+assets/universes/operacao/maps/scene-5-map.webp;operacao;maps;Acervo histórico fora da distribuição;;webp;887;887;333516;ca4c9c68340d2f9fab47ecb1fcda83b09e95f3808ddce8e6df7fae715b701369;GPT image generation: operacao-scene-5
+assets/universes/operacao/maps/world-mobile.webp;operacao;maps;Acervo histórico fora da distribuição;;webp;1024;1536;696680;2ea39ff34bf23b7a94db537812ee04742a5d4eadf5e3f92d24c73690608684eb;Mapa central vertical
+assets/universes/operacao/maps/world.webp;operacao;maps;Acervo histórico fora da distribuição;;webp;1672;941;720372;640e2b2455cc385d714285532749793c4c118ae94d41cd9fb4022c0508454565;GPT image generation: operacao-world
+assets/universes/operacao/sources/operacao-base-0.webp;operacao;sources;Acervo histórico fora da distribuição;;webp;1536;1024;350700;4204645d9f62a55afb895d6b45c374cc9f2859f60efab9b8e8cfadf5b9b35d3d;GPT image generation: operacao-base-0
+assets/universes/operacao/sources/operacao-base-1.webp;operacao;sources;Acervo histórico fora da distribuição;;webp;1536;1024;320970;d54324ca3e3a8b15eed1230da33217754d1fe667e63f62f16abe3232815eb1d8;GPT image generation: operacao-base-1
+assets/universes/operacao/sources/operacao-boss.webp;operacao;sources;Acervo histórico fora da distribuição;;webp;1536;1024;216342;5b3b9ea4189dfd6af71b303bc356343c3b0d3d205d93d6850285c87ba6975faa;GPT image generation: operacao-boss
+assets/universes/operacao/sources/operacao-enemy-0.webp;operacao;sources;Acervo histórico fora da distribuição;;webp;2172;724;195898;06872bc2667e0053ed88a2f10222255d22f2bf7283c724b805a166b7ad1547a5;GPT image generation: operacao-enemy-0
+assets/universes/operacao/sources/operacao-enemy-1.webp;operacao;sources;Acervo histórico fora da distribuição;;webp;2172;724;178826;a22800ba0aa711108a57f6839ed8cd40510404a50a04c23ebe9ae4250f4c0feb;GPT image generation: operacao-enemy-1
+assets/universes/operacao/sources/operacao-enemy-2.webp;operacao;sources;Acervo histórico fora da distribuição;;webp;2172;724;380798;e04214b424d1400019359671ec6ed3d65ac07d3267d903e3275e3033a55807d0;GPT image generation: operacao-enemy-2
+assets/universes/operacao/sources/operacao-enemy-3.webp;operacao;sources;Acervo histórico fora da distribuição;;webp;2164;727;242828;865b201db6dc190275fdfc2d2614fb3ebae524ef21ed4974bd4dce791a3341c1;GPT image generation: operacao-enemy-3
+assets/universes/operacao/sources/operacao-enemy-4.webp;operacao;sources;Acervo histórico fora da distribuição;;webp;2172;724;187390;cc12a19d3036bd853249d67dfa9c08376412ed24d6333c0096ef16b9270dc46e;GPT image generation: operacao-enemy-4
+assets/universes/operacao/sources/operacao-enemy-5.webp;operacao;sources;Acervo histórico fora da distribuição;;webp;2172;724;249524;3c497a184129e82b0477396e96d38c07a287de8c0e7cd87ecfc772a6315ce43d;GPT image generation: operacao-enemy-5
+assets/universes/operacao/sources/operacao-enemy-6.webp;operacao;sources;Acervo histórico fora da distribuição;;webp;2172;724;204270;4a6fe5c0c6377170e956f82ef5a07aeafc7140e01f16f9f2cf99aa499df37764;GPT image generation: operacao-enemy-6
+assets/universes/operacao/sources/operacao-guide.webp;operacao;sources;Acervo histórico fora da distribuição;;webp;1536;1024;298696;125e3823b1cf3086c5f059ed3ff5b0d99bd61c76a5c50c5ae994c9861ef2915e;GPT image generation: operacao-guide
+assets/universes/operacao/sources/operacao-items-0.webp;operacao;sources;Acervo histórico fora da distribuição;;webp;1448;1086;364298;afdbd18ecd0c15154de932caf5a701f207c3d0397756444751c8e6a430edec7e;GPT image generation: operacao-items-0
+assets/universes/operacao/sources/operacao-items-1.webp;operacao;sources;Acervo histórico fora da distribuição;;webp;1536;1024;394460;f38c1615f9b2c005dc051e13e7f607e072d3970aadc2e7d98d9a6f73932a272d;GPT image generation: operacao-items-1
+assets/universes/operacao/sources/operacao-layers-0.webp;operacao;sources;Acervo histórico fora da distribuição;;webp;1536;1024;304412;b9a1928434e989a310d8620710a6f992c1dd858d059e0163a05dc2b2c3020bba;GPT image generation: operacao-layers-0
+assets/universes/operacao/sources/operacao-layers-1.webp;operacao;sources;Acervo histórico fora da distribuição;;webp;1536;1024;332638;1c67d2ca753ff8d421b4c39cbd7c5d919cf688cad5a745b9803cc913bfed02c5;GPT image generation: operacao-layers-1
+assets/universes/operacao/sources/operacao-mobile-sheet-1.webp;operacao;sources;Acervo histórico fora da distribuição;;webp;1024;1536;1002506;b8622f4bbed57d8b9099391ae05279e7cdfae48cfc6b77e923c662138af1488b;Geração de imagem para mapas móveis
+assets/universes/operacao/sources/operacao-mobile-sheet-2.webp;operacao;sources;Acervo histórico fora da distribuição;;webp;1024;1536;969388;214d73d6b2be5dcf839b8a6b051ebc84978ddb0512f8ebd0a59cef5a39e6e54d;Geração de imagem para mapas móveis
+assets/universes/operacao/sources/operacao-mobile-world.webp;operacao;sources;Acervo histórico fora da distribuição;;webp;1024;1536;967612;e6dbb684b100732b27b3c207a70b1734fb7f6a481bf4610a4138b114c5552ca7;Geração de imagem para mapas móveis
+assets/universes/operacao/sources/operacao-scene-0.webp;operacao;sources;Acervo histórico fora da distribuição;;webp;1774;887;496860;ac401a29521e8672849dc85cd26069f00a9e05cced8bb2dba4fe40aa18b180fb;GPT image generation: operacao-scene-0
+assets/universes/operacao/sources/operacao-scene-1.webp;operacao;sources;Acervo histórico fora da distribuição;;webp;2172;724;451372;b335e2e97ec198ff7ba391abd49e4236ab33b472bfd2dd3665331c5edc824c10;GPT image generation: operacao-scene-1
+assets/universes/operacao/sources/operacao-scene-2.webp;operacao;sources;Acervo histórico fora da distribuição;;webp;2172;724;460658;e8101adcc73bdd4300d2fe483d2e5f63ee4a4f55162aacaf35c75b659bae8b74;GPT image generation: operacao-scene-2
+assets/universes/operacao/sources/operacao-scene-3.webp;operacao;sources;Acervo histórico fora da distribuição;;webp;2172;724;523258;431d11d8622367f0bfbf8b9c1f1c804026e413bc6b992ac915f7aca468d9958d;GPT image generation: operacao-scene-3
+assets/universes/operacao/sources/operacao-scene-4.webp;operacao;sources;Acervo histórico fora da distribuição;;webp;1774;887;469634;4368fc1da308bec85d9316aa42e9993e28ac8e783a6acb828c649dc3c2ebcae3;GPT image generation: operacao-scene-4
+assets/universes/operacao/sources/operacao-scene-5.webp;operacao;sources;Acervo histórico fora da distribuição;;webp;1774;887;466662;7ca43fa2886cd1a327f98c37ffd3e0ab7248d0dacc4a339dcff0749b080a4eba;GPT image generation: operacao-scene-5
+assets/universes/operacao/sources/operacao-world.webp;operacao;sources;Acervo histórico fora da distribuição;;webp;1672;941;656954;46f5305cdb961eefdb7914239abf8ac30c91fe079b69d0a34315c93a1914ba93;GPT image generation: operacao-world
+assets/universes/operacao/sources/pc-f.webp;operacao;sources;Acervo histórico fora da distribuição;;webp;1536;1024;245792;a9153c5e5e396740dba7b600403c56a1494adcc1331383b31f8d2120aa91c307;GPT image generation: pc-f
+assets/universes/operacao/sources/pc-m.webp;operacao;sources;Acervo histórico fora da distribuição;;webp;1536;1024;171622;6688e4e92d9f1c0eca954cc1a0b3efc37e9d7a6a745d81f862d61680614b9854;GPT image generation: pc-m
+assets/universes/operacao/sources/pf-f.webp;operacao;sources;Acervo histórico fora da distribuição;;webp;1536;1024;178036;c52a40da53200592feabd0e2d56e27286a3256268c04fe92b792c61bf8259be6;GPT image generation: pf-f
+assets/universes/operacao/sources/pf-m.webp;operacao;sources;Acervo histórico fora da distribuição;;webp;1536;1024;179310;76fad1212a04d9dc6fb980fdb741e78a20f9d7789db0ec20cf1ba7753b0c86e5;GPT image generation: pf-m
+assets/universes/operacao/sources/pm-f.webp;operacao;sources;Acervo histórico fora da distribuição;;webp;1536;1024;160194;1f016491948b202b75c0c13565624c2708a7d84db7731927c49af8c5bdd598df;GPT image generation: pm-f
+assets/universes/operacao/sources/pm-m.webp;operacao;sources;Acervo histórico fora da distribuição;;webp;1536;1024;226466;f12fc5cfa54055047d2e8fe92a439a94d3ee22ff00c5e41514dddeea43e0f93b;GPT image generation: pm-m
+assets/universes/operacao/sources/pp-f.webp;operacao;sources;Acervo histórico fora da distribuição;;webp;1536;1024;199204;6fade24b1a91d01731703fa288adc9e9f4e004faec29342a98a5a92283a9301f;GPT image generation: pp-f
+assets/universes/operacao/sources/pp-m.webp;operacao;sources;Acervo histórico fora da distribuição;;webp;1536;1024;189796;72cc8de030576c56f3389c4268ace012be4fe9f605601c06f8d26983dc8ac7f1;GPT image generation: pp-m
+assets/universes/operacao/sources/prf-f.webp;operacao;sources;Acervo histórico fora da distribuição;;webp;1536;1024;192426;dd3e18bba96d6190455fcd6148e3e862f4e6b8cf3a2be1d9da21ca940733c886;GPT image generation: prf-f
+assets/universes/operacao/sources/prf-m.webp;operacao;sources;Acervo histórico fora da distribuição;;webp;1536;1024;183632;5b754d7c1a487405fde8e44406e9eb021befe3d5f2da920eeed973f375692efd;GPT image generation: prf-m
+assets/universes/operacao/ui/guide.webp;operacao;ui;Acervo histórico fora da distribuição;;webp;1536;1024;284048;cd588a0c9611b69d915afecab5abd506c4db5c8aacb7afa6c8fa505151d6ba8d;GPT image generation: operacao-guide

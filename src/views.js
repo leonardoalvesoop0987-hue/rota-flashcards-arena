@@ -110,16 +110,15 @@ function study() {
   const inAtlas=page()[2];
   const hasActor=!!Atlas.actor(data.atlas);
   const showFight=inAtlas&&game;
-  const studyPack=s.combat?.universeId??Worlds.preferences(data.atlas).universeId;
   const light=inAtlas&&!game&&Worlds.preferences(data.atlas).experience==='light';
-  const cosmetic=Worlds.packs[studyPack].capabilities.supernaturalEffects?(s.combat?.cosmetics??data.atlas?.cosmetics)?.scene:null;
+  const cosmetic=(s.combat?.cosmetics??data.atlas?.cosmetics)?.scene;
   const studyScene=Saga.terrain(Atlas.territoryKey(row)??'vale').scene;
-  const scene=showFight?' style="--ax-studyscape:url('+(worldArt(studyScene,'guard','arena',studyPack)??'./atlas/'+studyScene+'.webp')+');--ax-desktop-scape:url('+(worldArt(studyScene,'guard','arena',studyPack)??'./desktop/'+studyScene+'.webp')+');'+
+  const scene=showFight?' style="--ax-studyscape:url('+atlasAsset(studyScene)+');--ax-desktop-scape:url('+atlasDesktop(studyScene)+');'+
     (cosmetic?'--cosmetic-scene:hsl('+Atlas.cosmetic(cosmetic).hue+' 56% 29% / .48)':'')+'"':'';
-  const enemy=showFight?(s.combat?(s.combat.state==='awaitingAnswer'?{name:atlasEnemyName(s.combat.enemy,s.combat.universeId),art:s.combat.enemy,portrait:0,hp:s.combat.enemyHp,max:s.combat.enemyMax}:null): {...Saga.opponent(data,s,deckId,card),...Saga.fight(data,s,{pending:true,damage:testProfile?s.testDamage??0:0})}):null;
+  const enemy=showFight?(s.combat?(s.combat.state==='awaitingAnswer'?{name:atlasEnemyName(s.combat.enemy),art:s.combat.enemy,portrait:0,hp:s.combat.enemyHp,max:s.combat.enemyMax}:null): {...Saga.opponent(data,s,deckId,card),...Saga.fight(data,s,{pending:true,damage:testProfile?s.testDamage??0:0})}):null;
   const back=s.type==='fusion'?'fusoes':s.type==='hunt'?'procurados':inAtlas&&Atlas.territoryKey(row)?atlasTerritoryRoute(Atlas.territoryKey(row)):'baralho/'+deckId;
   const ki=s.combat?s.combat.energy:s.streak%3||(s.streak>0?3:0);
-  const energyMax=s.combat?6:3,energyLabel=s.combat?Worlds.packs[studyPack].terms.energy:'Ki';
+  const energyMax=s.combat?6:3;
   const compact=!!p || card.prompt.length>164 || card.options.some(option=>option.length>160);
   const message=p?{hit:'Resposta correta',miss:'Resposta incorreta',skip:'Resposta revelada',recall:'Confira sua resposta'}[p.outcome]:'';
   const choices=s.options[s.pos].map((i,n)=>{
@@ -149,7 +148,7 @@ function study() {
   const reveal=!p?btn('choose',hasChoices?'Revelar sem responder':'Revelar resposta',{value:'null',primary:!hasChoices,ghost:hasChoices}).replace('<button','<button'+(!hasChoices?' data-key="Espaço" aria-keyshortcuts="Space"':'')):'';
   const floorBadge=s.streak>=3?'<span class="arena-combo">Combo ×'+s.streak+'</span>':'';
 
-  return '<div class="arena-session'+(game?'':' arena-plain')+'" data-compact="'+compact+'" data-answered="'+!!p+'"'+scene+'><header class="arena-top">'+
+  return '<div class="arena-session'+(game?'':' arena-plain')+'" data-study-flow="'+!!s.studyFlow+'" data-stage-expanded="'+!!s.stageExpanded+'" data-compact="'+compact+'" data-answered="'+!!p+'"'+scene+'><header class="arena-top">'+
     '<a class="arena-icon arena-back" href="#'+e(appRoute(back))+'" aria-label="Voltar"><i aria-hidden="true"></i></a>'+
     meter(s.pos+1,s.order.length,'Posição na sessão')+
     '<span class="arena-count" aria-label="Cartão '+(s.pos+1)+' de '+s.order.length+'">'+(s.pos+1)+'/'+s.order.length+'</span>'+
@@ -157,13 +156,14 @@ function study() {
     '<div class="arena-menu-content"><strong>'+e(title(row))+'</strong>'+
     (row.deck.subject?'<p>'+e(row.deck.subject)+'</p>':'')+
     (card.module!==row.deck.subject?'<p>'+e(card.module)+'</p>':'')+
+    (s.studyFlow&&game?btn('city-stage',s.stageExpanded?'Reduzir palco':'Ampliar palco',{ghost:true}):'')+
     btn('toggle-mode',game?'Modo normal':'Modo gamificado',{ghost:true})+'</div></details></header>'+
     (game?'<aside class="arena-stage" data-form="'+(inAtlas?(s.combat?.heroForm??atlasStageForm()):form)+'" data-ki="'+ki+'" data-streak="'+s.streak+'" data-outcome="'+e(p?.outcome)+'" aria-label="Mascote e placar">'+
       (inAtlas?atlasArenaCharacter(s.fusion,enemy):arenaCharacter(form,p?.outcome))+
-      '<div class="arena-score"><div class="arena-scoreline"><strong>'+e(inAtlas?(Saga.fusion(s.fusion)?.name??(hasActor?worldCharacter(s.combat?.hero??Atlas.actor(data.atlas),studyPack,s.combat?.variants).name+' · '+worldCharacter(s.combat?.hero??Atlas.actor(data.atlas),studyPack,s.combat?.variants).names[s.combat?.heroForm??atlasStageForm()]:'Rota · Guia')):forms[form].name)+'</strong>'+
+      '<div class="arena-score"><div class="arena-scoreline"><strong>'+e(inAtlas?(Saga.fusion(s.fusion)?.name??(hasActor?Atlas.character(s.combat?.hero??Atlas.actor(data.atlas)).name+' · '+Atlas.character(s.combat?.hero??Atlas.actor(data.atlas)).names[s.combat?.heroForm??atlasStageForm()]:'Rota · Guia')):forms[form].name)+'</strong>'+
       '<span class="arena-xp">'+fmt.format(inAtlas?(data.atlas.sessionXp['id:'+s.id]??0):s.xp)+' <small>XP</small></span></div>'+
-      '<div class="arena-kiline">'+floorBadge+'<div class="arena-ki" role="meter" aria-label="'+e(energyLabel)+'" aria-valuemin="0" aria-valuemax="'+energyMax+'" aria-valuenow="'+ki+'">'+
-      Array.from({length:energyMax},(_,i)=>i+1).map(n=>'<i aria-hidden="true"'+(n<=ki?' class="lit"':'')+'></i>').join('')+'</div><span>'+e(energyLabel)+' '+ki+'/'+energyMax+'</span></div></div></aside>':'')+
+      '<div class="arena-kiline">'+floorBadge+'<div class="arena-ki" role="meter" aria-label="'+'Ki'+'" aria-valuemin="0" aria-valuemax="'+energyMax+'" aria-valuenow="'+ki+'">'+
+      Array.from({length:energyMax},(_,i)=>i+1).map(n=>'<i aria-hidden="true"'+(n<=ki?' class="lit"':'')+'></i>').join('')+'</div><span>'+'Ki'+' '+ki+'/'+energyMax+'</span></div></div></aside>':'')+
     '<article class="arena-panel" aria-labelledby="question"><div class="arena-reading">'+
     (light?'<p class="arena-instruction">Progresso · '+s.streak+' acertos seguidos</p>':'')+
     (showFight?rpgCombatControls(s):'')+'<div class="arena-question">'+
@@ -193,12 +193,15 @@ function results(id) {
   const score=summarize(rows), row=entry(session.deckId), inAtlas=page()[2];
   if(session.examId&&session.examResponses)return examResultView(session,rows);
   const here=new Set(rows.map(r=>r.deckId+'/'+r.cardId));
-  const pending=reviewQueue(data).filter(r=>here.has(r.deckId+'/'+r.cardId));
+  const pending=session.studyFlow?[...new Map(rows.filter(r=>r.outcome==='miss'||r.outcome==='skip'||r.recalled===false)
+    .map(r=>[r.deckId+'/'+r.cardId,r])).values()]:reviewQueue(data).filter(r=>here.has(r.deckId+'/'+r.cardId));
   const {unlocked,recovered,combos}=sessionAchievements(data,id);
   const fight=inAtlas&&!session.combat?Saga.fight(data,session,{damage:testProfile?session.testDamage??0:0}):null;
   const c=session.combat;
   const fightLabel=c?({won:'Encontro vencido.',lost:'Encontro encerrado por revés.',completed:'Encontro concluído.'}[c.state]??''):fight?(fight.hp===0?'Inimigo derrotado.':'O inimigo fugiu com '+fight.hp+'/'+fight.max+' de vida.'):'';
-  const actions=(fight?.hp&&fight.errors.length?btn('fight-review','Revisar os erros',{value:id,primary:true}):'')+(row.archived?'': (pending.length?btn('result-review','Revisar '+countText(pending.length),{value:id,primary:true}):'')+
+  const actions=session.studyFlow?((pending.length?btn('result-review','Revisar erros',{value:id,primary:true}):'')+
+    btn('city-return','Voltar ao mapa',{value:Atlas.territoryKey(row)||'vale'})+btn('city-study','Continuar estudando',{primary:!pending.length})):
+    (fight?.hp&&fight.errors.length?btn('fight-review','Revisar os erros',{value:id,primary:true}):'')+(row.archived?'': (pending.length?btn('result-review','Revisar '+countText(pending.length),{value:id,primary:true}):'')+
     btn('repeat','Repetir treino',{value:id,primary:!pending.length}))+(inAtlas&&Atlas.territoryKey(row)?link(atlasTerritoryRoute(Atlas.territoryKey(row)),'Voltar ao território'):link('baralho/'+session.deckId,'Voltar ao baralho'));
   const exam= session.examId?data.atlas.rpg?.exams?.byId[session.examId]:null;
   const examResult=exam?.history.find(h=>h.id===id);
@@ -215,9 +218,10 @@ function results(id) {
   return '<div class="stack"><section class="arena-result"><div class="arena-result-copy">'+
     '<p class="arena-kind">'+e(title(row))+'</p><h1>Sessão concluída</h1>'+
     '<p class="arena-result-count">'+e(countText(score.count,'cartão avaliado','cartões avaliados'))+'</p>'+
-    (fightLabel?'<p class="study-fight-result">'+fightLabel+'</p>':'')+
+    (fightLabel&&!session.studyFlow?'<p class="study-fight-result">'+fightLabel+'</p>':'')+
     '<div class="arena-result-stats">'+stat(score.hits,'Acertos')+stat(inAtlas?(data.atlas.sessionXp['id:'+id]??0):score.xp,inAtlas?'XP Atlas':'XP')+
     stat(session.best>=3?'×'+session.best:'—','Melhor combo')+stat(pending.length,'Para revisar')+'</div>'+
+    (session.studyFlow&&session.studyBaseline?'<p class="fine">Cobertura adicionada · '+Math.max(0,StudyPlan.summary(data).seen-session.studyBaseline.seen)+' cartões</p>':'')+
     '<div class="actions">'+actions+'</div></div>'+
     '<div class="arena-result-fox" data-form="'+equipped(data)+'">'+(inAtlas?atlasArenaCharacter(session.fusion):arenaCharacter(equipped(data),'hit'))+'</div></section>'+
     examPanel+atlasNext()+'<section class="panel result-overview">'+metrics(score)+'</section>'+rewards+difficultyChart(score)+'</div>';
@@ -320,6 +324,7 @@ function render(focus=false) {
   resumeAtlasRoute();
   applyPrefs();
   const [view,id,atlasPage]=page();
+  if(view!=='mapa')studyMapReturn=null;
   const fullStudy=view==='estudo'&&!!data.active;
   document.body.classList.toggle('atlas-mode',atlasPage);
   document.body.classList.toggle('study-mode',fullStudy);
@@ -328,10 +333,11 @@ function render(focus=false) {
     const selected=a.dataset.nav===view||(view==='baralho'&&a.dataset.nav==='baralhos');
     if(selected)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
   });
-  const content=({estudos:activityLibrary,atividade:activityDetail,'atividade-sessao':activitySession,'atividade-resultado':activityResult,inicio:home,baralhos:library,baralho:detail,estudo:study,resultado:results,
-    estatisticas:statistics,colecao:collection,ajustes:settings,atlas:()=>atlasMap(),mapa:id=>atlasMap(false,atlasDecode(id)),territorio:atlasTerritory,desafio:atlasBossView,personagens:atlasCharacters,conquistas:atlasAchievements,nivel:atlasLevel,procurados:atlasWanted,chefao:atlasExam,'vitoria-prova':atlasExamVictory,episodio:atlasEpisode,certeza:atlasRiskReport,fusoes:atlasFusions,'teste-atlas':atlasTestPanel,'rpg-hub':rpgHub,'rpg-study':rpgStudy,'rpg-combat':rpgCombat,'rpg-shop':rpgShop,'rpg-exams':rpgExams,'rpg-campaign':rpgCampaign,'rpg-team':rpgTeam,'rpg-rival':rpgRival,'rpg-base':rpgBase,'rpg-hall':rpgHall})[view](id);
+  const content=({estudos:activityLibrary,atividade:activityDetail,'atividade-sessao':activitySession,'atividade-resultado':activityResult,inicio:studyEntryHome,baralhos:library,baralho:detail,estudo:study,resultado:results,
+    estatisticas:statistics,colecao:collection,ajustes:settings,atlas:()=>id?atlasMap():atlasCity(),mapa:id=>atlasMap(false,atlasDecode(id)),territorio:atlasTerritory,desafio:atlasBossView,personagens:atlasCharacters,conquistas:atlasAchievements,nivel:atlasLevel,procurados:atlasWanted,chefao:atlasExam,'vitoria-prova':atlasExamVictory,episodio:atlasEpisode,certeza:atlasRiskReport,fusoes:atlasFusions,'teste-atlas':atlasTestPanel,'rpg-hub':rpgHub,'rpg-study':rpgStudy,'rpg-combat':rpgCombat,'rpg-shop':rpgShop,'rpg-exams':rpgExams,'rpg-campaign':rpgCampaign,'rpg-team':rpgTeam,'rpg-rival':rpgRival,'rpg-base':rpgHub,'rpg-hall':rpgHall})[view](id);
   const section=atlasPage&&!fullStudy&&atlasSections[view];
   main.innerHTML=section?atlasShell('<section class="ax-screen ax-shared">'+content+'</section>',...section):content;
+  SceneCamera.init(main);
   if(atlasPage&&!fullStudy&&data.atlas.pendingClock>data.atlas.dayMax){
     main.firstElementChild.insertAdjacentHTML('afterbegin','<aside class="ax-clock">A data do aparelho avançou. Seu progresso continua na data anterior. '+
       atlasButton('clock','Usar data atual','','ax-sub')+'</aside>');

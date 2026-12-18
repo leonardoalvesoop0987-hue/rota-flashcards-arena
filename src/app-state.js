@@ -132,5 +132,4 @@ function applyPrefs() {
   document.querySelector('meta[name="theme-color"]').content=studying?'#100b23':inAtlas?'#1a1428':theme==='light'?'#f3f4f9':'#090d1d';
   document.documentElement.style.setProperty('--study-font',p.font+'px');
   document.documentElement.dataset.motion=motionOK()?'on':'off';
-  document.body.dataset.universe=atlasCurrentCombat()?.universeId??Worlds.preferences(data.atlas).universeId;
 }

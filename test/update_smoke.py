@@ -1,4 +1,4 @@
-"""Testa dois builds locais com sessão ativa e packs completo/parcial. Requer servidor de dist/.
+"""Testa dois builds locais com sessão ativa e poses da Aurora. Requer servidor de dist/.
 
 Inicie com o build normal. O teste gera Preview e restaura o build normal ao sair.
 """
@@ -18,21 +18,6 @@ def build(preview):
     env = os.environ.copy()
     env['ROTA_PREVIEW'] = '1' if preview else ''
     subprocess.run(['rtk', 'proxy', 'npm', 'run', 'build'], cwd=root, env=env, check=True)
-
-
-def pack_message(page, action, pack, cancel=False):
-    return page.evaluate('''async ({action,pack,cancel}) => {
-      const reg=await navigator.serviceWorker.ready;
-      return await new Promise((resolve,reject)=>{
-        const channel=new MessageChannel(), timer=setTimeout(()=>reject(Error('Tempo do pack excedido')),180000);
-        channel.port1.onmessage=event=>{
-          const v=event.data;
-          if(cancel&&v.current&&!v.done)channel.port1.postMessage({action:'cancel'});
-          if(v.done||v.error){clearTimeout(timer);channel.port1.close();v.error?reject(Error(v.error)):resolve(v);}
-        };
-        reg.active.postMessage({action,pack},[channel.port2]);
-      });
-    }''', {'action': action, 'pack': pack, 'cancel': cancel})
 
 
 try:
@@ -57,14 +42,7 @@ try:
         session_url = page.url
         keeper = context.new_page()
         keeper.goto(url)
-        full = pack_message(page, 'download-pack', 'operacao')
-        assert full['done']
-        before = pack_message(page, 'pack-info', 'operacao')
-        assert before['cached'] == before['total'] and before['pinned']
-        partial = pack_message(page, 'download-pack', 'fiscal', cancel=True)
-        assert partial.get('cancelled')
-        part_info = pack_message(page, 'pack-info', 'fiscal')
-        assert 0 < part_info['cached'] < part_info['total'] and part_info['pinned']
+        page.evaluate("fetch('/poses/rota-1-guard.webp').then(r=>r.arrayBuffer())")
         page.evaluate("""() => navigator.serviceWorker.addEventListener(
             'controllerchange',()=>window.updated=true,{once:true})""")
         build(True)
@@ -75,7 +53,6 @@ try:
         page.reload(wait_until='domcontentloaded')
         assert page.url == session_url
         assert page.locator('[name="act-choice"]').first.is_checked()
-        assert pack_message(page, 'pack-info', 'operacao')['cached'] == before['total']
         context.set_offline(False)
         page.close()
         keeper.close()
@@ -92,15 +69,12 @@ try:
             except Exception:
                 if time.monotonic() >= deadline:
                     raise
-        assert pack_message(new, 'pack-info', 'operacao')['cached'] == before['total']
-        assert pack_message(new, 'pack-info', 'fiscal')['cached'] == part_info['cached']
-        assert pack_message(new, 'download-pack', 'fiscal')['done']
         context.set_offline(True)
-        assert new.evaluate("fetch('universes/operacao/maps/scene-0-map.webp').then(r=>r.ok)")
+        assert new.evaluate("fetch('poses/rota-1-guard.webp').then(r=>r.ok)")
         context.set_offline(False)
         new.goto(session_url)
         assert new.locator('[name="act-choice"]').first.is_checked()
         browser.close()
-        print('Atualização local preservou sessão e packs; download parcial retomado.')
+        print('Atualização local preservou sessão e poses do Aurora.')
 finally:
     build(False)

@@ -111,27 +111,6 @@ const Economy=(()=>{
     }
     return out;
   }
-  function base(a){return Worlds.ensure(a).base??={version:1,level:0,vehicle:0};}
-  function upgradeBase(a){
-    const b=base(a);
-    if(!Worlds.pack(a).capabilities.baseUpgrades||b.level>=5)throw Error('Base indisponível.');
-    const level=b.level+1,cost=level*30;
-    if(state(a).balances.gold<cost)throw Error('Créditos insuficientes.');
-    if(credit(a,'base:'+level,{gold:-cost},'Melhoria da base'))b.level=level;
-  }
-  function vehicle(a,index){
-    if(!Worlds.pack(a).capabilities.vehicles||!Number.isInteger(index)||index<0||index>5)throw Error('Veículo indisponível.');
-    base(a).vehicle=index;
-  }
-  function travel(profile,deckId,location=null){
-    const a=profile.atlas;
-    const row=profile.decks.find(r=>!r.archived&&r.deck.deckId===deckId);
-    if(!Worlds.pack(a).capabilities.vehicles||!row||location&&!row.deck.cards.some(c=>c.module===location.module&&c.topic===location.topic))
-      throw Error('Destino indisponível.');
-    const b=base(a);
-    b.lastTrip={deckId,vehicle:b.vehicle,at:Date.now(),...(location?{module:location.module,topic:location.topic}:{})};
-    return b.lastTrip;
-  }
   function prestigeStatus(profile){
     const a=profile.atlas,p=Worlds.ensure(a).prestige??={version:1,rank:0,history:[]};
     const memory=Object.values(a.rpg?.learning?.byCard??{});
@@ -167,5 +146,5 @@ const Economy=(()=>{
         typeof r.reason==='string'&&r.reason.length>0&&time(r.at)&&
         Object.entries(r.amount).every(([k,n])=>['gold','fragments','medals'].includes(k)&&Number.isSafeInteger(n)));
   }
-  return {slots,rarities,catalog,consumables,activityBalance,state,credit,rewards,questionKey,activityComplete,activityReward,unlocked,buy,equip,upgrade,consume,attributes,base,upgradeBase,vehicle,travel,prestigeStatus,prestige,validate};
+  return {slots,rarities,catalog,consumables,activityBalance,state,credit,rewards,questionKey,activityComplete,activityReward,unlocked,buy,equip,upgrade,consume,attributes,prestigeStatus,prestige,validate};
 })();
