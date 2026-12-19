@@ -9,6 +9,7 @@ const systemMotion=matchMedia('(prefers-reduced-motion: reduce)');
 const channel=typeof BroadcastChannel==='function'?new BroadcastChannel('rota-flashcards-data'):null;
 const sharedViews=new Set(['baralhos','baralho','estudo','resultado','estatisticas','colecao','ajustes']);
 const atlasViews=new Set(['atlas','mapa','territorio','desafio','personagens','conquistas','nivel','procurados','chefao','vitoria-prova','episodio','certeza','fusoes','teste-atlas','rpg-hub','rpg-study','rpg-combat','rpg-shop','rpg-exams','rpg-campaign','rpg-team','rpg-rival','rpg-base','rpg-hall','estudos','atividade','atividade-sessao','atividade-resultado']);
+for(const route of ['gerenciar-atividades','editar-material'])atlasViews.add(route);
 let database,data,busy=false,noticeTimer,modalAction,modalDownload, audio, master;
 let atlasImportOrigin='';
 let nextFusionIntro=null,nextTestBurst=null;

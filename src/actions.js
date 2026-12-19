@@ -74,12 +74,14 @@ async function readFile(file,kind) {
   return importDeck(value,origin);
 }
 async function startStudy(deckId,details={}) {
+  if(data.activities?.activeId){catalogConflict();return;}
   const row=entry(deckId);
   if(!row || row.archived)throw new Error('Escolha um baralho ativo.');
   const prior=sessionSnapshot(data.active);
   const inAtlas=page()[2];
   const start=async()=>{
     await mutate(d=>{
+      if(d.activities?.activeId)throw Error('Há uma atividade em andamento em outra aba.');
       if(sessionSnapshot(d.active)!==prior)throw new Error('A sessão mudou em outra aba. Abra este treino novamente.');
       const experience=Worlds.preferences(d.atlas).experience;
       const id=begin(d,deckId,{...details,mode:experience==='full'?'game':'normal',mix:d.prefs.shuffle===true});
@@ -240,6 +242,8 @@ async function studyAction(key,value) {
 }
 
 async function handle(key,value) {
+  if(key.startsWith('catalog-'))return catalogAction(key.slice(8),value);
+  if(key.startsWith('editor-'))return editorAction(key.slice(7),value);
   if(key.startsWith('city-'))return cityAction(key.slice(5),value);
   if(key.startsWith('act-'))return activityAction(key.slice(4),value);
   if(key.startsWith('rpg-'))return rpgAction(key.slice(4),value);
@@ -445,6 +449,7 @@ document.addEventListener('keydown',event=>{
 });
 dialog.addEventListener('close',()=>{if(!dialog.open)modalAction=modalDownload=null;});
 window.addEventListener('hashchange',()=>{
+  if(page()[0]!=='editar-material')materialEdit=null;
   if(dialog.open)dialog.close();
   if(powerDialog.open)cancelPower();
   render(true);

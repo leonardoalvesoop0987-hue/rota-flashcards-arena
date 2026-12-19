@@ -7,51 +7,35 @@ function sceneCameraMarkup(id,plane){
     '<p class="camera-help">No mapa ampliado, arraste ou use as setas. Use + e − para ajustar o zoom.</p></section>';
 }
 function cityEntry(){
-  const active=data.active,summary=StudyPlan.summary(data),has=summary.total>0;
-  return '<section class="study-entry" aria-label="Acesso ao estudo"><div><p class="study-entry-kicker">Estudo acadêmico</p>'+
-    '<h1>'+(active?'Retome sua sessão':has?'Seu próximo estudo':'Comece a estudar')+'</h1><p>'+
-    (active?'Cartão '+(active.pos+1)+' de '+active.order.length+(active.pending?' · resposta revelada':''):has?
-      summary.due+' vencidos · '+summary.weak+' pontos fracos · '+summary.total+' cartões disponíveis':'Importe seu material ou experimente o baralho de demonstração.')+
-    '</p></div><div class="study-entry-actions">'+
-    (active?'<a class="study-entry-primary" href="#atlas/estudo">Continuar sessão</a>':has?btn('city-study','Estudar agora',{primary:true}):btn('city-demo','Experimentar baralho',{primary:true}))+
-    (has?btn('city-scope','Escolher disciplina'):btn('import','Importar baralho'))+'</div></section>';
+  const next=StudyCatalog.project(data).next;
+  let label,route,action;
+  if(next.kind==='continue'){
+    label='Continuar '+(StudyCatalog.method(next.item.type)?.name??'sessão');
+    route=next.item.type==='deck'?'atlas/estudo':'atividade-sessao/'+next.item.live.id;
+  }else if(next.kind==='review'){label='Revisar '+next.count+' flashcards';action='catalog-review';}
+  else if(next.kind==='activity'){label='Preparar '+next.item.name;route='atividade/'+next.item.id;}
+  else if(next.kind==='new'){label='Estudar flashcards novos';action='catalog-new';}
+  else if(next.kind==='studies'){label='Abrir estudos';route='estudos';}
+  else {label='Importar material';action='act-import';}
+  return '<section class="study-entry" aria-label="Próximo estudo"><div><p class="study-entry-kicker">Estudo acadêmico</p>'+
+    '<h1>Seu próximo passo</h1></div><div class="study-entry-actions">'+
+    (route?link(route,label,true):btn(action,label,{primary:true}))+'</div></section>';
 }
 function studyEntryHome(){
   return '<div class="stack study-entry-home">'+(previewAtlas?'<p class="ax-caption">Atlas · Preview</p>':'')+cityEntry()+'<div class="actions">'+link('atlas','Abrir cidade')+
     link('baralhos','Biblioteca')+link('estatisticas','Estatísticas')+link('ajustes','Ajustes e dados')+'</div></div>';
 }
-function cityDestinations(){
-  const routes=['baralhos','procurados','personagens/rota','rpg-exams','estatisticas','rpg-hall'];
-  const notes=['Baralhos e estudo por disciplina','Erros recorrentes','Personagens e equipe','Concursos e simulados','Revisões vencidas e histórico','Conquistas e recursos'];
-  const art=['lodge','mural','portal','castle','observatory','vault'];
-  return routes.map((route,i)=>({route,name:cityNames[i],note:notes[i],art:art[i]}));
-}
 function atlasCity(){
-  const summary=StudyPlan.summary(data);
-  const desktop=[[24,45],[11,71],[67,45],[51,71],[42,28],[84,71]];
-  const mobile=[[25,27],[75,33],[75,58],[25,56],[25,77],[75,86]];
-  const prizes=Atlas.sealCount(data.atlas),heroes=Atlas.roster.filter(h=>Atlas.owns(data.atlas,h.id)).length;
-  const nodes=cityDestinations().map((d,i)=>{
-    const state=i===0?(summary.seen?'lit':'rest'):i===1?(summary.weak?'pending':'rest'):
-      i===2?(heroes?'lit':'rest'):i===3?(summary.mastered?'lit':'rest'):
-      i===4?(summary.due?'pending':'rest'):prizes?'earned':'rest';
-    const note=i===0?(summary.seen?summary.seen+(summary.seen===1?' visto':' vistos'):''):i===1?(summary.weak?summary.weak+(summary.weak===1?' ponto fraco':' pontos fracos'):''):
-      i===4?(summary.due?summary.due+(summary.due===1?' vencido':' vencidos'):''):
-      i===2&&heroes?heroes+(heroes===1?' disponível':' disponíveis'):i===3&&summary.mastered?summary.mastered+' com domínio ativo':
-      i===5&&prizes?prizes+(prizes===1?' selo':' selos'):'';
-    return '<button type="button" class="city-node" data-state="'+state+'" data-act="city-destination" data-value="'+i+'" style="--dx:'+desktop[i][0]+'%;--dy:'+desktop[i][1]+'%;--mx:'+mobile[i][0]+'%;--my:'+mobile[i][1]+'%">'+
-      '<img src="./atlas/landmark-'+d.art+'.webp" alt="" draggable="false"><span>'+e(d.name)+'</span>'+
-      (note?'<small class="city-node-status">'+e(note)+'</small>':'')+'</button>';
-  }).join('');
-  const progress=summary.total?Math.round(100*summary.seen/summary.total):0;
-  const scene=sceneCameraMarkup('city-vale','<div class="city-scene camera-plane" style="--city-wide:url('+atlasDesktop('vale')+');--city-mobile:url('+atlasAsset('vale')+')">'+nodes+'</div>');
+  const catalog=StudyCatalog.project(data);
+  // As bases dos edifícios acompanham as plataformas nas duas artes do mapa.
+  const positions=[[9,51,50,28],[35,50,28,47],[65,50,72,47],[91,51,50,75]];
+  const ordered=[StudyCatalog.methods[0],StudyCatalog.methods[2],StudyCatalog.methods[1],StudyCatalog.methods[3]];
+  const nodes=ordered.map((m,i)=>'<a class="study-destination" href="#estudos/'+m.id+'" style="--study-x:'+positions[i][0]+'%;--study-y:'+positions[i][1]+'%;--study-mx:'+positions[i][2]+'%;--study-my:'+positions[i][3]+'%">'+
+    '<img src="./atlas/landmark-'+m.art+'.webp" alt=""><span><strong>'+e(m.name)+'</strong><small>'+catalog.counts[m.id]+(catalog.counts[m.id]===1?' material':' materiais')+'</small></span></a>').join('');
   return atlasShell('<div class="city-layout">'+cityEntry()+
-    '<div class="city-map-layout">'+scene+'<aside class="city-summary"><h2>Jornada de estudo</h2><p>'+summary.seen+' de '+summary.total+' cartões vistos · '+progress+'%</p>'+
-    meter(summary.seen,summary.total,'Cobertura')+'<p>'+summary.mastered+' com domínio ativo · '+summary.due+' vencidos</p>'+
-    '<p class="fine">Domínio ativo considera créditos de revisão e vencimento da edição atual.</p>'+
-    '<div class="actions">'+link('mapa/vale','Mapa de territórios')+link('rpg-campaign','Campanha')+'</div></aside></div>'+
-    '<details class="city-list"><summary>Lista de destinos</summary>'+cityDestinations().map((d,i)=>
-      '<div class="row"><div><strong>'+e(d.name)+'</strong><p>'+e(d.note)+'</p></div>'+btn('city-destination','Ver destino',{value:String(i)})+'</div>').join('')+'</details></div>','Cidade');
+    '<section class="study-city" aria-label="Destinos de estudo" style="--study-city-art:url('+atlasDesktop('vale')+');--study-city-mobile:url('+atlasAsset('vale')+')">'+
+    '<div class="study-destinations">'+nodes+'</div></section>'+
+    '<div class="city-summary"><div class="actions">'+link('rpg-hub','Recursos do RPG')+'</div></div></div>','Cidade');
 }
 async function cityAction(key,value){
   if(key==='review'){

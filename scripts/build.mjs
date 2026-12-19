@@ -6,6 +6,7 @@ const output = new URL('../dist/', import.meta.url);
 const assets = new URL('../assets/', import.meta.url);
 const read = name => readFile(new URL(name, source), 'utf8');
 const parts = ['model.js','storage.js','atlas/rules.js','atlas/worlds.js','atlas/learning.js','atlas/combat.js','atlas/economy.js','atlas/exams.js','atlas/campaign.js','atlas/study-plan.js','atlas/scene-camera.js','atlas/offline.js','atlas/boss.js','atlas/saga.js','atlas/backup.js','activities-images.js','activities.js','import-batch.js','app-state.js','effects.js','atlas/views.js','atlas/menus.js','atlas/saga-views.js','atlas/preview.js','atlas/rpg-views.js','atlas/city-views.js','atlas/rpg-actions.js','atlas/actions.js','activity-views.js','import-actions.js','activity-actions.js','views.js','actions.js'];
+parts.splice(parts.indexOf('app-state.js')+1,0,'study-catalog.js','study-catalog-views.js','study-catalog-actions.js','material-editor.js');
 const modules = await Promise.all(parts.map(read));
 const [shell, theme, training, arena, atlas, menuStyles, rpgStyles, cityStyles, activityStyles, worker] = await Promise.all(
   ['shell.html','theme.css','training.css','arena.css','atlas/atlas.css','atlas/menus.css','atlas/rpg.css','atlas/city.css','activities.css','sw.template.js'].map(read)

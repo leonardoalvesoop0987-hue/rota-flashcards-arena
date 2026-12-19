@@ -69,7 +69,7 @@ function deckCards() {
 }
 function library() {
   if(page()[2])return atlasLibraryView();
-  return header('Baralhos','Organize seus materiais e escolha o que estudar.',btn('import','Importar',{primary:true})+(page()[2]?link('estatisticas','Estatísticas'):''))+
+  return header('Baralhos','Organize seus materiais e escolha o que estudar.',link('gerenciar-atividades','Gerenciar atividades',true))+
     '<div class="stack"><div id="drop" class="drop"><strong>Importe um arquivo de baralho</strong><p class="fine">Selecione ou arraste um arquivo .flashcards.json.</p>'+
     '<div class="actions">'+btn('import','Escolher arquivo')+btn('example','Experimentar baralho de exemplo')+'</div></div>'+
     '<div class="searchbar"><input class="field" type="search" id="search" aria-label="Buscar na biblioteca" placeholder="Buscar baralho ou módulo" value="'+e(query)+'">'+
@@ -116,7 +116,7 @@ function study() {
   const scene=showFight?' style="--ax-studyscape:url('+atlasAsset(studyScene)+');--ax-desktop-scape:url('+atlasDesktop(studyScene)+');'+
     (cosmetic?'--cosmetic-scene:hsl('+Atlas.cosmetic(cosmetic).hue+' 56% 29% / .48)':'')+'"':'';
   const enemy=showFight?(s.combat?(s.combat.state==='awaitingAnswer'?{name:atlasEnemyName(s.combat.enemy),art:s.combat.enemy,portrait:0,hp:s.combat.enemyHp,max:s.combat.enemyMax}:null): {...Saga.opponent(data,s,deckId,card),...Saga.fight(data,s,{pending:true,damage:testProfile?s.testDamage??0:0})}):null;
-  const back=s.type==='fusion'?'fusoes':s.type==='hunt'?'procurados':inAtlas&&Atlas.territoryKey(row)?atlasTerritoryRoute(Atlas.territoryKey(row)):'baralho/'+deckId;
+  const back=s.studyContext?.origin?.kind==='deck'?'estudos/flashcards':s.type==='fusion'?'fusoes':s.type==='hunt'?'procurados':inAtlas&&Atlas.territoryKey(row)?atlasTerritoryRoute(Atlas.territoryKey(row)):'baralho/'+deckId;
   const ki=s.combat?s.combat.energy:s.streak%3||(s.streak>0?3:0);
   const energyMax=s.combat?6:3;
   const compact=!!p || card.prompt.length>164 || card.options.some(option=>option.length>160);
@@ -204,7 +204,9 @@ function results(id) {
   const mixed=new Set(session.studyContext?.sources.map(s=>s.deckId)??rows.map(r=>r.deckId)).size>1;
   const resultTitle=session.studyFlow&&mixed?'Sessão mista':title(row);
   const fightLabel=c?({won:'Encontro vencido.',lost:'Encontro encerrado por revés.',completed:'Encontro concluído.'}[c.state]??''):fight?(fight.hp===0?'Inimigo derrotado.':'O inimigo fugiu com '+fight.hp+'/'+fight.max+' de vida.'):'';
-  const actions=session.studyFlow?((pending.length?btn('result-review','Revisar erros',{value:id,primary:true}):'')+
+  const actions=origin?.kind==='deck'?((pending.length?btn('result-review','Revisar erros',{value:id,primary:true}):'')+
+    link('estudos/flashcards','Voltar aos estudos',!pending.length)):
+    session.studyFlow?((pending.length?btn('result-review','Revisar erros',{value:id,primary:true}):'')+
     btn('city-return','Voltar ao mapa',{value:returnKey})+btn('city-continue',data.active?'Retomar sessão':StudyPlan.continuationLabel(data,session),{value:id,primary:!pending.length})+
     (returnKey==='geral'?territories.map(k=>link(atlasMapRoute(k),k==='vale'?'Vale da Aurora':
       Saga.territories(data).find(t=>t.key===k)?.name??k.replace(/^subject:/,''))).join(''):'')):
@@ -292,7 +294,7 @@ function settings() {
   const effectVolume=p.volume??DEFAULT_VOLUME;
   return header('Ajustes e dados','Personalize o estudo e gerencie o armazenamento local.')+
     (page()[2]&&previewAtlas?'<div class="actions ax-test-link">'+atlasLink('teste-atlas','Painel de teste','ax-sub')+'</div>':'')+
-    '<div class="stack">'+worldSettings()+'<section class="panel"><div class="panel-heading"><h2>Experiência de estudo</h2></div>'+
+    '<div class="stack"><section class="panel"><h2>Gerenciar atividades</h2><p>Edite, ordene, importe e exporte seus materiais de estudo.</p>'+link('gerenciar-atividades','Gerenciar atividades',true)+'</section>'+worldSettings()+'<section class="panel"><div class="panel-heading"><h2>Experiência de estudo</h2></div>'+
     '<div class="row"><label for="pref-shuffle">Ordem dos cartões</label><select class="field" id="pref-shuffle">'+
     options([['deck','Do baralho'],['shuffle','Embaralhada']],p.shuffle===true?'shuffle':'deck')+'</select></div>'+
     '<div class="row"><label for="pref-theme">'+(page()[2]?'Tema da Arena':'Tema')+'</label><select class="field" id="pref-theme">'+options([['system','Sistema'],['light','Claro'],['dark','Escuro']],p.theme)+'</select></div>'+
@@ -317,6 +319,8 @@ function applySearch() {
 }
 const atlasSections={
   estudos:['Estudos','estudos','atlas'],atividade:['Atividade','estudos','estudos'],
+  'gerenciar-atividades':['Gerenciar atividades','ajustes','ajustes'],
+  'editar-material':['Editar material','ajustes','gerenciar-atividades'],
   'atividade-sessao':['Sessão','estudos','estudos'],'atividade-resultado':['Resultado','estudos','estudos'],
   baralhos:['Biblioteca','baralhos','atlas'],
   baralho:['Baralho','baralhos','baralhos'],
@@ -329,6 +333,7 @@ const atlasSections={
 
 function render(focus=false) {
   if(!data)return;
+  checkCatalogRefresh();
   resumeAtlasRoute();
   applyPrefs();
   const [view,id,atlasPage]=page();
@@ -341,7 +346,7 @@ function render(focus=false) {
     const selected=a.dataset.nav===view||(view==='baralho'&&a.dataset.nav==='baralhos');
     if(selected)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
   });
-  const content=({estudos:activityLibrary,atividade:activityDetail,'atividade-sessao':activitySession,'atividade-resultado':activityResult,inicio:studyEntryHome,baralhos:library,baralho:detail,estudo:study,resultado:results,
+  const content=({estudos:studyMethodsView,'gerenciar-atividades':manageMaterialsView,'editar-material':materialEditorView,atividade:activityDetail,'atividade-sessao':activitySession,'atividade-resultado':activityResult,inicio:studyEntryHome,baralhos:library,baralho:detail,estudo:study,resultado:results,
     estatisticas:statistics,colecao:collection,ajustes:settings,atlas:()=>id?atlasMap():atlasCity(),mapa:id=>atlasMap(false,atlasDecode(id)),territorio:atlasTerritory,desafio:atlasBossView,personagens:atlasCharacters,conquistas:atlasAchievements,nivel:atlasLevel,procurados:atlasWanted,chefao:atlasExam,'vitoria-prova':atlasExamVictory,episodio:atlasEpisode,certeza:atlasRiskReport,fusoes:atlasFusions,'teste-atlas':atlasTestPanel,'rpg-hub':rpgHub,'rpg-study':rpgStudy,'rpg-combat':rpgCombat,'rpg-shop':rpgShop,'rpg-exams':rpgExams,'rpg-campaign':rpgCampaign,'rpg-team':rpgTeam,'rpg-rival':rpgRival,'rpg-base':rpgHub,'rpg-hall':rpgHall})[view](id);
   const section=atlasPage&&!fullStudy&&atlasSections[view];
   main.innerHTML=section?atlasShell('<section class="ax-screen ax-shared">'+content+'</section>',...section):content;

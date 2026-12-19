@@ -68,7 +68,7 @@ function activityDetail(id){
   const sessions=activitySessions(id),pi=d.activityType==='pratica_intercalada';
   const history=sessions.filter(s=>s.status==='completed').map(s=>'<div class="row"><div><strong>'+date.format(s.ended)+'</strong>'+
     '<p class="fine">'+e(String(s.summary?.points??0))+' pontos</p></div>'+link('atividade-resultado/'+s.id,'Resultado')+'</div>').join('');
-  return header(activityName(row),activityType(d.activityType)+' · revisão '+d.revision,link('estudos','Voltar aos estudos'))+
+  return header(activityName(row),activityType(d.activityType)+' · revisão '+d.revision,link('estudos/'+StudyCatalog.method(d.activityType).id,'Voltar aos estudos'))+
     '<div class="ax-menu-content act-layout"><section class="panel"><h2>Preparação</h2><p>'+d.questions.length+' questões · '+e(d.source.title)+'</p>'+
     '<p class="fine">'+d.disciplines.map(x=>e(x.name)).join(' · ')+'</p>'+
     (d.rules?.durationMinutes?'<p>Tempo previsto: '+d.rules.durationMinutes+' minutos</p>':'')+
@@ -78,7 +78,7 @@ function activityDetail(id){
       '<label><input id="act-pause-allowed" type="checkbox"> Permitir pausa do cronômetro</label>'+
       '<label class="filter">Nota mínima de referência (%)<input id="act-minimum" class="field" type="number" min="0" max="100" value="'+e(d.rules?.minimumPercent??'')+'"></label>':'')+
     (d.status==='draft'?'<p class="notice">Rascunho com pendências.</p>'+actButton('edit-draft','Revisar gabarito e classificação',{value:id}):'')+
-    (pi?'<label class="filter">Ordem<select id="act-order" class="field">'+options([['original','Original'],['interleaved','Intercalada por tópico']],'original')+'</select></label>'+
+    (pi?'<label class="filter">Ordem<select id="act-order" class="field">'+options([['original','Original'],['interleaved','Intercalada por tópico']],'interleaved')+'</select></label>'+
       '<label class="filter">Correção<select id="act-feedback" class="field">'+options([['immediate','Imediata'],['block','Ao fim do bloco']],'immediate')+'</select></label>'+
       '<label class="filter">Questões por bloco<select id="act-block" class="field">'+options([['2','2'],['3','3'],['5','5'],['10','10']],'5')+'</select></label>':'')+
     '<div class="actions">'+(row.archived?actButton('archive','Reativar',{value:id,primary:true}):
@@ -143,7 +143,7 @@ function activitySession(id){
       '</summary><p>'+e(item.prompt)+'</p><p>Resposta: '+e(answer?.choice??'Em branco')+' · Gabarito: '+e(item.answerKey??'Anulada')+'</p>'+
       (item.explanation?'<p>'+e(item.explanation)+'</p>':'')+'</details>';
   }).join(''):'';
-  return '<header class="act-session-head"><div><p class="ax-caption">Questão '+(s.cursor+1)+' de '+s.order.length+'</p><h1>'+e(s.origin==='recovery'?'Treino de recuperação':activityName(activityRow(s.activityId)))+'</h1></div>'+
+  return '<header class="act-session-head"><div><p class="ax-caption">Questão '+(s.cursor+1)+' de '+s.order.length+'</p><h1>'+e(s.origin==='recovery'?'Treino de recuperação':activityRow(s.activityId)?.alias||doc.title)+'</h1></div>'+
     '<div class="actions">'+link('atividade/'+s.activityId,'Voltar à atividade')+
     btn('font','Texto menor',{value:-2,disabled:data.prefs.font===17})+btn('font','Texto maior',{value:2,disabled:data.prefs.font===34})+'</div></header>'+
     '<div class="ax-menu-content act-layout">'+activityBattleStage(s)+'<section class="panel">'+activityBattleControls(s)+'<p class="fine">'+e(disc?.name??'')+' · '+e(q.originalNumber)+'</p>'+
@@ -175,13 +175,14 @@ function activityResult(id){
       (q.explanation?'<p class="act-text">'+e(q.explanation)+'</p>':'')+'</details>';
   }).join('');
   const breakdown=doc.disciplines.filter(d=>t.byDiscipline[d.id]).map(d=>'<p>'+e(d.name)+' · '+e(String(t.byDiscipline[d.id].points))+' pontos</p>').join('');
-  return header(s.origin==='recovery'?'Resultado da recuperação':'Resultado da atividade',doc.title,link('atividade/'+s.activityId,'Voltar à atividade'))+
+  const eligible=Activities.recoveryIds(s);
+  return header(s.origin==='recovery'?'Resultado da recuperação':'Resultado da atividade',doc.title,link('estudos/'+StudyCatalog.method(doc.activityType).id,'Voltar aos estudos')+link('atividade/'+s.activityId,'Voltar à atividade'))+
     '<div class="ax-menu-content act-layout"><section class="panel"><h2>'+e(String(t.points))+' / '+e(String(t.max))+' pontos</h2>'+
     '<p>'+t.hit+' acertos · '+t.miss+' erros · '+t.skip+' em branco · '+t.void+' anuladas</p>'+
     '<p>Acerto bruto: '+e(t.rawPercent==null?'Indisponível':t.rawPercent.toFixed(1)+'%')+' · Pontos: '+e(t.pointsPercent==null?'Indisponível':t.pointsPercent.toFixed(1)+'%')+'</p>'+
     '<p>Duração: '+Math.round((t.durationMs??0)/1000)+' segundos</p>'+
     (s.earned?.length?'<p>Prêmios recebidos · '+s.earned.reduce((n,r)=>n+(r.amount.gold??0),0)+' moedas</p>':'')+
     (t.minimumPercent!=null?'<p>Referência: '+e(t.minimumPercent)+'%</p>':'')+breakdown+
-    '<div class="actions">'+actButton('recover','Revisar erros e questões difíceis',{value:id,primary:true})+'</div></section>'+
+    '<div class="actions">'+(eligible.length?actButton('recover','Revisar erros',{value:id,primary:true}):'')+'</div></section>'+
     '<h2>Correção das questões</h2>'+details+'</div>';
 }

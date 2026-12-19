@@ -19,9 +19,11 @@ function showFusionIntro(id) {
   powerEnd=setTimeout(()=>powerDialog.close(),2600);
 }
 function startSagaSession(pick,details) {
+  if(data.activities?.activeId){catalogConflict();return;}
   const prior=sessionSnapshot(data.active);
   const start=async()=>{
     const id=await mutate(d=>{
+      if(d.activities?.activeId)throw Error('Há uma atividade em andamento em outra aba.');
       Atlas.check(sessionSnapshot(d.active)===prior,'A sessão mudou em outra aba.');
       const id=beginMixed(d,pick(d),details);
       d.active.atlasOrigin=true;

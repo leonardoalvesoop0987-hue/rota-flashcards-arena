@@ -129,6 +129,7 @@ function validateBackup(input) {
   const decks=d.decks.map(entry=>{
     check(obj(entry) && validTime(entry.added) && typeof entry.archived==='boolean' && (entry.alias===null || str(entry.alias)),'Há um baralho inválido no backup.');
     const deck=validateDeck(entry.deck),revisions={};
+    check(entry.studyOrder===undefined||Number.isSafeInteger(entry.studyOrder)&&entry.studyOrder>=0,'Ordem de estudo inválida.');
     if(entry.revisions!==undefined){
       check(obj(entry.revisions),'Edições do baralho inválidas.');
       for(const [rev,old] of Object.entries(entry.revisions)){
@@ -138,7 +139,7 @@ function validateBackup(input) {
       }
     }
     return {deck,archived:entry.archived,alias:entry.alias,added:entry.added,
-      ...(entry.revisions!==undefined?{revisions}:{})};
+      ...(entry.revisions!==undefined?{revisions}:{}),...(entry.studyOrder!==undefined?{studyOrder:entry.studyOrder}:{})};
   });
   const deckIds=new Set(decks.map(e=>e.deck.deckId));
   check(deckIds.size===decks.length,'O backup contém baralhos duplicados.');

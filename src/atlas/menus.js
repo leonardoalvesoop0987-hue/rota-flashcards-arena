@@ -34,10 +34,10 @@ function atlasDeckCard(row,match,hidden) {
       btn('start','Estudar',{value:deck.deckId,primary:true}))+link('baralho/'+deck.deckId,'Detalhes')+'</div></div></article>';
 }
 function atlasLibraryView() {
-  return atlasMenuHeading('Baralhos','Seus materiais e trilhas de estudo em um só lugar.',btn('import','Importar baralho',{primary:true}))+
+  return atlasMenuHeading('Baralhos','Seus materiais e trilhas de estudo em um só lugar.',link('gerenciar-atividades','Gerenciar atividades',true))+
     '<div class="ax-menu-content"><section id="drop" class="ax-import-strip"><div class="ax-import-icon">'+atlasIcon('book')+
     '</div><div><strong>Adicionar material</strong><p>Selecione ou arraste um arquivo .flashcards.json.</p></div>'+
-    '<div class="actions">'+btn('import','Escolher arquivo')+btn('example','Baralho de exemplo',{ghost:true})+'</div></section>'+
+    '<div class="actions">'+link('gerenciar-atividades','Gerenciar importação')+btn('example','Baralho de exemplo',{ghost:true})+'</div></section>'+
     '<div class="ax-library-tools"><label class="sr-only" for="search">Buscar baralho ou módulo</label>'+
     '<input class="field" type="search" id="search" placeholder="Buscar baralho ou módulo" value="'+e(query)+'">'+
     '<div class="actions">'+btn('show-active','Ativos',{primary:!archived})+btn('show-archived','Arquivados',{primary:archived})+'</div>'+

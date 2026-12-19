@@ -118,7 +118,7 @@ const Learning=(()=>{
     }
     return true;
   }
-  function queue(profile,{preset='mixed',limit=20,time=Date.now(),weights={},examDays=null,includeEarly=false}={}){
+  function queue(profile,{preset='mixed',limit=20,time=Date.now(),weights={},examDays=null,includeEarly=false,all=false}={}){
     const a=profile.atlas,s=a.rpg?.learning??{byCard:{}},today=Atlas.currentDay(a,time);
     const pools={due:[],weak:[],new:[],early:[]},representatives=new Map();
     const exams=a.rpg?.exams,exam=exams?.byId[exams.activeId];
@@ -141,7 +141,7 @@ const Learning=(()=>{
     }
     for(const item of representatives.values())if(item.bucket!=='early'||includeEarly&&preset==='mixed')pools[item.bucket].push(item);
     for(const list of Object.values(pools))list.sort((a,b)=>b.score-a.score||key(a.deckId,a.card.id).localeCompare(key(b.deckId,b.card.id)));
-    limit=Math.max(1,Math.min(100,Number(limit)||20));
+    limit=all?Number.MAX_SAFE_INTEGER:Math.max(1,Math.min(100,Number(limit)||20));
     if(preset!=='mixed'){
       const name={review:'due',weak:'weak',new:'new'}[preset];
       return name?pools[name].slice(0,limit):[];

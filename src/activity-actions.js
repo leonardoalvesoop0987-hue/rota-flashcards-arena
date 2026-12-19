@@ -131,6 +131,7 @@ async function activityAction(key,value){
       await mutate(d=>Activities.submit(d,current.id));
     const active=data.activities?.activeId;
     if(active){openDialog('Sessão em andamento','<p>Retome a sessão atual para continuar.</p>','Retomar',()=>go('atividade-sessao/'+active));return;}
+    if(data.active){catalogConflict();return;}
     const duration=$('act-duration');
     if(duration&&!duration.reportValidity())return;
     const settings={interleaved:$('act-order')?.value==='interleaved',feedback:$('act-feedback')?.value??'immediate',recoveryFrom:prev?.id??null,
@@ -138,8 +139,9 @@ async function activityAction(key,value){
       blockSize:Number($('act-block')?.value??5),durationMinutes:duration?(duration.value===''?null:Number(duration.value)):undefined,
       pauseAllowed:!!$('act-pause-allowed')?.checked,minimumPercent:$('act-minimum')?.value?Number($('act-minimum').value):undefined};
     openDialog(key==='recover'?'Revisar questões':'Iniciar atividade','<p>'+e(activityName(activityRow(id)))+'</p>'+
+      (prev?'<p>'+Activities.recoveryIds(prev).length+' questões erradas, em branco, marcadas ou consideradas difíceis. Questões anuladas ficam fora da fila.</p>':'')+
       '<p>As respostas serão salvas neste navegador.</p>','Iniciar',async()=>{
-        const session=await mutate(d=>Activities.start(d,id,settings));go('atividade-sessao/'+session);
+        const session=await mutate(d=>{if(d.active)throw Error('Há um treino de flashcards em andamento.');return Activities.start(d,id,settings);});go('atividade-sessao/'+session);
       });return;
   }
   if(key==='nav'){

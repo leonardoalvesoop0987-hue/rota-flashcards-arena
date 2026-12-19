@@ -4,7 +4,7 @@ O RPG da Arena se passa no Atlas da Aurora. Perfis e backups de Código Fiscal e
 
 PWA estática para estudar baralhos de flashcards. O app usa IndexedDB no navegador com fallback para localStorage. Baralhos, respostas, XP e histórico permanecem no aparelho. O service worker guarda somente os arquivos do aplicativo. O app não usa Supabase, servidor de dados ou login.
 
-Em **Estudos → Importar JSONs**, selecione ou arraste vários baralhos e atividades juntos. Cada arquivo vira um documento independente. Consulte [Atividades](docs/ATIVIDADES.md) e [Contratos e operação](docs/rpg/CONTRATOS-E-OPERACAO.md).
+No **Mapa**, escolha Prática intercalada, Simulados, Mini simulados ou Flashcards. Cada destino abre sua lista de estudo. O atalho **Estudos** oferece os mesmos métodos. Em **Ajustes → Gerenciar atividades**, importe lotes de JSONs, edite, ordene, arquive ou exporte materiais. Consulte [Atividades](docs/ATIVIDADES.md) e [Contratos e operação](docs/rpg/CONTRATOS-E-OPERACAO.md).
 
 O guia de [operação após a reauditoria](docs/OPERACAO-REAUDITORIA.md) descreve backups, conversão e Preview. A [matriz de execução](docs/MATRIZ-REAUDITORIA.md) registra testes e pendências por ID.
 

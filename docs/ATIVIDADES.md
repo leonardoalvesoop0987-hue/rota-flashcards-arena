@@ -1,6 +1,10 @@
 # Atividades de questões
 
-Em Estudos, escolha Importar JSONs ou arraste arquivos para a área de importação. O leitor reconhece atividades `rota-arena.activity` e baralhos `rota-flashcards.deck` pelo conteúdo. As entradas antigas usam o mesmo fluxo. O limite é 40 MiB por arquivo. A prévia mostra destino, modalidade, quantidade e conflitos. Cada arquivo selecionado é gravado separadamente; uma falha permite tentar novamente. Backups usam Ajustes e dados → Restaurar backup. Os dados ficam no navegador e entram no backup local.
+Em **Ajustes → Gerenciar atividades**, escolha Importar JSONs. O leitor reconhece atividades `rota-arena.activity` e baralhos `rota-flashcards.deck` pelo conteúdo. As entradas antigas usam o mesmo fluxo. O limite é 40 MiB por arquivo. A prévia mostra destino, modalidade, quantidade e conflitos. Cada arquivo selecionado é gravado separadamente. Uma falha permite tentar novamente. Backups usam Ajustes e dados → Restaurar backup. Os dados ficam no navegador e entram no backup local.
+
+O Mapa e o atalho Estudos abrem as listas de Prática intercalada, Simulados, Mini simulados e Flashcards. As listas mostram o estado da revisão atual. Resultados anteriores ficam no histórico. A revisão de cartões considera o dia lógico do Atlas e informa a quantidade elegível antes do limite por sessão.
+
+Em Gerenciar atividades, a ordem e o nome local acompanham o backup. Editar conteúdo ou a ordem interna cria uma nova revisão. Sessões abertas conservam a edição iniciada. Exportar JSON leva a edição vigente do material. Exportar backup leva o progresso, as preferências e os nomes e posições locais.
 
 O limite de importação de estudos não se aplica ao backup. Consulte [Operação após a reauditoria](OPERACAO-REAUDITORIA.md) para restauração, conversão de PDFs e Preview.
 

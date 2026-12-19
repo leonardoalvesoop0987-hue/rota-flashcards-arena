@@ -34,7 +34,7 @@ const atlasFighter=(cls='',alt='',fusionId=null)=>atlasImg(
 
 const atlasProgress=(x,n,label)=>'<progress class="ax-progress" max="'+Math.max(n,1)+'" value="'+x+'" aria-label="'+e(label)+'"></progress>';
 const atlasNav=active=>'<nav class="ax-nav" aria-label="Atlas">'+
-  [['atlas','Mapa','map'],['estudos','Estudos','book'],['personagens/rota','Rota','face'],['conquistas','Conquistas','star'],['ajustes','Ajustes','gear']]
+  [['atlas','Mapa','map'],['estudos','Estudos','book'],['personagens/rota','Personagens','face'],['conquistas','Conquistas','star'],['ajustes','Ajustes','gear']]
   .map(([url,label,glyph])=>'<a href="#'+appRoute(url,true)+'"'+((active===url||active==='baralhos'&&url==='estudos')?' aria-current="page"':'')+'>'+atlasIcon(glyph)+'<span>'+label+'</span></a>').join('')+'</nav>';
 const atlasTop=(name,back='inicio')=>'<header class="ax-top"><a class="ax-icon-link" href="#'+(back==='inicio'?back:appRoute(back,true))+'" aria-label="'+(back==='inicio'?'Sair do Atlas':'Voltar')+'">'+atlasIcon('arrow')+'</a>'+
   '<div><span class="ax-caption">'+(testProfile?'ATLAS · SIMULAÇÃO':previewAtlas?'Atlas · Preview':e(Worlds.name))+'</span><strong>'+e(name)+'</strong></div>'+
@@ -303,6 +303,7 @@ function atlasAchievements(){
     atlasProgress(current,total,name)+ '</div><span class="ax-reward">'+current+'/'+total+'<small>'+seals+
     (seals===1?' selo':' selos')+'</small></span></article>').join('');
   return atlasShell('<section class="ax-screen"><p class="ax-caption">'+revealed+'/'+progress.length+' CONQUISTAS · '+seals+' SELOS</p><h1>Conquistas do Atlas</h1>'+
+    '<div class="actions">'+link('rpg-hall','Hall')+link('rpg-shop','Tesouro e recursos')+link('estatisticas','Estatísticas')+link('rpg-hub','Recursos do RPG')+'</div>'+
     '<div class="ax-rewards">'+rows+'</div></section>','Conquistas','conquistas','atlas');
 }
 function atlasLevel(){

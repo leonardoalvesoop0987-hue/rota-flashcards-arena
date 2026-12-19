@@ -4,7 +4,7 @@ import test from 'node:test';
 import {runInNewContext} from 'node:vm';
 
 const source=new URL('../src/',import.meta.url);
-const files=['model.js','atlas/rules.js','atlas/worlds.js','atlas/learning.js','atlas/combat.js','atlas/economy.js','atlas/exams.js','atlas/campaign.js','atlas/study-plan.js','atlas/scene-camera.js','atlas/offline.js','atlas/rpg-views.js','atlas/boss.js','atlas/saga.js','app-state.js','effects.js','atlas/views.js','atlas/menus.js','atlas/saga-views.js','atlas/preview.js','atlas/city-views.js','activities.js','activity-views.js','views.js'];
+const files=['model.js','atlas/rules.js','atlas/worlds.js','atlas/learning.js','atlas/combat.js','atlas/economy.js','atlas/exams.js','atlas/campaign.js','atlas/study-plan.js','atlas/scene-camera.js','atlas/offline.js','atlas/rpg-views.js','atlas/boss.js','atlas/saga.js','app-state.js','effects.js','atlas/views.js','atlas/menus.js','atlas/saga-views.js','atlas/preview.js','atlas/city-views.js','activities.js','study-catalog.js','study-catalog-views.js','study-catalog-actions.js','material-editor.js','activity-views.js','views.js'];
 const code=await Promise.all(files.map(name=>readFile(new URL(name,source),'utf8')));
 const html=await readFile(new URL('shell.html',source),'utf8');
 const example=JSON.parse(html.match(/id="example-data">([\s\S]*?)<\/script>/)[1]);
@@ -17,6 +17,7 @@ function createApp(){
   const main={innerHTML:'',firstElementChild:node()};
   const nodes=new Map([['main',main],['no-decks',{}]]);
   const document={
+    addEventListener(){},
     body:{dataset:{},classList:{toggle:(name,on)=>on?classes.add(name):classes.delete(name)}},
     documentElement:{dataset:{},style:{setProperty(){}}},
     getElementById:id=>nodes.get(id)??node(),
@@ -30,7 +31,7 @@ function createApp(){
     applyDeck(data,deck);
     data.atlas=Atlas.blankAtlas();
     ({page,appRoute,render,go,data,begin,grade,reveal})
-  `,{deck:example,document,location,history,matchMedia:()=>({matches:false})});
+  `,{deck:example,document,location,history,setInterval(){},matchMedia:()=>({matches:false})});
   const render=hash=>{
     location.hash=hash;api.render();return main.innerHTML;
   };

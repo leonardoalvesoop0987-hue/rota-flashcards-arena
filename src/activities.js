@@ -183,6 +183,10 @@ const Activities=(()=>{
     }
     return out;
   }
+  function recoveryIds(s){
+    return s.order.filter(id=>s.corrections[id]?.outcome!=='void'&&
+      (['miss','skip'].includes(s.corrections[id]?.outcome)||s.answers[id]?.flag||s.answers[id]?.difficulty>=3));
+  }
   function start(profile,activityId,{interleaved=false,feedback='immediate',blockSize=5,recoveryFrom=null,durationMinutes=undefined,pauseAllowed=false,minimumPercent=undefined,experience=undefined}={}){
     const st=state(profile),row=st.documents[activityId];
     check(row&&!row.archived,'Atividade indisponível.');
@@ -194,8 +198,7 @@ const Activities=(()=>{
     if(recoveryFrom){
       const prev=st.sessions[recoveryFrom];
       check(prev?.status==='completed'&&prev.activityId===activityId&&prev.revision===doc.revision,'Tentativa de origem indisponível.');
-      order=order.filter(id=>prev.corrections[id]?.outcome!=='void'&&
-        (['miss','skip'].includes(prev.corrections[id]?.outcome)||prev.corrections[id]?.outcome==='hit'&&prev.answers[id]?.difficulty>=3));
+      const eligible=new Set(recoveryIds(prev));order=order.filter(id=>eligible.has(id));
       check(order.length,'Sem questões para revisar.');
     }
     if(st.activeId){
@@ -340,6 +343,7 @@ const Activities=(()=>{
     const time=v=>Number.isSafeInteger(v)&&v>0&&v<=8640000000000000;
     check(object(st)&&st.version===1&&object(st.documents)&&object(st.sessions),'Dados de atividades inválidos.');
     for(const [key,row] of Object.entries(st.documents)){
+      check(row.studyOrder===undefined||Number.isSafeInteger(row.studyOrder)&&row.studyOrder>=0,'Ordem de estudo inválida.');
       check(id(key)&&object(row)&&typeof row.archived==='boolean'&&(row.alias==null||text(row.alias))&&
         object(row.revisions)&&row.revisions[row.activeRevision],'Documento inválido.');
       for(const [rev,v] of Object.entries(row.revisions)){validate(v.document);check(time(v.imported)&&v.document.activityId===key&&
@@ -389,5 +393,5 @@ const Activities=(()=>{
     }
     check(st.activeId===null||st.sessions[st.activeId]?.status==='in_progress','Sessão ativa inválida.');return true;
   }
-  return {types,labels,normalize:norm,validate,state,preview,importDoc,reviseDraft,examSubjects,linkExam,documentFor,interleave,start,current,answer,pause,navigate,confirmPI,nextPI,submit,abandon,stats,validateStore};
+  return {types,labels,normalize:norm,validate,state,preview,importDoc,reviseDraft,examSubjects,linkExam,documentFor,interleave,recoveryIds,start,current,answer,pause,navigate,confirmPI,nextPI,submit,abandon,stats,validateStore};
 })();
