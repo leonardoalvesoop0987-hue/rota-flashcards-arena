@@ -8,8 +8,8 @@ const read = name => readFile(new URL(name, source), 'utf8');
 const parts = ['model.js','storage.js','atlas/rules.js','atlas/worlds.js','atlas/learning.js','atlas/combat.js','atlas/economy.js','atlas/exams.js','atlas/campaign.js','atlas/study-plan.js','atlas/scene-camera.js','atlas/offline.js','atlas/boss.js','atlas/saga.js','atlas/backup.js','activities-images.js','activities.js','import-batch.js','app-state.js','effects.js','atlas/views.js','atlas/menus.js','atlas/saga-views.js','atlas/preview.js','atlas/rpg-views.js','atlas/city-views.js','atlas/rpg-actions.js','atlas/actions.js','activity-views.js','import-actions.js','activity-actions.js','views.js','actions.js'];
 parts.splice(parts.indexOf('app-state.js')+1,0,'study-catalog.js','study-catalog-views.js','study-catalog-actions.js','material-editor.js');
 const modules = await Promise.all(parts.map(read));
-const [shell, theme, training, arena, atlas, menuStyles, rpgStyles, cityStyles, activityStyles, worker] = await Promise.all(
-  ['shell.html','theme.css','training.css','arena.css','atlas/atlas.css','atlas/menus.css','atlas/rpg.css','atlas/city.css','activities.css','sw.template.js'].map(read)
+const [shell, theme, training, arena, atlas, menuStyles, rpgStyles, cityStyles, activityStyles, auroraStyles, worker] = await Promise.all(
+  ['shell.html','theme.css','training.css','arena.css','atlas/atlas.css','atlas/menus.css','atlas/rpg.css','atlas/city.css','activities.css','atlas/aurora.css','sw.template.js'].map(read)
 );
 const preview = process.env.ROTA_PREVIEW==='1'||process.env.VERCEL_ENV==='preview';
 const poseFiles = await readdir(new URL('poses/', assets)).catch(()=>[]);
@@ -21,12 +21,12 @@ if (!shell.includes('<!-- STYLES -->') || !shell.includes('<!-- APP -->')) throw
 await mkdir(output, {recursive:true});
 // dist/ may still contain generated packs from an earlier build.
 await rm(new URL('universes/', output), {recursive:true, force:true});
-const runtimeEntries = ['atlas','desktop','icons','poses','install.js','manifest.webmanifest'];
+const runtimeEntries = ['atlas','desktop','fonts','icons','poses','install.js','manifest.webmanifest'];
 for(const name of runtimeEntries){
   await cp(new URL(name,assets),new URL(name,output),{recursive:true});
 }
 await writeFile(new URL('index.html', output), shell
-  .replace('<!-- STYLES -->', '<style>\n'+theme+'\n'+training+'\n'+arena+'\n'+atlas+'\n'+menuStyles+'\n'+rpgStyles+'\n'+cityStyles+'\n'+activityStyles+'</style>')
+  .replace('<!-- STYLES -->', '<style>\n'+theme+'\n'+training+'\n'+arena+'\n'+atlas+'\n'+menuStyles+'\n'+rpgStyles+'\n'+cityStyles+'\n'+activityStyles+'\n'+auroraStyles+'</style>')
   .replace('<!-- APP -->','<script>\n'+inline+'</script>'));
 
 const atlasFiles = (await readdir(new URL('atlas/',output))).sort().map(name=>'atlas/'+name);
@@ -35,6 +35,7 @@ const desktopFiles = (await readdir(new URL('desktop/',output)).catch(()=>[])).s
 const coreArt = path=>path==='desktop/vale.webp'||/^atlas\/(?:vale|landmark-[\w-]+|rota-1|guardian-1|rota-fight-[\w-]+|sentinel-fight-[\w-]+)\.webp$/.test(path);
 const allArt = [...atlasFiles,...desktopFiles];
 const paths = [...allArt.filter(coreArt),'index.html','install.js','manifest.webmanifest',
+  'fonts/baskervville.ttf','fonts/source-sans-3.ttf',
   ...(await readdir(new URL('icons/',output))).sort().map(name=>'icons/'+name)];
 const hash = createHash('sha256').update(worker);
 const assetHashes={};

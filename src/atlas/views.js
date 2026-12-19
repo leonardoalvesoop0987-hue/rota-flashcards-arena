@@ -33,12 +33,19 @@ const atlasFighter=(cls='',alt='',fusionId=null)=>atlasImg(
   Saga.fusion(fusionId)?.id??(Atlas.actor(data.atlas)??'rota')+'-'+(atlasStageForm()+1),cls,alt);
 
 const atlasProgress=(x,n,label)=>'<progress class="ax-progress" max="'+Math.max(n,1)+'" value="'+x+'" aria-label="'+e(label)+'"></progress>';
-const atlasNav=active=>'<nav class="ax-nav" aria-label="Atlas">'+
+const atlasNav=active=>'<nav class="ax-nav" aria-label="Atlas"><div class="ax-brand" aria-hidden="true"><span class="ax-brand-mark"></span>Atlas da Aurora</div>'+
   [['atlas','Mapa','map'],['estudos','Estudos','book'],['personagens/rota','Personagens','face'],['conquistas','Conquistas','star'],['ajustes','Ajustes','gear']]
-  .map(([url,label,glyph])=>'<a href="#'+appRoute(url,true)+'"'+((active===url||active==='baralhos'&&url==='estudos')?' aria-current="page"':'')+'>'+atlasIcon(glyph)+'<span>'+label+'</span></a>').join('')+'</nav>';
-const atlasTop=(name,back='inicio')=>'<header class="ax-top"><a class="ax-icon-link" href="#'+(back==='inicio'?back:appRoute(back,true))+'" aria-label="'+(back==='inicio'?'Sair do Atlas':'Voltar')+'">'+atlasIcon('arrow')+'</a>'+
-  '<div><span class="ax-caption">'+(testProfile?'ATLAS · SIMULAÇÃO':previewAtlas?'Atlas · Preview':e(Worlds.name))+'</span><strong>'+e(name)+'</strong></div>'+
-  '<a class="ax-level" href="#nivel" aria-label="Nível '+Atlas.levelFor(data.atlas)+'">'+atlasIcon('star')+'<b>'+Atlas.levelFor(data.atlas)+'</b></a></header>';
+  .map(([url,label,glyph])=>'<a href="#'+appRoute(url,true)+'"'+((active===url||active==='baralhos'&&url==='estudos')?' aria-current="page"':'')+'>'+atlasIcon(glyph)+'<span>'+label+'</span></a>').join('')+
+  '<a class="ax-exit" href="#inicio">Sair do Atlas</a></nav>';
+const atlasTop=(name,back='inicio')=>{
+  const home=name==='Mapa'&&back==='inicio';
+  return '<header class="ax-top">'+(home?'<a class="ax-compact-exit" href="#inicio" aria-label="Sair do Atlas">Sair</a>':
+    '<a class="ax-back" href="#'+(back==='inicio'?back:appRoute(back,true))+'">'+atlasIcon('arrow')+'<span>Voltar</span></a>')+
+    '<div><span class="ax-compact-brand">Atlas da Aurora</span><strong>'+e(name)+'</strong>'+
+    (testProfile?'<small>Simulação ativa</small>':previewAtlas?'<small>Preview</small>':'')+'</div>'+
+    (home?'':'<a class="ax-compact-leave" href="#inicio" aria-label="Sair do Atlas">Sair</a>')+
+    '<a class="ax-level" href="#nivel">'+atlasIcon('star')+'<b>Nível '+Atlas.levelFor(data.atlas)+'</b></a></header>';
+};
 const atlasShell=(inside,name,active='atlas',back='inicio')=>'<div class="ax-shell" data-screen="'+e(page()[0])+'">'+atlasTop(name,back)+inside+atlasNav(active)+'</div>';
 const atlasScene=(content,cls='',scene='vale')=>'<section class="ax-scene '+cls+'" style="--ax-landscape:url('+atlasAsset(scene)+');--ax-desktop-scape:url('+atlasDesktop(scene)+')'+'"><div class="ax-backdrop" aria-hidden="true"></div><div class="ax-mist" aria-hidden="true"></div>'+content+'</section>';
 

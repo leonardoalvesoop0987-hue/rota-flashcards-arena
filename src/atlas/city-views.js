@@ -8,17 +8,20 @@ function sceneCameraMarkup(id,plane){
 }
 function cityEntry(){
   const next=StudyCatalog.project(data).next;
-  let label,route,action;
+  let title,label,route,action;
   if(next.kind==='continue'){
-    label='Continuar '+(StudyCatalog.method(next.item.type)?.name??'sessão');
+    title=next.item.name;label='Continuar';
     route=next.item.type==='deck'?'atlas/estudo':'atividade-sessao/'+next.item.live.id;
-  }else if(next.kind==='review'){label='Revisar '+next.count+' flashcards';action='catalog-review';}
-  else if(next.kind==='activity'){label='Preparar '+next.item.name;route='atividade/'+next.item.id;}
-  else if(next.kind==='new'){label='Estudar flashcards novos';action='catalog-new';}
-  else if(next.kind==='studies'){label='Abrir estudos';route='estudos';}
-  else {label='Importar material';action='act-import';}
-  return '<section class="study-entry" aria-label="Próximo estudo"><div><p class="study-entry-kicker">Estudo acadêmico</p>'+
-    '<h1>Seu próximo passo</h1></div><div class="study-entry-actions">'+
+  }else if(next.kind==='review'){title=next.count+' flashcards para revisar';label='Revisar flashcards';action='catalog-review';}
+  else if(next.kind==='activity'){
+    title=next.item.name;
+    label=({pratica_intercalada:'Preparar prática',simulado:'Preparar simulado',mini_simulado:'Preparar mini simulado'})[next.item.type]??'Preparar atividade';
+    route='atividade/'+next.item.id;
+  }
+  else if(next.kind==='new'){title='Flashcards novos';label='Estudar novos';action='catalog-new';}
+  else if(next.kind==='studies'){title='Seus estudos';label='Abrir estudos';route='estudos';}
+  else {title='Adicione seu primeiro material';label='Importar material';action='act-import';}
+  return '<section class="study-entry" aria-label="Próximo estudo"><div><h1>'+e(title)+'</h1></div><div class="study-entry-actions">'+
     (route?link(route,label,true):btn(action,label,{primary:true}))+'</div></section>';
 }
 function studyEntryHome(){
@@ -29,13 +32,13 @@ function atlasCity(){
   const catalog=StudyCatalog.project(data);
   // As bases dos edifícios acompanham as plataformas nas duas artes do mapa.
   const positions=[[9,51,50,28],[35,50,28,47],[65,50,72,47],[91,51,50,75]];
-  const ordered=[StudyCatalog.methods[0],StudyCatalog.methods[2],StudyCatalog.methods[1],StudyCatalog.methods[3]];
+  const ordered=StudyCatalog.methods;
   const nodes=ordered.map((m,i)=>'<a class="study-destination" href="#estudos/'+m.id+'" style="--study-x:'+positions[i][0]+'%;--study-y:'+positions[i][1]+'%;--study-mx:'+positions[i][2]+'%;--study-my:'+positions[i][3]+'%">'+
     '<img src="./atlas/landmark-'+m.art+'.webp" alt=""><span><strong>'+e(m.name)+'</strong><small>'+catalog.counts[m.id]+(catalog.counts[m.id]===1?' material':' materiais')+'</small></span></a>').join('');
   return atlasShell('<div class="city-layout">'+cityEntry()+
     '<section class="study-city" aria-label="Destinos de estudo" style="--study-city-art:url('+atlasDesktop('vale')+');--study-city-mobile:url('+atlasAsset('vale')+')">'+
     '<div class="study-destinations">'+nodes+'</div></section>'+
-    '<div class="city-summary"><div class="actions">'+link('rpg-hub','Recursos do RPG')+'</div></div></div>','Cidade');
+    '<div class="city-summary"><a class="study-resources" href="#rpg-hub">Recursos do RPG</a></div></div>','Mapa');
 }
 async function cityAction(key,value){
   if(key==='review'){
